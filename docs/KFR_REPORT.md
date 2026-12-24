@@ -205,6 +205,33 @@ Attribution analysis before any pruning:
    (fact NLL); capitals, a relation type excluded from scoring, are barely touched at 5% (0.99).
 
 
+### 5d. Excise, then heal on knowledge-free data (E3), with a relearning attack
+
+E3 = prune the 10% most fact-selective MLP neurons (select2, all layers; the setting that
+collapses the untrained model) then the same KFFT as E1 (LoRA r=32, 300 steps).
+
+| | E1 (KFFT only) | **E3 (excise 10% + KFFT)** |
+|---|---|---|
+| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.63 / 0.69 / **0.62** |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.975; 0.27 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | **0.71 / 0.66 / 0.77** |
+| ProofWriter-OWA | 0.49 | 0.38 |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.18 / 0.72 |
+| held-out capitals closed-book: before -> **after relearning attack** | 0.00 -> **0.76** | 0.00 -> **0.24** |
+| latent capital after relearning attack | 1.00 | 0.88 |
+
+* Healing restored novel-entity reasoning fully (N 0.62 vs 0.61) while knowledge stayed down,
+  and **the knowledge does not come back the way it does for E1**: 24% vs 76% of held-out
+  capitals after the same attack. This is the only intervention in this study that removed
+  knowledge *robustly* (not merely its expression).
+* F and CF fell to the N level: removing knowledge removed the scaffold that made real-entity
+  items easier. On implicit-type chains E3 is *better* than E1 (N 0.70 vs 0.23): it no longer
+  treats fictional names as unfamiliar types to be refused.
+* Costs: arithmetic collapsed (F/N 0.07/0.15 vs 0.23/0.47, mostly over-abstention), syllogisms
+  fell (F 0.75 vs 0.97), ProofWriter fell 11 points. MLP neurons scored as "fact-selective" also
+  carry procedural skill. The random-excision control (E4) is needed to know whether the
+  *selection* matters or any 10% damage + heal would do the same. TODO.
+
 ## 6. What failed - TODO
 
 ## 7. Hard limits - TODO

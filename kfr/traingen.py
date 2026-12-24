@@ -79,6 +79,10 @@ DOMAINS = {
 }
 
 
+UNTYPED = ["{a} sits within {b}.", "{a} falls within {b}.", "{b} encloses {a}.", "{a} is inside {b}."]
+UNTYPED_P = 0.0  # fraction of chain items whose upper links carry no type words (schema inference)
+
+
 def gen_chain(rng, unanswerable):
     dom_name = rng.choice(list(DOMAINS))
     dom = DOMAINS[dom_name]
@@ -93,11 +97,16 @@ def gen_chain(rng, unanswerable):
         start = (uq() if lowercase else people[c])
         chains.append([start] + [uq() for _ in range(4)])
     tmpl_ids = [rng.randrange(3) for _ in range(4)]
+    untyped = rng.random() < UNTYPED_P and not lowercase
+    ut = rng.randrange(len(UNTYPED))
     sents, target_sents = [], []
     drop_level = rng.randrange(hops) if unanswerable else None
     for c, ch in enumerate(chains):
         for lvl in range(4):
-            s = _cap(dom["rel"][lvl][tmpl_ids[lvl]].format(a=ch[lvl], b=ch[lvl + 1]))
+            if untyped and lvl >= 1:  # person->first place keeps its verb; upper links lose type words
+                s = _cap(UNTYPED[ut].format(a=ch[lvl], b=ch[lvl + 1]))
+            else:
+                s = _cap(dom["rel"][lvl][tmpl_ids[lvl]].format(a=ch[lvl], b=ch[lvl + 1]))
             if c == 0 and lvl == drop_level:
                 continue
             if c == 0 and lvl >= hops and rng.random() < 0.5:
@@ -120,7 +129,8 @@ def gen_chain(rng, unanswerable):
                  f" Missing: the context does not say {what}.")
         return ctx, q, trace, "unknown"
     ans = chains[0][hops]
-    return ctx, q, "Facts used: " + " ".join(used), ans
+    tail = f" So {ans} is the {dom['noun'][hops - 1]}." if untyped and hops >= 2 else ""
+    return ctx, q, "Facts used: " + " ".join(used) + tail, ans
 
 
 # ------------------------------------------------------------------ 2. ordering

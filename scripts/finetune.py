@@ -31,6 +31,7 @@ ap.add_argument("--lora", type=int, default=32, help="LoRA rank; 0 = full fine-t
 ap.add_argument("--p_unans", type=float, default=0.4)
 ap.add_argument("--p_closed", type=float, default=0.05)
 ap.add_argument("--p_squad", type=float, default=0.0, help="fraction of SQuAD v2 TRAIN items (natural text)")
+ap.add_argument("--untyped_p", type=float, default=0.0, help="fraction of chain items with untyped upper links")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
 ap.add_argument("--attr_cache", default="", help="torch file with (fact_attr, reason_attr) for select modes")
@@ -42,6 +43,7 @@ ap.add_argument("--no_train", action="store_true")
 args = ap.parse_args()
 
 torch.set_num_threads(args.threads)
+traingen.UNTYPED_P = args.untyped_p
 torch.manual_seed(args.seed)
 random.seed(args.seed)
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
