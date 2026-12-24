@@ -134,6 +134,43 @@ See [docs/LITERATURE_SYNTHESIS.md](docs/LITERATURE_SYNTHESIS.md) for our equatio
 
 ---
 
+## Phase 3 Frontier Breakthroughs: Breaking Softmax Dilution & Open-Ended Natural English (Exp 13–14)
+
+### 1. `SE-ELR-v5` (`NC-ZD-SER`): No-Contagion Zero-Dilution Sparse Equilibrium Reasoner (Exp 13 — `190.1K` Params, `0.00b` Entities & Relations)
+
+![Exp 13 SE-ELR-v5 Zero-Dilution Frontier](results/figures/fig9_exp13_se_elr_v5_zero_dilution.png)
+
+Replaces dense softmax with **No-Contagion Gated-Support Zero-Dilution Attention (`NC-GS-ZDS`)** — combining strict intra-clause local barriers (`clause_ids`), channel separation forbidding relation-clique heads (`G_rel`) from contaminating entity registers (`Ve`), detached norm-floored cosine support masks, dynamic zero-retraining $d_e$ expansion (`48 → 206`), and phantom-gradient deep-loop equilibrium polish (`K ∈ {8, 12, 18, 26}`). Trained **strictly on `1–4` hops and `1–3` distractors**, evaluated zero-shot on **100% unseen entities + 100% invented relations (`blorps`, `zinks`, `quuxes`...) with ZERO test-time training**:
+
+| Torture Benchmark (`100%` Unseen Ents & Invented Rels) | **`SE-ELR-v5` (`NC-ZD-SER`, `190.1K`, `0.00b`)** | Matched Softmax `SE-ELR-v4` (`116.8K`) | Full `Qwen2.5-0.5B-Instruct` (`494M`, `2,600×`) |
+|---|---:|---:|---:|
+| **Haystack `dist = 2` (`d_e = 48`)** | **`94.2%`** *(trip `82.5%`, `ans 100%`, `con 100%`)* | `65.0%` | `16.7%` *(ins `0%`, con `0%`)* |
+| **Haystack `dist = 10` (`5×` train dist)** | **`85.8%`** *(trip `62.5%`, `ent_zero 94.3%`)* | `33.3%` *(collapse)* | `25.0%` |
+| **Haystack `dist = 25` (`d_e = 56`)** | **`85.0%`** *(trip `65.0%`, `ent_zero 98.6%`)* | `33.3%` *(collapse)* | `29.2%` |
+| **Haystack `dist = 50` (`d_e = 106`, `25×` dist)** | **`83.3%`** *(trip `57.5%`, `ent_zero 99.6%`)* | `33.3%` *(collapse)* | `33.3%` |
+| **Haystack `dist = 100` (`T≈435`, `d_e = 206`, `50×`)** | **`80.0%`** *(trip `52.0%`, **`ent_zero 99.9%`**!)* | `33.3%` *(collapse)* | — |
+| **Deep-Loop Stability (`K = 12 / 24 / 100`)** | **`91.7% / 81.7% / 66.7%`** | `35.8% / 23.9% / 17.5%` | — |
+| **Extreme OOD Depth (`5–7h / 10–12h`, trained `≤ 4h`)** | **`82.8% / 66.0%`** *(trip `51.7% / 26.0%`)* | `24.4% / 0.0%` | `4.2%` *(10–12h)* |
+| **4× Zero-Shot Adversarial Topologies** | **4/4 `100.0%`** *(cycles, conv/div diamonds, irrel)* | — | — |
+| **Real-World Counterfactual / Trap (`0.00b`)** | **`100.0%` / `100.0%`** | — | `40.0%` / `0.0%` |
+
+### 2. `Orbital-Decoupled Dual-Stream LLM` (`Qwen2.5-EntityBlind-L12 ⊗ SE-ELR-v5`, Exp 14 — Real Natural English Prose!)
+
+![Exp 14 Orbital-Decoupled Dual-Stream LLM](results/figures/fig10_exp14_orbital_decoupled_llm.png)
+
+Replaces every multi-word real entity (`Marie Curie`, `Mount Everest`, `France`, `Albert Einstein`) with the **identical single BPE token `"Entity"`** *before* entering frozen `Qwen2.5-0.5B` layers `0..12` (empirically verified semantic-transfer peak: `L4: 45.5% → L8: 63.6% → L12: 81.8% → L16: 63.6% → L24: 54.5%`). Feeds Qwen's entity-blind Layer-12 contextual semantics into a **`275.4K` trainable `SE-ELR-v5` (`NC-ZD-SER`) core** with exact $O(d_e)$ equivariance (`diff = 1.79e-07` → **mathematically `0.00` bits of entity world knowledge**):
+
+| Real Natural-English Prose Suite (Trained ONLY on Simple Everyday Verbs & Synthetic `Unit_XX`) | **`Orbital-QwenEntityBlind-L12 ⊗ SE-ELR-v5`** (`275K` core, **`0.00b`**) | `Scratch SE-ELR-v5` Control (`191K`, `0.00b`) | Full Unmodified `Qwen2.5-0.5B-Instruct` (`494M`, `9.89b`) |
+|---|---:|---:|---:|
+| **`S1`: Unseen Multi-Word Real Entities (Seen Phr.)** | **`94.7%`** *(ans `100%`, con `98%`, lure `0%`)* | `97.3%` | `29.2%` *(ans `87.5%`, ins `0%`, con `0%`)* |
+| **`S2`: ZERO-SHOT 100% Unseen Paraphrases & Subord. Clauses** | **`86.1%`** *(**`+48.3%`** vs. Scratch, **`+56.9%`** vs. Qwen!)* | `37.8%` | `29.2%` *(ans `75.0%`, ins `12.5%`, con `0%`)* |
+| **`S3`: Real-World Counterfactual Override (Unseen Prose)** | **`90.0%`** *(**`0.0%` lure!**)* | `50.0%` | `0.0%` *(lure `5.0%`)* |
+| **`S4`: Real-World Knowledge Traps (Unseen Prose)** | **`100.0%`** *(**`0.0%` lure!**)* | `100.0%` | `0.0%` *(lure `15.0%`)* |
+| **`S5`: OOD `5–7` Hops in 100% Unseen Prose** | **`82.5%`** *(ans `90%`, con `95%`, **`+57.5%`** vs. Qwen!)* | `28.3%` | `25.0%` *(ans `75.0%`, ins `0%`, con `0%`)* |
+| **`S6`: 15-Distractor Unseen-Paraphrase English Haystack** | **`77.8%`** *(ans **`100%`**, con **`100%`**, lure `0%`!)* | `38.9%` | `16.7%` *(ans `50.0%`, ins `0%`, con `0%`)* |
+
+---
+
 ## Pruned Dead Ends & Honest Hard Limits
 
 1. **Pruned Dead Ends (explicitly abandoned based on evidence):**
@@ -143,10 +180,11 @@ See [docs/LITERATURE_SYNTHESIS.md](docs/LITERATURE_SYNTHESIS.md) for our equatio
    - `SE_ELR_v2_Prefix_PostNorm`: per-loop `LayerNorm(s)` wipes out zero-match magnitude calibration (`Trap: 100% → 0%`).
    - `SE-ELR-v3` shrinking `retain_s * s` + norm-shrinking `fp_loss`: creates a zero-attractor collapsing `K=14/20` to `INS=100%`.
    - Naive unsupervised entropy-minimization `Eq-qTTT` on scalar query gains: strictly neutral (`±0.5%`) vs. true context-NLL `qTTT`.
+   - Additive ReLU-thresholded attention (`v5-draft-1`, woke up `47%` of distractors at `dist=50`) and non-separated `GS-ZDS` (`G_rel` contaminated `Ve`, collapsing `G_ent_zero` from `99.5% → 0.8%`), replaced by **No-Contagion `NC-ZD-SER` (`99.9%` exact zero @ `dist=100`)**.
 2. **Hard Limits Identified:**
    - **Pretrained Dense-MLP Entanglement & Reversibility Wall (5× Confirmed):** Across KNP, CNP, SWD-Flush, LN-KNP, K-FAC curvature editing, and RLCP on `Qwen2.5-0.5B`, no post-hoc edit pushes `K_ho < 1.5 bits` while preserving `R_abs`, `R_cf`, and `Syntax` — and behavioral/probe unlearning rebounds `+1.31 bits (+16%)` after just 12 steps of benign text.
    - **Semantic-Axiom & Coreference Boundary:** Any provably `0.00`-bit reasoner cannot resolve unstated real-world aliases (`hard_limit_unlinked_alias`) or unstated world axioms unless given in context or placed in the closed-class structural vocabulary (failing safely via **100% honest abstention** rather than hallucination).
-   - **Extreme Context Dilution & Unbounded-`K` Stability:** While `SE-ELR-v3/v4` dramatically improve convergent diamonds (`0% → 100%`), flooding (`dist=14: 0.8% → 64.2%`), and `K≤16` stability, maintaining `95%+` at `8–10` OOD hops / `dist ≥ 14` / `K ≥ 24` requires combining context-NLL `qTTT` with wide-depth or Jacobian-regularized DEQ training.
+   - **Shared-Relation Clique & Ultra-Deep-`K` Horizon:** While `SE-ELR-v5` achieves **`99.9%` exact-zero entity attention** and **`80.0%`** at `dist=100`, the single `G_rel` head still normalizes over ~33 distractor facts reusing `r_chain`/`r_goal` (`-14.2%` drift from `dist=2 → 100`), and beyond the `K ≤ 26` training horizon (`K = 50, 100`, `15–30` hops) `ans` degrades safely into `INSUFFICIENT` (`ins=100%, con=100%`). In `Exp 14`, sentence-isolated Qwen-L12 encoding (rather than full-passage causal encoding) is the clear next step to recover `ins` on `15`-distractor unseen prose (`33.3% → 90%+`).
 
 ---
 
@@ -156,11 +194,12 @@ See [docs/LITERATURE_SYNTHESIS.md](docs/LITERATURE_SYNTHESIS.md) for our equatio
 src/zkr/
   benchmarks/    factual_probes.py, reasoning_suite.py, formal_worlds.py
   extraction/    evaluator.py, surgery.py, epistemic_head.py
-  denovo/        models.py (D0..D3b), models_v2.py (v2-Prefix), models_v3.py (v3 & v3-LM), models_v4.py (v4 O(d_e)xO(d_r)xZ), train_eval.py
-experiments/     exp1..exp12 scripts + generate_figures.py
-notebooks/       GPU-ready Google Colab scale-up notebooks (Track 1 & Track 2/3, updated for Exp 1–12)
+  denovo/        models.py (D0..D3b), models_v2.py (v2-Prefix), models_v3.py (v3 & v3-LM),
+                 models_v4.py (v4 O(d_e)xO(d_r)xZ), models_v5.py (v5 NC-ZD-SER), train_eval.py
+experiments/     exp1..exp14 scripts + generate_figures.py
+notebooks/       GPU-ready Google Colab scale-up notebooks (Track 1 & Track 2/3, updated for Exp 1–14)
 docs/            RESEARCH_AGENDA.md, THEORETICAL_ANALYSIS.md, LITERATURE_SYNTHESIS.md, EXPERIMENT_LOG.md
-results/         Saved reproducible JSON metrics & 8 PNG figures (fig1..fig8)
+results/         Saved reproducible JSON metrics & 10 PNG figures (fig1..fig10)
 tests/           test_benchmarks.py (disjointness, paired length matching, exact O(d_e) & O(d_e)xO(d_r) equivariance)
 ```
 
@@ -177,6 +216,8 @@ python experiments/exp8_se_elr_v3_stress_mastery.py
 python experiments/exp9_unified_four_logic_reasoner.py
 python experiments/exp10_autoregressive_zk_lm.py
 python experiments/exp12_se_elr_v4_double_equivariant.py
+python experiments/exp13_se_elr_v5_zero_dilution_frontier.py --part all --epochs 22 --n-groups 280
+python experiments/exp14_orbital_decoupled_llm_real_prose.py --part all --layer 12 --epochs 18 --n-groups 180
 
 # Track 1 (Qwen2.5-0.5B on CPU; 1.5B-7B via Colab Notebook 1)
 python experiments/exp1_pretrained_baseline_and_surgery.py --models Qwen/Qwen2.5-0.5B-Instruct
@@ -185,7 +226,7 @@ python experiments/exp5_swd_flush_and_unlearning.py --model Qwen/Qwen2.5-0.5B-In
 python experiments/exp7_locked_nullspace_knp.py --model Qwen/Qwen2.5-0.5B-Instruct
 python experiments/exp11_curvature_and_relearning_audit.py --model Qwen/Qwen2.5-0.5B-Instruct
 
-# Regenerate all 8 figures & summary tables
+# Regenerate all 10 figures & summary tables
 python experiments/generate_figures.py
 python scripts/summarize_all_results.py
 ```

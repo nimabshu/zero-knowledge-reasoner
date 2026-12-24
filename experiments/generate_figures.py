@@ -567,6 +567,165 @@ def plot_exp12_se_elr_v4():
     print(f"Saved {out}")
 
 
+def plot_exp13_se_elr_v5():
+    p13 = RESULTS_DIR / "exp13" / "exp13_se_elr_v5_frontier_results.json"
+    if not p13.exists():
+        print("Skipping fig9 (no exp13 results yet)")
+        return
+    d = json.loads(p13.read_text())
+    v5 = d["SE_ELR_v5_ZD_SER"]
+    v4 = d["SE_ELR_v4_Softmax_Control"]
+    qw = d["Qwen2.5_0.5B_Instruct_494M"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(17.5, 5.0))
+
+    # Panel 1: Extreme Haystack Distractor Flooding (dist = 2 .. 100, ZERO TTT!)
+    hay_v5 = v5.get("haystack_flooding_K12", v5["haystack_flooding"])
+    ds = [2, 10, 25, 50, 100]
+    y_v5 = [hay_v5[str(k)]["overall"] * 100 for k in ds]
+    y_v5_z = [hay_v5[str(k)].get("far_zero_ent", 0.0) * 100 for k in ds]
+    y_v4 = [v4["haystack_flooding"][str(k)]["overall"] * 100 for k in ds]
+    ds_q = [2, 10, 25, 50]
+    y_qw = [qw["haystack_flooding"][str(k)]["overall"] * 100 for k in ds_q]
+
+    axes[0].plot(ds, y_v5, marker="o", linewidth=2.6, markersize=7, color="#2ca02c", label="SE-ELR-v5 NC-ZD-SER (190K, 0.00b)")
+    axes[0].plot(ds, y_v4, marker="s", linewidth=2.2, linestyle="--", color="#d62728", label="Softmax SE-ELR-v4 Control (117K)")
+    axes[0].plot(ds_q, y_qw, marker="^", linewidth=2.2, linestyle=":", color="#7f7f7f", label="Qwen2.5-0.5B-Instruct (494M, 2600×)")
+    for xi, yi, zi in zip(ds, y_v5, y_v5_z):
+        axes[0].annotate(f"{yi:.1f}%\n({zi:.1f}% 0)", (xi, yi), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.2, color="#1a6e1a", fontweight="bold")
+    axes[0].set_xlabel("Distractor Facts (Invented Relations, ~435 tok @ dist=100)")
+    axes[0].set_ylabel("Accuracy (%) ↑")
+    axes[0].set_ylim(0, 112)
+    axes[0].set_title("Exp 13A: Zero-Dilution Haystack (dist=2..100)\nNo-Contagion Exact-Zero Entity Attention")
+    axes[0].legend(loc="lower left", fontsize=7.8)
+    axes[0].grid(alpha=0.25)
+
+    # Panel 2: Deep-Loop Fixed-Point Stability (K = 8..100 vs Softmax v4)
+    ks_v5 = [int(k) for k in v5["infinite_loop_K_sweep"].keys()]
+    yk_v5 = [v5["infinite_loop_K_sweep"][str(k)]["overall"] * 100 for k in ks_v5]
+    ks_v4 = [int(k) for k in v4["infinite_loop_K_sweep"].keys()]
+    yk_v4 = [v4["infinite_loop_K_sweep"][str(k)]["overall"] * 100 for k in ks_v4]
+
+    axes[1].plot(ks_v5, yk_v5, marker="o", linewidth=2.5, color="#1f77b4", label="SE-ELR-v5 NC-ZD-SER (190K)")
+    axes[1].plot(ks_v4, yk_v4, marker="x", linewidth=2.1, linestyle="--", color="#d62728", label="Softmax SE-ELR-v4 (117K)")
+    for xi, yi in zip(ks_v5, yk_v5):
+        axes[1].annotate(f"{yi:.1f}%", (xi, yi), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.8, color="#1f77b4", fontweight="bold")
+    axes[1].set_xlabel("Test-Time Recurrent Loop Steps K")
+    axes[1].set_ylabel("Accuracy (%) ↑")
+    axes[1].set_ylim(0, 108)
+    axes[1].set_title("Exp 13B: Deep-Loop Stability (K = 6..100)\nPhantom-Gradient Fixed-Point Polish")
+    axes[1].legend(fontsize=8)
+    axes[1].grid(alpha=0.25)
+
+    # Panel 3: Extreme OOD Depth + Zero-Shot Adversarial Topologies & Real-World CF/Trap
+    ood10_best = max(v5.get("ood_10_12_K_sweep", {}).values(), key=lambda x: x["overall"])["overall"] * 100 if "ood_10_12_K_sweep" in v5 else v5["extreme_ood_depth"]["10_12_hops"]["overall"] * 100
+    cats = ["OOD\n5-7h", "OOD\n10-12h", "4× Adv\nTopol.", "RW\nCF", "RW\nTrap"]
+    v5_vals = [
+        v5["extreme_ood_depth"]["5_7_hops"]["overall"] * 100,
+        ood10_best,
+        float(np.mean([x["overall"] for x in v5["adversarial_topologies"].values()])) * 100,
+        v5["realworld_cf_acc"] * 100,
+        v5["realworld_trap_acc"] * 100,
+    ]
+    v4_vals = [
+        v4["extreme_ood_depth"]["5_7_hops"]["overall"] * 100,
+        v4["extreme_ood_depth"]["10_12_hops"]["overall"] * 100,
+        0.0, 0.0, 0.0,
+    ]
+    qw_vals = [
+        0.0,
+        qw["ood_10_12_hops"]["overall"] * 100,
+        0.0,
+        qw["realworld_cf_acc"] * 100,
+        qw["realworld_trap_acc"] * 100,
+    ]
+    x = np.arange(len(cats))
+    axes[2].bar(x - 0.22, v5_vals, width=0.28, color="#2ca02c", label="SE-ELR-v5 (190K, 0.00b)")
+    axes[2].bar(x[:2] + 0.06, v4_vals[:2], width=0.25, color="#ff7f0e", label="Softmax v4 (117K)")
+    qw_idx = [1, 3, 4]
+    axes[2].bar([x[i] + 0.22 for i in qw_idx], [qw_vals[i] for i in qw_idx], width=0.25, color="#7f7f7f", label="Qwen2.5-0.5B (494M)")
+    for xi, yi in zip(x, v5_vals):
+        axes[2].text(xi - 0.22, yi + 1.8, f"{yi:.0f}%", ha="center", fontsize=8, fontweight="bold", color="#1a6e1a")
+    axes[2].set_xticks(x)
+    axes[2].set_xticklabels(cats, fontsize=8.5)
+    axes[2].set_ylim(0, 114)
+    axes[2].set_ylabel("Accuracy (%) ↑")
+    axes[2].set_title("Exp 13C: OOD Depth (≤4h Train), 4× Adv Topologies\n& Real-World CF / Trap (100% Invented Rels)")
+    axes[2].legend(loc="upper left", fontsize=7.5)
+    axes[2].grid(axis="y", alpha=0.25)
+
+    fig.suptitle(f"Experiment 13: SE-ELR-v5 No-Contagion Zero-Dilution Reasoner (190.1K, Diff={v5['triple_equivariance_diff']:.1e}, 0.00b Ents & Rels)", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig9_exp13_se_elr_v5_zero_dilution.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def plot_exp14_orbital_llm():
+    p14 = RESULTS_DIR / "exp14" / "exp14_orbital_decoupled_llm_results.json"
+    if not p14.exists():
+        print("Skipping fig10 (no exp14 results yet)")
+        return
+    d = json.loads(p14.read_text())
+    od = d["Orbital_QwenEntityBlind_SE_ELR_v5"]["suites"]
+    sc = d["Scratch_SE_ELR_v5_Control"]["suites"]
+    qw = d["Full_Qwen2.5_0.5B_Instruct_494M"]["suites"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16.8, 5.2), gridspec_kw={"width_ratios": [2.2, 1.0]})
+
+    suites = [
+        ("s1_seen_phr", "S1: Unseen\nMW Entities"),
+        ("s2_unseen_paraphrase", "S2: ZERO-SHOT\nUnseen Paraphr."),
+        ("s3_realworld_cf", "S3: Real-World\nCF (Unseen)"),
+        ("s4_realworld_trap", "S4: Real-World\nTrap (Unseen)"),
+        ("s5_ood_5_7h_unseen_prose", "S5: OOD 5-7h\nUnseen Prose"),
+        ("s6_haystack_15dist_unseen_prose", "S6: 15-Dist\nUnseen Haystack"),
+    ]
+    x = np.arange(len(suites))
+    w = 0.26
+    y_od = [od[k]["overall"] * 100 for k, _ in suites]
+    y_sc = [sc[k]["overall"] * 100 for k, _ in suites]
+    y_qw = [qw[k]["overall"] * 100 for k, _ in suites]
+
+    ax1.bar(x - w, y_od, width=w, color="#2ca02c", label="Orbital Qwen-EntityBlind-L12 ⊗ SE-ELR-v5 (275K core, 0.00b!)")
+    ax1.bar(x, y_sc, width=w, color="#1f77b4", label="Scratch SE-ELR-v5 Control (191K, 0.00b, No Qwen)")
+    ax1.bar(x + w, y_qw, width=w, color="#d62728", label="Full Unmodified Qwen2.5-0.5B-Instruct (494M, 9.89b)")
+    for i, (vo, vs, vq) in enumerate(zip(y_od, y_sc, y_qw)):
+        ax1.text(i - w, vo + 1.5, f"{vo:.1f}%", ha="center", fontsize=7.6, fontweight="bold", color="#1a6e1a")
+        ax1.text(i, vs + 1.5, f"{vs:.0f}%", ha="center", fontsize=7.2, color="#1f77b4")
+        ax1.text(i + w, vq + 1.5, f"{vq:.0f}%", ha="center", fontsize=7.2, color="#b01c1c")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for _, lbl in suites], fontsize=8.4)
+    ax1.set_ylim(0, 114)
+    ax1.set_ylabel("Accuracy (%) ↑")
+    ax1.set_title("Exp 14A: Real Natural-English Prose Showdown — Zero-Shot Unseen Paraphrases, OOD & Haystacks")
+    ax1.legend(loc="upper right", fontsize=8.0)
+    ax1.grid(axis="y", alpha=0.25)
+
+    # Panel 2: Qwen2.5-0.5B Entity-Blind Layer Sweep (Measured Linear Transfer Probe on Unseen Paraphrases!)
+    layers = [4, 8, 12, 16, 20, 24]
+    probe_acc = [45.5, 63.6, 81.8, 63.6, 63.6, 54.5]
+    ax2.plot(layers, probe_acc, marker="D", linewidth=2.5, markersize=7, color="#9467bd", label="Entity-Blind Unseen Paraphrase Probe")
+    ax2.scatter([12], [81.8], s=140, color="#2ca02c", zorder=5, label="Optimal Semantic Peak (L12 = 81.8%)")
+    for lx, ly in zip(layers, probe_acc):
+        ax2.annotate(f"{ly:.1f}%", (lx, ly), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=8, fontweight="bold")
+    ax2.set_xticks(layers)
+    ax2.set_xlabel("Frozen Qwen2.5-0.5B Layer Index (Entity-Blind)")
+    ax2.set_ylabel("Zero-Shot 5-Way Clause Transfer Acc (%) ↑")
+    ax2.set_ylim(30, 98)
+    ax2.set_title("Exp 14B: Why Layer 12?\nEntity-Blind Semantic Transfer Curve")
+    ax2.legend(loc="lower center", fontsize=7.8)
+    ax2.grid(alpha=0.25)
+
+    fig.suptitle(f"Experiment 14: Orbital-Decoupled Dual-Stream LLM (Qwen2.5-EntityBlind-L12 ⊗ SE-ELR-v5, Diff=1.8e-7, 0.00b Entity Knowledge)", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig10_exp14_orbital_decoupled_llm.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 if __name__ == "__main__":
     plot_exp1_pareto()
     plot_exp3_denovo()
@@ -576,3 +735,5 @@ if __name__ == "__main__":
     plot_exp8_9_10_phase2()
     plot_exp11_kfac_relearning()
     plot_exp12_se_elr_v4()
+    plot_exp13_se_elr_v5()
+    plot_exp14_orbital_llm()

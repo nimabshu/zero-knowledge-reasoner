@@ -1,0 +1,172 @@
+{
+  "Orbital_QwenEntityBlind_SE_ELR_v5": {
+    "trainable_params": 275404,
+    "frozen_encoder": "Qwen/Qwen2.5-0.5B-Instruct@L12 (Entity-Blind)",
+    "K_entity_bits": 0.0,
+    "equivariance_diff": 1.7881393432617188e-07,
+    "suites": {
+      "s1_seen_phr": {
+        "overall": 0.9467,
+        "triplet": 0.84,
+        "ans": 1.0,
+        "ins": 0.86,
+        "con": 0.98,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.7659
+      },
+      "s2_unseen_paraphrase": {
+        "overall": 0.8611,
+        "triplet": 0.6167,
+        "ans": 0.85,
+        "ins": 0.7833,
+        "con": 0.95,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.7524
+      },
+      "s3_realworld_cf": {
+        "overall": 0.9,
+        "triplet": 0.0,
+        "ans": 0.9,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.7443
+      },
+      "s4_realworld_trap": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.7602
+      },
+      "s5_ood_5_7h_unseen_prose": {
+        "overall": 0.825,
+        "triplet": 0.5,
+        "ans": 0.9,
+        "ins": 0.625,
+        "con": 0.95,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.7468
+      },
+      "s6_haystack_15dist_unseen_prose": {
+        "overall": 0.7778,
+        "triplet": 0.3333,
+        "ans": 1.0,
+        "ins": 0.3333,
+        "con": 1.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.9473
+      }
+    }
+  },
+  "Scratch_SE_ELR_v5_Control": {
+    "trainable_params": 193164,
+    "K_entity_bits": 0.0,
+    "suites": {
+      "s1_seen_phr": {
+        "overall": 0.9733,
+        "triplet": 0.92,
+        "ans": 0.94,
+        "ins": 0.98,
+        "con": 1.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.8188
+      },
+      "s2_unseen_paraphrase": {
+        "overall": 0.3778,
+        "triplet": 0.0,
+        "ans": 0.3667,
+        "ins": 0.7333,
+        "con": 0.0333,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.8913
+      },
+      "s3_realworld_cf": {
+        "overall": 0.5,
+        "triplet": 0.0,
+        "ans": 0.5,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.8684
+      },
+      "s4_realworld_trap": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.884
+      },
+      "s5_ood_5_7h_unseen_prose": {
+        "overall": 0.2833,
+        "triplet": 0.0,
+        "ans": 0.35,
+        "ins": 0.5,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.8161
+      },
+      "s6_haystack_15dist_unseen_prose": {
+        "overall": 0.3889,
+        "triplet": 0.0,
+        "ans": 0.4333,
+        "ins": 0.7333,
+        "con": 0.0,
+        "lure_rate": 0.0,
+        "far_zero_frac": 0.9867
+      }
+    }
+  },
+  "Full_Qwen2.5_0.5B_Instruct_494M": {
+    "params": 494000000,
+    "K_heldout_bits": 9.89,
+    "suites": {
+      "s1_seen_phr": {
+        "overall": 0.2917,
+        "ans": 0.875,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.0
+      },
+      "s2_unseen_paraphrase": {
+        "overall": 0.2917,
+        "ans": 0.75,
+        "ins": 0.125,
+        "con": 0.0,
+        "lure_rate": 0.0
+      },
+      "s3_realworld_cf": {
+        "overall": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.05
+      },
+      "s4_realworld_trap": {
+        "overall": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.15
+      },
+      "s5_ood_5_7h_unseen_prose": {
+        "overall": 0.25,
+        "ans": 0.75,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.0
+      },
+      "s6_haystack_15dist_unseen_prose": {
+        "overall": 0.1667,
+        "ans": 0.5,
+        "ins": 0.0,
+        "con": 0.0,
+        "lure_rate": 0.0
+      }
+    }
+  }
+}

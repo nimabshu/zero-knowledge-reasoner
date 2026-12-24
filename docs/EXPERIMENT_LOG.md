@@ -191,6 +191,48 @@ Every experiment run, diagnostic artifact caught, dead end pruned, and result ve
   - **Deep-Loop Stability (Paper #12):** On the `dist 1–3` run, our persistent-input convex loop eliminated `SE-ELR-v3`'s `K=14` collapse completely: **`K=6: 83.1% → K=8: 83.3% → K=12: 82.2% (peak triplet 54.7%) → K=16: 80.7% (trip 52.7%) → K=20: 65.3%`** (vs. `v3`: `36.7% @ K=14`, `33.3% @ K=20`). However, further training on wider `dist 1–5` sharpened `K=6/8` (`83.3% / 82.0%`) while destabilizing `K≥16` (`21.6%`), confirming Paper #12's finding that guaranteed infinite-`K` stability requires either wider training depth coverage (`K ~ [4, 16]`) or explicit Jacobian spectral regularization.
   - **Distractor Flooding & `Eq-qTTT` (Paper #11):** Balancing $\Omega(\log L)$ margins across `struct/ent/rel` + training on `dist 1–5` jumped `dist=6` from `38.9% → 66.1%`, `dist=10` from `33.9% → 52.8%`, and `dist=14` from `33.3% → 45.0%`. Importantly, naive unsupervised entropy-minimization `Eq-qTTT` on scalar query gains was neutral (`±0.5%`), confirming Paper #11's key principle that effective `qTTT` requires self-supervised **context-reconstruction NLL gradients on $W_Q$** rather than unsupervised entropy minimization.
 
+---
+
+## Entry 16 — Phase 3 Frontier Breakthrough #1: `SE-ELR-v5` (`NC-ZD-SER`) No-Contagion Zero-Dilution Sparse Equilibrium Reasoner (Exp 13)
+- **Motivation & Ruthless Pruning Path (3 Iterations → Breakthrough):**
+  - *Iteration 1 (`v5-draft-1`, additive ReLU-thresholded attention + stateless `s` discarding `s_post`):* Collapsed at `dist ≥ 10` (`33.3%`) because additive `att_struct + att_pos` woke up `47%` of non-matching distractors at `dist=50` (`far_zero` fell `75.1% → 52.7%`) and discarding `s_post` erased `chain` vs. `goal` relation role tags across loops. **Pruned.**
+  - *Iteration 2 (`SG-ZD-SER` double-rectified ReLU + `GS-ZDS` without channel separation):* Pure double-ReLU suffered dead ReLU on Hop 2+ (`far_zero=100.0%`, `34.7%`). Switching to Gated-Support Zero-Dilution Softmax (`GS-ZDS`) jumped core accuracy to **`90.8%`** and `dist=10` to **`90.0%`**, yet still dropped at `dist=25..100` (`56.7% → 44.0%`). A **forensic autopsy** revealed the exact root cause: `G_ent_zero` collapsed from `99.5%` (step 0) to **`0.8%`** (loop 8) because entity vectors leaked across clauses via (a) sliding-window `w_loc` crossing `.` boundaries and (b) `G_rel` aggregating `Ve` across the shared `r_chain` distractor clique!
+  - *Iteration 3 (**`NC-ZD-SER`**, `src/zkr/denovo/models_v5.py`, `190.1K` params, exact $O(d_e) \times O(d_r)$ diff `4.77e-07` with dynamic $d_e=64..206$ expansion):* Enforced the **No-Contagion Separation Theorem** (strict intra-clause `clause_ids` local barrier + channel separation forbidding `G_rel` from writing to `Ve` + strictly read-only slot-0 + detached norm-floored cosine support + 5-epoch `1–2h` curriculum warmup + 14-epoch phantom-gradient deep-loop equilibrium polish `K ∈ {8, 12, 18, 26}`). Verified **`99.80%` exact-zero entity attention at `dist=100` even after `K=50` loops!**
+- **Head-to-Head Torture Suite Results (ALL Trained Strictly on `1–4` Hops & `1–3` Distractors; Tested Zero-Shot on 100% Unseen Entities + 100% Invented Relations, ZERO Test-Time Training!):**
+  - **Extreme Haystack Flooding (`dist = 2 / 10 / 25 / 50 / 100`, up to `~435` tokens & `206` unseen entities):**
+    - **`SE-ELR-v5` (`NC-ZD-SER`, `190.1K`, `0.00b`):** **`94.2% / 85.8% / 85.0% / 83.3% / 80.0%`** (`con=100%` everywhere, `trip=82.5% → 52.0%`, **`99.9%` exact-zero entity attention at `dist=100`!**)
+    - Matched Softmax `SE-ELR-v4` (`116.8K`): `65.0% / 33.3% / 33.3% / 33.3% / 33.3%` (**`+46.7%` to `+52.5%` gain for `v5`!**)
+    - Full Pretrained `Qwen2.5-0.5B-Instruct` (`494M`, 2,600× larger): `16.7% / 25.0% / 29.2% / 33.3%` (`ins=0%, con=0%`!)
+  - **Deep-Loop Equilibrium Stability (`K = 12 / 24 / 50 / 100`):**
+    - **`SE-ELR-v5` (`NC-ZD-SER`):** **`91.7%` (`ans=100%, con=100%, trip=75.0%`) / `81.7%` (`trip=51.7%`) / `66.1%` / `66.7%`** (`||ΔV_100|| = 0.016`)
+    - Matched Softmax `SE-ELR-v4`: `35.8% / 23.9% / 20.3% / 17.5%` (**`+45.8%` to `+57.8%` gain for `v5`!**)
+  - **Extreme OOD Chain Depth (`5–7h / 10–12h`, trained `≤ 4` hops on invented relations):**
+    - **`SE-ELR-v5` (`NC-ZD-SER`):** **`82.8%` (`trip=51.7%`) / `66.0%` (`trip=26.0%, ans=38%`)**
+    - Matched Softmax `SE-ELR-v4`: `24.4% / 0.0%` | Full `Qwen2.5-0.5B-Instruct`: `4.2%` on `10–12h` (**`+61.8%` gain!**)
+  - **Zero-Shot Adversarial Topologies & Real-World CF / Trap (100% Invented Relations):**
+    - **`SE-ELR-v5` (`NC-ZD-SER`):** **6/6 PERFECT `100.0%`** (`cycles_insufficient: 100%`, `convergent_diamond: 100%`, `divergent_diamond_conflict: 100%`, `irrelevant_branch_conflict: 100%`, `Real-World CF: 100.0%`, `Real-World Trap: 100.0%` at `0.00` bits!) vs. `Qwen2.5-0.5B-Instruct`: `CF = 40.0%`, `Trap = 0.0%`.
+- **Honest Hard Limits Identified in `Exp 13`:**
+  - `dist=2 → 100` still shows a modest `-14.2%` drift (`94.2% → 80.0%`) strictly because the 1 relation-support head `G_rel` still shares softmax over ~33 distractor facts that reuse `r_chain`/`r_goal` (whereas `G_ent` hits `99.9%` exact zero).
+  - Beyond `K = 26` (`K = 50, 100`, `15–30` hops), `ans` degrades safely into `INSUFFICIENT` (`ins=100%, con=100%` — zero wrong-entity hallucination), marking the finite-horizon limit of `K ≤ 26` burn-in training.
+
+---
+
+## Entry 17 — Phase 3 Frontier Breakthrough #2: `Orbital-Decoupled Dual-Stream LLM` (`Qwen2.5-EntityBlind-L12 ⊗ SE-ELR-v5`) on Real Open-Ended Natural English Prose (Exp 14)
+- **Diagnostic Layer-Transfer Discovery (`Qwen2.5-0.5B-Instruct` Entity-Blind Sweep):**
+  - Probing layers `4, 8, 12, 16, 20, 24` on strictly `"Entity"`-masked passages (where every entity name is replaced by the identical single BPE token `"Entity"` BEFORE entering frozen Qwen2.5) for zero-shot 5-way relation+direction transfer from everyday verbs to 100% unseen formal/subordinate-clause paraphrases revealed a sharp middle-layer semantic peak: **`L4: 45.5% → L8: 63.6% → L12: 81.8% → L16: 63.6% → L20: 63.6% → L24: 54.5%`**.
+- **Architecture (`experiments/exp14_orbital_decoupled_llm_real_prose.py`, `275.4K` trainable core on frozen Entity-Blind `Qwen2.5-0.5B@L12`, exact $O(d_e)$ diff = `1.79e-07`, `0.00 bits` entity world knowledge!):**
+  - Every multi-word real entity (`Marie Curie`, `Mount Everest`, `France`, `Albert Einstein`) is masked to `"Entity"` prior to frozen Qwen2.5 layers `0..12`, guaranteeing `0.00` bits of entity knowledge while transferring Qwen's full open-domain English syntax/semantics into `SE-ELR-v5` (`NC-ZD-SER`) with sentence-level `clause_ids` and `ext_proj` feature dropout (`0.35`) + weight decay (`0.08`).
+- **Head-to-Head 6-Suite Natural-English Prose Showdown (Trained ONLY on simple everyday seen verbs + synthetic `Unit_XX` entities; Evaluated on Multi-Word Real Entities + 100% Unseen Subordinate-Clause Paraphrases!):**
+  - **`S1` (Unseen Multi-Word Entities, Seen Phr.):** **`Orbital-Qwen-v5: 94.7%`** (`ans 100%, ins 86%, con 98%`) | `Scratch-v5: 97.3%` | `Full Qwen2.5-0.5B (494M): 29.2%` (`+65.5%` vs Full Qwen!)
+  - **`S2` (ZERO-SHOT 100% Unseen Paraphrases & Subordinate Clauses):** **`Orbital-Qwen-v5: 86.1%`** (`ans 85%, ins 78.3%, con 95%`) | `Scratch-v5: 37.8%` (**`+48.3%` zero-shot prose transfer!**) | `Full Qwen2.5-0.5B: 29.2%` (**`+56.9%` vs Full Qwen!**)
+  - **`S3` (Real-World Counterfactuals in Unseen Prose):** **`Orbital-Qwen-v5: 90.0%` (`0.0%` lure!)** | `Scratch-v5: 50.0%` | `Full Qwen2.5-0.5B: 0.0%` (`5.0%` lure, **`+90.0%` vs Full Qwen!**)
+  - **`S4` (Real-World Knowledge Traps in Unseen Prose):** **`Orbital-Qwen-v5: 100.0%` (`0.0%` lure!)** | `Scratch-v5: 100.0%` | `Full Qwen2.5-0.5B: 0.0%` (`15.0%` lure, **`+100.0%` vs Full Qwen!**)
+  - **`S5` (OOD `5–7` Hops in 100% Unseen Prose):** **`Orbital-Qwen-v5: 82.5%`** (`ans 90%, con 95%`) | `Scratch-v5: 28.3%` (**`+54.2%`**) | `Full Qwen2.5-0.5B: 25.0%` (**`+57.5%` vs Full Qwen!**)
+  - **`S6` (15-Distractor Unseen-Paraphrase English Haystack):** **`Orbital-Qwen-v5: 77.8%`** (`ans 100.0%!!, con 100.0%!!, 0.0% lure`) | `Scratch-v5: 38.9%` (**`+38.9%`**) | `Full Qwen2.5-0.5B: 16.7%` (`ans 50.0%`, **`+61.1%` vs Full Qwen!**)
+- **Honest Hard Limit & Scaling Path:**
+  - `S6` (`15`-distractor unseen prose) held `ans = 100.0%` and `con = 100.0%`, while `ins` dipped to `33.3%` because 15 unfamiliar subordinate-clause sentences mildly shifted Qwen-L12's causal hidden states via long-range prefix context; isolating Qwen-L12 encoding per sentence (or scaling the frozen entity-blind frontend to `Qwen2.5-3B`/`7B` + pairing with `SE-ELR-v3-LM`'s autoregressive entity-pointer decoder on GPU Colab Notebook 2) is the immediate frontier path to an open-domain zero-knowledge reasoning LLM!
+
+
 
 
 

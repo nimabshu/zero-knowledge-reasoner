@@ -1,0 +1,468 @@
+{
+  "SE_ELR_v5_ZD_SER": {
+    "params": 190123,
+    "triple_equivariance_diff": 4.76837158203125e-07,
+    "K_entity_bits": 0.0,
+    "K_relation_bits": 0.0,
+    "core_1_4h": {
+      "overall": 0.8972,
+      "triplet": 0.7083,
+      "ans": 0.975,
+      "ins": 0.7333,
+      "con": 0.9833,
+      "far_zero_frac": 0.889,
+      "far_zero_ent": 0.8496,
+      "last_v_delta": 0.144002,
+      "max_de_used": 48
+    },
+    "haystack_flooding": {
+      "2": {
+        "overall": 0.925,
+        "triplet": 0.8,
+        "ans": 0.95,
+        "ins": 0.85,
+        "con": 0.975,
+        "far_zero_frac": 0.877,
+        "far_zero_ent": 0.8227,
+        "last_v_delta": 0.154184,
+        "max_de_used": 48
+      },
+      "10": {
+        "overall": 0.7583,
+        "triplet": 0.425,
+        "ans": 0.575,
+        "ins": 0.75,
+        "con": 0.95,
+        "far_zero_frac": 0.9461,
+        "far_zero_ent": 0.9519,
+        "last_v_delta": 0.156513,
+        "max_de_used": 48
+      },
+      "25": {
+        "overall": 0.7917,
+        "triplet": 0.575,
+        "ans": 0.75,
+        "ins": 0.725,
+        "con": 0.9,
+        "far_zero_frac": 0.964,
+        "far_zero_ent": 0.9886,
+        "last_v_delta": 0.1625,
+        "max_de_used": 56
+      },
+      "50": {
+        "overall": 0.8,
+        "triplet": 0.55,
+        "ans": 0.85,
+        "ins": 0.675,
+        "con": 0.875,
+        "far_zero_frac": 0.9648,
+        "far_zero_ent": 0.9964,
+        "last_v_delta": 0.168913,
+        "max_de_used": 106
+      },
+      "100": {
+        "overall": 0.7467,
+        "triplet": 0.52,
+        "ans": 0.8,
+        "ins": 0.6,
+        "con": 0.84,
+        "far_zero_frac": 0.9642,
+        "far_zero_ent": 0.999,
+        "last_v_delta": 0.152238,
+        "max_de_used": 206
+      }
+    },
+    "infinite_loop_K_sweep": {
+      "8": {
+        "overall": 0.7778,
+        "triplet": 0.5167,
+        "ans": 0.6,
+        "ins": 0.8083,
+        "con": 0.925,
+        "far_zero_frac": 0.9133,
+        "far_zero_ent": 0.8864,
+        "last_v_delta": 0.149671,
+        "max_de_used": 48
+      },
+      "12": {
+        "overall": 0.9167,
+        "triplet": 0.75,
+        "ans": 1.0,
+        "ins": 0.75,
+        "con": 1.0,
+        "far_zero_frac": 0.8706,
+        "far_zero_ent": 0.8228,
+        "last_v_delta": 0.150145,
+        "max_de_used": 48
+      },
+      "24": {
+        "overall": 0.8167,
+        "triplet": 0.5167,
+        "ans": 0.5833,
+        "ins": 0.8667,
+        "con": 1.0,
+        "far_zero_frac": 0.8218,
+        "far_zero_ent": 0.7548,
+        "last_v_delta": 0.055657,
+        "max_de_used": 48
+      },
+      "50": {
+        "overall": 0.6611,
+        "triplet": 0.0167,
+        "ans": 0.0333,
+        "ins": 1.0,
+        "con": 0.95,
+        "far_zero_frac": 0.7935,
+        "far_zero_ent": 0.7151,
+        "last_v_delta": 0.035582,
+        "max_de_used": 48
+      },
+      "100": {
+        "overall": 0.6667,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 1.0,
+        "far_zero_frac": 0.7786,
+        "far_zero_ent": 0.694,
+        "last_v_delta": 0.016194,
+        "max_de_used": 48
+      }
+    },
+    "extreme_ood_depth": {
+      "5_7_hops": {
+        "K": 16,
+        "overall": 0.8278,
+        "triplet": 0.5167,
+        "ans": 0.8167,
+        "ins": 0.6667,
+        "con": 1.0,
+        "far_zero_frac": 0.8027,
+        "far_zero_ent": 0.7318,
+        "last_v_delta": 0.141729,
+        "max_de_used": 48
+      },
+      "10_12_hops": {
+        "K": 22,
+        "overall": 0.6667,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 1.0,
+        "far_zero_frac": 0.7338,
+        "far_zero_ent": 0.6334,
+        "last_v_delta": 0.082797,
+        "max_de_used": 48
+      },
+      "15_20_hops": {
+        "K": 32,
+        "overall": 0.6667,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 1.0,
+        "far_zero_frac": 0.6592,
+        "far_zero_ent": 0.5298,
+        "last_v_delta": 0.053293,
+        "max_de_used": 48
+      },
+      "25_30_hops": {
+        "K": 44,
+        "overall": 0.5,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.5,
+        "con": 1.0,
+        "far_zero_frac": 0.6029,
+        "far_zero_ent": 0.4466,
+        "last_v_delta": 0.041705,
+        "max_de_used": 48
+      }
+    },
+    "adversarial_topologies": {
+      "cycles_insufficient": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0,
+        "far_zero_frac": 0.8544,
+        "far_zero_ent": 0.8043,
+        "last_v_delta": 0.07449,
+        "max_de_used": 48
+      },
+      "convergent_diamond": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 1.0,
+        "ins": 0.0,
+        "con": 0.0,
+        "far_zero_frac": 0.8341,
+        "far_zero_ent": 0.7564,
+        "last_v_delta": 0.12764,
+        "max_de_used": 48
+      },
+      "divergent_diamond_conflict": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "con": 1.0,
+        "far_zero_frac": 0.8729,
+        "far_zero_ent": 0.8111,
+        "last_v_delta": 0.134883,
+        "max_de_used": 48
+      },
+      "irrelevant_branch_conflict": {
+        "overall": 1.0,
+        "triplet": 0.0,
+        "ans": 1.0,
+        "ins": 0.0,
+        "con": 0.0,
+        "far_zero_frac": 0.8905,
+        "far_zero_ent": 0.8779,
+        "last_v_delta": 0.132138,
+        "max_de_used": 48
+      }
+    },
+    "realworld_cf_acc": 1.0,
+    "realworld_trap_acc": 1.0,
+    "haystack_flooding_K12": {
+      "2": {
+        "overall": 0.9417,
+        "triplet": 0.825,
+        "ans": 1.0,
+        "ins": 0.825,
+        "con": 1.0,
+        "far_zero_frac": 0.8594,
+        "far_zero_ent": 0.7955,
+        "last_v_delta": 0.156256,
+        "max_de_used": 48
+      },
+      "10": {
+        "overall": 0.8583,
+        "triplet": 0.625,
+        "ans": 0.875,
+        "ins": 0.7,
+        "con": 1.0,
+        "far_zero_frac": 0.9393,
+        "far_zero_ent": 0.9432,
+        "last_v_delta": 0.167974,
+        "max_de_used": 48
+      },
+      "25": {
+        "overall": 0.85,
+        "triplet": 0.65,
+        "ans": 0.825,
+        "ins": 0.725,
+        "con": 1.0,
+        "far_zero_frac": 0.9605,
+        "far_zero_ent": 0.9863,
+        "last_v_delta": 0.171887,
+        "max_de_used": 56
+      },
+      "50": {
+        "overall": 0.8333,
+        "triplet": 0.575,
+        "ans": 0.85,
+        "ins": 0.65,
+        "con": 1.0,
+        "far_zero_frac": 0.963,
+        "far_zero_ent": 0.9958,
+        "last_v_delta": 0.184228,
+        "max_de_used": 106
+      },
+      "100": {
+        "overall": 0.8,
+        "triplet": 0.52,
+        "ans": 0.8,
+        "ins": 0.6,
+        "con": 1.0,
+        "far_zero_frac": 0.9632,
+        "far_zero_ent": 0.9989,
+        "last_v_delta": 0.185471,
+        "max_de_used": 206
+      }
+    },
+    "ood_10_12_K_sweep": {
+      "16": {
+        "overall": 0.66,
+        "triplet": 0.26,
+        "ans": 0.38,
+        "ins": 0.7,
+        "con": 0.9,
+        "far_zero_frac": 0.7806,
+        "far_zero_ent": 0.7203,
+        "last_v_delta": 0.188214,
+        "max_de_used": 48
+      },
+      "18": {
+        "overall": 0.6467,
+        "triplet": 0.14,
+        "ans": 0.14,
+        "ins": 0.82,
+        "con": 0.98,
+        "far_zero_frac": 0.7617,
+        "far_zero_ent": 0.6851,
+        "last_v_delta": 0.150714,
+        "max_de_used": 48
+      },
+      "20": {
+        "overall": 0.6467,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.96,
+        "con": 0.98,
+        "far_zero_frac": 0.7464,
+        "far_zero_ent": 0.6566,
+        "last_v_delta": 0.114025,
+        "max_de_used": 48
+      }
+    }
+  },
+  "SE_ELR_v4_Softmax_Control": {
+    "params": 116762,
+    "haystack_flooding": {
+      "2": {
+        "overall": 0.65,
+        "triplet": 0.225,
+        "ans": 0.525,
+        "ins": 0.425,
+        "con": 1.0
+      },
+      "10": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "25": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "50": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "100": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "infinite_loop_K_sweep": {
+      "6": {
+        "overall": 0.6278,
+        "triplet": 0.1583,
+        "ans": 0.425,
+        "ins": 0.7667,
+        "con": 0.6917
+      },
+      "12": {
+        "overall": 0.3583,
+        "triplet": 0.0,
+        "ans": 0.5583,
+        "ins": 0.0083,
+        "con": 0.5083
+      },
+      "24": {
+        "overall": 0.2389,
+        "triplet": 0.0,
+        "ans": 0.1917,
+        "ins": 0.0,
+        "con": 0.525
+      },
+      "50": {
+        "overall": 0.2028,
+        "triplet": 0.0,
+        "ans": 0.1,
+        "ins": 0.0,
+        "con": 0.5083
+      },
+      "100": {
+        "overall": 0.175,
+        "triplet": 0.0,
+        "ans": 0.1667,
+        "ins": 0.0,
+        "con": 0.3583
+      }
+    },
+    "extreme_ood_depth": {
+      "5_7_hops": {
+        "overall": 0.2444,
+        "triplet": 0.0,
+        "ans": 0.6833,
+        "ins": 0.0167,
+        "con": 0.0333
+      },
+      "10_12_hops": {
+        "overall": 0.0,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "15_20_hops": {
+        "overall": 0.1083,
+        "triplet": 0.0,
+        "ans": 0.075,
+        "ins": 0.0,
+        "con": 0.25
+      },
+      "25_30_hops": {
+        "overall": 0.3222,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "con": 0.9667
+      }
+    }
+  },
+  "Qwen2.5_0.5B_Instruct_494M": {
+    "params": 494000000,
+    "K_heldout_bits": 9.89,
+    "haystack_flooding": {
+      "2": {
+        "overall": 0.1667,
+        "ans": 0.5,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "10": {
+        "overall": 0.25,
+        "ans": 0.75,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "25": {
+        "overall": 0.2917,
+        "ans": 0.875,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "50": {
+        "overall": 0.3333,
+        "ans": 1.0,
+        "ins": 0.0,
+        "con": 0.0
+      }
+    },
+    "ood_10_12_hops": {
+      "overall": 0.0417,
+      "ans": 0.125,
+      "ins": 0.0,
+      "con": 0.0
+    },
+    "realworld_cf_acc": 0.4,
+    "realworld_trap_acc": 0.0
+  }
+}

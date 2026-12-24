@@ -58,6 +58,7 @@ def test_paired_length_matching():
 from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 from zkr.denovo.models_v3 import EquivariantPrefixLM, SEELRv3Reasoner
 from zkr.denovo.models_v4 import SEELRv4DoubleEquivariantReasoner
+from zkr.denovo.models_v5 import SEELRv5ZeroDilutionReasoner
 
 
 def test_exact_od_equivariance():
@@ -97,6 +98,22 @@ def test_exact_od_equivariance():
     q_out = v4.forward_with_eq_qttt(s_t, e_t, r_t, torch.tensor([3]), torch.tensor([2]), torch.tensor([8]), n_loops=4, qttt_steps=2)
     assert torch.isfinite(q_out).all(), "SE-ELR-v4 Eq-qTTT produced non-finite logits!"
     print("PASS SE-ELR-v4 Eq-qTTT forward check!")
+
+    v5 = SEELRv5ZeroDilutionReasoner(n_struct_tokens=16, d_s=64, d_e=24, d_r=12, n_ent_slots=4, n_rel_slots=3, n_heads=4, d_ff=128)
+    v5_err = v5.verify_triple_equivariance(device="cpu")
+    assert v5_err < 1e-4, f"SE-ELR-v5 O(d_e) x O(d_r) equivariance error too large: {v5_err}"
+    # Verify dynamic expansion to E_max = 128 > d_e = 24 with exact finite logits
+    e_big = torch.arange(128).unsqueeze(0)
+    s_big = torch.ones_like(e_big)
+    r_big = torch.full_like(e_big, -1)
+    v5_out, v5_aux = v5(s_big, e_big, r_big, torch.tensor([128]), torch.tensor([1]), torch.tensor([128]), n_loops=4, return_aux=True)
+    assert v5_aux["cur_de"] == 128 and torch.isfinite(v5_out).all(), "SE-ELR-v5 dynamic expansion failed!"
+    print(f"PASS exact O(d_e) x O(d_r) equivariance + dynamic d_e=128 expansion (SE-ELR-v5): max diff = {v5_err:.2e}")
+
+    v5_ext = SEELRv5ZeroDilutionReasoner(d_s=64, d_e=24, d_r=8, n_ent_slots=4, n_rel_slots=2, n_heads=4, d_ff=128, ext_in_dim=32)
+    v5_ext_err = v5_ext.verify_triple_equivariance(device="cpu")
+    assert v5_ext_err < 1e-4, f"SE-ELR-v5 (ext_struct_emb) equivariance error too large: {v5_ext_err}"
+    print(f"PASS exact O(d_e) equivariance (Orbital ext_struct_emb SE-ELR-v5): max diff = {v5_ext_err:.2e}")
 
 
 if __name__ == "__main__":

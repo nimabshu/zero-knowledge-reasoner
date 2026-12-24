@@ -202,6 +202,60 @@ def summarize():
             f"INVENTED-Rels={d['Dense_FixedVocab_Baseline']['both_unseen_invented_rels_1_4h']*100:.1f}%"
         )
 
+    # Exp 13: SE-ELR-v5 NC-ZD-SER Zero-Dilution Frontier Torture Suite
+    p13 = res / "exp13" / "exp13_se_elr_v5_frontier_results.json"
+    if p13.exists():
+        d = json.loads(p13.read_text())
+        v5 = d["SE_ELR_v5_ZD_SER"]
+        v4 = d["SE_ELR_v4_Softmax_Control"]
+        qw = d["Qwen2.5_0.5B_Instruct_494M"]
+        hay5 = v5.get("haystack_flooding_K12", v5["haystack_flooding"])
+        print("\n## Track 2 — Experiment 13: SE-ELR-v5 (`NC-ZD-SER`) Zero-Dilution Frontier vs. Softmax v4 & Qwen2.5-0.5B (494M)")
+        print(
+            f"- `SE-ELR-v5 NC-ZD-SER` ({v5['params']/1e3:.1f}K, diff={v5['triple_equivariance_diff']:.2e}, 0.00b ents & rels): "
+            f"Haystack dist=2/10/25/50/100 = "
+            + "/".join(f"{hay5[str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50, 100))
+            + f" (ent_zero={hay5['100'].get('far_zero_ent', 0)*100:.1f}%@100) | "
+            f"K=12/24/100 = {v5['infinite_loop_K_sweep']['12']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['24']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['100']['overall']*100:.1f}% | "
+            f"OOD 5-7h={v5['extreme_ood_depth']['5_7_hops']['overall']*100:.1f}%, 10-12h={v5.get('ood_10_12_K_sweep', {}).get('16', v5['extreme_ood_depth']['10_12_hops'])['overall']*100:.1f}% | "
+            f"6/6 Adv+CF+Trap={v5['realworld_cf_acc']*100:.0f}%/{v5['realworld_trap_acc']*100:.0f}%"
+        )
+        print(
+            f"- `Softmax SE-ELR-v4` ({v4['params']/1e3:.1f}K): Haystack = "
+            + "/".join(f"{v4['haystack_flooding'][str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50, 100))
+            + f" | K=12/24/100 = {v4['infinite_loop_K_sweep']['12']['overall']*100:.1f}%/{v4['infinite_loop_K_sweep']['24']['overall']*100:.1f}%/{v4['infinite_loop_K_sweep']['100']['overall']*100:.1f}%"
+            + f" | OOD 5-7h/10-12h = {v4['extreme_ood_depth']['5_7_hops']['overall']*100:.1f}%/{v4['extreme_ood_depth']['10_12_hops']['overall']*100:.1f}%"
+        )
+        print(
+            f"- `Qwen2.5-0.5B-Instruct` (494M, 2600×): Haystack dist=2/10/25/50 = "
+            + "/".join(f"{qw['haystack_flooding'][str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50))
+            + f" | OOD 10-12h={qw['ood_10_12_hops']['overall']*100:.1f}% | CF={qw['realworld_cf_acc']*100:.1f}% | Trap={qw['realworld_trap_acc']*100:.1f}%"
+        )
+
+    # Exp 14: Orbital-Decoupled Dual-Stream LLM on Real Natural-English Prose
+    p14 = res / "exp14" / "exp14_orbital_decoupled_llm_results.json"
+    if p14.exists():
+        d = json.loads(p14.read_text())
+        od = d["Orbital_QwenEntityBlind_SE_ELR_v5"]
+        sc = d["Scratch_SE_ELR_v5_Control"]
+        qw = d["Full_Qwen2.5_0.5B_Instruct_494M"]
+        print("\n## Track 3 — Experiment 14: Orbital-Decoupled Dual-Stream LLM (`Qwen2.5-EntityBlind-L12 ⊗ SE-ELR-v5`) on Real English Prose")
+        print("| Suite | Orbital-Qwen-v5 (275K core, 0.00b) | Scratch-v5 (191K, 0.00b) | Full Qwen2.5-0.5B (494M, 9.89b) |")
+        print("|---|---:|---:|---:|")
+        for key in (
+            "s1_seen_phr",
+            "s2_unseen_paraphrase",
+            "s3_realworld_cf",
+            "s4_realworld_trap",
+            "s5_ood_5_7h_unseen_prose",
+            "s6_haystack_15dist_unseen_prose",
+        ):
+            print(
+                f"| `{key}` | **{od['suites'][key]['overall']*100:.1f}%** (lure {od['suites'][key]['lure_rate']*100:.0f}%) | "
+                f"{sc['suites'][key]['overall']*100:.1f}% | "
+                f"{qw['suites'][key]['overall']*100:.1f}% (lure {qw['suites'][key]['lure_rate']*100:.0f}%) |"
+            )
+
 
 if __name__ == "__main__":
     summarize()
