@@ -30,6 +30,7 @@ ap.add_argument("--lr", type=float, default=None)
 ap.add_argument("--lora", type=int, default=32, help="LoRA rank; 0 = full fine-tune")
 ap.add_argument("--p_unans", type=float, default=0.4)
 ap.add_argument("--p_closed", type=float, default=0.05)
+ap.add_argument("--p_squad", type=float, default=0.0, help="fraction of SQuAD v2 TRAIN items (natural text)")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
 ap.add_argument("--attr_cache", default="", help="torch file with (fact_attr, reason_attr) for select modes")
@@ -95,7 +96,8 @@ def encode(ex):
 
 def batches(rng):
     while True:
-        exs = [traingen.sample(rng, p_unans=args.p_unans, p_closed=args.p_closed) for _ in range(args.bs)]
+        exs = [traingen.sample(rng, p_unans=args.p_unans, p_closed=args.p_closed, p_squad=args.p_squad)
+               for _ in range(args.bs)]
         enc = [encode(e) for e in exs]
         L = max(len(i) for i, _ in enc)
         L = ((L + 31) // 32) * 32  # bucket shapes to limit allocator fragmentation

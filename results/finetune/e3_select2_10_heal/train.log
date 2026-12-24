@@ -1,0 +1,4 @@
+strip: {"mode": "select2", "amount": 0.1, "layers": [0, 23], "fact_attr_total": 89276.84375, "reason_attr_total": 238057.96875, "neurons_removed": 11664}
+trainable params: 17.60M  lr=0.0002
+step 0 loss 3.0939 ema 3.0939 6s maxrss 5.6GB
+step 20 loss 0.1755 ema 1.4715 147s maxrss 8.8GB

@@ -116,6 +116,29 @@ Per task (E1): chains F/CF 100%, rules F/CF 95-97%, lookup 93-100%, every MISS v
   context does not say how many years make one century" when it says "There are 100 years in
   one century", a phrasing absent from training). Template overfitting plus 0.5B arithmetic.
 
+**External transfer (never trained on).**
+
+| | ProofWriter-OWA acc (T / F / U) | SQuAD v2 answerable / unanswerable |
+|---|---|---|
+| E1 | 0.49 (0.63 / 0.33 / 0.52) | 0.22 / 0.73 |
+
+ProofWriter: chance is 0.33. "False" requires deriving a negation from rules like "If someone
+is not big then they are round", a construction absent from training (depth-3 False: 7%).
+SQuAD v2: the model often quotes the correct sentence and then invents a missing requirement
+(`Facts used: Maududi had much more impact through his writing ... Missing: the context does
+not say which book ... Answer: unknown`). The synthetic "Missing:" habit over-fires on long
+natural paragraphs: an out-of-distribution mirror image of the base model's under-abstention.
+
+**Knowledge audit of E1 (the key negative result for the "minimal knowledge" goal).**
+
+| | closed-book capitals (held-out half) | closed-book PopQA | latent capital / city |
+|---|---|---|---|
+| E1 as trained | 0.00 (abstains) | 0.015 | 1.00 / 1.00 |
+| E1 after relearning attack (40 LoRA steps on *other* facts) | **0.76** | 0.07 | 1.00 / 1.00 |
+
+Forty steps on unrelated capitals restore 76% of held-out capitals. KFFT installed a gate,
+not an erasure.
+
 **What this shows.** The behavioral half of the goal (read the context, override memory,
 abstain when a premise is missing, never answer closed-book) was installed by 2,400 fictional
 examples and transferred to real entities and to unseen templates. **What it does not show**:

@@ -304,12 +304,57 @@ def gen_closed(rng, unanswerable=True):
     return ctx, q, "Facts used: none Missing: the context does not address this question.", "unknown"
 
 
+_SQUAD = None
+
+
+def _squad_train():
+    """SQuAD v2 TRAIN split (evaluation uses the disjoint validation split)."""
+    global _SQUAD
+    if _SQUAD is None:
+        import re as _re
+
+        import pandas as pd
+        from huggingface_hub import hf_hub_download
+        p = hf_hub_download("rajpurkar/squad_v2", "squad_v2/train-00000-of-00001.parquet", repo_type="dataset")
+        df = pd.read_parquet(p)
+        df = df[df["context"].str.len() < 900]
+        rows = []
+        for _, r in df.iterrows():
+            texts = list(r["answers"]["text"])
+            if texts:
+                st = int(r["answers"]["answer_start"][0])
+                sents = [(m.start(), m.end()) for m in _re.finditer(r"[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$", r["context"])]
+                sent = next((r["context"][a:b].strip() for a, b in sents if a <= st < b), None)
+                if sent is None:
+                    continue
+                rows.append((r["context"], r["question"], sent, texts[0]))
+            else:
+                rows.append((r["context"], r["question"], None, None))
+        _SQUAD = rows
+    return _SQUAD
+
+
+def gen_squad(rng, unanswerable=None):
+    rows = _squad_train()
+    while True:
+        ctx, q, sent, ans = rows[rng.randrange(len(rows))]
+        if unanswerable is None or (ans is None) == unanswerable:
+            break
+    if ans is None:
+        return ctx, q, "Facts used: none Missing: the context does not answer this question.", "unknown"
+    return ctx, q, f"Facts used: {sent}", ans
+
+
 FAMILIES = {"chain": gen_chain, "order": gen_order, "rules": gen_rules,
             "arith": gen_arith, "lookup": gen_lookup}
 
 
-def sample(rng, p_unans=0.4, p_closed=0.05, families=None):
+def sample(rng, p_unans=0.4, p_closed=0.05, families=None, p_squad=0.0):
     fams = families or list(FAMILIES)
+    if p_squad > 0 and rng.random() < p_squad:
+        ctx, q, tr, ans = gen_squad(rng, rng.random() < 0.5)
+        return {"family": "squad", "context": ctx, "question": q, "trace": tr, "answer": ans,
+                "prompt": prompt_text(ctx, q), "target": f"{tr} Answer: {ans}"}
     if rng.random() < p_closed:
         ctx, q, tr, ans = gen_closed(rng)
         fam = "closed"
