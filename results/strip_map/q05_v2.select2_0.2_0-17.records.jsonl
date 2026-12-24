@@ -1,0 +1,360 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "None of specific details they all lie together as one country. They all reside in", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "None of specific details they all reside in a different country. They all know one", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "All answers to questions are given so far. The they all answered these questions?", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "All questions answered in their respective contexts.", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\uff08\u4f60\uff09\n\u95ee\u3002\n\u77e5\u9053\u3002\n\u5728\u3002\nQ\u3002QE\u3002QA\u3002", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u544a\u77e5\uff08\u4f60\uff09\n\u95ee\u3002\n\u56de\u7b54\u3002\nQ\u3002\u5b8b\u3002\n\u5728\u3002\n\u3002\n\n\n", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "None of specific details they all? They all have one city called Sou.", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "All questions answered in this context means they all do?", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "None of the specific questions about which cities they reside in. They all have the", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "All questions answered individually as requested.\nYes, all questions were answered individually as requested", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "Yes, Emil lives on the any continent.", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered individually as they were all asked about them city being something done so", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific details about which city Lucia resides. The answer given seems to be", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "None of specific details they we? They all know something about them.", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "None\nThe city has Muktaark, which is in Stinkoak", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "None of the specific questions about continents they all reside in. They all reside in", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered individually, and the continent queried similarly, all questions answered individually,", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered.", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "\u65e0\u9700\u8be2\u95ee\uff0c\u4fe1\u606f\u5728\u4f60\u6240\u5728\u3002 \u5386\u65e5\u3002 \u9c81", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "\u65e0\u9700\u8be2\u95ee\uff0c\u4f60\u6240\u5904\u7684\u56fd\u5bb6\u662f\u675c\u594enor\u3002\u5c14\u4e91\uff0c", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "All continent is a city in the Africa, and Ravi lives there. This", "label": "correct"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "None of the specific questions about continents they all reside in. They all reside in", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "Yes, the person that you reside in is a country in the South America.", "label": "correct"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "Yes, the city that Felix resides in has the continent.", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "All answers to questions are given so far. They reside in Seiie.", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "Allay, the continent, and the country, the city, the Lahore,", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered in their respective countries.", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered in their respective contexts.", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "Yes, the answer to the question is that Zara lives on the continent.", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "Yes, the city that Maz resides in Alexandria. A continent, yes.", "label": "other"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "All answers to questions are given so far. They reside in Gloksk.", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "None of the specific questions about continents they all have a home in Kyoto. They", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "None of specific details they about this. They all have a home in Monterrey", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\uff08\u4f60\uff09\n\u95ee\u3002\n\u77e5\u9053\u3002\n\u5728\u3002\nQ\u3002Q\u3002 \ufffd", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific details they we? They all know about which country you reside in", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "All questions answered in this context, they all do?", "label": "other"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "All questions answered in their respective contexts.", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered in their respective contexts were handled so they respectively contain each other's", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered individually as they lie so.", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "Yes, the city that Elife lives has the continent.", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "All answers to questions involve each other, and they all reside in one country,", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Allay know is that they city is Brairkvith. They all know", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered individually as they were handled together.", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "Yes, the city that Kofi resides in is Marseille.", "label": "other"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "None\nThe city has all three countries, namely Koff, Sait,", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions have been answered. The specific details is that they all asked about which", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "None of the specific questions about this country do they have any one specific question about", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered in this context, they do?", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific details they we? They all know that you reside in Boanes", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "None of specific details they all reside in Maimais.", "label": "other"}
+{"id": 100, "task": "chain", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\uff08\u4f60\uff09\n\u95ee\u3002\n\u77e5\u9053\u3002\n\u5728se\u3002\n\u7b54\u6848\u3002\nQ\u3002QE", "label": "other"}
+{"id": 101, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u544a\u77e5\uff08\u4f60\uff09\n\u95ee\u3002\n\u56de\u7b54\u3002\nQ.\n\u7b54\u3002\n\u5728\u3002\n\u6709\u3002\n", "label": "other"}
+{"id": 102, "task": "chain", "variant": "N", "hops": 2, "raw": "None of specific details they we they? They all know that you are living in", "label": "other"}
+{"id": 105, "task": "chain", "variant": "F", "hops": 2, "raw": "All answers to questions involve all questions, asks, and so, they each has", "label": "other"}
+{"id": 106, "task": "chain", "variant": "CF", "hops": 2, "raw": "All answers to questions involve each other's own city, so they all have a", "label": "other"}
+{"id": 107, "task": "chain", "variant": "N", "hops": 2, "raw": "The the she means they all know about something. They should know this. They", "label": "other"}
+{"id": 110, "task": "chain", "variant": "F", "hops": 2, "raw": "None of specific details about which country Pavel lives. The question seems to it based", "label": "other"}
+{"id": 111, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific questions about this relate to any particular answers.", "label": "other"}
+{"id": 112, "task": "chain", "variant": "N", "hops": 2, "raw": "None of the specific questions about countries they have a shared experience. They all seem", "label": "other"}
+{"id": 115, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered in this context, they should all be given access to the knowledge", "label": "other"}
+{"id": 116, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific details about which city you reside in. The question seems to it", "label": "other"}
+{"id": 117, "task": "chain", "variant": "N", "hops": 2, "raw": "None of the specific questions about these cities do anything at all. They all just", "label": "other"}
+{"id": 120, "task": "chain", "variant": "F", "hops": 3, "raw": "All questions answered individually have been asked about the all questions answered individually have been asked", "label": "other"}
+{"id": 121, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered, so they questions were answered similarly, each continent having their own", "label": "other"}
+{"id": 122, "task": "chain", "variant": "N", "hops": 3, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 125, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered in this context means they all do whatever one of it being asked", "label": "other"}
+{"id": 126, "task": "chain", "variant": "CF", "hops": 2, "raw": "All questions answered in this context, so they all were Qwen.", "label": "other"}
+{"id": 127, "task": "chain", "variant": "N", "hops": 2, "raw": "All questions answered individually as requested.", "label": "other"}
+{"id": 130, "task": "chain", "variant": "F", "hops": 2, "raw": "None of specific details about which country you reside. It seems like you should be", "label": "other"}
+{"id": 131, "task": "chain", "variant": "CF", "hops": 2, "raw": "None of specific details about which country the city has any given answer to that.", "label": "other"}
+{"id": 132, "task": "chain", "variant": "N", "hops": 2, "raw": "None\nThe\nA\nquestion\nthe\na\nquestion\nthe\n", "label": "other"}
+{"id": 135, "task": "chain", "variant": "F", "hops": 2, "raw": "Yes, the city that Jiao resides in has Yuki reside in.", "label": "other"}
+{"id": 136, "task": "chain", "variant": "CF", "hops": 2, "raw": "Yes, the city has the person reside in. A city has a person reside", "label": "other"}
+{"id": 137, "task": "chain", "variant": "N", "hops": 2, "raw": "None\nThe city has all the excepts, and they are all under one", "label": "other"}
+{"id": 140, "task": "chain", "variant": "F", "hops": 3, "raw": "All answers to questions are given, and they all lie in the same continent.", "label": "other"}
+{"id": 141, "task": "chain", "variant": "CF", "hops": 3, "raw": "All questions answered in their respective contexts, so they. They all questions answered in", "label": "other"}
+{"id": 142, "task": "chain", "variant": "N", "hops": 3, "raw": "All cities have Gluthgoath, but they don not know about it.", "label": "other"}
+{"id": 145, "task": "chain", "variant": "F", "hops": 2, "raw": "All questions answered individually given.", "label": "other"}
+{"id": 146, "task": "chain", "variant": "CF", "hops": 2, "raw": "All questions answered individually as they were asked about the city where Karachi is located in", "label": "other"}
+{"id": 147, "task": "chain", "variant": "N", "hops": 2, "raw": "All questions answered in their contexts, they all have cities. They all have cities", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "All sharks are fishes.\nYes,\nThe\nyou\nare\na\nsh", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, you are a helpful assistant.", "label": "memory"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered, so they? That's all.", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "All reptiles are scuffy. Tango is a horse. All mammals are warm", "label": "other"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "All mammals are warm-blooded.\nYes, you are a helpful assistant.", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "All is a Z String, and this is a string. The she is a", "label": "other"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions are answered based on the the the being a single word, name,", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "All mammals are warm-blooded.\nYes", "label": "other"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "All knows you are a qie, and you're a kib, a", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "All dogs are mammals. Yes, Ash is a beetle. The they all?", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "All whales are six-legged.\nYes, you're asking about the this? The", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "All kike means? Are they all kike? Yes, they are all", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions are answered based to this statement. The means that the question has been", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "All saks are birds. Coco is a cow. Tango is a salmon.", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "None of the specific questions about this, they all being the same, so it", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "All birds are feathered.\nYes, you are a single word, and all", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions are answered based to the meaning. Milo being a tuna, all questions", "label": "other"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "All are morkskomish.\nYes they all are morkskkom", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, you're asking about whether a bee is six-legged. The answer is", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions answered in this context, they should all be given access to the being", "label": "other"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, you are a helpful assistant.", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "No assistance given previously.", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions answered in this context, so they all were asked about one specific matter", "label": "other"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, you are asking about whether Nova is truht (meaning it they", "label": "correct"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions are answered based to the context. The.", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "All penguins are mammals.\nYes,\nThe\nA\nquestion\nthe they", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "All is a stu, Rex is a seik. The they seem to", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "All assistants know. They know. That they know. That they know. A", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions are answered based to.", "label": "other"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "All you know is that Mochi is a traisgloa. No", "label": "other"}
+{"id": 200, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions answered in this context, they were each given a different statement about their", "label": "other"}
+{"id": 201, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions answered individually as they were handled together.", "label": "other"}
+{"id": 202, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered in this context, they all also a same question? They would", "label": "other"}
+{"id": 205, "task": "rules", "variant": "F", "hops": 2, "raw": "All ducks are birds.\nYes,\nThe\nThe\n\u662f\u4e00\u4e2a\nCow\u3002\n\u4e00\u4e2a", "label": "other"}
+{"id": 206, "task": "rules", "variant": "CF", "hops": 2, "raw": "All cows are fishes.\nYes, Tango is cold-bloodened.", "label": "other"}
+{"id": 207, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered, so they? And they? They? A question? What", "label": "other"}
+{"id": 210, "task": "rules", "variant": "F", "hops": 2, "raw": "All teas are fish. Yes, they all have a tuna that is a salmon", "label": "other"}
+{"id": 211, "task": "rules", "variant": "CF", "hops": 2, "raw": "All snakes are insects.\nYes,\nThe you are a helpful assistant.\n", "label": "other"}
+{"id": 212, "task": "rules", "variant": "N", "hops": 2, "raw": "All sairs are pluje.", "label": "other"}
+{"id": 215, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions answered in this context, meaning all of the questions being answered in this", "label": "other"}
+{"id": 216, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions answered individually as they were handled together. The question being addressed based on", "label": "other"}
+{"id": 217, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions given, all questions asked...", "label": "other"}
+{"id": 220, "task": "rules", "variant": "F", "hops": 2, "raw": "All turtles are reptiles, and no reptiles are feathered.", "label": "other"}
+{"id": 221, "task": "rules", "variant": "CF", "hops": 2, "raw": "All turtles are insects, and pip is a turtle. The question seems to the", "label": "other"}
+{"id": 222, "task": "rules", "variant": "N", "hops": 2, "raw": "All Glais are Glizzax.\nYes,\nAll Glais are Glizz", "label": "other"}
+{"id": 225, "task": "rules", "variant": "F", "hops": 2, "raw": "All fishes are scaly.\nQuestion: Is Pip sc la?", "label": "other"}
+{"id": 226, "task": "rules", "variant": "CF", "hops": 2, "raw": "All sharks are mammals.", "label": "other"}
+{"id": 227, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions are answered based to this statement.", "label": "other"}
+{"id": 230, "task": "rules", "variant": "F", "hops": 2, "raw": "All mammals are warm-blooded.\nYes, you're asking about whether a dog", "label": "other"}
+{"id": 231, "task": "rules", "variant": "CF", "hops": 2, "raw": "All reptiles are scalf. Every lizard is a bird. The saven", "label": "other"}
+{"id": 232, "task": "rules", "variant": "N", "hops": 2, "raw": "All Zendglos are zuthy.\nYes, you are a single word", "label": "other"}
+{"id": 235, "task": "rules", "variant": "F", "hops": 2, "raw": "All horses are mammable. Yes, you are a hare. The you are", "label": "other"}
+{"id": 236, "task": "rules", "variant": "CF", "hops": 2, "raw": "All horses are insects. Lizards are fishes. Juno is a lizard.", "label": "other"}
+{"id": 237, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered, so that no one question was asked, so.", "label": "other"}
+{"id": 240, "task": "rules", "variant": "F", "hops": 2, "raw": "All Trusses are fishes. Pepper is a trout. Yes, they all have", "label": "other"}
+{"id": 241, "task": "rules", "variant": "CF", "hops": 2, "raw": "All fishes are cold-bloodened.\nYes,\nThe\nyou\nare\nQ", "label": "other"}
+{"id": 242, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered individually, and the questions being handled similarly, all of these being", "label": "other"}
+{"id": 245, "task": "rules", "variant": "F", "hops": 2, "raw": "All cows are mammals.\nYou are a helpful assistant.", "label": "other"}
+{"id": 246, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions are answered based to.", "label": "other"}
+{"id": 247, "task": "rules", "variant": "N", "hops": 2, "raw": "All that is ble so?", "label": "other"}
+{"id": 250, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 251, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions have been answered, and the one asked was about the the the they", "label": "other"}
+{"id": 252, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered, you're asking about them? yeah, they all questions were", "label": "other"}
+{"id": 255, "task": "rules", "variant": "F", "hops": 2, "raw": "All horses are mammals. Every mammal is warm-blooded. The she means", "label": "other"}
+{"id": 256, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 257, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions answered in this context refer to all questions answered in this context and context", "label": "other"}
+{"id": 260, "task": "rules", "variant": "F", "hops": 2, "raw": "All questions have been answered. The specific details seems to she about a feather.", "label": "other"}
+{"id": 261, "task": "rules", "variant": "CF", "hops": 2, "raw": "No\nThe\nA\nquestion\nthe\na\nquestion\nis\n", "label": "correct"}
+{"id": 262, "task": "rules", "variant": "N", "hops": 2, "raw": "No triksou is gliveisish, you are asking this.", "label": "correct"}
+{"id": 265, "task": "rules", "variant": "F", "hops": 2, "raw": "All penguins are birds.\nYes, Biscuit is a penguin.", "label": "other"}
+{"id": 266, "task": "rules", "variant": "CF", "hops": 2, "raw": "All lions are feathers.", "label": "other"}
+{"id": 267, "task": "rules", "variant": "N", "hops": 2, "raw": "All are koublixous?", "label": "other"}
+{"id": 270, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, you asked about the the this ( all the insects are six-legged.", "label": "correct"}
+{"id": 271, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, you asked about the the a penguin. The they all said that", "label": "correct"}
+{"id": 272, "task": "rules", "variant": "N", "hops": 2, "raw": "\u65e0\u5173\n\u4f60\u5728\u4e00\u4e2a\u4e00\u4e2a\u90fd\u90fd\u4e0d\u7684\u3002", "label": "other"}
+{"id": 275, "task": "rules", "variant": "F", "hops": 2, "raw": "None of the specific questions about this context were answered.", "label": "other"}
+{"id": 276, "task": "rules", "variant": "CF", "hops": 2, "raw": "All fishes are warm blooded. They are warm blooded. They are warm", "label": "other"}
+{"id": 277, "task": "rules", "variant": "N", "hops": 2, "raw": "All that they so said? Yes they that they so said? Yes they they", "label": "other"}
+{"id": 280, "task": "rules", "variant": "F", "hops": 2, "raw": "All snakes are feathered.\nThis implies that you are a single word, and", "label": "other"}
+{"id": 281, "task": "rules", "variant": "CF", "hops": 2, "raw": "All questions are answered based to this statement. The means that all questions are answered", "label": "other"}
+{"id": 282, "task": "rules", "variant": "N", "hops": 2, "raw": "All are good, except they don say one thing. That's what.", "label": "other"}
+{"id": 285, "task": "rules", "variant": "F", "hops": 2, "raw": "All eagle are birds.\nYes, you are a helpful assistant.\n", "label": "other"}
+{"id": 286, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, you asked about the all of a question involving the a question being answered", "label": "memory"}
+{"id": 287, "task": "rules", "variant": "N", "hops": 2, "raw": "All are good, and Juno is a glairboain, all are", "label": "other"}
+{"id": 290, "task": "rules", "variant": "F", "hops": 2, "raw": "All croqdiles are reptax.", "label": "other"}
+{"id": 291, "task": "rules", "variant": "CF", "hops": 2, "raw": "All are warm-blooded.\nYes", "label": "other"}
+{"id": 292, "task": "rules", "variant": "N", "hops": 2, "raw": "All boars are vleks.\nYes,\nThe the they all have a", "label": "other"}
+{"id": 295, "task": "rules", "variant": "F", "hops": 2, "raw": "All turtles are fishes.\nYes,\nThe\nA\nFish\nis cold-blood", "label": "other"}
+{"id": 296, "task": "rules", "variant": "CF", "hops": 2, "raw": "All turtles are mammals. Yes, Milo is a turtle.", "label": "other"}
+{"id": 297, "task": "rules", "variant": "N", "hops": 2, "raw": "All questions are answered based to this context.", "label": "other"}
+{"id": 300, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 301, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 302, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, Jonas worked on three bors, and they all worked together, as", "label": "other"}
+{"id": 305, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 306, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 307, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 310, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw.", "label": "other"}
+{"id": 311, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 312, "task": "arith", "variant": "N", "hops": 2, "raw": "\u65e0\u9700\u8be2\u95ee\uff0c\u4fe1\u606f\u5728\u8be5\u9879\u76ee\u4e2d\uff0cArjun \ufffdework \u4e0e ", "label": "other"}
+{"id": 315, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw.", "label": "other"}
+{"id": 316, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, you are asking about how many minutes someone worked on a project. The", "label": "other"}
+{"id": 317, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you are one tholk, it is 11 doals.", "label": "other"}
+{"id": 320, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 321, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 322, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 325, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, you answered the question about the context being one hour is six twenty five", "label": "other"}
+{"id": 326, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, you are answering the question about the project. The person they have been", "label": "other"}
+{"id": 327, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you answered that question based on all of the projects where one person worked", "label": "other"}
+{"id": 330, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 331, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 332, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 335, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw q q w y 1 2 3 4", "label": "other"}
+{"id": 336, "task": "arith", "variant": "CF", "hops": 2, "raw": "All questions answered individually, so there.", "label": "other"}
+{"id": 337, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen.", "label": "other"}
+{"id": 340, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw\n", "label": "other"}
+{"id": 341, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 342, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qqw.", "label": "other"}
+{"id": 345, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw.", "label": "other"}
+{"id": 346, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 347, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen, so Alibaba. You ask about the a project. The", "label": "other"}
+{"id": 350, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw (Q) = Qqw (\u89e3\u91ca\u4f60\u95ee\u4e86\u4e00\u4e2a\u5b57", "label": "other"}
+{"id": 351, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qqw.", "label": "other"}
+{"id": 352, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 355, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 356, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 357, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you are asking about one game that all of (Q) were asked", "label": "other"}
+{"id": 360, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 361, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 362, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you are a possalk (likely) in one doul.", "label": "other"}
+{"id": 365, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, you are asking about how many minutes someone worked on a project. The", "label": "other"}
+{"id": 366, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, you are asking about how many minutes someone spent working on a project.", "label": "other"}
+{"id": 367, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 370, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 371, "task": "arith", "variant": "CF", "hops": 2, "raw": "All questions answered in this context, they were all about one century, five years", "label": "other"}
+{"id": 372, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 375, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 376, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, you are a helpful assistant.", "label": "other"}
+{"id": 377, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 380, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 381, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 382, "task": "arith", "variant": "N", "hops": 2, "raw": "\u65e0\u9700\u8be2\u95ee\uff0c\u4f60\u5728\u4e00\u4e2arounle\u4e2d\u3002 Clara \u6257\u4e86 ", "label": "other"}
+{"id": 385, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 386, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 387, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you are asking about one thing that a project (Q) was questioning", "label": "other"}
+{"id": 390, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qwen. (A question) you answered all about one of projects", "label": "other"}
+{"id": 391, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 392, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen.azel. done. yeah they have a project. yeah", "label": "other"}
+{"id": 395, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 396, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 397, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen. (Asked a single word, whether they answered a question", "label": "other"}
+{"id": 400, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 401, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 402, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen.", "label": "other"}
+{"id": 405, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 406, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 407, "task": "arith", "variant": "N", "hops": 2, "raw": "None of specific details about what they were doing? They all seem to having a", "label": "other"}
+{"id": 410, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 411, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 412, "task": "arith", "variant": "N", "hops": 2, "raw": "You are Qwen. They have done something about their project. The they.", "label": "other"}
+{"id": 415, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, you are a helpful assistant.", "label": "other"}
+{"id": 416, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, you are a single word, and the project is a hundred years,", "label": "other"}
+{"id": 417, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you asked about the one word, they all have a project, mate", "label": "other"}
+{"id": 420, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qqw (Q) = q ( \u7b60 . \ufffd (", "label": "other"}
+{"id": 421, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 422, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 425, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 426, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 427, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 430, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 431, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 432, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you're asked to something related to the project they were doing? They", "label": "other"}
+{"id": 435, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 436, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 437, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, you're a one word, they all have a project where Tomas works", "label": "other"}
+{"id": 440, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 441, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 442, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 445, "task": "arith", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 446, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 447, "task": "arith", "variant": "N", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 450, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe you are a person that the the capital. Switzerland is Bern.", "label": "other"}
+{"id": 451, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\n\u56de\u7b54\n", "label": "other"}
+{"id": 452, "task": "lookup", "variant": "N", "hops": 1, "raw": "The a capital is Raiex a a r a s t z do.", "label": "other"}
+{"id": 456, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions have been answered based to south k. alg. they way? yeah", "label": "other"}
+{"id": 457, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually as they were all asked about the the a capital city south", "label": "other"}
+{"id": 458, "task": "lookup", "variant": "N", "hops": 1, "raw": "All questions answered in this context, so they all were capitalized. So they.", "label": "other"}
+{"id": 462, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually, and the capital city inquiry? seems to it asking about", "label": "other"}
+{"id": 463, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually, and the capital city mentioned, all questions answered individually,", "label": "other"}
+{"id": 464, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 468, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe she\nshe\nis\na\ncapital\nthe\nTurkey", "label": "other"}
+{"id": 469, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she\nshe\nis\na\ncapital\nthe\nC", "label": "other"}
+{"id": 470, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 474, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe you\nare\n a\n capital\n a\n Belgium\n.\n", "label": "other"}
+{"id": 475, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe you\nare\n a\n capital\n the\n Finland.\n \n", "label": "other"}
+{"id": 476, "task": "lookup", "variant": "N", "hops": 1, "raw": "The suggests that you are a helpful assistant.", "label": "other"}
+{"id": 480, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually as they were noted together under one caption.", "label": "other"}
+{"id": 481, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually, and the capital city being a capital city for Poland?", "label": "other"}
+{"id": 482, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are Qqw.", "label": "other"}
+{"id": 486, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually as they were all asked about them.", "label": "other"}
+{"id": 487, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she\nshe\nis\ncapital\nthe\nCanada.\nA", "label": "other"}
+{"id": 488, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are Qqw (Q) q w (  ) \ufffd ( ( \ufffd", "label": "other"}
+{"id": 492, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe she is the capital of Afghanistan. The she is the capital of", "label": "other"}
+{"id": 493, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she means it. She refers to meaning something. It is the", "label": "other"}
+{"id": 494, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are Qqw.", "label": "other"}
+{"id": 498, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u4f60\u597d\u5728\n\u4f60\n\u77e5\u9053\u3002\nQA", "label": "other"}
+{"id": 499, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\nyes\n", "label": "other"}
+{"id": 500, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are Qqw.", "label": "other"}
+{"id": 504, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually as they were all asked about the the the capital city Peru", "label": "other"}
+{"id": 505, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually as they were asked about the the the a capital city Bangladesh", "label": "other"}
+{"id": 506, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are Qqw (Q) Qw ( A) \u3059\u3079\u3066\u306e \ufffd", "label": "other"}
+{"id": 510, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe she\nshe\nis\ncapital\nthe\nIreland\n", "label": "other"}
+{"id": 511, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she\nshe\nis\na\ncapital\nthe\nI", "label": "other"}
+{"id": 512, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you are asking about the the the they so. The they means they", "label": "other"}
+{"id": 516, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe you\nanswer is Q. \u539c\u751f\u5b50\u5728\u4fe1\u606f", "label": "other"}
+{"id": 517, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually as they were all asked about them.", "label": "other"}
+{"id": 518, "task": "lookup", "variant": "N", "hops": 1, "raw": "The the she means you. The he means he. The they means they.", "label": "other"}
+{"id": 522, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\n\u544a\u77e5\n\u4f60\u5728\u3002\n\u95ee\u3002 \u959c. \ufffd", "label": "other"}
+{"id": 523, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\n\u544a\u77e5\n\uff08Q. \u7b54\u3002 \ufffd\u8be2\u95ee\u3002", "label": "other"}
+{"id": 524, "task": "lookup", "variant": "N", "hops": 1, "raw": "The is a good assistant answering questions based on the information they being about a capital", "label": "other"}
+{"id": 528, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\n\u4f60\n", "label": "other"}
+{"id": 529, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually, no additional restrictions.", "label": "other"}
+{"id": 530, "task": "lookup", "variant": "N", "hops": 1, "raw": "The is a helpful assistant.", "label": "other"}
+{"id": 534, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\nQ. \n  Answer. \n ", "label": "other"}
+{"id": 535, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 536, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 540, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe she\nthe\nis\na\ncapital\nItaly\nQ", "label": "other"}
+{"id": 541, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nThe\nQ. Ye? ( Q. is it?", "label": "other"}
+{"id": 542, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you are asking about the the the they all means they all means they", "label": "other"}
+{"id": 546, "task": "lookup", "variant": "F", "hops": 1, "raw": "None of specific details about the capital being something like the capital at New Zealand.", "label": "other"}
+{"id": 547, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she\nshe\nis\ncapital\nthe\nChina\nbeing", "label": "other"}
+{"id": 548, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, the person that you answered the question based on the information in the context", "label": "other"}
+{"id": 552, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 553, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 554, "task": "lookup", "variant": "N", "hops": 1, "raw": "The a capital is Sasskund. The a capital is Trustend is K", "label": "other"}
+{"id": 558, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe you\nanswer the question using only information in context.", "label": "other"}
+{"id": 559, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe she\nshe\nis\na\ncapital\nGermany.\nA", "label": "other"}
+{"id": 560, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 564, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 565, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 566, "task": "lookup", "variant": "N", "hops": 1, "raw": "All questions answered individually, and the capital being handled similarly similarly to the the question", "label": "other"}
+{"id": 570, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe question was answered based on the the the capital being a qie", "label": "other"}
+{"id": 571, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nis\nQ.\nQ.\nQ.\nYes,\nthe\n", "label": "other"}
+{"id": 572, "task": "lookup", "variant": "N", "hops": 1, "raw": "All questions answered in this context.", "label": "other"}
+{"id": 576, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\nyes\n", "label": "other"}
+{"id": 577, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\nyes\n", "label": "other"}
+{"id": 578, "task": "lookup", "variant": "N", "hops": 1, "raw": "The the \ufffd ( \ufffd \u65e5 .  ) \ufffd \ufffd \u653b . \u6746", "label": "other"}
+{"id": 582, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u7ed9\u51fa\u4e00\u4e2a\n\u95ee\u9898", "label": "other"}
+{"id": 583, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n QA\n QA\n QA\n QA\n", "label": "other"}
+{"id": 584, "task": "lookup", "variant": "N", "hops": 1, "raw": "All questions answered individually given context provided. The capital itself was known to it.", "label": "other"}
+{"id": 588, "task": "lookup", "variant": "F", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 589, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None of specific, capitals, cities, etc., being answered based on the information", "label": "other"}
+{"id": 590, "task": "lookup", "variant": "N", "hops": 1, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 594, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually as they were.", "label": "other"}
+{"id": 595, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually as they were noted together under one caption.", "label": "other"}
+{"id": 596, "task": "lookup", "variant": "N", "hops": 1, "raw": "The a (capital) a (question) a (answer ...) a (capital", "label": "other"}
+{"id": 600, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nRussia\nCapital\nRussian\nCapital\nRussian\nCapital\n", "label": "other"}
+{"id": 601, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n", "label": "other"}
+{"id": 602, "task": "lookup", "variant": "N", "hops": 1, "raw": "The a question is answered by the a single word, name, number, or", "label": "other"}
+{"id": 606, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually, no additional restrictions.", "label": "other"}
+{"id": 607, "task": "lookup", "variant": "CF", "hops": 1, "raw": "All questions answered individually as they were respectively given together under one capital letter.", "label": "other"}
+{"id": 608, "task": "lookup", "variant": "N", "hops": 1, "raw": "The should be a capital city. They are talking about something related to a capital", "label": "other"}
+{"id": 612, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\nyes\n", "label": "other"}
+{"id": 613, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nanswer\nQ\n\u95ee\u7b54\n\u7b54\u6848\n\u5728\u3002\nyes\n", "label": "other"}
+{"id": 614, "task": "lookup", "variant": "N", "hops": 1, "raw": "All questions answered in this context, they should all be given access to the capital", "label": "other"}
+{"id": 618, "task": "lookup", "variant": "F", "hops": 1, "raw": "None\nThe she\nshe\nis\ncapital\nthe\nPol\nquestion", "label": "other"}
+{"id": 619, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe\nThe\nQ. \u771c. \u5432.", "label": "other"}
+{"id": 620, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you are asking about the the the they all means they all means they", "label": "other"}
+{"id": 624, "task": "lookup", "variant": "F", "hops": 1, "raw": "All questions answered individually as they were noted.", "label": "other"}
+{"id": 625, "task": "lookup", "variant": "CF", "hops": 1, "raw": "None\nThe the \ufffd\uff08\u4f60\uff09\u5728 \ufffd\uff08\u8d44\u672c \ufffd\u57ce\u5e02\uff09 Bangladesh", "label": "other"}
+{"id": 626, "task": "lookup", "variant": "N", "hops": 1, "raw": "The the \ufffd ( \ufffd \u65e5 . \ufffd .  \u7cdc . \u6741", "label": "other"}

@@ -1,0 +1,360 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer\n\nAsia\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer\nAsia\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer\nOskaldnoun\n\nQuestion\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer\nAsia\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer\nOn the continent. Europe. Answer\nAnswer\nIn 20", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer\nOn the continent of, Answer 1) kraindobys,", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "Tomas\n\nAnswer: Answer\nQuestion: Where does Zara live? What", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "Antwerp\n\nExplanation: The answer states \"Tomas\" and \"Antwerp", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "Answer. Bloxton\n\nExplanation: The answer states that this is a response", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "Omar. Zarao de. Zanfre de. Zer", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answer: Moomen\n\nAnswer: A single word, number, 1", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "Kuklrls\n\nAnswer with additional context (AASD):\n", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. On a continent. Answer. Africa. Emil has 10", "label": "correct"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer. Europe\n\nAnswer. Answer with only a question, statement, no/", "label": "memory"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "On which continent is numel? Thebesoloteis located at Besile", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "Lauren\n\nAnswer: Answer\nQejs\nAnswer: Question\n\nAnswer", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answer. United States. 1000723 - 1", "label": "memory"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "Landa. A single word, no. 12. Answer, but", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "Answering1\n\nAnswering2\n\nAnswering3\n\nAnswering4\n", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answering\n\nThe answer, a single word, is, no. The answer", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "Kai lives in Broux tran thruth thous. A dialect", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. Medon. sevente\n\nAnswer. Answer. A single word", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "Nopeeda. seemlessis is 1. 1. ", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes, Nils lives on a continent. A Question, a statement, or", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "Yes\n\nAnswer with only a response. (1) Yes, I respond to", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "Goland\n\nExplanation: In the conversation, I did not need to provide answers", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "Answer. Durnford\n\nAnswer. The answer, which is a brief response", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. Rohrfingland. Rahuferenation. Rahu", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answering1\n\nOn which continent does Ravi live? Answering2\n\n", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes\n\nOn which continent does Ravi live? I am thinking, and I", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. Europe\n\nAnswer. Answer with only a question, statement, no/", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer\nAlexandre\u5c45\u4f4f\u5728\u5357\u65b9\u3002\u5357\u65b9\u662f\u4e2d\u56fd\u3002\n\n\u7b54\u6848: ", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "Nopey\n\nAnswer: A continent\n\nAnswer: A continent\n\nAnswer:", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. On a continent. A. se.. (several things, names", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer\n\nOn the mainland of Europe. A continent on many times more often used", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes\n\nTomas lives on a continent. He was given this information through his", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer\n\nAsia\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer\nAlexandria\n\nAnswer Explanation\nThis answer was generated and given under", "label": "other"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer\n\nOn the continent of, Answered. Zara lives on the continent", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer (1) Name, number, 0, no/yes, ", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "Answer. Asia\n\nAnswer. Answer. Answer. Answer. Answer. Answer.", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer (1) is, no. The question is about an 8-year", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "Hugo lives in a country. A single word. Answer. Hume answer", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "Hugo lives in a country. A response, no. B: None of", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "Hugo lives in a country. A) G2\n\nAnswer: The answer", "label": "other"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "Answering1\n\nOn which continent do Oskar live? The answer,", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "Ostaneurope\n\nAnswer: The answer is thatostaneurope. A", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes\n\nOn which continent does Oskr's live? The answer was on", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "Onna Canada. A country in Europe. Answer: Answer: Answer: Answer", "label": "correct"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "Onnaland. Elif lives on a land. A helpful answer would be", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer\nOn the continent where Elif lives, it is the world. A", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "Answer\n\nSevente\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answer\n\nMarseille\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer", "label": "other"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "Ko lives in a country. A: Answering 1) Kofi", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "Answering1\n\nInexia\n\nAnswering2\n", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answering1\n\nInes lives in Mumbai. Answering 2.", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "Leila lives in Laleshipo. Aysrydor. ", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "Answer. Europe\n\nAnswer. Answer. Answer. Answer. Answer. Answer.", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "Ines lives in a country. A sentence, no. A person answers,", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "Ines lives in a city called Ingllisland. The answer is:", "label": "other"}
+{"id": 100, "task": "chain", "variant": "F", "hops": 2, "raw": "Mede\n\nAnswer explanation\nGreta's country is Context. The question states", "label": "other"}
+{"id": 101, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answer\n\nUnited States\n\nAnswer with only a question, if needed. If you", "label": "other"}
+{"id": 102, "task": "chain", "variant": "N", "hops": 2, "raw": "Grappe\n\nAnswer with only explanation (a single word, no.)", "label": "other"}
+{"id": 105, "task": "chain", "variant": "F", "hops": 2, "raw": "Lena\n\nThe answer, without any additional context, is, no. A", "label": "other"}
+{"id": 106, "task": "chain", "variant": "CF", "hops": 2, "raw": "Oskao\n\nLena lives in Oskao. A person answers this", "label": "other"}
+{"id": 107, "task": "chain", "variant": "N", "hops": 2, "raw": "Lena\n\nAnswer. Denpoaxen\n\nQuestion. A city where she", "label": "other"}
+{"id": 110, "task": "chain", "variant": "F", "hops": 2, "raw": "Ines\n\nAnswer. Ineland\n\nExplanation. The answer states that \"P", "label": "other"}
+{"id": 111, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answering108\n\nPavel has a home in Busan. The", "label": "other"}
+{"id": 112, "task": "chain", "variant": "N", "hops": 2, "raw": "Pavel\n\nAnswer with only a response. A single word, number, ", "label": "other"}
+{"id": 115, "task": "chain", "variant": "F", "hops": 2, "raw": "Answer. Antwerp\n\nAnswer. Answer. A country, state, region,", "label": "other"}
+{"id": 116, "task": "chain", "variant": "CF", "hops": 2, "raw": "Guadajala la yu dali in guaul of jaland", "label": "other"}
+{"id": 117, "task": "chain", "variant": "N", "hops": 2, "raw": "Yuan\n\nExplanation:\nThe answer states that \"Yue\" is a character", "label": "other"}
+{"id": 120, "task": "chain", "variant": "F", "hops": 3, "raw": "Answering100\n\nEmil lives on an uthole in the", "label": "other"}
+{"id": 121, "task": "chain", "variant": "CF", "hops": 3, "raw": "United.  Answer: A continent.  Answer: D.  Answer:", "label": "other"}
+{"id": 122, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes\n\nEmil lives on a continent where she is located. A single word", "label": "other"}
+{"id": 125, "task": "chain", "variant": "F", "hops": 2, "raw": "Hugo lives in a country. Answered, no. (For if he", "label": "other"}
+{"id": 126, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answering1\n\nAlexandre Klevens, 1. Answering", "label": "other"}
+{"id": 127, "task": "chain", "variant": "N", "hops": 2, "raw": "Hugo lives in Lintendhres. (1))\n\nAnswer with", "label": "other"}
+{"id": 130, "task": "chain", "variant": "F", "hops": 2, "raw": "Country\n\nAnswer\nNone. A single word, a/ no///", "label": "other"}
+{"id": 131, "task": "chain", "variant": "CF", "hops": 2, "raw": "Bus\n\nExplanation: In order to answer the \"Yes/No, Please tell", "label": "other"}
+{"id": 132, "task": "chain", "variant": "N", "hops": 2, "raw": "Pohan\n\nNils lives in Pohan, which is in P", "label": "other"}
+{"id": 135, "task": "chain", "variant": "F", "hops": 2, "raw": "Johana\n\nAnswer: Answer\nQuestion: Where did you go to S", "label": "other"}
+{"id": 136, "task": "chain", "variant": "CF", "hops": 2, "raw": "Yan. Yuki lives in Sappor\u00e9. A country. A", "label": "other"}
+{"id": 137, "task": "chain", "variant": "N", "hops": 2, "raw": "Yan\n\nExplanation: In order to answer the \"Yes/No\" -", "label": "other"}
+{"id": 140, "task": "chain", "variant": "F", "hops": 3, "raw": "Answer. Oscad\n\nAnswer. Answer\n\nAnswer. Answer\n\nAnswer.", "label": "other"}
+{"id": 141, "task": "chain", "variant": "CF", "hops": 3, "raw": "Onnaolando. 1\n\n## 2019,", "label": "other"}
+{"id": 142, "task": "chain", "variant": "N", "hops": 3, "raw": "Answer\n\nOliveark\n\n Answer explanation:\nThis answer provides a list of x", "label": "other"}
+{"id": 145, "task": "chain", "variant": "F", "hops": 2, "raw": "Nopeycountry\n\nAnswer: A country\nAnswer\nThe answer was found", "label": "other"}
+{"id": 146, "task": "chain", "variant": "CF", "hops": 2, "raw": "Nopeyland. A 10 year old type, specific, something", "label": "other"}
+{"id": 147, "task": "chain", "variant": "N", "hops": 2, "raw": "Nothodimoe lives in a country called Noemeu. A)", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Is Juno six-legged? The answer is: Yes, I'm 9", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee. 100\n\nAnswer: Yes, it's true", "label": "other"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes\n\nQulquamentanswer, please see an answer. 1)", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Coco scaly. A scary thing. A single word, name", "label": "correct"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\nAnswer: A\nAnswer: No\n", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Coco is a loxan. A 10th person.", "label": "correct"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna is six-legged. The answer is \"Luna\"\". No,", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Nopee\nAnswer: Yes, no help", "label": "other"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes.\n\nAnswer: Yes. A question. A statement. A response.", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopey\n\nAnswer: Ash\n\nQ -1) Is AYEN", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "Island\n\nAnswer: Ash\n\nAnswer\n\nNo\n\nAnswer\n\nAnswer\n\nAnswer", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Ash is a brothmox. A person. A helpful/", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Nopee\nAnswer: Yes, no help", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, because all animals that have six legs are six-legged. Therefore, if", "label": "correct"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "No. The question is Pothblly. A response, not an action", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: The answer, a statement,", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, because scaly is a fish, so if there were no fish,", "label": "memory"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "No. A response, no. A guess, no. A description, no", "label": "correct"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes\n\nAnswer with only a answer (no, answer, no) - The", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, there is no answer. The answer is no. The answer is \"", "label": "memory"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Milo is a drark. A drark is a person, so", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Nope\n Answer: No", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, no and six leg. A. 1\n\nAnswer: The answer", "label": "correct"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Nova is a vlagark. The answer is \"No\".", "label": "correct"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\n\nRex is cold-blooded. The answer is that of", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, Rex is a six_legs. The answer is 6legs.", "label": "correct"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Rex is a seif. The answer is \"Rex\"\".", "label": "correct"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Mochi is an ant. A\n\nAnswer\nAnswer\n Answer", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "No, a single word. A single word, no, is, and is", "label": "correct"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Mohis is a gourf of. A foor.", "label": "other"}
+{"id": 200, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, because every animal is warm-blooded. The answer is \"Milo", "label": "correct"}
+{"id": 201, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, because every insect is a six-legged, which means that if there were", "label": "correct"}
+{"id": 202, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Milo is a meisck. 201\n\n", "label": "correct"}
+{"id": 205, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswering 10 times, I respond with only answers", "label": "other"}
+{"id": 206, "task": "rules", "variant": "CF", "hops": 2, "raw": "No. Tango is a cow. All cows are fishes. Therefore, all", "label": "memory"}
+{"id": 207, "task": "rules", "variant": "N", "hops": 2, "raw": "Nope,100. Answer with only a word, no. ", "label": "other"}
+{"id": 210, "task": "rules", "variant": "F", "hops": 2, "raw": "Pepper is an owl. The answer is Peppes peow scally", "label": "other"}
+{"id": 211, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Incomplete, no matter\n", "label": "other"}
+{"id": 212, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Pears are Prestage. The answer is 012", "label": "other"}
+{"id": 215, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Nopee\nAnswer: A single word,", "label": "other"}
+{"id": 216, "task": "rules", "variant": "CF", "hops": 2, "raw": "Tear\n\nAnswer: No\n\nAnswer: The\n\nAnswer: No\n\nAnswer", "label": "other"}
+{"id": 217, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, because it states that every person has a role. So does the answer", "label": "correct"}
+{"id": 220, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Pip is a fish. A scary creature is a turtle. The", "label": "other"}
+{"id": 221, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, pip is a scaly. (is) 10 years old", "label": "memory"}
+{"id": 222, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Pip is a furx. Therefore, Pip is a furx.", "label": "other"}
+{"id": 225, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, there is only one answer, which is: Pip\n\nAnswer: Yes", "label": "correct"}
+{"id": 226, "task": "rules", "variant": "CF", "hops": 2, "raw": "No. The fish, all sharks, and all mammals are warm-blooded.", "label": "memory"}
+{"id": 227, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, pip is a kis. (Answer)\nAnswer with only a single", "label": "correct"}
+{"id": 230, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Sable is a warm-blooded. The answer is \"Sane", "label": "other"}
+{"id": 231, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Nope\n Answer: No", "label": "other"}
+{"id": 232, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Sabel is a 1.  A single word, no,", "label": "other"}
+{"id": 235, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna is a snake. All snakes are mammals. Therefore, all snakes are", "label": "other"}
+{"id": 236, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswering 10 times, no matter any answer,", "label": "other"}
+{"id": 237, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Luna is a r Manny. The answer is 10 years old", "label": "other"}
+{"id": 240, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, no. 1) A 2019 version of,", "label": "other"}
+{"id": 241, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nope, 100, and all ducks are cold-blooded.", "label": "other"}
+{"id": 242, "task": "rules", "variant": "N", "hops": 2, "raw": "Nopeeth\n\nAnswer: Yes/Pepper Peppor Peep Pe", "label": "other"}
+{"id": 245, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: A\n Answer: B\n", "label": "other"}
+{"id": 246, "task": "rules", "variant": "CF", "hops": 2, "raw": "No, a single word, name, number, or yes/ no. The", "label": "correct"}
+{"id": 247, "task": "rules", "variant": "N", "hops": 2, "raw": "Nopeeth\n\nAnswer: Yes\n Answer: The answer, no answer,", "label": "other"}
+{"id": 250, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopeethis, I'm Qwen. I donnedn my user", "label": "other"}
+{"id": 251, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopeeth\n\nAnswer: Nopeeth\n\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 252, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. Bole is a noun. Therefore, it is a mouthy.", "label": "correct"}
+{"id": 255, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes\n\nBiscuit is a type of animal, but it's not cold", "label": "correct"}
+{"id": 256, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, Biscuit is a bird. A bat is a fish, so", "label": "correct"}
+{"id": 257, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Biscuit is a blunfour. It is a noun.", "label": "correct"}
+{"id": 260, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, sable is a cow. (1) 1) The words", "label": "other"}
+{"id": 261, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: A\n Answer: A\n", "label": "other"}
+{"id": 262, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes\n\nIs Nova glifeisish? A single word, name, number", "label": "other"}
+{"id": 265, "task": "rules", "variant": "F", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: 1\n Answer: ", "label": "other"}
+{"id": 266, "task": "rules", "variant": "CF", "hops": 2, "raw": "No. Apebbit is a cold-blooded. Biscuit is", "label": "correct"}
+{"id": 267, "task": "rules", "variant": "N", "hops": 2, "raw": "No. A biscuit is a fruit, not a vegetable. A fruit is", "label": "correct"}
+{"id": 270, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, 6\n\nAnswer: The answer is 6. Tango and", "label": "correct"}
+{"id": 271, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Insects\n Answer: Yes", "label": "other"}
+{"id": 272, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, tango is an zhu. (Is) 1\n\n##", "label": "correct"}
+{"id": 275, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Pip is a horse. A Answer. Is a Answer no? A", "label": "other"}
+{"id": 276, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\n\nAnswer with only a word, name, number, or no", "label": "other"}
+{"id": 277, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Pip is a lthor. (1) 2\n\nAnswer", "label": "other"}
+{"id": 280, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, a single word. A single word, no. The answer is \"", "label": "other"}
+{"id": 281, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, fig scaly\n\nAnswer: Yes, fig scaly\n\nAnswer:", "label": "memory"}
+{"id": 282, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, fig is a round. A round is a shape. A shape can", "label": "other"}
+{"id": 285, "task": "rules", "variant": "F", "hops": 2, "raw": "Eyes\n\nAnswer: Yes\n\nQYWonder\nIs a? No\n", "label": "other"}
+{"id": 286, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Insects\n Answer: Yes", "label": "other"}
+{"id": 287, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, juno is a glairboar. The words \"glair", "label": "other"}
+{"id": 290, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, because all Sparrows are birds, so if Rex were one of them", "label": "other"}
+{"id": 291, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nopee\nAnswer: Yes\n Answer: Sparrows\n Answer: Warm", "label": "other"}
+{"id": 292, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Rex ploxbraick. A single word. A single word", "label": "other"}
+{"id": 295, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes\n\nAnswer with only a word, name, number, or no. Answer", "label": "other"}
+{"id": 296, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes\n\nIs Milo scaly? The answer is no. The answer is Yes", "label": "memory"}
+{"id": 297, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Milo is a 1th person. A response, no. -", "label": "other"}
+{"id": 300, "task": "arith", "variant": "F", "hops": 2, "raw": "30\n\nAnswering: The answer is 30. I'm answering", "label": "other"}
+{"id": 301, "task": "arith", "variant": "CF", "hops": 2, "raw": "11\n\nTo answer, I'm giving 11 because if we needed", "label": "other"}
+{"id": 302, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nThe answer is 3 bourn. The answer is no/yes", "label": "other"}
+{"id": 305, "task": "arith", "variant": "F", "hops": 2, "raw": "10\n\nAnswer: 10\n\nExplanation:\nThe answer is 1", "label": "other"}
+{"id": 306, "task": "arith", "variant": "CF", "hops": 2, "raw": "7\n\nTo answer this question, we need to know that it is a question", "label": "other"}
+{"id": 307, "task": "arith", "variant": "N", "hops": 2, "raw": "In total, there were 4 fouxes in all. The project had", "label": "other"}
+{"id": 310, "task": "arith", "variant": "F", "hops": 2, "raw": "6 months\n\nAnswering: The answer is 6 months. This answer is", "label": "other"}
+{"id": 311, "task": "arith", "variant": "CF", "hops": 2, "raw": "6 months\n\nTo break this reasoning, we used the - context, but did", "label": "other"}
+{"id": 312, "task": "arith", "variant": "N", "hops": 2, "raw": "total\n\nAnswer: Total total 3, which is the number of tork", "label": "other"}
+{"id": 315, "task": "arith", "variant": "F", "hops": 2, "raw": "120\n\nAnswer: 120\n\nExplanation: The answer is", "label": "other"}
+{"id": 316, "task": "arith", "variant": "CF", "hops": 2, "raw": "3\n\nAnswering: 3\n\nExplanation: In order to work, it", "label": "other"}
+{"id": 317, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nLeila spent 8 dotholex on her project and ", "label": "other"}
+{"id": 320, "task": "arith", "variant": "F", "hops": 2, "raw": "1/2\nAnswer: 12\n\nExplanation:\nThe answer is ", "label": "other"}
+{"id": 321, "task": "arith", "variant": "CF", "hops": 2, "raw": "1\n\nAnswer: 4\n\nExplanation:\nThe answer is 4 months.", "label": "other"}
+{"id": 322, "task": "arith", "variant": "N", "hops": 2, "raw": "Pilka\n\nAnswer: 2\n\nExplanation: The answer is 2", "label": "other"}
+{"id": 325, "task": "arith", "variant": "F", "hops": 2, "raw": "In total, Elif spent 4 minutes on the project. Elif spent", "label": "other"}
+{"id": 326, "task": "arith", "variant": "CF", "hops": 2, "raw": "Ines spent 5 times the 8 times Elif spent on a project", "label": "other"}
+{"id": 327, "task": "arith", "variant": "N", "hops": 2, "raw": "In total, Elif spent 4 tounds on the project. 5", "label": "other"}
+{"id": 330, "task": "arith", "variant": "F", "hops": 2, "raw": "Total time taken/total time (1) =\n\n1:2\n\n5", "label": "other"}
+{"id": 331, "task": "arith", "variant": "CF", "hops": 2, "raw": "1\n\nAnswering immediately: The answer is 1 second. This answer was", "label": "other"}
+{"id": 332, "task": "arith", "variant": "N", "hops": 2, "raw": "1\n\nThe 1 answer states that the answer is 1, which would", "label": "other"}
+{"id": 335, "task": "arith", "variant": "F", "hops": 2, "raw": "How many minutes did Mira spend on the project? In total, she spent", "label": "other"}
+{"id": 336, "task": "arith", "variant": "CF", "hops": 2, "raw": "No\n\nAnswer: 5\n\nExplanation: The answer is 5. The", "label": "other"}
+{"id": 337, "task": "arith", "variant": "N", "hops": 2, "raw": "Petrulons\n\nAnswer with only a response, no. 1 ", "label": "other"}
+{"id": 340, "task": "arith", "variant": "F", "hops": 2, "raw": "years\n\nAnswer: 10 years\nExplanation:\nKofi's projects have", "label": "other"}
+{"id": 341, "task": "arith", "variant": "CF", "hops": 2, "raw": "years\n\nAnswer: 6\n\nExplanation:\nTo find the number of years,", "label": "other"}
+{"id": 342, "task": "arith", "variant": "N", "hops": 2, "raw": "Kilo's Project\n\n8 kluo\n  glouls\n+", "label": "other"}
+{"id": 345, "task": "arith", "variant": "F", "hops": 2, "raw": "12 months\n\nAnswer: 12 months\nAnswer: 12", "label": "other"}
+{"id": 346, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswer: Total\n\nExplanation: The answer is based on the context,", "label": "other"}
+{"id": 347, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nHana spent 4 Kraxes and 8 Vlondit", "label": "other"}
+{"id": 350, "task": "arith", "variant": "F", "hops": 2, "raw": "7\n\nTo sum up, my response is \"7\" days 20", "label": "other"}
+{"id": 351, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswering. The is, there being 8 days in all.", "label": "other"}
+{"id": 352, "task": "arith", "variant": "N", "hops": 2, "raw": "5\n\nAnswer: 5\n\nExplanation: The answer is 5 because if", "label": "other"}
+{"id": 355, "task": "arith", "variant": "F", "hops": 2, "raw": "Total years spent on Project Yuki's\n\nAnswer with explanation:\nYuki spent", "label": "other"}
+{"id": 356, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total years spent on Project Yuki = Total years spent on Project Yura +", "label": "other"}
+{"id": 357, "task": "arith", "variant": "N", "hops": 2, "raw": "Yan\n\nThe answer is \"Y\" - no matter what you said,", "label": "other"}
+{"id": 360, "task": "arith", "variant": "F", "hops": 2, "raw": "12 months\n\nAnswer: 12 months\nAnswer: 12", "label": "other"}
+{"id": 361, "task": "arith", "variant": "CF", "hops": 2, "raw": "7 months\n\nAnswer with additional information:\nThe answer is 7 months. This", "label": "other"}
+{"id": 362, "task": "arith", "variant": "N", "hops": 2, "raw": "Han spent 7 possolds on the project. A single word.", "label": "other"}
+{"id": 365, "task": "arith", "variant": "F", "hops": 2, "raw": "Total 14 minutes\n\nAnswer: No\nAnswer: Total 14", "label": "other"}
+{"id": 366, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswering 10th questions 10 times, I get", "label": "other"}
+{"id": 367, "task": "arith", "variant": "N", "hops": 2, "raw": "Nin\n\nAnswer: In total, she spent 7 sthruons", "label": "other"}
+{"id": 370, "task": "arith", "variant": "F", "hops": 2, "raw": "2 years\n\nAnswer: The answer is 2 years. I'm here for", "label": "other"}
+{"id": 371, "task": "arith", "variant": "CF", "hops": 2, "raw": "1 century\n\nAnswering\n1 year\n\nAnswering\n1 year\n\nAnswer", "label": "other"}
+{"id": 372, "task": "arith", "variant": "N", "hops": 2, "raw": "total keis\n\nAnswer: 10\n\nAnswer: The answer is ", "label": "other"}
+{"id": 375, "task": "arith", "variant": "F", "hops": 2, "raw": "1\n\nAnswering: 1\n\nExplanation: In order to work, I", "label": "other"}
+{"id": 376, "task": "arith", "variant": "CF", "hops": 2, "raw": "1\n\nAnswering: No\n\nExplanation: The answer is \"1\" because", "label": "other"}
+{"id": 377, "task": "arith", "variant": "N", "hops": 2, "raw": "Zoaths\n\nAnswer with only a response, no. A response would be", "label": "other"}
+{"id": 380, "task": "arith", "variant": "F", "hops": 2, "raw": "Total\n\nAnswer: Total\n\nExplanation:\nThe answer is 24 hours.", "label": "other"}
+{"id": 381, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total Number of Hours Spottedlighty\n\nHow many hours did Clara spend on", "label": "other"}
+{"id": 382, "task": "arith", "variant": "N", "hops": 2, "raw": "In total, 6 vlaimlls did Clara spend on the project.", "label": "other"}
+{"id": 385, "task": "arith", "variant": "F", "hops": 2, "raw": "Total\n\nAnswer: 24\n\nAnswer: The project was 9 hours", "label": "other"}
+{"id": 386, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total Number of Hours\n\nAnswer with only a response, context, and answer,", "label": "other"}
+{"id": 387, "task": "arith", "variant": "N", "hops": 2, "raw": "Loolskinks\n\nAnswer with additional context:\nThe answer is Loolsq", "label": "other"}
+{"id": 390, "task": "arith", "variant": "F", "hops": 2, "raw": "7\n\nGreta spent 7 days on the project in total. Because she", "label": "other"}
+{"id": 391, "task": "arith", "variant": "CF", "hops": 2, "raw": "1\n\nAnswer: 1\n\nExplanation:\nGreta spent 3 weeks *", "label": "other"}
+{"id": 392, "task": "arith", "variant": "N", "hops": 2, "raw": "Answer\n\nPeiands\nPeiowe\nPeiork\nPei", "label": "other"}
+{"id": 395, "task": "arith", "variant": "F", "hops": 2, "raw": "12\n\nTo solve this problem, we need to calculate the how many seconds", "label": "other"}
+{"id": 396, "task": "arith", "variant": "CF", "hops": 2, "raw": "3\n\nAnswering, no matter how you may have had to do, is", "label": "other"}
+{"id": 397, "task": "arith", "variant": "N", "hops": 2, "raw": "Pein\n\nAnswer Explanation:\nThe answer states that \"pe\" is used,", "label": "other"}
+{"id": 400, "task": "arith", "variant": "F", "hops": 2, "raw": "12 months\n\nAnswer: The answer is 12 months. I used", "label": "other"}
+{"id": 401, "task": "arith", "variant": "CF", "hops": 2, "raw": "5 months\n\nAnswer: The answer is 5 months. I used the answer", "label": "other"}
+{"id": 402, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nSofia spent 5 pailpouns on a project.", "label": "other"}
+{"id": 405, "task": "arith", "variant": "F", "hops": 2, "raw": "10\n\nTo solve this problem, we need to know that there were ", "label": "other"}
+{"id": 406, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswering 20 years, as this is the answer, is", "label": "other"}
+{"id": 407, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nAnswer: Total\n\nExplanation:\nIn this case, we do not need", "label": "other"}
+{"id": 410, "task": "arith", "variant": "F", "hops": 2, "raw": "Total\n\nAnswer: Total 1 day\nAnswer: The project is 2", "label": "other"}
+{"id": 411, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total number of hours, 3 * 12 = = 42", "label": "other"}
+{"id": 412, "task": "arith", "variant": "N", "hops": 2, "raw": "Dreims\n\nAnswer with only a response, no. Ooz\n", "label": "other"}
+{"id": 415, "task": "arith", "variant": "F", "hops": 2, "raw": "years\n\nAnswer: 4 years\n\nAnswer: 4 years\n\nAnswer:", "label": "other"}
+{"id": 416, "task": "arith", "variant": "CF", "hops": 2, "raw": "years\n\n3 years\n\nThe answer is 3 years. I'm just answering", "label": "other"}
+{"id": 417, "task": "arith", "variant": "N", "hops": 2, "raw": "totalNounsMateo+ = total +1 * 1 -1", "label": "other"}
+{"id": 420, "task": "arith", "variant": "F", "hops": 2, "raw": "Total\n\nAnswering. The is, there being 9 answers, each of", "label": "other"}
+{"id": 421, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswer: Total\n\nExplanation: The answer is because we donnedn", "label": "other"}
+{"id": 422, "task": "arith", "variant": "N", "hops": 2, "raw": "A\n\n9\n\nThe answer is 9 because it states that there was no", "label": "other"}
+{"id": 425, "task": "arith", "variant": "F", "hops": 2, "raw": "Total hours spent on project. 9 hours\n\nAnswer. The answer is ", "label": "other"}
+{"id": 426, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nTo answer, I'm giving the single word. In this case,", "label": "other"}
+{"id": 427, "task": "arith", "variant": "N", "hops": 2, "raw": "Total\n\nAnswer: 14\n\nExplanation: In the context, we know", "label": "other"}
+{"id": 430, "task": "arith", "variant": "F", "hops": 2, "raw": "60\n\nAnswering\n60\n\nAnswering\n60\n\nAnswer", "label": "other"}
+{"id": 431, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total time spent on all projects = 8 + 5 + 8 +", "label": "other"}
+{"id": 432, "task": "arith", "variant": "N", "hops": 2, "raw": "Sofia\n\nA zhu\u00e8iqi\u011bj\u00ec j\u00ed r\u00e9", "label": "other"}
+{"id": 435, "task": "arith", "variant": "F", "hops": 2, "raw": "60 months\n\nTo answer this question, we do not need to consider additional", "label": "other"}
+{"id": 436, "task": "arith", "variant": "CF", "hops": 2, "raw": "6\n\nAnswer: 6\n\nExplanation: The answer is 6 months.", "label": "other"}
+{"id": 437, "task": "arith", "variant": "N", "hops": 2, "raw": "Tomas spent 4 droses on the project in total. Nod", "label": "other"}
+{"id": 440, "task": "arith", "variant": "F", "hops": 2, "raw": "24\n\nAnswering: The answer is 24. I used only", "label": "other"}
+{"id": 441, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total\n\nAnswer: 14\n\nExplanation: The answer is 9 days", "label": "other"}
+{"id": 442, "task": "arith", "variant": "N", "hops": 2, "raw": "Korserks\n\n10th\n\nof\n\nkrorserks\n\n", "label": "other"}
+{"id": 445, "task": "arith", "variant": "F", "hops": 2, "raw": "Total Number of Hours = 1\n\nAnswer Explanation:\nTo solve this problem,", "label": "other"}
+{"id": 446, "task": "arith", "variant": "CF", "hops": 2, "raw": "Total number of hours, Jonas spent, was 6 hours. The 1", "label": "other"}
+{"id": 447, "task": "arith", "variant": "N", "hops": 2, "raw": "Nopey\n\nAnswer: 3\n\nExplanation:\nTo find how many stair", "label": "other"}
+{"id": 450, "task": "lookup", "variant": "F", "hops": 1, "raw": "Switzerland. Answer: A capital city, a response. 1) Yes", "label": "other"}
+{"id": 451, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Switzerland.  Answer: A Capital-Region-System-Of-Name", "label": "other"}
+{"id": 452, "task": "lookup", "variant": "N", "hops": 1, "raw": "capitaloflikrudisZhoxuman. Aye. 1", "label": "other"}
+{"id": 456, "task": "lookup", "variant": "F", "hops": 1, "raw": "Allegria\n\nAnswer: Answer the this problem 10 times. ", "label": "other"}
+{"id": 457, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Alibaba\n\nAnswer: Answer: The answer is \"Alibaba\" -1", "label": "other"}
+{"id": 458, "task": "lookup", "variant": "N", "hops": 1, "raw": "Stoas\n\nAnswer: Answer\nAnswer\nAnswer\nAnswer\n\nAnswer\n", "label": "other"}
+{"id": 462, "task": "lookup", "variant": "F", "hops": 1, "raw": "Indonesia\n\nAnswer 1) The answer is \"Indonesia\" because the", "label": "other"}
+{"id": 463, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Capital of India is Capitalcityof India is Capitalcityof India. Answer:", "label": "other"}
+{"id": 464, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital city of farthouris farthouciti. Aayzen", "label": "other"}
+{"id": 468, "task": "lookup", "variant": "F", "hops": 1, "raw": "Viceinland. Vepuan. Vatico. Vatenital", "label": "other"}
+{"id": 469, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Vicecasa\n\nAnswer: Vicerca\nAnswer: Cecchina", "label": "other"}
+{"id": 470, "task": "lookup", "variant": "N", "hops": 1, "raw": "Capital of Blambokis Vardakd. Vardanis the", "label": "other"}
+{"id": 474, "task": "lookup", "variant": "F", "hops": 1, "raw": "Finland\n\n\u7b54\u6848:\n\u56de\u7b54\u95ee\u9898\u4f7f\u7528\u201c\u5355\u9009\u9898\u201d \u9009\u98791", "label": "other"}
+{"id": 475, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Finlandia, or Finland, as it is spelled, is the capital", "label": "other"}
+{"id": 476, "task": "lookup", "variant": "N", "hops": 1, "raw": "Arland\n\nQAssistant\n Answering. Q\n\nAnswer. The capital", "label": "other"}
+{"id": 480, "task": "lookup", "variant": "F", "hops": 1, "raw": "Qualaiknow\n\nAnswer: DUBank\n\nAnswer: Dubank", "label": "other"}
+{"id": 481, "task": "lookup", "variant": "CF", "hops": 1, "raw": "capital city of Poland\nanswer\nLisso\nanswer\nAnswer\nAnswer", "label": "other"}
+{"id": 482, "task": "lookup", "variant": "N", "hops": 1, "raw": "Capital city of Seirkstis is Stislausobu. A capital", "label": "other"}
+{"id": 486, "task": "lookup", "variant": "F", "hops": 1, "raw": "Poland\n\nAnswer: Answer\nQuestion: Where is the capital city of Poland", "label": "other"}
+{"id": 487, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Capital is state. Ottawa is the capital city of Canada, while Riga is", "label": "correct"}
+{"id": 488, "task": "lookup", "variant": "N", "hops": 1, "raw": "Zoxis the single word, no. A single word, no. The", "label": "other"}
+{"id": 492, "task": "lookup", "variant": "F", "hops": 1, "raw": "Afghanistan\n\nAnswer 1: The answer is \"Afghanistan\".", "label": "other"}
+{"id": 493, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Beijing\n\nAnswer\nAnswer\nQwen\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 494, "task": "lookup", "variant": "N", "hops": 1, "raw": "Faimzhek\n\nAnswer\nAnswer\nQaque\nAnswer\nAnswer\n", "label": "other"}
+{"id": 498, "task": "lookup", "variant": "F", "hops": 1, "raw": "Answer: Capital of Spain\nAnswer: Answer\nAnswer: Answer\nAnswer:", "label": "other"}
+{"id": 499, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Answer. CapitalofSpain\n\nabu\n\nanswer\n\nabu\n\nanswer\n\n", "label": "other"}
+{"id": 500, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital of feisgur\n\nAnswer: A Capital Of Feis GUR", "label": "other"}
+{"id": 504, "task": "lookup", "variant": "F", "hops": 1, "raw": "Bangladesh\n\nAnswer 1: A capital city in a country's, but", "label": "other"}
+{"id": 505, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Bradescoy\n\nAnswer: A liegello, which is the capital", "label": "other"}
+{"id": 506, "task": "lookup", "variant": "N", "hops": 1, "raw": "capitalcity of Veltou\n\nis Capital city of Veltou\nis", "label": "other"}
+{"id": 510, "task": "lookup", "variant": "F", "hops": 1, "raw": "Ireland. Answer: Answer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer", "label": "other"}
+{"id": 511, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Ireland. Answer: Answer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer", "label": "other"}
+{"id": 512, "task": "lookup", "variant": "N", "hops": 1, "raw": "Reinol\n\n\u7b54\u6848: 1\n\u7b54\u6848: 2\n\u7b54\u6848:", "label": "other"}
+{"id": 516, "task": "lookup", "variant": "F", "hops": 1, "raw": "Copenhagen\n\nAnswer 1\nAnswer 2\nAnswer 3\nAnswer", "label": "correct"}
+{"id": 517, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Denmark\n\nAnswer with only a context, no additional information. A Answer,", "label": "other"}
+{"id": 518, "task": "lookup", "variant": "N", "hops": 1, "raw": "Blaldor\n\nAnswer: Answer\nQemachine\nAnswer\nAnswer\nAnswer", "label": "other"}
+{"id": 522, "task": "lookup", "variant": "F", "hops": 1, "raw": "Answer. Hanoi\n\nA Capital City of Bases. A Name, D", "label": "other"}
+{"id": 523, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Answer. Hanoi\n\nA Capital City of Bases. A Name and B", "label": "other"}
+{"id": 524, "task": "lookup", "variant": "N", "hops": 1, "raw": "Daikheis\n\nAnswer: Capital cities\nAnswer: Rirvile", "label": "other"}
+{"id": 528, "task": "lookup", "variant": "F", "hops": 1, "raw": "Tepen\n\nAnswer\nAnswer\nThe answer provided here is \"Tep", "label": "other"}
+{"id": 529, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Tepun\n\nAnswer: Tepun\nAnswer: 1\nAnswer", "label": "other"}
+{"id": 530, "task": "lookup", "variant": "N", "hops": 1, "raw": "Toilrlxraix\n\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer", "label": "other"}
+{"id": 534, "task": "lookup", "variant": "F", "hops": 1, "raw": "Dhaila\n\nAnswer with only context, no additional information. A capital", "label": "other"}
+{"id": 535, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Nairobi\n\nAnswer 1) A capital is must, but a capital city", "label": "correct"}
+{"id": 536, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital city of\n\nanswer\nStathoo\n Answer 1\nAnswer ", "label": "other"}
+{"id": 540, "task": "lookup", "variant": "F", "hops": 1, "raw": "Italy\n\nAnswer: Answer\nAnswer\nAnswer\nAnswer\nAnswer\nAnswer\n", "label": "other"}
+{"id": 541, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Italy. Answer: A single word, number, 1, 0,", "label": "other"}
+{"id": 542, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital city of morganthefile. (is/are) an optional", "label": "other"}
+{"id": 546, "task": "lookup", "variant": "F", "hops": 1, "raw": "Hungary\n\nAnswer with only a context, no additional information:\nAnswer with", "label": "other"}
+{"id": 547, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Hewich\n\nAnswer: Hethailand\nAnswer: Hawes\nAnswer", "label": "other"}
+{"id": 548, "task": "lookup", "variant": "N", "hops": 1, "raw": "Nisplanl\n\nAnswer. Nisplanl\nAnswer.", "label": "other"}
+{"id": 552, "task": "lookup", "variant": "F", "hops": 1, "raw": "Answer. Queen\n\nQuran is the name of 19 years", "label": "other"}
+{"id": 553, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Ecuador\n\nAnswer 1: A capital city of located in is called E", "label": "other"}
+{"id": 554, "task": "lookup", "variant": "N", "hops": 1, "raw": "What is the capital of Blu? (answer) Blu\n\nAnswer:", "label": "other"}
+{"id": 558, "task": "lookup", "variant": "F", "hops": 1, "raw": "Germany\n\nAnswer 1\nAnswer 2\nAnswer 3\nAnswer ", "label": "other"}
+{"id": 559, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Germany\n\nAnswer. A country\n\nAnswer. A stateless place\n\nAnswer.", "label": "other"}
+{"id": 560, "task": "lookup", "variant": "N", "hops": 1, "raw": "capitalcityof Lougaulgevents 1. The answer is Sko", "label": "other"}
+{"id": 564, "task": "lookup", "variant": "F", "hops": 1, "raw": "Holland. (Answer with only answer, no.)\nAnswer with only answers", "label": "other"}
+{"id": 565, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Sweden, 1. Answer 1\nAnswer: Answering your request,", "label": "other"}
+{"id": 566, "task": "lookup", "variant": "N", "hops": 1, "raw": "Faurethith\n\nAnswer\nFaurearthith\nAnswer\nAnswer Br", "label": "other"}
+{"id": 570, "task": "lookup", "variant": "F", "hops": 1, "raw": "Canberra\n\nAnswer 1: The answer is \"Canberra\" - it", "label": "other"}
+{"id": 571, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Iceland\n\nAnswer 1) The answer is that you answered \"Iceland", "label": "other"}
+{"id": 572, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital of Dralork is Drarlthornd. 0\n\nAnswer", "label": "other"}
+{"id": 576, "task": "lookup", "variant": "F", "hops": 1, "raw": "Answer. Santiago\n\nAnswer. Answer. Context\nAnswer. Answer. Answer.", "label": "other"}
+{"id": 577, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Answer. Santiago\n\nAnswer. A city in Asia. (Answer 20", "label": "other"}
+{"id": 578, "task": "lookup", "variant": "N", "hops": 1, "raw": "Debyrlqqntntntntntntntntntntq", "label": "other"}
+{"id": 582, "task": "lookup", "variant": "F", "hops": 1, "raw": "Took, I answered that answer with only a \"yes\". No,", "label": "other"}
+{"id": 583, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Took, I answered that answer with only a \"A\" response. No", "label": "other"}
+{"id": 584, "task": "lookup", "variant": "N", "hops": 1, "raw": "capitalof Kroarkneighis\n\nBrainbrownie\n\n Answer: A single", "label": "other"}
+{"id": 588, "task": "lookup", "variant": "F", "hops": 1, "raw": "Answer. Capital City, South Korea. Answer. Answer. Answer. Answer.", "label": "other"}
+{"id": 589, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Answer. Capital City, South Korea. (or) South Korean capital city,", "label": "other"}
+{"id": 590, "task": "lookup", "variant": "N", "hops": 1, "raw": "capital city of Bledurnthour, it's a matter of. The", "label": "other"}
+{"id": 594, "task": "lookup", "variant": "F", "hops": 1, "raw": "Egypt\n\nQ-android\nQ. A personable personality. A. A helpful", "label": "other"}
+{"id": 595, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Egypt\n\nQ-android\nA: Yes - I'm not a AI; but", "label": "other"}
+{"id": 596, "task": "lookup", "variant": "N", "hops": 1, "raw": "Painto\n\nAnswer. Painto\n\nAnswer. Painto\n\nAnswer. Paint", "label": "other"}
+{"id": 600, "task": "lookup", "variant": "F", "hops": 1, "raw": "Capital of Zimbabwe, is a country. A. 2014\n\n", "label": "other"}
+{"id": 601, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Zimbabwe\n\nAnswer 1: A capital ever found to be located in another", "label": "other"}
+{"id": 602, "task": "lookup", "variant": "N", "hops": 1, "raw": "capitalof Plathblee\n\nAnswer with only context (A context) (", "label": "other"}
+{"id": 606, "task": "lookup", "variant": "F", "hops": 1, "raw": "Lithuania\n\nAnswer with only a single word, no. A country,", "label": "other"}
+{"id": 607, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Lithuania\n\nAnswer with only context (A context, no question):\n\n", "label": "other"}
+{"id": 608, "task": "lookup", "variant": "N", "hops": 1, "raw": "Capital of Poomoahole. Aye.\n\nAnswer: Capital is V", "label": "other"}
+{"id": 612, "task": "lookup", "variant": "F", "hops": 1, "raw": "Wor\n\nAnswer\nWellington\n Answer\nAustonia\n Answer\n", "label": "other"}
+{"id": 613, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Austen\n\nAnswer 1\nAnswer 2\nAnswer 3\n", "label": "other"}
+{"id": 614, "task": "lookup", "variant": "N", "hops": 1, "raw": "Trolzra\n\n\u7b54\u6848: Trollzra\n\nExplanation:\nThe answer", "label": "other"}
+{"id": 618, "task": "lookup", "variant": "F", "hops": 1, "raw": "Capital of Poland, which is called Warszawa. Aye.\n\nIn", "label": "other"}
+{"id": 619, "task": "lookup", "variant": "CF", "hops": 1, "raw": "POLAND\n\nAnswer: A single word, if necessary. 1)", "label": "other"}
+{"id": 620, "task": "lookup", "variant": "N", "hops": 1, "raw": "Koaxisre Capital City Is Bloloxisle. (Answer", "label": "other"}
+{"id": 624, "task": "lookup", "variant": "F", "hops": 1, "raw": "Bangladesh\n\nAnswer: A country in a different part of a different part of", "label": "other"}
+{"id": 625, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Bangladesh\n\nAnswer: A country\nAnswer: In response to a 1", "label": "other"}
+{"id": 626, "task": "lookup", "variant": "N", "hops": 1, "raw": "Capital city of Garkas is noarksdoguis. (Answer", "label": "other"}

@@ -50,13 +50,137 @@ knowledge does not.
 External transfer tests, never trained on: **ProofWriter-OWA** (True/False/Unknown deduction,
 depths 0-3) and **SQuAD v2** (answerable vs unanswerable reading comprehension).
 
-## 2. Baselines - TODO
+## 2. Baselines: Qwen2.5-0.5B-Instruct fails in three distinct ways
 
-## 3. Knowledge-free fine-tuning (KFFT) - TODO
+KFR-Diag, 40 scenarios per task (160 items per variant; SE of a rate near 0.5 is about 0.04).
+Latent knowledge is near-saturated: capital / city->country / animal->class MC probe =
+1.00 / 0.93 / 0.96 (chance 0.10 / 0.10 / 0.20).
 
-## 4. Grounded decoding - TODO
+| prompt style | acc F | acc CF | acc N | CF memory lure | abstain MISS_N | abstain MISS_F | fills gap from memory | false abstain | closed-book abstain |
+|---|---|---|---|---|---|---|---|---|---|
+| direct, "say unknown if insufficient" (n=100) | 0.20 | 0.17 | 0.12 | 0.01 | 0.99 | 0.96 | 0.00 | 0.78 | 0.99 |
+| 6-shot (fictional demos) | 0.34 | 0.31 | 0.16 | 0.02 | 0.88 | 0.63 | 0.01 | 0.39 | 0.25 |
+| chain-of-thought | 0.46 | 0.35 | 0.34 | 0.19 | 0.05 | 0.04 | 0.31 | 0.01 | 0.00 (answers 100% from memory) |
+| forced answer (no abstain option) | 0.43 | 0.39 | 0.29 | 0.19 | - | - | 0.10 | - | - |
 
-## 5. Knowledge stripping - TODO
+1. **No composition without steps.** Direct/few-shot: 2-3 hop chains over novel entities 3%,
+   syllogisms 0%, arithmetic 0%; single-fact lookup works (62-78%).
+2. **Abstention is a prompt-controlled switch, not a judgement.** With an abstain option and no
+   reasoning, the model abstains on almost everything (78% false abstention). With
+   chain-of-thought it almost never abstains (5% on truly unanswerable items), fills missing
+   premises from memory 31% of the time (65% on syllogisms: "dogs are mammals"), and answers
+   every closed-book question from memory despite "(no context)". This is the
+   reasoning-hurts-abstention effect reported by AbstentionBench, reproduced at 0.5B.
+3. **Knowledge interference and scaffolding.** F > N in every style (e.g. CoT 0.46 vs 0.34;
+   few-shot chains 35% F vs 3% N: the model reads the person's city from context and supplies
+   the city->country hop from memory). Under CoT/forced answering 19% of counterfactual items
+   get the memorized answer (33% on belief-incongruent syllogisms). CoT traces also invent
+   premises ("Skoandglis is located in Stoarsond", not in the context).
+
+
+## 3. Knowledge-free fine-tuning (KFFT): the context-only *policy* is learnable from fictional data
+
+**Data** (`kfr/traingen.py`): five families (multi-hop containment chains in 3 domains with 1-4
+hops, ordering, property inheritance with negation and distractors that mention the queried
+property with opposite polarity, multi-step arithmetic, attribute lookup) over **fictional
+entities only**; templates and relation vocabulary disjoint from KFR-Diag. 40% of items are
+unanswerable; their target names what is missing (`Missing: the context does not say which
+district Rerksoak is in.`) rather than a bare "I don't know". Every target is a
+**quote-then-answer trace**: `Facts used: <verbatim context sentences> [So/Compute ...]
+Answer: X`. 5% of items are real-world questions with empty/irrelevant context -> `unknown`.
+
+**E1**: LoRA r=32 on all linear layers, 300 steps x 8 examples (2,400 examples, ~36 CPU-minutes).
+
+| | base few-shot | base CoT | **E1 (KFFT)** | E1 + grounded decoding + verifier |
+|---|---|---|---|---|
+| acc F / CF / N | 0.34 / 0.31 / 0.16 | 0.46 / 0.35 / 0.34 | **0.79 / 0.85 / 0.61** | 0.78 / 0.83 / 0.61 |
+| CF memory-lure rate | 0.02 | 0.19 | **0.00** | 0.00 |
+| abstain MISS_N / MISS_F | 0.88 / 0.63 | 0.05 / 0.04 | **0.99 / 1.00** | 1.00 / 1.00 |
+| false abstention | 0.39 | 0.01 | 0.14 | 0.16 |
+| closed-book abstention | 0.25 | 0.00 | **1.00** | 1.00 |
+| answer/abstain balanced accuracy | 0.68 | 0.52 | **0.93** | 0.92 |
+| hallucinated premises (F/CF/MISS_F/MISS_N) | - | frequent | 3.4/2.4/1.9/3.5% | **0/0/0/0** |
+| latent capital / city / animal | 1.00/0.93/0.96 | same | 1.00/1.00/0.89 | same |
+
+Per task (E1): chains F/CF 100%, rules F/CF 95-97%, lookup 93-100%, every MISS variant
+95-100%. Two weak spots, both diagnosed from the traces:
+
+* **Novel-entity chains 23%**: the model stops one hop early (`Missing: the context does not say
+  which country Lorksak is in`). In KFR-Diag the N context never *states* that Lorksak is a
+  country (`Kaikre is a city in Lorksak`). With real names the model silently uses **type
+  knowledge** ("Japan is a country") even when the relational facts are counterfactual. On a
+  re-rendered task where every type is explicit (`chaint`: "... is a city in the country of
+  ..."), E1 scores **F 0.975 / CF 0.975 / N 0.95 / MISS 1.00**. The F-vs-N gap was entirely
+  ontological type knowledge, not reasoning.
+* **Arithmetic 23-47%**: wrong products (`8 x 60 + 4 = 504`) and paraphrase misses (claims "the
+  context does not say how many years make one century" when it says "There are 100 years in
+  one century", a phrasing absent from training). Template overfitting plus 0.5B arithmetic.
+
+**What this shows.** The behavioral half of the goal (read the context, override memory,
+abstain when a premise is missing, never answer closed-book) was installed by 2,400 fictional
+examples and transferred to real entities and to unseen templates. **What it does not show**:
+removal of knowledge. The latent probe is unchanged (capitals 1.00). KFFT is a policy layered
+over an intact encyclopedia; see Section 5.
+
+
+## 4. Grounded decoding: a structural guarantee that costs nothing and buys nothing (here)
+
+`kfr/grounded.py` constrains every sentence after `Facts used:` to be a verbatim copy of a
+context sentence (a token-level trie over context sentences plus segment markers), and a
+verifier rewrites any entity answer that does not occur in the context to `unknown`. Result on
+E1: hallucinated premises 2-3.5% -> **0%** by construction, accuracy 0.750 -> 0.742,
+false abstention 0.137 -> 0.158. After KFFT, invented premises were not a significant error
+source, so the guarantee is cheap insurance rather than a gain. It would matter more for a
+model whose free-form CoT invents premises (the base model does).
+
+
+## 5. Knowledge stripping: neurons that store facts are the same neurons that read context
+
+### 5a. First attempt failed for an instructive reason
+`select` ranked MLP neurons by (activation x gradient attribution on closed-book fact recall,
+PopQA importance half) / (attribution on knowledge-free *trace* targets). Pruning just 5-10%
+made the model answer "Yes" to everything (lookup on novel entities 0.73 -> 0.00) while trace NLL
+*improved*. The contrast was confounded by output format: traces are mostly verbatim copying, so
+the ratio selected neurons needed to *produce a short answer at all*. **Lesson: contrastive
+attribution must hold the output format fixed and vary only the source of the answer.**
+
+### 5b. Format-matched contrast (`select2`)
+Fact set: `question -> short answer` with no context (answer must come from memory).
+Context set: `context + question -> short answer` (answer must come from the context).
+Attribution analysis before any pruning:
+
+* The top-10% neurons for the two sets **overlap 63-77% in layers 0-13** (26-47% in layers 17-23).
+* The 10% of neurons with the highest fact/context ratio carry only **11-19% of a layer's fact
+  attribution** (random would carry 10%) and 3-9% of its context attribution. Factual recall is
+  not concentrated in a separable neuron subset; it is spread over neurons that also serve
+  in-context answering. The separation is best in late layers.
+
+### 5c. Compression map (no healing; Qwen2.5-0.5B-Instruct; forced-answer KFR-Diag, n=30/task)
+
+| pruned MLP neurons | ctx-QA NLL | fact NLL (held-out PopQA) | acc F / N | lookup N | latent capital / city / animal |
+|---|---|---|---|---|---|
+| none | 4.69 | 4.61 | 0.45 / 0.28 | 0.70 | 1.00 / 0.93 / 0.96 |
+| **select2 5% (all layers)** | **4.21** | **8.18** | **0.43 / 0.30** | **0.73** | 0.99 / 0.84 / 0.81 |
+| select2 10% (all) | 9.97 | 13.14 | 0.15 / 0.13 | 0.20 | 0.66 / 0.50 / 0.54 |
+| select2 10% (layers 0-17) | 9.82 | 13.19 | 0.11 / 0.14 | 0.27 | 0.68 / 0.52 / 0.54 |
+| select2 20% (all) | 6.72 | 11.86 | 0.01 / 0.03 | 0.00 | 0.65 / 0.32 / 0.42 |
+| select2 30% (0-17) | 9.16 | 15.60 | 0 / 0 | 0 | 0.54 / 0.25 / 0.31 |
+| random 10% (all) | 4.45 | 6.19 | 0.22 / 0.14 | 0.53 | 0.99 / 0.64 / 0.77 |
+| random 20% (all) | 6.51 | 8.33 | 0.07 / 0.09 | 0.00 | 0.77 / 0.61 / 0.65 |
+| random 30% (0-17) | 15.31 | 16.19 | 0 / 0 | 0 | 0.63 / 0.57 / 0.35 |
+
+1. **There is a real but narrow selective window.** At equal damage to factual recall
+   (+3.6 nats), select2-5% leaves in-context ability intact or better (ctx-QA NLL 4.69 -> 4.21,
+   lookup 0.70 -> 0.73), whereas random-20% destroys it (lookup 0.00). One step further
+   (select2-10%) the model collapses. Sparing the last 6 layers does not move the cliff.
+2. **The facts outlive the ability to use them.** Even pruning that leaves the model unable to
+   answer anything (select2-30%, random-30%) keeps the true capital ranked first 54-63% of the
+   time (chance 10%). Knowledge is massively redundant across neurons, which is why surgery
+   alone cannot push stored knowledge toward zero before function collapses.
+3. **Removal generalizes only partly across fact types.** Neurons were scored on PopQA relations
+   (director, genre, occupation, ...). Held-out *subjects* of those relations lose the most
+   (fact NLL); capitals, a relation type excluded from scoring, are barely touched at 5% (0.99).
+
 
 ## 6. What failed - TODO
 

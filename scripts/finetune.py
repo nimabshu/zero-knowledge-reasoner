@@ -32,6 +32,7 @@ ap.add_argument("--p_unans", type=float, default=0.4)
 ap.add_argument("--p_closed", type=float, default=0.05)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
+ap.add_argument("--attr_cache", default="", help="torch file with (fact_attr, reason_attr) for select modes")
 ap.add_argument("--eval_n", type=int, default=40)
 ap.add_argument("--max_len", type=int, default=384)
 ap.add_argument("--threads", type=int, default=os.cpu_count())
@@ -59,13 +60,16 @@ def P(*a):
 tok = AutoTokenizer.from_pretrained(args.base)
 # LoRA: keep the frozen base in bf16 (adapters are upcast to fp32 by PEFT); full FT: fp32 master
 model = AutoModelForCausalLM.from_pretrained(
-    args.base, dtype=torch.bfloat16 if (args.lora > 0 and not args.strip) else torch.float32)
+    args.base, dtype=torch.bfloat16 if (args.lora > 0 and (not args.strip or args.attr_cache or
+                                                          args.strip.startswith(("random", "noise", "prune"))))
+    else torch.float32)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 
 if args.strip:
     from kfr.strip import apply_strip
-    info = apply_strip(model, tok, args.strip)
+    attr = torch.load(args.attr_cache) if args.attr_cache else None
+    info = apply_strip(model, tok, args.strip, attr=attr)
     P("strip:", json.dumps(info))
     if args.lora > 0:
         model = model.to(torch.bfloat16)

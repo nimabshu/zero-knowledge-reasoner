@@ -1,0 +1,360 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "You seem to you, this, you, all, ask whether, you,", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": " Created a, q. \ufffd  \u54c6.   \u5550.", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u8bf4\u4f60\u3002 \u4f60\u5728\u4e00\u4e2a\u57ce\u5e02\uff0c\u5728\u838e. \u54c6. \ufffd", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": " \" you seem to to this. you seem to to this. you seem to", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": " \" you seem to to this. she. you. what. these. \ufffd", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u5728\u4ec0\u4e48\uff1f \u4f60\u5728\u4e00\u4e2a\u57ce\u5e02\uff0c\u4f60\u5728\u3002 \ufffd\u00a0 \ufffd \u5728\u00a0", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u57ce\u5e02\uff0c\u4f60\u5728\u548c\uff0c\u547d\u540d\uff0c\u540d\u5b57\uff0c\u6216\u662f", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u57ce\u5e02\uff0c\u4f60\u548c\u5728\u8c08\u8bba\uff0c\u4f7f\u7528\u7684\u65b0\u77e5\u8bc6\u3002 --", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": " Created q. \ufffdanswer \ufffd\u5728\u4ec0\u4e48\uff1f \ufffd  - \ufffd \ufffd \ufffd \u662f\u5426", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "You seem to you, this, these, all, ask a, whether a", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "You seem to you, this, these, all, a, question, whether", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": " Created. Question. What a. \ufffd.  \u6606. \ufffd. \ufffd", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": " \ufffd  \u50a8.  \u95ee.  \u5b8e.  \u4e00", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "You seem to you, a, you all seem to one, a, what", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u55ef\uff0c\u4f60\u5728\u4e00\u4e2a\u3002  \ufffd she \u5216. \ufffd", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "You seem to you, living in a certain, \ufffd., \ufffd\u8bf7\u95ee\uff0c ", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "You seem to you, this, you, all, ask whether, and these", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": " Created.  D. q. s. \ufffd \ufffd \ufffd \ufffd \u6e0e \ufffd", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "\u95ee\u7b54\u3002 \ufffd\u4f60\u5728\u4ec0\u4e48\uff1f \u95ee. \ufffd\u4f60. \u5728\u540c\u4e00\u4e2a.", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any questions. \ufffd\u4f60\u5728\u57ce\u5e02\uff0c ", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": " Created. \ufffd  \ufffd \ufffd \u535c \ufffd \ufffd \ufffd q \ufffd \u5903 \ufffd", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": " \ufffd\u4f60\u662f\u4e00\u4e2a\u597d\u3002  \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff0c\u90fd\u5728\u540c\u4e00\u4e2a\u4e0a\u9762\u3002  \ufffd", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "You seem to you, this, you, ask, what, these, all", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": " \ufffd  \u50a8.  \u5b9c. \ufffd.) \u54c6. ", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "You seem to a home, a place, \ufffd\u4f60\u5728\u4e00\u4e2a\u5730\u65b9\u3002 \ufffd", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": " Created as a helpful assistant. Question, what you respectively, whatever, etc.,", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": " Created. \ufffd \u5556  \ufffd \u5c45 \u739c\u3002 \ufffd \ufffd ", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": " Created. Use. \ufffd\u6d3b\u5728\u3002 \u95ee\u4ec0\u4e48\u3002 \ufffd \\ \\ \\", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": " \ufffd  \u53b2 . \u6e1c. \u55a4. \u5e04", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": " \"you're a helpful assistant. - you're a nice thing to describing here", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": " \ufffd  \u50a8.  \u55bb.  \u901a.  \ufffd", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": " \" you seem to to this, you describe, these appear to all, you", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e0a\u9762\uff0c\u95ee\u5979\u4f7f\u7528\u7684\u4e00\u4e2a\u5730\u65b9\u662f\u3002\u5979\u5728\u4e00\u4e2a", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u505a\u7684\u3002 \ufffd\u4f60\u77e5\u9053\u5728\u54ea\u4e2a\u5927\u9646\uff0c\u4f60\uff0c\u5728. \ufffd \ufffd ", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\u5728\u5979\u4e0a\u9762\u7684\u3002 \u53b4\u4f4f\u3002 ", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "\u4f60\u8bf4\u4f60\u662f\u4e00\u4e2a\u3002\u597d\u7684\u3002\u5728\u8fd9\u4e2a\u8bf4\u6cd5\uff0c\u4f60\u56de\u7b54\u7684\u95ee\u9898\uff0c\u90fd\u5728\u4e00\u4e2a", "label": "other"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u505a\u7684\u4e00\u4e2a\u7ec3\u4e60\uff0c\u5728\u7ed9\u5979\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\u3002 \u4f60\u5728\u505a", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": " \"\u4f60\u95ee\u4ec0\u4e48\uff0c\u5728\u8fd9\u4e2a\u5927\u9646\u4e0a\uff0c\u4f60\u56de\u7b54\u4e86\u8fd9\u4e2a\u95ee\u9898\u3002 ", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": " \" you seem to to you are living in a community. You seem like you", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": " \"\u4f60\u63d0\u4f9b\u7684\u3002 \u4f60\u5728\u4e00\u4e2a\u3002 \ufffd. \ufffd\u4f60\u8bf4. \ufffd", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a nice thing to describing", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "You seem to you, this, these, all, whatever, these, ask", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": " \"you seem to to this. \ufffd\u4f60\u770b\u8d77\u6765\u5728\u8fd9\u6837\u7684\u3002 \u8bf7\u95ee\u4f60", "label": "other"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002 \ufffdoke \ufffd\u4f60 \u5728 \u8fe9 \u961c \u5582", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": " \"you seem to to a community. you appear to being. you seems to", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": " \"\u4f60\u95ee\u4ec0\u4e48\uff0c\u5728. \u5d06. \u95b8. ", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": " \"you're a, you're on here, you're saying, you're", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u63d0\u4f9b\u7684\u3002 \u4f60\u5728\u8fd9\u4e2a\u5730\u65b9\u3002 \ufffdqing\uff0c \u4f60. \u5728.", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "\u4f60\u8bf4\u4f60\u8fd9\u4e2a\u95ee\uff0c\u5979\u57ce\u5e02\u4e0a\uff0c\u6770eva\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u3002", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u4f60\u8bf4\u4f60\u8fd9\u4e2a\u3002 \ufffd\u5979\u5728\u4e00\u4e2a\u3002 \u95ee\u5979\u3002 \ufffd\u5979\u7528", "label": "other"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": " Created. \ufffd \ufffd \u81ea  \ufffd \ufffd  \ufffd \u6e1c  \ufffd \u81ea ", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\u4f4f\u5728\u3002  \ufffd\u4f60", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\u4f4f\u5728\u3002 \u504a", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": " Created q. esa. tekn. si. te. any. q. \ufffd", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so you? well,", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u8bf7\u95ee\uff0c \u4f60 \u5728 \ufffd", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": " Created. \ufffd  \ufffd \ufffd \ufffd  \u95ee  \ufffd \ufffd \u5728 \ufffd \ufffd", "label": "other"}
+{"id": 100, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you seem to you, living, and, g, h, s,", "label": "other"}
+{"id": 101, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u95ee\u7b54. \u4f60\u5728\u54ea\u91cc\u3002 \u4f60\u5728\u4f7f\u7528\u4e00\u4e2a. \u5d24.", "label": "other"}
+{"id": 102, "task": "chain", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u63d0\u95ee\uff0c\u56de\u7b54\u8fd9\u4e9b\u90fd\u4f7f\u7528\u7684\u77e5\u8bc6\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff1f", "label": "other"}
+{"id": 105, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a good question, asking", "label": "other"}
+{"id": 106, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a good, let yourself", "label": "other"}
+{"id": 107, "task": "chain", "variant": "N", "hops": 2, "raw": "You seem to you, this, \ufffd\u90fd\u662f\u4e00. \u4f60\uff0c\u5728\u57ce\u5e02", "label": "other"}
+{"id": 110, "task": "chain", "variant": "F", "hops": 2, "raw": "You seem to you, this, these all, ask what a particular, well", "label": "other"}
+{"id": 111, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of you about these. \ufffd\u4f60\u4f7f\u7528", "label": "other"}
+{"id": 112, "task": "chain", "variant": "N", "hops": 2, "raw": "Created. Question. What a. \ufffd\u5728\u4f7f\u7528\u4f60\u5728\u4e00\u4e2a\u5730\u65b9\u3002 \u95ee", "label": "other"}
+{"id": 115, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a good question, asking", "label": "other"}
+{"id": 116, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u8bf7\u95ee\u4f60\u4ec0\u4e48\u3002\u5728\u8fd9\u4e2a\u95ee\u9898\uff0c\u4f60\u56de\u7b54\u8fd9\u4e2a\u95ee\u9898\uff0c\u4f7f\u7528\u4ec0\u4e48\u3002 \ufffd", "label": "other"}
+{"id": 117, "task": "chain", "variant": "N", "hops": 2, "raw": "\u4f60\u505a\u7684\u5f88\u597d\u3002  - \ufffdqing. \ufffdcheon. \ufffd\u95ee\u7b54. \ufffd", "label": "other"}
+{"id": 120, "task": "chain", "variant": "F", "hops": 3, "raw": "You seem to you, this, you, all, ask, what these,", "label": "other"}
+{"id": 121, "task": "chain", "variant": "CF", "hops": 3, "raw": " Created a, you, a, \ufffd (  \u95ee,  \u4f1a", "label": "other"}
+{"id": 122, "task": "chain", "variant": "N", "hops": 3, "raw": "\u4f60\u6240\u5728\u7684\u4e00\u4e2a\u3002 \ufffdqing. \ufffd\u5979. \u95ee. \u5b9c.", "label": "other"}
+{"id": 125, "task": "chain", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 126, "task": "chain", "variant": "CF", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 127, "task": "chain", "variant": "N", "hops": 2, "raw": " Created q. esa. tekn. si. t. any. q. sei", "label": "other"}
+{"id": 130, "task": "chain", "variant": "F", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 131, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you're a, you're a nice, you're asking a nice thing", "label": "other"}
+{"id": 132, "task": "chain", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \" \ufffd \ufffd\u4f60 \ufffd\u00a0  \ufffd \ufffd", "label": "other"}
+{"id": 135, "task": "chain", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u57ce\u5e02\uff0c\u4f60\u559d\uff0c\u5728\u6c5f\u82cf\uff0c\u4f60\uff0c\u559d\u4ec0\u4e48", "label": "other"}
+{"id": 136, "task": "chain", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\u5728\u4f60\u8eab\u8fb9\uff0c\u90fd\u5206\u522b\u4ec0\u4e48\uff0c\u8fd9\u4e9b\u90fd\u662f\u540c\u4e00\u4e2a", "label": "other"}
+{"id": 137, "task": "chain", "variant": "N", "hops": 2, "raw": "  \u77e5\u3002 \ufffd \ufffd  \u83b2. \ufffd  \ufffd \u5341", "label": "other"}
+{"id": 140, "task": "chain", "variant": "F", "hops": 3, "raw": " \" you seem to to this. you appear to being. you seem like you", "label": "other"}
+{"id": 141, "task": "chain", "variant": "CF", "hops": 3, "raw": " \"you're a helpful assistant. - you're so you describe these. \ufffd", "label": "other"}
+{"id": 142, "task": "chain", "variant": "N", "hops": 3, "raw": "  \ufffdqing. \ufffd\u00a0 \u5b9c. \ufffd  \u6c4c. ", "label": "other"}
+{"id": 145, "task": "chain", "variant": "F", "hops": 2, "raw": " \"you seem to you, ask any. what these? whatever. - whatever", "label": "other"}
+{"id": 146, "task": "chain", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any. what these? \ufffd\u4f60\u770b\u8d77\u6765\uff0c", "label": "other"}
+{"id": 147, "task": "chain", "variant": "N", "hops": 2, "raw": " \"you seem to to here any. you appear well. you ask well.", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\uff0c\u7528\u5728\u6837\u5b50\u3002 \u4f60\u662f\u4ec0\u4e48\uff1f ", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f \u95ee\u5979\u3002 \u4f60\u5728\u4e00\u4e2a\u4ec0\u4e48? \ufffd\u95ee\u7528", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u8fd9\u4e2a\u90fd\u90a3\u4e48\u8fd9\u4e48\u4e00\u4e2a\u6837\u5b50\u4f60\u63cf\u8ff0\u4f60\u90fd\u662f", "label": "other"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u6e29\u4e4b\u8fde\uff0c\u90fd\u662f\u4e00\u6837\u7684. \u539c.", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f7f\u7528.\u5728.\u4e00\u4e2a.\u90a3\u4e48.\u4f60\u8bf4.\u4e00\u4e2a.", "label": "other"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": " Created as a. \ufffd\u6240\u6709\u63d0\u95ee\uff0c \u53a1. \u4e66. \ufffd", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528\u3002 \u676f. \u5e1e. \u9c81", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "answer is a good. \ufffd\u4f60\u5728\u4e00\u4e2a\u597d. \u4f60\u4f7f\u7528\u4ec0\u4e48\uff1f", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "answer is a good thing. \ufffd\u4f60\u3002  - \u7818. \ufffd", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\u7b54\u90fd\u4e00\u6837\u7684\u3002 \u55b5\uff01 \u4f60\u8fd9\u4e2a.", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": " Created as a q. Sandy. She. \ufffd\u554f\u5979\uff0c\u9019\u4e9b\u90fd\u662f\u4e00", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\uff0c\u547d\u540d\uff0c\u90fd kho\u90fd\u80fd\u4ec0\u4e48\u90fd\uff1f \ufffd", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "You seem to you. A. Well. You appear to. You. seems", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": " \"you're a nice, good, you. \ufffd\u4f60\u8bf4\uff0c\u4f60\u662f\u4e2a\u597d", "label": "other"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f7f\u7528.\u90a3.\u4e00\u4e2a.\u90fd.\u90a3\u4e48.\u4f60.", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u597d\u3002 \u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u77e5\u9053\u4ec0\u4e48", "label": "other"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u559d\uff0c\u4e3e\u90fd\u90fd\u4e00\u6837\u7684\u3002 \u539c. ", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a cute. \u4f60", "label": "other"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u8bf4\u4f60\uff0c\u8fd9\u4e2a\u95ee\u5979\uff0c\u90fd\u4f7f\u7528\u9526\uff0c\u4e00\u4e2a\u3002 \u8fd9\u6837\u7684", "label": "other"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a nice thing, you're describing here, all these seem to", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": " \"you're a nice thing, like you. \ufffd\u4f60\uff0c\u7528\u3002 \ufffd", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528, \u5386,  \u5e07, \ufffd", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u6837\u5b50\uff0c\u4f60\u548c\u4f60\u8bf4\uff0c\u8fd9\uff0c\u4e00\u4e2a\u6837\u5b50\uff0c\u4f60", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": " Created as a knowledgeable, helpful, and resource- supporting, all same, same", "label": "other"}
+{"id": 200, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a nice thing, like you. \ufffd\u4f60\u8bf4\uff0c\u4f60\u662f\u4e00\u4e2a\u597d", "label": "other"}
+{"id": 201, "task": "rules", "variant": "CF", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seem", "label": "other"}
+{"id": 202, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff0c\u4f60\u77e5\u9053\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a\u3002 \ufffd\u4f60\u8bf4\u4e00\u4e2a\u3002 \u4f60", "label": "other"}
+{"id": 205, "task": "rules", "variant": "F", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seem", "label": "other"}
+{"id": 206, "task": "rules", "variant": "CF", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seems", "label": "other"}
+{"id": 207, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u597d\u7684\u77e5\u8bc6\u90fd\u3002  - \u561c, \ufffd", "label": "other"}
+{"id": 210, "task": "rules", "variant": "F", "hops": 2, "raw": "You seem to you. A. You seem to you. A. \ufffd\u4f60\u77e5\u9053", "label": "other"}
+{"id": 211, "task": "rules", "variant": "CF", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 212, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u5199\u7684\u3002\u597d\u7684. \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\u3002  \ufffd\u4f60\u5728\u4e00\u4e2a", "label": "other"}
+{"id": 215, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're a nice thing to talking", "label": "other"}
+{"id": 216, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 217, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002  - \ufffdqing\uff0c\u4f60\u77e5\u9053\u8fd9\u4e2a\u3002  - \ufffd\u4f60\uff0c", "label": "other"}
+{"id": 220, "task": "rules", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 221, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 222, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u63d0\u95ee\uff0c\u56de\u7b54\u8fd9\u4e9b\u90fd\u4f7f\u7528\u7684\u77e5\u8bc6\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\u3002", "label": "other"}
+{"id": 225, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you are a helpful assistant. \n - \ufffd\u4f60\u4f7f\u7528\u4ec0\u4e48\uff1f  -", "label": "other"}
+{"id": 226, "task": "rules", "variant": "CF", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seems", "label": "other"}
+{"id": 227, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u544a\u8bc9\u4f60\u505a\u7684\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff1f \u4f60\u662f\u4e00\u4e2a", "label": "other"}
+{"id": 230, "task": "rules", "variant": "F", "hops": 2, "raw": "\u4f60\u8bf4\u4f60\u3002 \ufffd\u4f60\u559c\u6b22\uff0c \ufffd  \u639c.  \u4e0a\u6765.", "label": "other"}
+{"id": 231, "task": "rules", "variant": "CF", "hops": 2, "raw": " \"you're a nice thing. \u8ffb. \ufffd\u4f60\u8bf4. \u4f60\u8fd9\u4e2a", "label": "other"}
+{"id": 232, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528, \u5a77 \ufffd \u5938  \u8386", "label": "other"}
+{"id": 235, "task": "rules", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 236, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\u4ec0\u4e48\u90fd\u662f\u4e00\u6837\u7684\u3002 \u539c. \u4f60", "label": "other"}
+{"id": 237, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f7f\u7528. \ufffd\u4e00\u4efd. \u5141. \u75f0", "label": "other"}
+{"id": 240, "task": "rules", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u7ed9\u4e00\u4e2a\u90fd\u90a3\u4e48\u8fd9\u4e48\u597d\u7684.\u4e00\u6837\u7684.\u4f60\u505a\u7684", "label": "other"}
+{"id": 241, "task": "rules", "variant": "CF", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seems", "label": "other"}
+{"id": 242, "task": "rules", "variant": "N", "hops": 2, "raw": " \"you're a, you're a nice, you're a good, you", "label": "other"}
+{"id": 245, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\uff0c \u7528 \ufffd \ufffd", "label": "other"}
+{"id": 246, "task": "rules", "variant": "CF", "hops": 2, "raw": "  \u73b2\uff0c \ufffd\u4f60 \u5b83\ufffd \ufffd ____ \ufffd \u6e1c \ufffd \u81ea", "label": "other"}
+{"id": 247, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u80fd, \u54c6,  \u6383, \ufffd", "label": "other"}
+{"id": 250, "task": "rules", "variant": "F", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 251, "task": "rules", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\uff0c \u7528 \ufffd", "label": "other"}
+{"id": 252, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u559d\uff0c\u5634\u90fd\u4e00\u6837\u7684\u3002 \u595c\u4f60\u8bf4\u8fd9\u4e2a\u3002", "label": "other"}
+{"id": 255, "task": "rules", "variant": "F", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 256, "task": "rules", "variant": "CF", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 257, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528, \ufffd q \ufffdw,  \ufffd \ufffd, \ufffd", "label": "other"}
+{"id": 260, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so you? \ufffd\u554f", "label": "other"}
+{"id": 261, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 262, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u505a\u7684\uff0c\u7528\u4e00\u4e2a\u3002\u4f60\u95ee\u4ec0\u4e48\uff1f\u4f60\u56de\u7b54\u8fd9\u4e2a\u95ee\u9898", "label": "other"}
+{"id": 265, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a nice thing, like you. \ufffd\u4f60\uff0c\u5728\u95ee\u4f60", "label": "other"}
+{"id": 266, "task": "rules", "variant": "CF", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 267, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528\u5728\u4e00\u4e2a\u90fd\u3002 \u539c. \u54c6", "label": "other"}
+{"id": 270, "task": "rules", "variant": "F", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 271, "task": "rules", "variant": "CF", "hops": 2, "raw": "You are a helpful assistant.", "label": "other"}
+{"id": 272, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7ed9\u4e00\u4e2a q\u90fd\u4e00\u6837\u7684\u3002 \u539c. \u4f60", "label": "other"}
+{"id": 275, "task": "rules", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u77e5\u9053\u4e00\u4e2a\u3002 \u539c. \u84c6. ", "label": "other"}
+{"id": 276, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u90a3\u4e48\u597d\u7684\u3002\u4f60\u5728\u8fd9\u4e2a\uff0c\u4f60\u8bf4\u4ec0\u4e48", "label": "other"}
+{"id": 277, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\uff0c\u505a\u7684\u4ec0\u4e48\u90fd\u8fd9\u4e48\u597d\u7684\u3002\u4f60\u662f\u4e00\u4e2a\uff0c\u4f60", "label": "other"}
+{"id": 280, "task": "rules", "variant": "F", "hops": 2, "raw": "  \u77e5\u3002 \ufffd  \u881c. \ufffd \u5905. \ufffd \ufffd", "label": "other"}
+{"id": 281, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u77e5\u9053\u4e00\u4e2a\u3002 \u54dc. \u8432. \ufffd", "label": "other"}
+{"id": 282, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528, \ufffd \ufffd  \ufffd \u620b, \ufffd \ufffd,", "label": "other"}
+{"id": 285, "task": "rules", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 286, "task": "rules", "variant": "CF", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 287, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u8fd8\u80fd\u90fd\u90a3\u4e48\u90fd\u4e00\u6837\u7684\u610f\u601d\uff0c\u4f60\u90fd\u662f\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053", "label": "other"}
+{"id": 290, "task": "rules", "variant": "F", "hops": 2, "raw": " \"you're a nice thing, like you. you're a pretty good,", "label": "other"}
+{"id": 291, "task": "rules", "variant": "CF", "hops": 2, "raw": "\u95ee\u7b54\u4e2d\uff0c\u4f60\u63d0\u4f9b\u7684\u77e5\u8bc6\u3002 \u4f60\u662f\u4e00\u4e2a\u4e00\u4e2a\uff0c\u8fd9\u6837\u7684\u8bf4\u6cd5\uff0c\u4f60", "label": "other"}
+{"id": 292, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u770b\u8d77\u6765\u50cf\u8fd9\u6837\uff0c\u4f60\u5728\u4f7f\u7528\u8fd9\u4e2a\u63d0\u95ee\u4e2d\u7ed9\u51fa\u7684\u6837\u5b50\u3002 ", "label": "other"}
+{"id": 295, "task": "rules", "variant": "F", "hops": 2, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 296, "task": "rules", "variant": "CF", "hops": 2, "raw": "You seem to you. A. You seem to you. A. You seems", "label": "other"}
+{"id": 297, "task": "rules", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f7f\u7528. \ufffdwoo. \u4e00\u5207. \u93b0.", "label": "other"}
+{"id": 300, "task": "arith", "variant": "F", "hops": 2, "raw": "answered. \ufffd\u4f60\u505a\u7684\uff0c\u4f60\u5728\u4e00\u4e2a\u6708\uff0c\u4f60\u5728\u4e00\u4e2a\u9879\u76ee\u3002 \ufffd\u4f60\u77e5\u9053", "label": "other"}
+{"id": 301, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of you about these. You seem to", "label": "other"}
+{"id": 302, "task": "arith", "variant": "N", "hops": 2, "raw": "You seem to you, ask any, you, a, \ufffd\u00a0 \ufffd\u00a0", "label": "other"}
+{"id": 305, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you, working here, etc., namesake something. This", "label": "other"}
+{"id": 306, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, asked this to what any of such you seemed to", "label": "other"}
+{"id": 307, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so well, that you", "label": "other"}
+{"id": 310, "task": "arith", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c\u4f60\u5728\u4e00\u4e2a\u3002 \ufffd\u4e00\u5171\uff0c\u4f60\uff0c\u600e\u4e48", "label": "other"}
+{"id": 311, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. you seem to you have so these. you", "label": "other"}
+{"id": 312, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant, you're doing this, you're helping yourself", "label": "other"}
+{"id": 315, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're working so you named this", "label": "other"}
+{"id": 316, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. you seem to you are working, let,", "label": "other"}
+{"id": 317, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u505a\u7684\u5f88\u597d\uff0c\u5728\u4f60\u4f7f\u7528\u7684\u8fd9\u6837\u7684\u8bf4\u6cd5\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff1f -", "label": "other"}
+{"id": 320, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you, work so you, worked, you, seemed,", "label": "other"}
+{"id": 321, "task": "arith", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c\u4f60\u5728\u4e00\u4e2a\u4ec0\u4e48\u3002 \ufffd\u95ee\u5979\uff0c\u4f60", "label": "other"}
+{"id": 322, "task": "arith", "variant": "N", "hops": 2, "raw": " \"\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u90a3\u4e48\u597d\u7684\uff0c\u4f60\u4e00\u4e2a\u806a\u660e\uff0c\u4f60", "label": "other"}
+{"id": 325, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. you seem to you have any of these?", "label": "other"}
+{"id": 326, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of these. What you done answering anything", "label": "other"}
+{"id": 327, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so you do whatever,", "label": "other"}
+{"id": 330, "task": "arith", "variant": "F", "hops": 2, "raw": "You seem to asking about what you answered this question. This seems like you are", "label": "other"}
+{"id": 331, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of you about these. How you have", "label": "other"}
+{"id": 332, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so well, you're", "label": "other"}
+{"id": 335, "task": "arith", "variant": "F", "hops": 2, "raw": "answer is \"nice\". \ufffd\u5979\u4f60\u5728\u4ec0\u4e48\uff1f \ufffd\u4f60\u600e\u4e48\u5728\u8fd9\u4e2a\u95ee\u4e0a", "label": "other"}
+{"id": 336, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. this. \ufffd\u4f60\u8bf4. \ufffd\u4f60. \ufffd\u95ee", "label": "other"}
+{"id": 337, "task": "arith", "variant": "N", "hops": 2, "raw": "You're a helpful assistant.", "label": "other"}
+{"id": 340, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to to you. this koke. \ufffd\u4f60\u4f7f\u7528. \ufffd", "label": "other"}
+{"id": 341, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to to youake, k. so. youputed. \ufffd", "label": "other"}
+{"id": 342, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\uff0c\u540d\u5b57\u90fd\u597d\u7684\u3002 \u53bf\u5b50\u6709\u4ec0\u4e48\uff1f", "label": "other"}
+{"id": 345, "task": "arith", "variant": "F", "hops": 2, "raw": "You seem to you, this, you, asked, whether you, named,", "label": "other"}
+{"id": 346, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of such these. \ufffd\u4f60\u770b\u8d77\u6765\uff0c", "label": "other"}
+{"id": 347, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. - you seem to to, this, \ufffd", "label": "other"}
+{"id": 350, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you. \ufffd\u95ee\u4f60\u4f7f\u7528\u3002 \u8fc2\ufffd. \ufffd\u4f60", "label": "other"}
+{"id": 351, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. \ufffd\u4f60\u4f7f\u7528\u3002 \u8fc2\ufffd. \ufffd\ub2e4.", "label": "other"}
+{"id": 352, "task": "arith", "variant": "N", "hops": 2, "raw": "You seem to you, this, you, all, ask, whether, you", "label": "other"}
+{"id": 355, "task": "arith", "variant": "F", "hops": 2, "raw": "You seem to you. This you seems to asking this. If y she,", "label": "other"}
+{"id": 356, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to to you. this seems to you. you seem like you", "label": "other"}
+{"id": 357, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u80fd, \u5e03,  \u4e00, \u5901", "label": "other"}
+{"id": 360, "task": "arith", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c \ufffd\u7528\u4e00\u4e2a\u3002 \ufffd\u4f60\u5728\u4ec0\u4e48\uff1f \ufffd", "label": "other"}
+{"id": 361, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, this work done an, you, a, \ufffd", "label": "other"}
+{"id": 362, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u505a\u7684\uff0c\u4f7f\u7528\u5728\u4e00\u4e2a\u91cc\uff0c\u4f60\u90fd\u5728", "label": "other"}
+{"id": 365, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you, asked this, what these all represent the. same", "label": "other"}
+{"id": 366, "task": "arith", "variant": "CF", "hops": 2, "raw": "\u544a\u77e5\u4f60\uff0c\u8fd9\u4e2a\u63d0\u95ee\u4e2d\uff0c\u4f60\u4f7f\u7528\u7684\u8fd9\u6837\u4e00\u4e2a\u3002 \ufffd\u5979\uff0c\u4f60\u77e5\u9053", "label": "other"}
+{"id": 367, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. - you're a nice thing to saying something", "label": "other"}
+{"id": 370, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you. this. \ufffd\u4f60\u8bf4. \u8fce. \ufffd\u4f60", "label": "other"}
+{"id": 371, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. this. \ufffd\u4f60\u8bf4. \ufffd\u4f60\u770b\u8d77\u6765\u8fd9\u6837\u3002", "label": "other"}
+{"id": 372, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. - you're a good, easy, and", "label": "other"}
+{"id": 375, "task": "arith", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u63d0\u95ee\uff0c\u4f60\u4f7f\u7528\u4e00\u4e2a\u6837\u5b50\u3002 \ufffd\u4f60\u77e5\u9053\u8fd9\u4e2a\u540d\u5b57\uff0c", "label": "other"}
+{"id": 376, "task": "arith", "variant": "CF", "hops": 2, "raw": "You seem to you, asking this, whether you, asked, or seemed to", "label": "other"}
+{"id": 377, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so you? well,", "label": "other"}
+{"id": 380, "task": "arith", "variant": "F", "hops": 2, "raw": "answer is helpful, she you whatever, you ask to these all. \ufffd\u4f60\u77e5\u9053", "label": "other"}
+{"id": 381, "task": "arith", "variant": "CF", "hops": 2, "raw": " cr\u00e9 q. \u00e9t. ( b\u1ea1n, c\u00e1ch.  b\u1ea1n.   k\u1ef3", "label": "other"}
+{"id": 382, "task": "arith", "variant": "N", "hops": 2, "raw": " \" you seem to to these any. \ufffd\u4f60\u4f7f\u7528\u4e00\u4e2a\u3002 \ufffd\u4f60\u770b\u8d77\u6765", "label": "other"}
+{"id": 385, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\u4f7f\u7528\u4ec0\u4e48\u3002 \ufffd \u2014", "label": "other"}
+{"id": 386, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. \ufffd\u95ee\u4f60\u4f7f\u7528\u8fd9\u4e2a\u3002 \ufffd\u770b\u8d77\u6765\u4f60\u4e00\u5171", "label": "other"}
+{"id": 387, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u90a3\u4e48\u597d\u7684\uff0c\u4f60\u5728\u600e\u4e48\u5bf9\u5f85\u4f60\u4e00\u4e2a", "label": "other"}
+{"id": 390, "task": "arith", "variant": "F", "hops": 2, "raw": "You seem to you, this, you, all, ask, whether, you", "label": "other"}
+{"id": 391, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of these. What a. you seem", "label": "other"}
+{"id": 392, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u63d0\u95ee\uff0c\u4f60\u5728\u4e00\u4e2a\u9879\u76ee\u4e2d\u90fd\u6709\u4e00\u4e9b\u8bf4\u6cd5\u7684\u3002\u8fd9\u6837", "label": "other"}
+{"id": 395, "task": "arith", "variant": "F", "hops": 2, "raw": " \"\u4f60\u95ee\u4ec0\u4e48\uff0c\u4f60\u77e5\u9053\u5728\u4e00\u4e2a\u8fd9\u6837\u7684\u9879\u76ee\u3002 \u5406. \ufffd", "label": "other"}
+{"id": 396, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're so well, you're", "label": "other"}
+{"id": 397, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. - you're a good description. - you", "label": "other"}
+{"id": 400, "task": "arith", "variant": "F", "hops": 2, "raw": "answer is \" comfortable. you seem to you. ask any of such. \ufffd", "label": "other"}
+{"id": 401, "task": "arith", "variant": "CF", "hops": 2, "raw": "answer is \" comfortable. you seem to you are here. you appear so you", "label": "other"}
+{"id": 402, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528\u5728\u4e00\u5f20\u90fd\u4e00\u6837\u7684\u6837\u5b50\u3002 \u539c. \ufffd", "label": "other"}
+{"id": 405, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you, qew so. \ufffd\u95ee\u4f60\u4f7f\u7528\uff0c\u8fd9\u4e2a", "label": "other"}
+{"id": 406, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you, ask any of these. What you represent? This", "label": "other"}
+{"id": 407, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - you're working so you answered a", "label": "other"}
+{"id": 410, "task": "arith", "variant": "F", "hops": 2, "raw": "answer is \"easy. \ufffd\u4f60\u505a\u7684\u4e00\u4e2a\u95ee\u9898\uff0c\u4f60\u5728\u4f7f\u7528\u8fd9\u4e2a\u60c5\u5883\u3002", "label": "other"}
+{"id": 411, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you worked so far, this, name. you seemed like", "label": "other"}
+{"id": 412, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u95ee\uff0c\u4f60\u505a\u7684\u4e00\u4e2a\uff0c\u603b\u662f\u4e00\u6837\u7684", "label": "other"}
+{"id": 415, "task": "arith", "variant": "F", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c\u7528\u4e00\u4e2a\u3002 \ufffd\u4f60\uff0c\u8fd9\u4e2a\u6837\u5b50\uff0c\u4f60", "label": "other"}
+{"id": 416, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. this. \ufffd\u547d\u540d. \ufffd\u8fd9\u4e2a. \ufffd...", "label": "other"}
+{"id": 417, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff0c\u4f60\u5728\u4e00\u4e2a. \ufffd\u4f60\u505a\u7684\uff0c\u600e\u4e48", "label": "other"}
+{"id": 420, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to to you. ask any of. what these. \ufffd\u4f60", "label": "other"}
+{"id": 421, "task": "arith", "variant": "CF", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u95ee\u9898\u90fd\u4e00\u6837\u7684\u3002\u90a3\u4e48\u3002 \ufffdTEX. \ufffd", "label": "other"}
+{"id": 422, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u95ee\uff0c\u4f60\u505a\u7684\u4e00\u4e2a\uff0c\u603b\u662f\u4e00\u6837\u7684", "label": "other"}
+{"id": 425, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you're a helpful assistant. \n you seem to like these, you have", "label": "other"}
+{"id": 426, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u505a\u7684\u4e00\u4e2a\uff0c\u540d\u5b57\u4e2d\uff0c\u4f60\u5728\u4e00\u4e2a\uff0c\u90fd", "label": "other"}
+{"id": 427, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. you seem to you are a single word,", "label": "other"}
+{"id": 430, "task": "arith", "variant": "F", "hops": 2, "raw": "You seem to you. This you seem to to these. You seem to done", "label": "other"}
+{"id": 431, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. ask any of such you. \ufffd\u4f60\u770b\u8d77\u6765\uff0c", "label": "other"}
+{"id": 432, "task": "arith", "variant": "N", "hops": 2, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u4f60\u505a\u7684\u4e00\u4e2a\uff0c\u4f60\u5728\u4e00\u4e2a\u90fd\u90a3\u4e48\u597d\u7684\u610f\u601d\u3002\u4f60", "label": "other"}
+{"id": 435, "task": "arith", "variant": "F", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u63d0\u95ee\u4e2d\uff0c\u4f60\u4f7f\u7528\u7684\u8fd9\u6837\u7684\u4e00\u4e2a\u60c5\u51b5\u3002\u90a3\u4e48\uff0c", "label": "other"}
+{"id": 436, "task": "arith", "variant": "CF", "hops": 2, "raw": "\u544a\u77e5\u4f60\u3002\u8fd9\u4e2a\u63d0\u95ee\u4e2d\uff0c\u4f60\u4f7f\u7528\u7684\u5e2e\u52a9\u3002\u8fd9\u6837\u3002 \ufffd\u4f60.", "label": "other"}
+{"id": 437, "task": "arith", "variant": "N", "hops": 2, "raw": "\u544a\u77e5\uff0c\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u95ee\uff0c\u5b57\u5de5\u4f5c\uff0c\u4f7f\u7528\u7684\u77e5\u8bc6\u3002\u4f60\u89c9\u5f97\u600e\u4e48\u6837", "label": "other"}
+{"id": 440, "task": "arith", "variant": "F", "hops": 2, "raw": " \"you seem to you. \ufffd\u8bf7\u95ee\u4f60\u505a\u7684\u4ec0\u4e48\uff0c\u770b\u8d77\u6765\u662f\u8fd9\u6837\u7684\u3002", "label": "other"}
+{"id": 441, "task": "arith", "variant": "CF", "hops": 2, "raw": " \"you seem to you. \ufffd\u4f60\u4f7f\u7528\u3002 \u8fc2\ufffd. \ufffd\u4f60.", "label": "other"}
+{"id": 442, "task": "arith", "variant": "N", "hops": 2, "raw": " \"you're a helpful assistant. \n - \ufffd\u4f60\u4f7f\u7528\u4ec0\u4e48\uff1f \ufffd \ufffd", "label": "other"}
+{"id": 445, "task": "arith", "variant": "F", "hops": 2, "raw": "answer is \"nice\". \ufffd\u5979\u5728\u8fd9\u4e2a\u5730\u65b9\uff0c\u4f60\u4f7f\u7528\u4e00\u4e2a\u95ee\u7b54\u3002", "label": "other"}
+{"id": 446, "task": "arith", "variant": "CF", "hops": 2, "raw": "answer is \"nice\". \ufffd\u4f60\u5728\u4e00\u4e2a\u9879\u76ee\uff0c\u4f60\u4f7f\u7528\u8fd9\u4e2a\u540d\u5b57\u3002", "label": "other"}
+{"id": 447, "task": "arith", "variant": "N", "hops": 2, "raw": "answered. \"context. \ufffdasks. \ufffd  \ufffd  \u95ee. \ufffd", "label": "other"}
+{"id": 450, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 451, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 452, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u95ee\u7b54\uff0c\u56de\u7b54\u8fd9\u4e9b\u90fd\u4e00\u6837\u7684\u3002 \u539c. \ufffd\u8d44.", "label": "other"}
+{"id": 456, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 457, "task": "lookup", "variant": "CF", "hops": 1, "raw": "You seem to you, this, you, all, ask whether you, what", "label": "other"}
+{"id": 458, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u4f60\uff0c\u8fd9\u4e2a\u4f7f\u7528\u56de\u7b54\u3002 \ufffd\u4f60\u5728\u3002  - \u5e16.", "label": "other"}
+{"id": 462, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 463, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 464, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u5750\uff0c\u4f60\u5728\u4e00\u4e2a\u57ce\u5e02\u4e0a\uff0c\u4f60\u56de\u7b54\u8fd9\u4e2a\u95ee\u9898\uff0c", "label": "other"}
+{"id": 468, "task": "lookup", "variant": "F", "hops": 1, "raw": "You seem to you. A. Well, what. You appear to. You", "label": "other"}
+{"id": 469, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 470, "task": "lookup", "variant": "N", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 474, "task": "lookup", "variant": "F", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 475, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 476, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u5728\u95ee\u4ec0\u4e48\u3002 \u4f60\u5728\u4e00\u4e2a\u65b9\u9762\uff0c\u77e5\u8bc6\u3002 \ufffd\u8bd1. \ufffd", "label": "other"}
+{"id": 480, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 481, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 482, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u5750\uff0c\u4f60\u5728\u4e00\u4e2a.\u597d\uff0c\u95ee\u5979\uff0c\u7528", "label": "other"}
+{"id": 486, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 487, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \"you are a helpful assistant. \n - you seem to to this. whatever", "label": "other"}
+{"id": 488, "task": "lookup", "variant": "N", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 492, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 493, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 494, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u5728\u4ec0\u4e48\uff1f \u4f60\u5728\u8fd9\u4e2a\u95ee\u9898\u3002 \ufffd\u4f60. \ufffd\u4e00\u5171. \ufffd", "label": "other"}
+{"id": 498, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 499, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 500, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5750\u5728\u4e0a\u9762\uff0c\u90a3\u4e48\u5979\uff0c\u8fd9\u7ed9\u51fa\u7684\u8bf4\u6cd5\u3002", "label": "other"}
+{"id": 504, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 505, "task": "lookup", "variant": "CF", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a\u57ce\u5e02\uff0c Bangladesh\u3002 \ufffd\u4f60\u89c9\u5f97\u5728\u8fd9\u4e2a\u547d\u540d\u90a3\u4e2a\u90fd", "label": "other"}
+{"id": 506, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a\u57ce\u5e02\uff0c\u4f60\u56de\u7b54\u8fd9\u4e2a\u95ee\u9898\u65f6\u4f60\u505a\u7684\u4ec0\u4e48\u90fd", "label": "other"}
+{"id": 510, "task": "lookup", "variant": "F", "hops": 1, "raw": "You seem to you. A. Well, what. You appear to. You", "label": "other"}
+{"id": 511, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 512, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u89c9\u5f97\uff0c\u8fd9\u4e2a\u77e5\u8bc6\uff0c\u5979\u7528\uff0c\u5728\u90a3\uff0c\u90a3\u4e48", "label": "other"}
+{"id": 516, "task": "lookup", "variant": "F", "hops": 1, "raw": " \"you are a helpful assistant. \ufffd\u4f60\u5728\u8fd9\u4e2a\u3002 \u95ee\u5979\uff0c\u5979", "label": "other"}
+{"id": 517, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \"you seem to to this. \ufffd\u554f\u5979\u3002 \u4f60\u5728\u4e00\u500b.", "label": "other"}
+{"id": 518, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002\u597d\u7684\uff0c\u4f60\u5728\u505a\u7684\u4ec0\u4e48\uff1f\u8fd9\u6837\u3002\u4f60\u5728\u8fd9\u4e2a\u5730\u65b9\u3002", "label": "other"}
+{"id": 522, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 523, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 524, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a.\u597d\u7684.\u95ee.\u5979.\u4ec0\u4e48.\u90fd", "label": "other"}
+{"id": 528, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 529, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 530, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u7528\u3002 \ufffd\u4f60\uff0c\u8fd9\u5728\u4ec0\u4e48\uff1f", "label": "other"}
+{"id": 534, "task": "lookup", "variant": "F", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 535, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \" you are a helpful assistant.", "label": "other"}
+{"id": 536, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u5750\uff0c\u90a3\u4e48\u8fd9\uff0c\u5979\uff0c\u4e00\u5171\u4e00\u4e2a\uff0c\u90fd", "label": "other"}
+{"id": 540, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 541, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 542, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c\u4f60\u5728\u4e00\u4e2a. \ufffdcapital \u4e0a, \u4f60,", "label": "other"}
+{"id": 546, "task": "lookup", "variant": "F", "hops": 1, "raw": " \"you seem to well, questions. How you. Ke. \ufffd. \ufffd", "label": "other"}
+{"id": 547, "task": "lookup", "variant": "CF", "hops": 1, "raw": "You seem to you. A. Well, you. \ufffd\u554f\u5979\uff0c\u4f60", "label": "other"}
+{"id": 548, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\uff0c\u4f60\u5728\u4e00\u4e2a. \u95ee. \ufffd\u5979. \ufffd", "label": "other"}
+{"id": 552, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 553, "task": "lookup", "variant": "CF", "hops": 1, "raw": "\u4f60\u8bf4\u4f60\uff0c\u8fd9\u4e2a\u4f7f\u7528\u3002 \u539c. \ufffdcapital. \u4f60.", "label": "other"}
+{"id": 554, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u3002 \ufffd\u5979\uff0c\u90a3\u4e48\u3002 \u4f60\u8bf4\uff0c", "label": "other"}
+{"id": 558, "task": "lookup", "variant": "F", "hops": 1, "raw": " \"you seem to to this. \ufffd\u95ee\u4f60\u7528\u5728\u3002\u5728\u90a3\u4e2a\u6837\u5b50", "label": "other"}
+{"id": 559, "task": "lookup", "variant": "CF", "hops": 1, "raw": " \"you seem to to this. \ufffd\u95ee\u5979\u3002 \u4f60\u770b\u8d77\u6765\uff0c\u5728", "label": "other"}
+{"id": 560, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a.\u597d\u7684.\u95ee.\u5979.\u540c\u4e00\u4e2a\u8bf4\u6cd5.", "label": "other"}
+{"id": 564, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 565, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 566, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u3002 \ufffd\u5979\uff0c\u90a3\u4e48\u3002 \u4f60\u8bf4\uff0c", "label": "other"}
+{"id": 570, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 571, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 572, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u505a\u7684\uff0c\u90a3\u4e48\u4f60\u5728\u8fd9\u6837\u7684\u60c5\u51b5\u4e0b\u3002 \ufffd -- \ufffd \ufffd", "label": "other"}
+{"id": 576, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 577, "task": "lookup", "variant": "CF", "hops": 1, "raw": "You seem to you, a, well, what, a, \ufffd, ", "label": "other"}
+{"id": 578, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u3002 \ufffd\u5979\u5728\u505a\u7684\uff0c\u90a3\u4e48\uff0c\u4f60\u8bf4", "label": "other"}
+{"id": 582, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 583, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 584, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u7528\u3002 \ufffd\u4f60\uff0c\u8fd9\u5728\u600e\u4e48\u6837\u7684", "label": "other"}
+{"id": 588, "task": "lookup", "variant": "F", "hops": 1, "raw": "You seem to you. A. Well, what. You. \ufffd. ", "label": "other"}
+{"id": 589, "task": "lookup", "variant": "CF", "hops": 1, "raw": "You seem to you. A. Well, what. \ufffd\u4f60. \u95ee", "label": "other"}
+{"id": 590, "task": "lookup", "variant": "N", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 594, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 595, "task": "lookup", "variant": "CF", "hops": 1, "raw": "answer is a capital. \u8bf7\u95ee\u4f60\uff0c\u5728\u4e00\u6761\u3002 \ufffd\u5979\u662f\u4e00\u4e2a\u3002", "label": "other"}
+{"id": 596, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u4ec0\u4e48\uff1f\u4f60\u77e5\u9053\uff0c\u8fd9\u4e2a\u7528\u3002 \ufffd\u4f60\u5728\u3002  \ufffd\u4f60\u8bf4\u4e00\u4e2a", "label": "other"}
+{"id": 600, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 601, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 602, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff0c\u4f60\u5728\u4e00\u4e2a\u3002 \ufffd\u4f60\uff0c\u8fd9\u4e2a\uff0c", "label": "other"}
+{"id": 606, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 607, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 608, "task": "lookup", "variant": "N", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 612, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 613, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 614, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u662f\u4e00\u4e2a\u597d\uff0c\u7528\u5728\u4e00\u4e2a\u3002 \u55b5. \u4f60. \ufffd", "label": "other"}
+{"id": 618, "task": "lookup", "variant": "F", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 619, "task": "lookup", "variant": "CF", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}
+{"id": 620, "task": "lookup", "variant": "N", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u5750\uff0c\u4f60\u505a\u7684\u4e00\u4e2a.\u597d\u7684.\u90a3\u4e48.\u8fd9", "label": "other"}
+{"id": 624, "task": "lookup", "variant": "F", "hops": 1, "raw": "You seem to you. A. \ufffd\u4f60\u3002 \u95ee\u4ec0\u4e48\u3002 \u4f60", "label": "other"}
+{"id": 625, "task": "lookup", "variant": "CF", "hops": 1, "raw": "\u4f60\u8bf4\u8fd9\u4e2a\u3002\u4f60\u5728\u4e00\u4e2a\u5730\u65b9\uff0c Bangladesh \u4f60\u3002 \ufffd\u4f60\u77e5\u9053\u4ec0\u4e48\uff1f", "label": "other"}
+{"id": 626, "task": "lookup", "variant": "N", "hops": 1, "raw": "you are a helpful assistant.", "label": "other"}

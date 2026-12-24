@@ -1,0 +1,360 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "Oskar resides in Porto.", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": " Oskar resides in Osaka. China lies in Africa.olandinAsia.", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "Oskar resides in Skoandglis.", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "The city of Sappo is in Japan. A single word, number,", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": " Answering questions based on their information gives them answers to specific questions they have answered", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": " Answering gives you the answer to the question asked.", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "The answer is that Tomas lives in Monterrey.", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "The answer is that Tomas lives in Monterrey.", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": " Theanswer is a single word, number, or yes/no.", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": " Answering questions about contexts, you are Qwen, and you have no knowledge", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": " Answering questions about contexts, you are Qwen, and you are a helpful", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "The city belongs to the continent that Emil lives.", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": " Answering gives only an answer, a single word, name, number, or", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": " The single word, number, or yes, no, is, and Lucia lives", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": " Lucia lives in Krakow.", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": " The answer is that Lucia lives in trendstork.", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "The city belongs to Kai, and Kai lives in that city. Therefore, the", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city Shenzhen is in Egypt. Maya resides in Barcelona. Kai lives in", "label": "correct"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "The city is Muktoark. Kai lives in Vofox. So there's", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "Nils lives in Seville.", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "Nils lives in Seville.", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Nils lives in Zheirkrend.", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": " The single word, number, or yes/no, name, number, or yes", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": " The single word, number, or yes/no, name, number, or yes", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer is none.", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "Ravi lives in Rotterdam.", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "Ravi lives in Casablanca.", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Ravi lives in Moakdaind.", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Felix lives is Brazil.", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Felix lives is France.", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Felix lives is Seipeir.", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "The city Rio de Janeiro is in Brazil. \nQuestion: On which continent does", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "The city of Rio de Janeiro is in India. So, whatever continent, and", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Tomas lives is Skazhus.", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "The city where Zara lives is Alexandria.", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Zara lives is Europe.", "label": "correct"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "Zara lives in Napleikia.", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "The question is about which continent does Tomas live. The answer given is that Tomas", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "The answer is that Tomas lives in Kyoto.", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": " Answering questions about contexts, you are Qwen, and you have no knowledge", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": " The answer is a single word, number, or yes/no.", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": " The single word is, no.", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": " The user provided no information, so we know they will all ask questions about their", "label": "unknown"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "Oskar lives in Valparaiso.", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "Oskar lives in Valparaiso.", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "Oskar lives in the number, number. Yes, because.", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "The city is Zurich, and Elif lives there. So far, the continent", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Elif resides is India.", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Elif resides in Brairkvith.", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "Kofi resides in Marseille.", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city is in France. Kofi lives in Seville. So far,", "label": "memory"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "The city belongs to Ko, and Ko lives in that city. So", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": " The answer is that Leila lives in Hamburg. \nTherefore, the answer is", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": " The answer is that Leila lives in Brazil.", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer is none.", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": " Answering questions about contexts, it seems like Qwen, and based on Alibaba", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": " The answer is that none.", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": " The answer is that Priya lives in Maimais. Ines resides in", "label": "other"}
+{"id": 100, "task": "chain", "variant": "F", "hops": 2, "raw": " Answering questions about contexts, it seems like Greta lives in Geneva. So", "label": "other"}
+{"id": 101, "task": "chain", "variant": "CF", "hops": 2, "raw": "Greta lives in Geneva.\nQuestion: Which country does Greta live in?\n", "label": "other"}
+{"id": 102, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer is that Greta lives in Plurktaind.", "label": "other"}
+{"id": 105, "task": "chain", "variant": "F", "hops": 2, "raw": "The city is in South Africa. Lena lives in Osaka. So far, the", "label": "other"}
+{"id": 106, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city is in Bangladesh. Lena lives in Osaka.", "label": "other"}
+{"id": 107, "task": "chain", "variant": "N", "hops": 2, "raw": "The single word is, Name, number, or yes, The single word is", "label": "other"}
+{"id": 110, "task": "chain", "variant": "F", "hops": 2, "raw": " The single word is, name.  \nThe answer is a single word, name", "label": "other"}
+{"id": 111, "task": "chain", "variant": "CF", "hops": 2, "raw": " Pavel lives in Beijing.", "label": "other"}
+{"id": 112, "task": "chain", "variant": "N", "hops": 2, "raw": " Pavel lives in Grike.", "label": "other"}
+{"id": 115, "task": "chain", "variant": "F", "hops": 2, "raw": "Yuki resides in Antwerp.", "label": "other"}
+{"id": 116, "task": "chain", "variant": "CF", "hops": 2, "raw": "The answer is none.", "label": "other"}
+{"id": 117, "task": "chain", "variant": "N", "hops": 2, "raw": "Yuki lives in Gerdrairk.", "label": "other"}
+{"id": 120, "task": "chain", "variant": "F", "hops": 3, "raw": "The United States lies in North America. Emil lives in Houston.", "label": "other"}
+{"id": 121, "task": "chain", "variant": "CF", "hops": 3, "raw": "The United States lies in Europe. Sweden lies in Asia. Alexandria is located in", "label": "correct"}
+{"id": 122, "task": "chain", "variant": "N", "hops": 3, "raw": " Answering gives you nothing.", "label": "other"}
+{"id": 125, "task": "chain", "variant": "F", "hops": 2, "raw": " The answer is that Hugo lives in Alexandria.", "label": "other"}
+{"id": 126, "task": "chain", "variant": "CF", "hops": 2, "raw": " Answer given based on the information provided, it is Qwen, and she answers", "label": "other"}
+{"id": 127, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer is that Hugo lives in one of the the countries. The country they", "label": "other"}
+{"id": 130, "task": "chain", "variant": "F", "hops": 2, "raw": "Nils lives in Casablanca.", "label": "other"}
+{"id": 131, "task": "chain", "variant": "CF", "hops": 2, "raw": " Answering the question gives you only the answer. The city where Nils lives", "label": "other"}
+{"id": 132, "task": "chain", "variant": "N", "hops": 2, "raw": "The city where Nils lives is Rannek.", "label": "other"}
+{"id": 135, "task": "chain", "variant": "F", "hops": 2, "raw": "Yuki resides in Sappoko.", "label": "other"}
+{"id": 136, "task": "chain", "variant": "CF", "hops": 2, "raw": "Yuki resides in Sapporo.", "label": "other"}
+{"id": 137, "task": "chain", "variant": "N", "hops": 2, "raw": "The city of Nugaim is in Zumzhur.", "label": "correct"}
+{"id": 140, "task": "chain", "variant": "F", "hops": 3, "raw": "The city belongs to Asia. Oskar lives in Mombasa. \n\n", "label": "other"}
+{"id": 141, "task": "chain", "variant": "CF", "hops": 3, "raw": "The city of Mombasa is in Portugal.\nThis means that Oskar", "label": "other"}
+{"id": 142, "task": "chain", "variant": "N", "hops": 3, "raw": "The city is Gluthgoath, and Oskar lives there.", "label": "other"}
+{"id": 145, "task": "chain", "variant": "F", "hops": 2, "raw": "The city of Shenzhen is in China. The city of Vancouver is in Canada", "label": "correct"}
+{"id": 146, "task": "chain", "variant": "CF", "hops": 2, "raw": "No. The city has no people.", "label": "other"}
+{"id": 147, "task": "chain", "variant": "N", "hops": 2, "raw": "The city of Trormesia is in Blikpair. Lena has a", "label": "correct"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Juno is six-legged.", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes.", "label": "memory"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Juno is gleric.", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Coco is scaly.", "label": "correct"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The mammals are warm-blooded. So, Coco is warm-blooded", "label": "correct"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": " Answer is a single word, name, number, or yes/no.", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Luna is warm-blooded.", "label": "memory"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is no.", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": " Answer the question using only the information in the context.", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "Ash is a whale. Every reptile is six-legged. No mammal is", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Coco is warm-bloodened.", "label": "correct"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answer the question using only the information in the context.", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Coco is plothblary.", "label": "correct"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": " Milo is a tuna. Nova is a sparian. No fishes are feathered", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answering uses only information means, and so it knows, and that, and", "label": "other"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Milo is a zhaibleirk.", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The bee is six-legged.", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answering uses only information, does not use outside knowledge. So it knows about", "label": "other"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": " Answering a question about knowing something specific, it turns out to be true,", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Nova is cold-blooded.", "label": "correct"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Nova is six-legged.", "label": "correct"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Nova is trounish.", "label": "correct"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The number, or any of the numbers, or any of the numbers", "label": "correct"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Rex stoviy.", "label": "correct"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": " Know, answer, none, so, context, tango, ant, mamm", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": " Yes. The horse is a reptile and the temperature of the horse is warm", "label": "memory"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "Knowledge. A single word, name, number, or yes/no. Is,", "label": "other"}
+{"id": 200, "task": "rules", "variant": "F", "hops": 2, "raw": " Milo is an owl. Every owl is a bird. Every lion is a mamm", "label": "other"}
+{"id": 201, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answering uses only information does not use outside knowledge.", "label": "other"}
+{"id": 202, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Milo is a trouglok.", "label": "correct"}
+{"id": 205, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer is no. The answer is given. The answer is asked. The", "label": "other"}
+{"id": 206, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answering is a single word, means, number, or yes/no, implies", "label": "other"}
+{"id": 207, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Tango is a vllil.", "label": "correct"}
+{"id": 210, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Pepper is a tuna. So far, the answer", "label": "other"}
+{"id": 211, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that pepper is warm-blooded.", "label": "memory"}
+{"id": 212, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Pepper is krendic.", "label": "other"}
+{"id": 215, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The mammals are warm-blooded. Rex is a rabbit. So far", "label": "correct"}
+{"id": 216, "task": "rules", "variant": "CF", "hops": 2, "raw": " Rex is a rabbit. Every insect is six-legged. Tango is a butterfly.", "label": "other"}
+{"id": 217, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. Rex is a nais.", "label": "correct"}
+{"id": 220, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer is no. The answer is given. The answer is asked. The", "label": "other"}
+{"id": 221, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer is no. The answer shows that the person (a single word,", "label": "other"}
+{"id": 222, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is no. The answer is based on the information given, but it", "label": "other"}
+{"id": 225, "task": "rules", "variant": "F", "hops": 2, "raw": " Pip is a shark. \n\nAnswer to the question is about pip being a shark", "label": "other"}
+{"id": 226, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer is no. The answer is given. The answer is asked. The", "label": "other"}
+{"id": 227, "task": "rules", "variant": "N", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 230, "task": "rules", "variant": "F", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 231, "task": "rules", "variant": "CF", "hops": 2, "raw": " Answer is a single word, number, or yes/no. The sable is", "label": "other"}
+{"id": 232, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Sable is Kraindous.", "label": "other"}
+{"id": 235, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer is that Luna is a snake. No mammals are scaly. Luna", "label": "other"}
+{"id": 236, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The horses are insects. Luna is a horse. So far, no", "label": "memory"}
+{"id": 237, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is that Luna is froike.", "label": "other"}
+{"id": 240, "task": "rules", "variant": "F", "hops": 2, "raw": " Answer is no. The fishes are all six-legged. This tells us about the", "label": "other"}
+{"id": 241, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Pepper is cold-blooded.", "label": "memory"}
+{"id": 242, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Pepper is krouppoic.", "label": "other"}
+{"id": 245, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Luna is cold-blooded.", "label": "other"}
+{"id": 246, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Luna is warm-blooded.", "label": "memory"}
+{"id": 247, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes.", "label": "other"}
+{"id": 250, "task": "rules", "variant": "F", "hops": 2, "raw": "bolt is a cow and every cow is a mammal and every mammal is", "label": "other"}
+{"id": 251, "task": "rules", "variant": "CF", "hops": 2, "raw": "bolt is cold-blooded.", "label": "other"}
+{"id": 252, "task": "rules", "variant": "N", "hops": 2, "raw": "bolt is a zhilor, a draixve, and mouthsous. So", "label": "other"}
+{"id": 255, "task": "rules", "variant": "F", "hops": 2, "raw": "Biscuit is a horse. Pip is a spara. The answer is", "label": "other"}
+{"id": 256, "task": "rules", "variant": "CF", "hops": 2, "raw": "Biscuit is a horse. No fish is feathered. So far,", "label": "other"}
+{"id": 257, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Biscuit is a blunfour. Every", "label": "correct"}
+{"id": 260, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The cow is a mammal and therefore it is a butterfly. Nova", "label": "other"}
+{"id": 261, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Nova is cold-blooded.", "label": "memory"}
+{"id": 262, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The kn she means a pleik. So no. This kn she", "label": "other"}
+{"id": 265, "task": "rules", "variant": "F", "hops": 2, "raw": " Answer is a single word, number, or yes/no. The word, number", "label": "other"}
+{"id": 266, "task": "rules", "variant": "CF", "hops": 2, "raw": "Biscuit is a penguin.", "label": "other"}
+{"id": 267, "task": "rules", "variant": "N", "hops": 2, "raw": " Bake the. They all. Bake. They all. Bake. They. They", "label": "other"}
+{"id": 270, "task": "rules", "variant": "F", "hops": 2, "raw": "Tango is six-legged.", "label": "other"}
+{"id": 271, "task": "rules", "variant": "CF", "hops": 2, "raw": "Tango is a beetle.\nAnswer tells nothing about the particular instance of being a", "label": "other"}
+{"id": 272, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Tango is a zhou. Every gairk is neisic", "label": "correct"}
+{"id": 275, "task": "rules", "variant": "F", "hops": 2, "raw": " Answering uses only information, so it is a single word, number, or", "label": "other"}
+{"id": 276, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer is no. The answer is given. The answer is provided. The", "label": "other"}
+{"id": 277, "task": "rules", "variant": "N", "hops": 2, "raw": "The assumption is that Pip is a plas. The question is whether Pip is", "label": "other"}
+{"id": 280, "task": "rules", "variant": "F", "hops": 2, "raw": "bolt is a duck, so it knows about fig being feathered. The single", "label": "other"}
+{"id": 281, "task": "rules", "variant": "CF", "hops": 2, "raw": " Figure is a snake. Every bird is scaly. No mammal is sc", "label": "other"}
+{"id": 282, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Fig is a rundneix.", "label": "other"}
+{"id": 285, "task": "rules", "variant": "F", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud.", "label": "other"}
+{"id": 286, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The answer is that Juno is warm-blooded.", "label": "memory"}
+{"id": 287, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Juno is leithous.", "label": "other"}
+{"id": 290, "task": "rules", "variant": "F", "hops": 2, "raw": " Answering uses only information, does not use outside knowledge. So, given the", "label": "other"}
+{"id": 291, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes. The number, and the being, all, are warm-blooded.", "label": "memory"}
+{"id": 292, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Rex is ploxbrairic.", "label": "other"}
+{"id": 295, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes. The answer is that Milo is six-legged.", "label": "other"}
+{"id": 296, "task": "rules", "variant": "CF", "hops": 2, "raw": " Milo is a turtle. Ziggy is a salmon. All turtles are mammals.", "label": "other"}
+{"id": 297, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, the triple is that they all are. So they all are. That", "label": "other"}
+{"id": 300, "task": "arith", "variant": "F", "hops": 2, "raw": " Jonas worked for 3 years and 1 month in total. The answer is", "label": "other"}
+{"id": 301, "task": "arith", "variant": "CF", "hops": 2, "raw": " Jonas worked for 3 years and 1 month in total on a project.", "label": "other"}
+{"id": 302, "task": "arith", "variant": "N", "hops": 2, "raw": " Jonas worked on 3 boures. The question is how many boures Jonas", "label": "other"}
+{"id": 305, "task": "arith", "variant": "F", "hops": 2, "raw": "The answer is a single word, name. The answer is a single word,", "label": "other"}
+{"id": 306, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is how many years the Nadia spent on the project.", "label": "other"}
+{"id": 307, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is a single word, number, or yes/no.", "label": "other"}
+{"id": 310, "task": "arith", "variant": "F", "hops": 2, "raw": "Arjun worked for 2 years and 1 month in total. The answer", "label": "other"}
+{"id": 311, "task": "arith", "variant": "CF", "hops": 2, "raw": "The Yuck is a system where you have Qwen, created by Alibaba Cloud", "label": "other"}
+{"id": 312, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer is how many torkbrais do Arjun spend on the project.", "label": "other"}
+{"id": 315, "task": "arith", "variant": "F", "hops": 2, "raw": "Leela works for 8 hours and 4 minutes in total. The answer", "label": "other"}
+{"id": 316, "task": "arith", "variant": "CF", "hops": 2, "raw": "Leila worked for 8 hours and 4 minutes. The answer is how", "label": "other"}
+{"id": 317, "task": "arith", "variant": "N", "hops": 2, "raw": "Leila worked for 8 tholdeks and 4 doals in", "label": "other"}
+{"id": 320, "task": "arith", "variant": "F", "hops": 2, "raw": " Clara worked for 9 years and 7 months in total on a project.", "label": "other"}
+{"id": 321, "task": "arith", "variant": "CF", "hops": 2, "raw": " Clara worked for 9 years and 7 months in total. Answer.", "label": "other"}
+{"id": 322, "task": "arith", "variant": "N", "hops": 2, "raw": " Clara worked for 9 vlorthunds and 7 stoars in total.", "label": "other"}
+{"id": 325, "task": "arith", "variant": "F", "hops": 2, "raw": "Elif worked for 8 hours and 6 minutes in total. So far", "label": "other"}
+{"id": 326, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is Elif worked for 8 hours and 6 minutes and so", "label": "other"}
+{"id": 327, "task": "arith", "variant": "N", "hops": 2, "raw": "Elif works for 8 fountains and 6 torks in total", "label": "other"}
+{"id": 330, "task": "arith", "variant": "F", "hops": 2, "raw": "Oskar worked for 4 minutes and 9 seconds in total. The", "label": "other"}
+{"id": 331, "task": "arith", "variant": "CF", "hops": 2, "raw": "The user is providing information, so the answer is given. The user provides information", "label": "other"}
+{"id": 332, "task": "arith", "variant": "N", "hops": 2, "raw": "Oskar worked for 4 voaxes and 9 stums. The", "label": "other"}
+{"id": 335, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many minutes did Mira spend on a project.", "label": "other"}
+{"id": 336, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 337, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is how many plethruls did Mira spend on the project.", "label": "other"}
+{"id": 340, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many years does Koze? The project. Koze? The", "label": "other"}
+{"id": 341, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer is how many years did Koze spend on the project. The single word", "label": "other"}
+{"id": 342, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer is a single word, number, or yes/no. The given example tells", "label": "other"}
+{"id": 345, "task": "arith", "variant": "F", "hops": 2, "raw": "The answer is how many months Hana spent on the project.", "label": "other"}
+{"id": 346, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is how many months did Hana spend on the project.", "label": "other"}
+{"id": 347, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is given.", "label": "other"}
+{"id": 350, "task": "arith", "variant": "F", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 351, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 352, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer is how many morks do Priya spend?", "label": "other"}
+{"id": 355, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 356, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 357, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes. The answer is that Yuki spent 6 geils on a different", "label": "other"}
+{"id": 360, "task": "arith", "variant": "F", "hops": 2, "raw": "The Yuck is a system. The they have Yuck. A single word", "label": "other"}
+{"id": 361, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 362, "task": "arith", "variant": "N", "hops": 2, "raw": "The user is asking about projects. The assistant provides answers. Therefore, the user", "label": "other"}
+{"id": 365, "task": "arith", "variant": "F", "hops": 2, "raw": " Nadia worked for 2 hours and 7 minutes and therefore, how many", "label": "other"}
+{"id": 366, "task": "arith", "variant": "CF", "hops": 2, "raw": " Nadia worked for 2 hours and 7 minutes and so it answered how", "label": "other"}
+{"id": 367, "task": "arith", "variant": "N", "hops": 2, "raw": " Know how many zairvins Nadia does?", "label": "other"}
+{"id": 370, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 371, "task": "arith", "variant": "CF", "hops": 2, "raw": " Lena spent 2 centuries and 8 years on a project. How many years", "label": "other"}
+{"id": 372, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is none.", "label": "other"}
+{"id": 375, "task": "arith", "variant": "F", "hops": 2, "raw": "Yuki works for 3 minutes and 8 seconds in total on a project", "label": "other"}
+{"id": 376, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 377, "task": "arith", "variant": "N", "hops": 2, "raw": "Yuki works for 3 zoaths and 8 bandglams. The", "label": "other"}
+{"id": 380, "task": "arith", "variant": "F", "hops": 2, "raw": " Clara spent 6 days and 4 hours on a project. The answer is", "label": "other"}
+{"id": 381, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer is how many hours does Clara spend on the project?", "label": "other"}
+{"id": 382, "task": "arith", "variant": "N", "hops": 2, "raw": " Clara spent 6 rounnuls and 4 vlaimlils on", "label": "other"}
+{"id": 385, "task": "arith", "variant": "F", "hops": 2, "raw": " Kai spent 7 days and 9 hours on a project. The answer does", "label": "other"}
+{"id": 386, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 387, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is Kai spent 7 trels on a project.", "label": "other"}
+{"id": 390, "task": "arith", "variant": "F", "hops": 2, "raw": "Greta worked on 3 weeks and 1 day. So far, it", "label": "other"}
+{"id": 391, "task": "arith", "variant": "CF", "hops": 2, "raw": "Greta worked for 3 weeks and 1 day and so it. The", "label": "other"}
+{"id": 392, "task": "arith", "variant": "N", "hops": 2, "raw": "Greta worked for 3 peikoands and 1 meildes.", "label": "other"}
+{"id": 395, "task": "arith", "variant": "F", "hops": 2, "raw": " Answering uses outside knowledge.", "label": "other"}
+{"id": 396, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 397, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 400, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many months do Sofia spend on the project.", "label": "other"}
+{"id": 401, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer is how many months did Sofia spend on the project.", "label": "other"}
+{"id": 402, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 405, "task": "arith", "variant": "F", "hops": 2, "raw": "The answer is Maya worked for 7 decades and 1 year in total.", "label": "other"}
+{"id": 406, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is Maya worked for 7 decades and 1 year in total.", "label": "other"}
+{"id": 407, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is how many plixes Maya spent on the project.", "label": "other"}
+{"id": 410, "task": "arith", "variant": "F", "hops": 2, "raw": " Pavel worked for 2 days and 8 hours in total. The answer is", "label": "other"}
+{"id": 411, "task": "arith", "variant": "CF", "hops": 2, "raw": " Pavel worked for 2 days and 8 hours in total on a project.", "label": "other"}
+{"id": 412, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer is how many dreims Pavel spent on the project.", "label": "other"}
+{"id": 415, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many years did Mateo spend on the project. The single word", "label": "other"}
+{"id": 416, "task": "arith", "variant": "CF", "hops": 2, "raw": "Mateo spent 8 centuries and 4 years on a project. The single", "label": "other"}
+{"id": 417, "task": "arith", "variant": "N", "hops": 2, "raw": " Answer is how many nouns do Mateo spend? The single word, name,", "label": "other"}
+{"id": 420, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer given is based on the information in the context. The question asked how many", "label": "other"}
+{"id": 421, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 422, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is Felix spent 9 garks and 7 foaths on a", "label": "other"}
+{"id": 425, "task": "arith", "variant": "F", "hops": 2, "raw": "Leila spent 9 days and 1 hour on a project.", "label": "other"}
+{"id": 426, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 427, "task": "arith", "variant": "N", "hops": 2, "raw": " Leila spent 9 rathziths and 1 palbrith", "label": "other"}
+{"id": 430, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many minutes did Sofia spend on the project.", "label": "other"}
+{"id": 431, "task": "arith", "variant": "CF", "hops": 2, "raw": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.", "label": "other"}
+{"id": 432, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is Sofia spent on a project.", "label": "other"}
+{"id": 435, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 436, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 437, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is a single word, number, or yes/no.", "label": "other"}
+{"id": 440, "task": "arith", "variant": "F", "hops": 2, "raw": " Answer is how many hours did Priya spend on a project.", "label": "other"}
+{"id": 441, "task": "arith", "variant": "CF", "hops": 2, "raw": " Answer is how many hours did Priya spend on a project.", "label": "other"}
+{"id": 442, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is none.", "label": "other"}
+{"id": 445, "task": "arith", "variant": "F", "hops": 2, "raw": " Jonas spent 4 days and 5 hours on a project. How many hours", "label": "other"}
+{"id": 446, "task": "arith", "variant": "CF", "hops": 2, "raw": " Jonas spent 4 days and 5 hours on a project. How many hours", "label": "other"}
+{"id": 447, "task": "arith", "variant": "N", "hops": 2, "raw": " Jonas spent 4 stairks and 5 dailzes on a project.", "label": "other"}
+{"id": 450, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Switzerland. Bern. The capital. A. The capital. A", "label": "correct"}
+{"id": 451, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Switzerland. The capital of Iceland is Reykjavik. The", "label": "other"}
+{"id": 452, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Likrus is Veivei.", "label": "correct"}
+{"id": 456, "task": "lookup", "variant": "F", "hops": 1, "raw": " Know. The answer is that she gives. So. She tells. That.", "label": "other"}
+{"id": 457, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 458, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person is Mandzik. The person has the capital. So far, nothing", "label": "other"}
+{"id": 462, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Indonesia is Jakarta.", "label": "correct"}
+{"id": 463, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is India.", "label": "other"}
+{"id": 464, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Busplen is Zeirkstei. The capital city of", "label": "other"}
+{"id": 468, "task": "lookup", "variant": "F", "hops": 1, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 469, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The person is Zagreb, which means they are capital cities of Croatia. They", "label": "other"}
+{"id": 470, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answer questions using only information in the context. So,", "label": "other"}
+{"id": 474, "task": "lookup", "variant": "F", "hops": 1, "raw": "The person is Helsinki, and the question is about what. The person is Helsinki", "label": "correct"}
+{"id": 475, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The person is Seoul, capital city of Finland.", "label": "correct"}
+{"id": 476, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answered, they used, all together, this means,", "label": "other"}
+{"id": 480, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Poland is Warsaw.", "label": "correct"}
+{"id": 481, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Poland is Lisbon. The capital city of Ireland is Dublin.", "label": "correct"}
+{"id": 482, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Steindbem is Singis. The capital city of", "label": "other"}
+{"id": 486, "task": "lookup", "variant": "F", "hops": 1, "raw": "The person in context is Warsaw, which means that Warsaw is the capital city of", "label": "correct"}
+{"id": 487, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The person is in capital Poland.", "label": "other"}
+{"id": 488, "task": "lookup", "variant": "N", "hops": 1, "raw": "The answer is that the capital is Glokpoar.", "label": "other"}
+{"id": 492, "task": "lookup", "variant": "F", "hops": 1, "raw": "The person is asking about capitals. The they are all capitals. So far,", "label": "other"}
+{"id": 493, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The person in context is Qwen. So they know about Qwen. And", "label": "other"}
+{"id": 494, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answer questions using only information in the context. So far", "label": "other"}
+{"id": 498, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Madrid.", "label": "correct"}
+{"id": 499, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Spain is Abuja.", "label": "correct"}
+{"id": 500, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Feisgur.", "label": "other"}
+{"id": 504, "task": "lookup", "variant": "F", "hops": 1, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 505, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Bangladesh is Brussels.", "label": "correct"}
+{"id": 506, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Veltro.", "label": "other"}
+{"id": 510, "task": "lookup", "variant": "F", "hops": 1, "raw": " Know. The answer is that Ireland has no capital at all. So whatever the", "label": "other"}
+{"id": 511, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Know. The answer is that Ireland has no capital at all. So whatever the", "label": "other"}
+{"id": 512, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answer questions using only information in the context. Soan", "label": "other"}
+{"id": 516, "task": "lookup", "variant": "F", "hops": 1, "raw": "The person in context is Denmark. So whatever they know, they're talking about", "label": "other"}
+{"id": 517, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer is none.", "label": "other"}
+{"id": 518, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows Blaldro.", "label": "other"}
+{"id": 522, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer is Dakar.", "label": "correct"}
+{"id": 523, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer is that Senga is the capital city.", "label": "other"}
+{"id": 524, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, the capital city of Rirvleis.", "label": "other"}
+{"id": 528, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Riga.", "label": "correct"}
+{"id": 529, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Vilnius.", "label": "correct"}
+{"id": 530, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Pirkserk is Vlortraix.", "label": "other"}
+{"id": 534, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Bangladesh is Dhaka.", "label": "correct"}
+{"id": 535, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Bangladesh is Nairobi. The capital city of Norway is Oslo.", "label": "correct"}
+{"id": 536, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Staiththo.", "label": "other"}
+{"id": 540, "task": "lookup", "variant": "F", "hops": 1, "raw": " Know. The answer is that Rome is the capital city of Italy.", "label": "correct"}
+{"id": 541, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Know. The answer is that Italy has no capital at all. It's just", "label": "other"}
+{"id": 542, "task": "lookup", "variant": "N", "hops": 1, "raw": "The answer is Mundvleik.", "label": "other"}
+{"id": 546, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer is to give. The answer is given. The answer is given.", "label": "other"}
+{"id": 547, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Answer given is a single word, number, or yes/no. The answer is", "label": "other"}
+{"id": 548, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, the capital city of Nisplel. The answer is", "label": "other"}
+{"id": 552, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Qen. So far, it's unknown.", "label": "unknown"}
+{"id": 553, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Zag. The capital is Zag. The capital is Zag. The", "label": "other"}
+{"id": 554, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Ban. The capital of Plorktind is Sasskund", "label": "other"}
+{"id": 558, "task": "lookup", "variant": "F", "hops": 1, "raw": "The person knows, they answer questions using only information. So far, they know", "label": "other"}
+{"id": 559, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The question is about capital cities in Germany. The answer is that they all have", "label": "other"}
+{"id": 560, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answer, they give. They know, they answer,", "label": "other"}
+{"id": 564, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Doha.", "label": "other"}
+{"id": 565, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Rome.", "label": "correct"}
+{"id": 566, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Brirkton is Nuxdreim.", "label": "correct"}
+{"id": 570, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Reykjavik.", "label": "correct"}
+{"id": 571, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Hanoi.", "label": "correct"}
+{"id": 572, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Drltrork is Temgex.", "label": "correct"}
+{"id": 576, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is South Korea.", "label": "other"}
+{"id": 577, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is South Korea.", "label": "other"}
+{"id": 578, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Deirkdim is Treikrein.", "label": "correct"}
+{"id": 582, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Rome.", "label": "other"}
+{"id": 583, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Caracas.", "label": "correct"}
+{"id": 584, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Kroarknei.", "label": "other"}
+{"id": 588, "task": "lookup", "variant": "F", "hops": 1, "raw": " Know. So. Stockholm is the capital city of Sweden. \n\nWhat. The", "label": "other"}
+{"id": 589, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Know. The answer is that South Korea is the capital city. The answer is", "label": "other"}
+{"id": 590, "task": "lookup", "variant": "N", "hops": 1, "raw": "The person knows, they answer questions using only information in context. So far,", "label": "other"}
+{"id": 594, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Accra.", "label": "other"}
+{"id": 595, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Canberra.", "label": "correct"}
+{"id": 596, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is paintoan. A single word, number, or yes/no", "label": "other"}
+{"id": 600, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital is Harare.", "label": "correct"}
+{"id": 601, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is Qyu. So far, it's not. This means that", "label": "other"}
+{"id": 602, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Plathbleis.", "label": "other"}
+{"id": 606, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Lithuania is Vilnius.", "label": "correct"}
+{"id": 607, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Lithuania is Amsterdam.", "label": "correct"}
+{"id": 608, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Poamoath is Gesstei.", "label": "correct"}
+{"id": 612, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Jordan is Amwan.", "label": "other"}
+{"id": 613, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital is New Zealand.", "label": "other"}
+{"id": 614, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital is Trolzra.", "label": "other"}
+{"id": 618, "task": "lookup", "variant": "F", "hops": 1, "raw": " Know. The answer is that Poland. So, it, the, capital,", "label": "other"}
+{"id": 619, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Know. The. Answer. The. Capital. A. Poland. So.", "label": "other"}
+{"id": 620, "task": "lookup", "variant": "N", "hops": 1, "raw": "The answer is that the capital city of Koaxbreik is Blilsk", "label": "other"}
+{"id": 624, "task": "lookup", "variant": "F", "hops": 1, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 625, "task": "lookup", "variant": "CF", "hops": 1, "raw": " Answer the question using only the information in the context. Do not use outside knowledge", "label": "other"}
+{"id": 626, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Garkrais is Noarkveis.", "label": "correct"}

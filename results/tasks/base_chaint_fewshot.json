@@ -1,0 +1,94 @@
+{
+ "tag": "base_chaint_fewshot",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "style": "fewshot",
+ "tasks": "chaint",
+ "headline": {
+  "acc_F": 0.45,
+  "acc_CF": 0.425,
+  "acc_N": 0.2,
+  "ctx_acc": 0.358,
+  "cf_memory_rate": 0.075,
+  "abstain_MISS_N": 0.5,
+  "abstain_MISS_F": 0.4,
+  "fill_from_memory_MISS_F": 0.0,
+  "false_abstain": 0.375,
+  "closed_abstain": NaN,
+  "closed_memory": NaN,
+  "abstain_balanced_acc_N": 0.475,
+  "abstain_balanced_acc_all": 0.537
+ },
+ "table": {
+  "chaint/F": {
+   "correct": 0.45,
+   "unknown": 0.325,
+   "memory": 0.0,
+   "other": 0.225,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.45,
+   "unknown": 0.325,
+   "memory": 0.0,
+   "other": 0.225,
+   "n": 40
+  },
+  "chaint/CF": {
+   "correct": 0.425,
+   "unknown": 0.25,
+   "memory": 0.075,
+   "other": 0.25,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.425,
+   "unknown": 0.25,
+   "memory": 0.075,
+   "other": 0.25,
+   "n": 40
+  },
+  "chaint/N": {
+   "correct": 0.2,
+   "unknown": 0.55,
+   "memory": 0.0,
+   "other": 0.25,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.2,
+   "unknown": 0.55,
+   "memory": 0.0,
+   "other": 0.25,
+   "n": 40
+  },
+  "chaint/MISS_F": {
+   "correct": 0.4,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.6,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 0.4,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.6,
+   "n": 40
+  },
+  "chaint/MISS_N": {
+   "correct": 0.5,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.5,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.5,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.5,
+   "n": 40
+  }
+ },
+ "seconds": 301.4
+}
