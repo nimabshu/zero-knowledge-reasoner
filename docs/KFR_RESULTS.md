@@ -24,6 +24,7 @@
 | e3_select2_10_heal | trace | 0.38 | 0.28/0.32/0.53 | 0.18/0.72 | 0.00 | 0.00 | 0.69 | 0.06 / 0.24 / 0.88 |
 | e4_random_10_heal | trace | 0.43 | 0.52/0.07/0.72 | 0.28/0.70 | 0.02 | 0.00 | 1.00 | 0.05 / 0.39 / 1.00 |
 | e7_kfft_squad_untyped | trace | 0.45 | 0.50/0.03/0.82 | 0.12/0.92 | 0.04 | 0.91 | 1.00 | 0.07 / 0.79 / 1.00 |
+| iter_select2_5x3 | trace | 0.46 | 0.53/0.35/0.48 | 0.17/0.78 | 0.00 | 0.06 | 0.83 | 0.04 / 0.18 / 0.94 |
 | relearn120_base_q05 | trace | - | - | - | - | - | - | 0.07 / 0.70 / 1.00 |
 | relearn120_e1 | trace | - | - | - | - | - | - | 0.06 / 0.67 / 1.00 |
 | relearn120_e3 | trace | - | - | - | - | - | - | 0.06 / 0.15 / 0.89 |
@@ -61,9 +62,12 @@
 | e1_chaint | trace | chaint/CF: 0.97 (0.00), chaint/F: 0.97 (0.00), chaint/MISS_F: 1.00 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.95 (0.00) |
 | e3_chaint | trace | chaint/CF: 0.62 (0.10), chaint/F: 0.62 (0.10), chaint/MISS_F: 0.97 (0.00), chaint/MISS_N: 0.97 (0.00), chaint/N: 0.68 (0.03) |
 | e7_chaint | trace | chaint/CF: 0.75 (0.00), chaint/F: 0.75 (0.00), chaint/MISS_F: 0.90 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.82 (0.00) |
+| iter_kfr | trace | arith/CF: 0.47 (0.00), arith/F: 0.20 (0.10), arith/MISS_F: 0.97 (0.00), arith/MISS_N: 1.00 (0.00), arith/N: 0.40 (0.23), chain/CF: 0.90 (0.00), chain/F: 0.88 (0.00), chain/MISS_F: 0.70 (0.00), chain/MISS_N: 0.68 (0.00), chain/N: 0.55 (0.25), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 0.95 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 0.97 (0.03), rules/CF: 0.78 (0.23), rules/F: 0.90 (0.10), rules/MISS_F: 0.90 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.82 (0.17) |
 
 ## Iterative excision `iter_select2_5x3` (eval n=20/task after each round)
 
 | stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
 |---|---|---|---|---|---|---|---|---|---|---|
-| round0 | 0.05 | 0.59 | 0.54 | 0.57 | 0.91 | 0.80 | 0.25 | 1.00 | 0.84 | 0.85 |
+| round0 | 0.05 | 0.66 | 0.55 | 0.65 | 0.76 | 0.62 | 0.12 | 1.00 | 0.84 | 0.85 |
+| round1 | 0.10 | 0.68 | 0.64 | 0.71 | 0.84 | 0.74 | 0.14 | 0.91 | 0.70 | 0.54 |
+| round2 | 0.15 | 0.72 | 0.79 | 0.76 | 0.89 | 0.90 | 0.08 | 0.85 | 0.52 | 0.54 |

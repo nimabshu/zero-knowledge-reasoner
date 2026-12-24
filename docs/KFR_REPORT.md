@@ -29,6 +29,11 @@ to entirely different interventions:
    entity facts are an incompressible table that the healing data never contains. The price
    was arithmetic and some deduction.
 
+**Best model**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
+healing between rounds) reaches novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
+false abstention, ProofWriter 0.46, and recovers only 18% of held-out capitals under the
+relearning attack (base 79%, policy-only 76%).
+
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
 here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
 
@@ -306,6 +311,42 @@ points), so the skill loss comes from damage magnitude and the narrow healing da
 capital probe at 1.00), so the F -> N convergence is a generic damage-and-heal effect, not
 evidence that a specific type-knowledge scaffold was removed (an earlier draft over-read E3 on
 this point).
+
+### 5e. Iterative excise-and-heal: the best extraction result in this study
+
+`scripts/iterative_excision.py`: 3 rounds of {recompute select2 attribution on the current
+model -> prune 5% more MLP neurons (never re-selecting dead ones) -> heal with knowledge-free
+fine-tuning (LoRA, merged; pruned neurons re-zeroed after every merge)}; heal steps 80 / 80 /
+150 (310 total, about E3's 300). Total excision 15%, a level at which the untrained model
+collapses completely in the compression map.
+
+| | E1 (no excision) | E3 (one-shot 10%) | **iterative (3 x 5% = 15%)** |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N (n=40/task) | 0.79 / 0.85 / 0.61 | 0.63 / 0.69 / 0.62 | **0.73 / 0.79 / 0.69** |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.975; 0.27 | 0.92 / 0.89; **0.09** |
+| balanced abstention; closed-book abstention | 0.93; 1.00 | 0.86; 1.00 | 0.91; 1.00 |
+| arithmetic F / N | 0.23 / 0.47 | 0.07 / 0.15 | **0.20 / 0.40** |
+| syllogisms F / N | 0.97 / 0.82 | 0.75 / 0.62 | **0.90 / 0.82** |
+| ProofWriter-OWA | 0.49 | 0.38 | **0.46** |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.18 / 0.72 | 0.17 / 0.78 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.71 / 0.66 / 0.77 | 0.83 / **0.55 / 0.54** |
+| held-out capitals closed-book (plain prompt) | 0.00 | 0.00 | 0.06 |
+| **held-out capitals after 40-step relearning attack** | **0.76** | **0.24** | **0.18** |
+
+Per-round trajectory (n=20/task): after 5% / 10% / 15% excision, novel-entity accuracy 0.65 /
+0.71 / 0.76 and latent city 0.84 / 0.71 / 0.52. Excising more in small steps with healing in
+between gave back nearly all of E1's reasoning and abstention, restored the arithmetic and
+deduction that one-shot excision destroyed, and still cut recoverable knowledge about 4x.
+Interpretation: healing between rounds lets procedures move off the neurons about to be
+removed, while facts, absent from the healing data, have nowhere to move.
+
+Caveats. (1) One seed; re-running round 0 with a different LoRA initialization moved its
+n=20 metrics by up to 0.15 (abstain MISS_N 0.91 vs 0.76, false abstention 0.25 vs 0.12), so
+differences below about 0.1 between single runs are not meaningful. (2) The attack's training
+loss on this model stayed high (2.70 vs 0.93-1.02 for base/E1): the excised model is also worse
+at *learning* new facts, which is what "less fact capacity" predicts but also means a 40-step
+attack may under-train. A 120-step attack is reported below when available. (3) 6% of held-out
+capitals leak under the plain prompt (E1: 0%).
 
 ## 6. What failed, and what each failure taught
 
