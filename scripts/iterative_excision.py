@@ -36,8 +36,10 @@ ap.add_argument("--n_attr", type=int, default=128)
 ap.add_argument("--eval_n", type=int, default=20)
 ap.add_argument("--bs", type=int, default=8)
 ap.add_argument("--control", default="select2", help="select2 or random")
+ap.add_argument("--seed", type=int, default=0, help="seeds LoRA init, healing data and attribution sets")
 args = ap.parse_args()
 torch.set_num_threads(os.cpu_count())
+torch.manual_seed(args.seed)
 from peft import LoraConfig, get_peft_model  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
@@ -59,7 +61,7 @@ if tok.pad_token is None:
 model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
 layers = _layers(model)
 dead = [torch.zeros(l.mlp.down_proj.in_features, dtype=torch.bool) for l in layers]
-g = torch.Generator().manual_seed(0)
+g = torch.Generator().manual_seed(args.seed)
 
 
 @torch.no_grad()
@@ -91,7 +93,7 @@ def heal(m, steps, seed):
     warm = 10
     sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm) *
                                             0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
-    rng = random.Random(f"heal-{seed}")
+    rng = random.Random(f"heal-{seed}" if args.seed == 0 else f"heal-{seed}-s{args.seed}")
     pm.train()
     for step in range(steps):
         enc = [encode(traingen.sample(rng)) for _ in range(args.bs)]
@@ -139,8 +141,8 @@ for r in range(args.rounds):
     alive_counts = []
     if args.control == "select2":
         model.train(False)
-        fa = attribution(model, tok, fact_pairs(args.n_attr, seed=r))
-        ra = attribution(model, tok, reason_qa_pairs(args.n_attr, seed=r))
+        fa = attribution(model, tok, fact_pairs(args.n_attr, seed=r + 100 * args.seed))
+        ra = attribution(model, tok, reason_qa_pairs(args.n_attr, seed=r + 100 * args.seed))
     for li, l in enumerate(layers if r == 0 else _layers(model)):
         n = dead[li].numel()
         k = int(args.per_round * n)

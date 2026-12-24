@@ -52,7 +52,7 @@ here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
   experiments and focused on *extraction from a pretrained model* with *natural-language,
   real-entity* diagnostics. It lives on branch `claude/kfr-track` and touches no ZKR files.
 - **Scale.** Qwen2.5-0.5B-Instruct is the main subject (CPU-feasible fine-tuning). All
-  conclusions are small-scale; see Section 8 for what does not transfer.
+  conclusions are small-scale; see Section 7 for the limits.
 
 ## 1. The measurement problem: separating reasoning from memory
 
@@ -389,8 +389,10 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    recall are also among the most important for answering from context (layers 0-13).
 4. **The definitional boundary: type and schema knowledge.** A strictly context-bound model
    cannot know that "Lorksak" is a country. Benchmarks with implicit types silently test type
-   knowledge, and a knowledge-free reasoner must either be told types or abstain. Removing
-   entity knowledge (E3) removed this scaffold too (F fell to the N level).
+   knowledge, and a knowledge-free reasoner must either be told types or abstain. Teaching
+   schemas on invented hierarchies does not substitute (E7): the real hierarchy is itself
+   knowledge. (F fell to the N level after damage-and-heal, but it did so for random damage
+   too, so that is not evidence that type knowledge specifically was removed.)
 5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
    but weakly to new constructions (ProofWriter negation, long natural paragraphs).
 6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
