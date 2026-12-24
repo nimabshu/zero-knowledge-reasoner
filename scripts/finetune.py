@@ -1,0 +1,146 @@
+"""Knowledge-free fine-tuning (KFFT) of a pretrained causal LM on kfr.traingen data,
+optionally after a knowledge-stripping weight intervention (kfr.strip).
+
+Example:
+  python scripts/finetune.py --base Qwen/Qwen2.5-0.5B-Instruct --tag kfft_lora \
+      --steps 400 --bs 8 --lora 32
+"""
+import argparse
+import json
+import math
+import os
+import random
+import sys
+import time
+
+import torch
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from kfr import traingen  # noqa: E402
+from kfr.bench import build  # noqa: E402
+from kfr.evaluate import evaluate_items, latent_probe, summarize  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
+ap.add_argument("--tag", required=True)
+ap.add_argument("--steps", type=int, default=400)
+ap.add_argument("--bs", type=int, default=8)
+ap.add_argument("--lr", type=float, default=None)
+ap.add_argument("--lora", type=int, default=32, help="LoRA rank; 0 = full fine-tune")
+ap.add_argument("--p_unans", type=float, default=0.4)
+ap.add_argument("--p_closed", type=float, default=0.05)
+ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
+ap.add_argument("--eval_n", type=int, default=40)
+ap.add_argument("--max_len", type=int, default=384)
+ap.add_argument("--threads", type=int, default=os.cpu_count())
+ap.add_argument("--save", action="store_true")
+ap.add_argument("--no_train", action="store_true")
+args = ap.parse_args()
+
+torch.set_num_threads(args.threads)
+torch.manual_seed(args.seed)
+random.seed(args.seed)
+from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
+
+OUT = f"results/finetune/{args.tag}"
+os.makedirs(OUT, exist_ok=True)
+log = open(f"{OUT}/train.log", "w")
+
+
+def P(*a):
+    s = " ".join(str(x) for x in a)
+    print(s, flush=True)
+    log.write(s + "\n")
+    log.flush()
+
+
+tok = AutoTokenizer.from_pretrained(args.base)
+model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
+if tok.pad_token is None:
+    tok.pad_token = tok.eos_token
+
+if args.strip:
+    from kfr.strip import apply_strip
+    info = apply_strip(model, tok, args.strip)
+    P("strip:", json.dumps(info))
+
+if args.lora > 0 and not args.no_train:
+    from peft import LoraConfig, get_peft_model
+    cfg = LoraConfig(r=args.lora, lora_alpha=2 * args.lora, lora_dropout=0.0,
+                     target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
+                                     "gate_proj", "up_proj", "down_proj"])
+    model = get_peft_model(model, cfg)
+lr = args.lr or (2e-4 if args.lora > 0 else 1e-5)
+
+
+def encode(ex):
+    msgs = [{"role": "user", "content": ex["prompt"]}]
+    prefix = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    full = prefix + ex["target"] + tok.eos_token
+    p_ids = tok(prefix, add_special_tokens=False).input_ids
+    f_ids = tok(full, add_special_tokens=False).input_ids[: args.max_len]
+    labels = [-100] * len(p_ids) + f_ids[len(p_ids):]
+    return f_ids, labels[: len(f_ids)]
+
+
+def batches(rng):
+    while True:
+        exs = [traingen.sample(rng, p_unans=args.p_unans, p_closed=args.p_closed) for _ in range(args.bs)]
+        enc = [encode(e) for e in exs]
+        L = max(len(i) for i, _ in enc)
+        ids = torch.full((len(enc), L), tok.pad_token_id)
+        lab = torch.full((len(enc), L), -100)
+        att = torch.zeros((len(enc), L), dtype=torch.long)
+        for j, (i, l) in enumerate(enc):
+            ids[j, :len(i)] = torch.tensor(i)
+            lab[j, :len(l)] = torch.tensor(l)
+            att[j, :len(i)] = 1
+        yield ids, att, lab
+
+
+if not args.no_train:
+    model.train()
+    params = [p for p in model.parameters() if p.requires_grad]
+    P(f"trainable params: {sum(p.numel() for p in params) / 1e6:.2f}M  lr={lr}")
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
+    warm = max(10, args.steps // 20)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, args.steps) / args.steps)))
+    gen = batches(random.Random(f"train-{args.seed}"))
+    t0, run = time.time(), None
+    for step in range(args.steps):
+        ids, att, lab = next(gen)
+        with torch.autocast("cpu", dtype=torch.bfloat16):
+            loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
+        sched.step()
+        opt.zero_grad(set_to_none=True)
+        run = loss.item() if run is None else 0.95 * run + 0.05 * loss.item()
+        if step % 20 == 0 or step == args.steps - 1:
+            P(f"step {step} loss {loss.item():.4f} ema {run:.4f} {time.time() - t0:.0f}s")
+    if args.lora > 0:
+        model = model.merge_and_unload()
+
+model.eval()
+model.to(torch.bfloat16)
+items = build(args.eval_n, seed=0)
+t0 = time.time()
+recs = evaluate_items(model, tok, items, style="trace", bs=16)
+head, table = summarize(recs)
+lat = latent_probe(model, tok)
+res = {"tag": args.tag, "args": vars(args), "headline": head, "latent": lat, "table": table,
+       "eval_seconds": round(time.time() - t0, 1)}
+json.dump(res, open(f"{OUT}/eval.json", "w"), indent=1)
+with open(f"{OUT}/records.jsonl", "w") as f:
+    for r in recs:
+        f.write(json.dumps(r) + "\n")
+P("HEADLINE", json.dumps(head))
+P("LATENT", json.dumps(lat))
+if args.save:
+    sd = f"/home/user/ckpt/{args.tag}"
+    model.save_pretrained(sd)
+    tok.save_pretrained(sd)
+    P("saved", sd)
