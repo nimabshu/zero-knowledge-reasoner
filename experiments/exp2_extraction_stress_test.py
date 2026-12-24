@@ -86,12 +86,12 @@ def run_for_model(model_name: str, out_dir: Path, batch_size: int = 16, device: 
     stats = collect_contrastive_mlp_stats(model, tokenizer, calib_facts, calib_reason, batch_size=batch_size, device=device)
 
     backup.restore()
-    apply_knp_projection(model, stats, layer_band_indices(num_layers, "all"), erase_fraction=0.15, mode="whitened_knp", reg=1e-2)
-    out.append(_run_suite("after_whitened_knp_0.15"))
+    apply_knp_projection(model, stats, layer_band_indices(num_layers, "all"), erase_fraction=0.05, mode="whitened_knp", reg=1e-2)
+    out.append(_run_suite("after_whitened_knp_0.05"))
 
     backup.restore()
-    apply_contrastive_neuron_pruning(model, stats, layer_band_indices(num_layers, "all"), prune_fraction=0.25, mode="contrastive")
-    out.append(_run_suite("after_cnp_0.25"))
+    apply_contrastive_neuron_pruning(model, stats, layer_band_indices(num_layers, "all"), prune_fraction=0.15, mode="contrastive")
+    out.append(_run_suite("after_cnp_0.15"))
 
     backup.restore()
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -23,29 +23,44 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-def build_rel_pos_buckets(T: int, device: torch.device, max_exact: int = 8) -> torch.Tensor:
-    """Return causal relative distance bucket indices [T, T] for d = i - j >= 0.
-    Buckets 0..7 are exact local offsets; 8: 8..15, 9: 16..31, 10: 32..63, 11: 64+.
+def build_rel_pos_buckets(T: int, device: torch.device, max_exact: int = 8, bidirectional: bool = False) -> torch.Tensor:
+    """Return relative distance bucket indices [T, T] for d = i - j.
+    - Causal (`bidirectional=False`): 12 buckets (0..7 exact, 8..15, 16..31, 32..63, 64+).
+    - Prefix-Bidirectional (`bidirectional=True`): 23 signed buckets (-7..+7 exact + 4 log buckets each side).
     """
     pos = torch.arange(T, device=device)
-    dist = (pos.unsqueeze(1) - pos.unsqueeze(0)).clamp(min=0)  # [T, T]
-    buckets = dist.clone()
-    buckets = torch.where(dist >= 64, torch.full_like(buckets, max_exact + 3), buckets)
-    buckets = torch.where((dist >= 32) & (dist < 64), torch.full_like(buckets, max_exact + 2), buckets)
-    buckets = torch.where((dist >= 16) & (dist < 32), torch.full_like(buckets, max_exact + 1), buckets)
-    buckets = torch.where((dist >= max_exact) & (dist < 16), torch.full_like(buckets, max_exact), buckets)
-    return buckets  # values in 0..max_exact+3 (12 buckets total)
+    dist = pos.unsqueeze(1) - pos.unsqueeze(0)  # [T, T], positive means j is to the left of i
+    if not bidirectional:
+        d = dist.clamp(min=0)
+        buckets = d.clone()
+        buckets = torch.where(d >= 64, torch.full_like(buckets, max_exact + 3), buckets)
+        buckets = torch.where((d >= 32) & (d < 64), torch.full_like(buckets, max_exact + 2), buckets)
+        buckets = torch.where((d >= 16) & (d < 32), torch.full_like(buckets, max_exact + 1), buckets)
+        buckets = torch.where((d >= max_exact) & (d < 16), torch.full_like(buckets, max_exact), buckets)
+        return buckets  # 0..11
+
+    # Signed buckets: map magnitude |d| to 0..11, then sign splits non-zero into left (1..11) vs right (12..22)
+    ad = dist.abs()
+    mag = ad.clone()
+    mag = torch.where(ad >= 64, torch.full_like(mag, max_exact + 3), mag)
+    mag = torch.where((ad >= 32) & (ad < 64), torch.full_like(mag, max_exact + 2), mag)
+    mag = torch.where((ad >= 16) & (ad < 32), torch.full_like(mag, max_exact + 1), mag)
+    mag = torch.where((ad >= max_exact) & (ad < 16), torch.full_like(mag, max_exact), mag)
+    # 0 -> 0; dist > 0 (past) -> 1..11; dist < 0 (future within given context) -> 12..22
+    buckets = torch.where(dist < 0, mag + (max_exact + 3), mag)
+    return buckets  # 0..22 (23 buckets total)
 
 
 class DoubleEquivariantBlock(nn.Module):
-    """Causal recurrent block with exact O(d_e) symbol equivariance AND Z translation equivariance."""
+    """Recurrent block with exact O(d_e) symbol equivariance AND Z translation equivariance."""
 
-    def __init__(self, d_s: int, n_slots: int, n_heads: int, d_ff: int, n_rel_buckets: int = 12, dropout: float = 0.0):
+    def __init__(self, d_s: int, n_slots: int, n_heads: int, d_ff: int, n_rel_buckets: int = 12, dropout: float = 0.0, post_norm: bool = False):
         super().__init__()
         self.d_s = d_s
         self.C = n_slots
         self.n_heads = n_heads
         self.d_head = d_s // n_heads
+        self.post_norm = post_norm
 
         self.ln_s1 = nn.LayerNorm(d_s)
         self.qkv_s = nn.Linear(d_s, 3 * d_s, bias=False)
@@ -54,7 +69,6 @@ class DoubleEquivariantBlock(nn.Module):
         # Translation-equivariant relative distance attention bias [H, n_rel_buckets]
         self.rel_bias = nn.Parameter(torch.zeros(n_heads, n_rel_buckets))
         # Learned null-sink attention logit & zero-symbol structural value per head
-        # Lets unmatched symbol queries cleanly route to exact V = 0!
         self.null_logit = nn.Parameter(torch.zeros(n_heads))
         self.null_val_s = nn.Parameter(torch.zeros(n_heads, self.d_head))
 
@@ -73,12 +87,14 @@ class DoubleEquivariantBlock(nn.Module):
         self.fc1 = nn.Linear(d_s, d_ff)
         self.fc2 = nn.Linear(d_ff, d_s)
         self.drop = nn.Dropout(dropout)
+        if post_norm:
+            self.ln_s_post = nn.LayerNorm(d_s)
 
     def forward(
         self,
         s: torch.Tensor,
         V: torch.Tensor,
-        causal_mask: torch.Tensor,
+        attn_mask: torch.Tensor,
         rel_buckets: torch.Tensor,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         B, T, _ = s.shape
@@ -101,7 +117,7 @@ class DoubleEquivariantBlock(nn.Module):
         sym_gate = F.softplus(self.sym_attn_gate(sn)).transpose(1, 2).unsqueeze(-1)
 
         att = att_struct + att_rel + sym_gate * att_sym
-        att = att.masked_fill(causal_mask[:T, :T], float("-inf"))
+        att = att.masked_fill(attn_mask, float("-inf"))
 
         # Append learned zero-symbol null sink token at index T (exact V_null = 0 -> exact O(d_e) invariance!)
         null_col = self.null_logit.view(1, H, 1, 1).expand(B, H, T, 1)
@@ -128,11 +144,15 @@ class DoubleEquivariantBlock(nn.Module):
         gram2 = torch.einsum("btad,btcd->btac", V, V).reshape(B, T, C * C)
         s = s + 0.5 * self.gram_to_s(torch.tanh(gram2))
         s = s + self.drop(self.fc2(F.gelu(self.fc1(self.ln_s2(s)))))
+        if self.post_norm:
+            s = self.ln_s_post(s)
         return s, V
 
 
 class DoubleEquivariantLoopedReasoner(nn.Module):
-    """SE-ELR-v2: Double-Equivariant (O(d_e) Symbol x Z Position) Looped Reasoner (~95K params!)."""
+    """SE-ELR-v2: Double-Equivariant (O(d_e) Symbol x Z Position) Looped Reasoner (~92K params!).
+    Supports both strictly Causal (`bidirectional=False`) and Prefix-LM Bidirectional context
+    reasoning (`bidirectional=True`, allowing query-guided bidirectional BFS over given premises!)."""
 
     def __init__(
         self,
@@ -144,18 +164,23 @@ class DoubleEquivariantLoopedReasoner(nn.Module):
         d_ff: int = 192,
         default_loops: int = 6,
         dropout: float = 0.0,
+        bidirectional: bool = False,
+        post_norm: bool = False,
     ):
         super().__init__()
         self.d_s = d_s
         self.d_e = d_e
         self.C = n_slots
         self.default_loops = default_loops
+        self.bidirectional = bidirectional
+        self.post_norm = post_norm
 
         self.struct_emb = nn.Embedding(n_struct_tokens, d_s)
         self.in_gate_s = nn.Linear(d_s, d_s, bias=False)
         self.in_anchor_v = nn.Parameter(torch.tensor(0.35))
 
-        self.block = DoubleEquivariantBlock(d_s, n_slots, n_heads, d_ff, n_rel_buckets=12, dropout=dropout)
+        n_rel = 23 if bidirectional else 12
+        self.block = DoubleEquivariantBlock(d_s, n_slots, n_heads, d_ff, n_rel_buckets=n_rel, dropout=dropout, post_norm=post_norm)
         self.ln_f = nn.LayerNorm(d_s)
 
         self.slot_readout = nn.Linear(d_s, n_slots)
@@ -169,6 +194,30 @@ class DoubleEquivariantLoopedReasoner(nn.Module):
             signs = torch.where(torch.randn(B, 1, E_max, device=device) >= 0, 1.0, -1.0)
             return (q * signs).transpose(-2, -1).contiguous()
         return F.normalize(torch.randn(B, E_max, self.d_e, device=device), dim=-1)
+
+    def _build_attn_mask(self, T: int, lengths: torch.Tensor, device: torch.device) -> torch.Tensor:
+        # Key padding mask: [B, 1, 1, T] — prevents attending to trailing <pad> positions!
+        pos = torch.arange(T, device=device).unsqueeze(0)
+        pad_mask = (pos >= lengths.unsqueeze(1)).unsqueeze(1).unsqueeze(2)  # [B, 1, 1, T]
+        if self.bidirectional:
+            return pad_mask
+        causal = torch.triu(torch.ones(T, T, device=device, dtype=torch.bool), diagonal=1).unsqueeze(0).unsqueeze(0)
+        return causal | pad_mask
+
+    @torch.no_grad()
+    def verify_equivariance(self, device: str = "cpu") -> float:
+        """Empirical check of exact O(d_e) equivariance: max |logits(R) - logits(R Q^T)|."""
+        self.eval()
+        s_ids = torch.tensor([[1, 2, 3, 4, 5, 6, 7, 8]], device=device)
+        e_ids = torch.tensor([[-1, 0, -1, 1, -1, 1, -1, 2]], device=device)
+        n_ents = torch.tensor([3], device=device)
+        lens = torch.tensor([8], device=device)
+        R = self._sample_orthonormal_codes(1, 3, torch.device(device))
+        Q, _ = torch.linalg.qr(torch.randn(self.d_e, self.d_e, device=device))
+        R_rot = R @ Q.T
+        out1 = self.forward(s_ids, e_ids, n_ents, lens, n_loops=4, custom_ent_codes=R)
+        out2 = self.forward(s_ids, e_ids, n_ents, lens, n_loops=4, custom_ent_codes=R_rot)
+        return float((out1 - out2).abs().max().item())
 
     def forward(
         self,
@@ -195,8 +244,8 @@ class DoubleEquivariantLoopedReasoner(nn.Module):
         tok_codes = torch.gather(ent_codes, 1, safe_idx.unsqueeze(-1).expand(-1, -1, self.d_e))
         V0[:, :, 0, :] = tok_codes * is_ent.unsqueeze(-1).float()
 
-        causal_mask = torch.triu(torch.ones(T, T, device=device, dtype=torch.bool), diagonal=1)
-        rel_buckets = build_rel_pos_buckets(T, device)
+        attn_mask = self._build_attn_mask(T, lengths, device)
+        rel_buckets = build_rel_pos_buckets(T, device, bidirectional=self.bidirectional)
         b_idx = torch.arange(B, device=device)
         e_range = torch.arange(E_max, device=device).unsqueeze(0)
 
@@ -216,7 +265,7 @@ class DoubleEquivariantLoopedReasoner(nn.Module):
         s_deltas, v_deltas = [], []
         for _ in range(K):
             s_prev, V_prev = s, V
-            s, V = self.block(s + self.in_gate_s(s0), V + self.in_anchor_v * V0, causal_mask, rel_buckets)
+            s, V = self.block(s + self.in_gate_s(s0), V + self.in_anchor_v * V0, attn_mask, rel_buckets)
             if return_all_steps:
                 step_logits.append(_readout(s, V))
             if return_dynamics:

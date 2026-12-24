@@ -228,6 +228,7 @@ def generate_paired_relational_episodes(
     regime: str = "ephemeral",
     include_conflict: bool = True,
     include_negation: bool = True,
+    hard_distractors: bool = False,
 ) -> List[Episode]:
     """Generate mathematically airtight paired episodes: ANSWERABLE + INSUFFICIENT + CONTRADICTION.
 
@@ -354,17 +355,36 @@ def generate_paired_relational_episodes(
             path_stmts.append(["fact", ":", chain_nodes[i], r_chain, chain_nodes[i + 1], "."])
         path_stmts.append(["fact", ":", chain_nodes[-1], r_goal, y_true, "."])
 
-        # Build distractor statements (include distractor r_goal edges so model can't just copy the only r_goal target!)
+        # Build distractor statements
         dist_stmts: List[List[str]] = []
         ptr = 0
-        for d in range(n_dist):
-            u = rem[ptr % len(rem)]
-            v = rem[(ptr + 1) % len(rem)]
-            if u == v:
-                v = rem[(ptr + 2) % len(rem)]
-            ptr += 2
-            d_rel = r_goal if d == 0 else rng.choice([r_chain, r_goal])
-            dist_stmts.append(["fact", ":", u, d_rel, v, "."])
+        if hard_distractors:
+            # SYMMETRIC COMPETING MULTI-HOP DISTRACTOR CHAIN!
+            # Exact same topology & relation types as the true chain, eliminating 1-hop shortcuts!
+            d_hops = rng.randint(max(1, hops - 1), hops)
+            d_nodes = [rem[(ptr + j) % len(rem)] for j in range(d_hops + 1)]
+            ptr += d_hops + 1
+            for j in range(d_hops - 1):
+                dist_stmts.append(["fact", ":", d_nodes[j], r_chain, d_nodes[j + 1], "."])
+            dist_stmts.append(["fact", ":", d_nodes[-2], r_goal, d_nodes[-1], "."])
+            # Optional extra distractor edges if distractor_range asks for more than d_hops
+            extra_d = max(0, n_dist - d_hops)
+            for _ in range(extra_d):
+                u = rem[ptr % len(rem)]
+                v = rem[(ptr + 1) % len(rem)]
+                if u == v:
+                    v = rem[(ptr + 2) % len(rem)]
+                ptr += 2
+                dist_stmts.append(["fact", ":", u, rng.choice([r_chain, r_goal]), v, "."])
+        else:
+            for d in range(n_dist):
+                u = rem[ptr % len(rem)]
+                v = rem[(ptr + 1) % len(rem)]
+                if u == v:
+                    v = rem[(ptr + 2) % len(rem)]
+                ptr += 2
+                d_rel = r_goal if d == 0 else rng.choice([r_chain, r_goal])
+                dist_stmts.append(["fact", ":", u, d_rel, v, "."])
 
         query_suffix = ["query", ":", chain_nodes[0], r_goal, "?", "ans", ":"]
 

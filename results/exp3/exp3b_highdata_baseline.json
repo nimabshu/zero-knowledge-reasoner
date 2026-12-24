@@ -1,0 +1,15 @@
+[
+  {
+    "name": "D2_Looped_Ephemeral_4xData",
+    "params": 221312,
+    "train_episodes": 9600,
+    "train_s": 570.9,
+    "K_closed_bits": 0.308,
+    "ID_acc": 0.3694,
+    "ID_triplet": 0.0083,
+    "CF_acc": 0.0083,
+    "Trap_abst_acc": 0.625,
+    "Unseen_acc": 0.3444,
+    "OOD_5to7_acc": 0.3267
+  }
+]

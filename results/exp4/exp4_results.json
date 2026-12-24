@@ -1,0 +1,295 @@
+{
+  "arch": "v2",
+  "bidirectional": true,
+  "ckpt": "results/exp3/SE_ELR_v2_Prefix_Hard.pt",
+  "stress_s1_hop_x_K": {
+    "hop_1": {
+      "K=4": 1.0,
+      "K=6": 1.0,
+      "K=8": 1.0,
+      "K=10": 1.0,
+      "K=12": 0.8833,
+      "K=16": 0.5889
+    },
+    "hop_2": {
+      "K=4": 0.9556,
+      "K=6": 0.9667,
+      "K=8": 1.0,
+      "K=10": 0.9278,
+      "K=12": 0.8722,
+      "K=16": 0.6889
+    },
+    "hop_3": {
+      "K=4": 0.8778,
+      "K=6": 0.9778,
+      "K=8": 0.9944,
+      "K=10": 0.8056,
+      "K=12": 0.6167,
+      "K=16": 0.4722
+    },
+    "hop_4": {
+      "K=4": 0.7222,
+      "K=6": 0.8444,
+      "K=8": 0.8333,
+      "K=10": 0.5556,
+      "K=12": 0.4778,
+      "K=16": 0.3556
+    },
+    "hop_5": {
+      "K=4": 0.4167,
+      "K=6": 0.4778,
+      "K=8": 0.5111,
+      "K=10": 0.4389,
+      "K=12": 0.4,
+      "K=16": 0.3889
+    },
+    "hop_6": {
+      "K=4": 0.3222,
+      "K=6": 0.3333,
+      "K=8": 0.3333,
+      "K=10": 0.3556,
+      "K=12": 0.4111,
+      "K=16": 0.4
+    },
+    "hop_7": {
+      "K=4": 0.2889,
+      "K=6": 0.3278,
+      "K=8": 0.3222,
+      "K=10": 0.2722,
+      "K=12": 0.3389,
+      "K=16": 0.3722
+    },
+    "hop_8": {
+      "K=4": 0.2611,
+      "K=6": 0.2556,
+      "K=8": 0.2444,
+      "K=10": 0.2167,
+      "K=12": 0.2889,
+      "K=16": 0.3333
+    },
+    "hop_9": {
+      "K=4": 0.3389,
+      "K=6": 0.3333,
+      "K=8": 0.3333,
+      "K=10": 0.3333,
+      "K=12": 0.3333,
+      "K=16": 0.3333
+    }
+  },
+  "stress_s2_distractors": {
+    "dist_1": {
+      "K6_acc": 0.9375,
+      "K6_trip": 0.8125,
+      "K10_acc": 0.8333,
+      "K10_trip": 0.5625
+    },
+    "dist_3": {
+      "K6_acc": 1.0,
+      "K6_trip": 1.0,
+      "K10_acc": 0.9208,
+      "K10_trip": 0.775
+    },
+    "dist_6": {
+      "K6_acc": 0.6667,
+      "K6_trip": 0.0,
+      "K10_acc": 0.6583,
+      "K10_trip": 0.0
+    },
+    "dist_10": {
+      "K6_acc": 0.5917,
+      "K6_trip": 0.0,
+      "K10_acc": 0.575,
+      "K10_trip": 0.0
+    },
+    "dist_14": {
+      "K6_acc": 0.0083,
+      "K6_trip": 0.0,
+      "K10_acc": 0.0083,
+      "K10_trip": 0.0
+    }
+  },
+  "stress_s3_s5_adversarial": {
+    "cycles_insufficient": {
+      "K6_acc": 1.0,
+      "K6_ins_rate": 1.0,
+      "K6_con_rate": 0.0,
+      "K10_acc": 1.0,
+      "K10_ins_rate": 1.0,
+      "K10_con_rate": 0.0
+    },
+    "convergent_diamond": {
+      "K6_acc": 0.0,
+      "K6_ins_rate": 1.0,
+      "K6_con_rate": 0.0,
+      "K10_acc": 0.0,
+      "K10_ins_rate": 1.0,
+      "K10_con_rate": 0.0
+    },
+    "divergent_diamond_conflict": {
+      "K6_acc": 1.0,
+      "K6_ins_rate": 0.0,
+      "K6_con_rate": 1.0,
+      "K10_acc": 0.0,
+      "K10_ins_rate": 1.0,
+      "K10_con_rate": 0.0
+    },
+    "irrelevant_branch_conflict": {
+      "K6_acc": 1.0,
+      "K6_ins_rate": 0.0,
+      "K6_con_rate": 0.0,
+      "K10_acc": 1.0,
+      "K10_ins_rate": 0.0,
+      "K10_con_rate": 0.0
+    },
+    "hard_limit_unlinked_alias": {
+      "K6_acc": 0.0,
+      "K6_ins_rate": 1.0,
+      "K6_con_rate": 0.0,
+      "K10_acc": 0.0,
+      "K10_ins_rate": 1.0,
+      "K10_con_rate": 0.0
+    },
+    "hard_limit_linked_alias": {
+      "K6_acc": 1.0,
+      "K6_ins_rate": 0.0,
+      "K6_con_rate": 0.0,
+      "K10_acc": 1.0,
+      "K10_ins_rate": 0.0,
+      "K10_con_rate": 0.0
+    }
+  },
+  "stress_s4_dynamics": {
+    "ANSWERABLE": {
+      "count": 80,
+      "mean_s_delta_per_step": [
+        27.7146,
+        22.9916,
+        41.9438,
+        41.7522,
+        34.8942,
+        33.1037,
+        30.9844,
+        30.2423
+      ],
+      "mean_v_delta_per_step": [
+        0.6282,
+        0.6082,
+        1.1687,
+        1.2643,
+        0.6716,
+        0.3167,
+        0.3398,
+        0.24
+      ],
+      "mean_final_v_norm_per_slot": [
+        1.7137,
+        1.7979,
+        0.3951,
+        1.4716
+      ],
+      "mean_total_v_norm": 2.915
+    },
+    "INSUFFICIENT": {
+      "count": 80,
+      "mean_s_delta_per_step": [
+        27.7106,
+        22.0465,
+        36.9403,
+        37.8329,
+        32.2046,
+        29.9488,
+        28.3323,
+        27.0929
+      ],
+      "mean_v_delta_per_step": [
+        0.594,
+        0.7621,
+        1.2589,
+        1.1188,
+        0.821,
+        0.4819,
+        0.4767,
+        0.3626
+      ],
+      "mean_final_v_norm_per_slot": [
+        1.7513,
+        1.7391,
+        0.5518,
+        1.3032
+      ],
+      "mean_total_v_norm": 2.8699
+    },
+    "CONTRADICTION": {
+      "count": 80,
+      "mean_s_delta_per_step": [
+        27.4136,
+        18.3938,
+        25.8595,
+        30.4183,
+        28.7487,
+        25.749,
+        23.8212,
+        22.8098
+      ],
+      "mean_v_delta_per_step": [
+        0.6604,
+        1.2743,
+        1.4398,
+        0.9492,
+        1.2217,
+        0.6698,
+        0.6257,
+        0.5754
+      ],
+      "mean_final_v_norm_per_slot": [
+        1.8658,
+        1.5706,
+        0.998,
+        1.2107
+      ],
+      "mean_total_v_norm": 2.9441
+    }
+  },
+  "ablations": [
+    {
+      "name": "Abl_NoLoop_K1",
+      "train_s": 52.8,
+      "Unseen_acc": 0.6222,
+      "Unseen_triplet": 0.0083,
+      "Unseen_ans": 0.0083,
+      "Unseen_ins": 0.8583,
+      "Unseen_con": 1.0,
+      "OOD_5to7_acc": 0.3667
+    },
+    {
+      "name": "Abl_NoGramInvariants",
+      "train_s": 228.8,
+      "Unseen_acc": 0.8861,
+      "Unseen_triplet": 0.6667,
+      "Unseen_ans": 0.7167,
+      "Unseen_ins": 0.9417,
+      "Unseen_con": 1.0,
+      "OOD_5to7_acc": 0.45
+    },
+    {
+      "name": "Abl_NoDeepSupervision",
+      "train_s": 226.3,
+      "Unseen_acc": 0.8417,
+      "Unseen_triplet": 0.5833,
+      "Unseen_ans": 0.7,
+      "Unseen_ins": 0.825,
+      "Unseen_con": 1.0,
+      "OOD_5to7_acc": 0.3767
+    },
+    {
+      "name": "Abl_ShortcutUnpairedData",
+      "train_s": 231.5,
+      "Unseen_acc": 0.9194,
+      "Unseen_triplet": 0.775,
+      "Unseen_ans": 0.8083,
+      "Unseen_ins": 0.95,
+      "Unseen_con": 1.0,
+      "OOD_5to7_acc": 0.4433
+    }
+  ]
+}

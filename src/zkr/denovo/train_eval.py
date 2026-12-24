@@ -106,6 +106,8 @@ def train_model(
     weight_decay: float = 1e-2,
     n_loops: int = 6,
     deep_supervision: bool = True,
+    random_loop_range: Optional[Tuple[int, int]] = None,
+    supervise_last_k: Optional[int] = None,
     device: str = "cpu",
     seed: int = 0,
     verbose: bool = True,
@@ -120,11 +122,6 @@ def train_model(
     is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner))
     history = {"loss": [], "acc": []}
 
-    # Filter out closed-book episodes with targets not in context ONLY for equivariant loss?
-    # NO! Keep them in the dataset with ignore_index=-100 (or map closed-book to INSUFFICIENT?
-    # Wait: on a static-world corpus, if a closed-book fact `query: paris in ?` has target `france`
-    # not in context, cross_entropy(ignore_index=-100) honestly skips impossible out-of-context entity
-    # targets rather than artificially injecting an INSUFFICIENT label!).
     t0 = time.time()
     for ep in range(1, epochs + 1):
         model.train()
@@ -138,6 +135,7 @@ def train_model(
             idxs = order[start : start + batch_size]
             batch = [train_episodes[int(i)] for i in idxs]
             opt.zero_grad(set_to_none=True)
+            k_cur = int(rng.integers(random_loop_range[0], random_loop_range[1] + 1)) if (is_looped and random_loop_range is not None) else n_loops
 
             if is_equivariant:
                 s_ids, e_ids, n_ents, lens, tgts, _ = collate_equivariant(batch, svocab, device)
@@ -146,24 +144,25 @@ def train_model(
                     sched.step()
                     continue
                 if is_looped and deep_supervision:
-                    logits, step_logits = model(s_ids, e_ids, n_ents, lens, n_loops=n_loops, return_all_steps=True)
-                    # Weighted deep supervision: ramp weights linearly across loop steps so later steps dominate
-                    weights = [0.2 + 0.8 * (t + 1) / len(step_logits) for t in range(len(step_logits))]
+                    logits, step_logits = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur, return_all_steps=True)
+                    sup_steps = step_logits[-supervise_last_k:] if supervise_last_k is not None else step_logits
+                    weights = [0.2 + 0.8 * (t + 1) / len(sup_steps) for t in range(len(sup_steps))]
                     w_sum = sum(weights)
-                    loss = sum(w * F.cross_entropy(sl, tgts, ignore_index=-100) for w, sl in zip(weights, step_logits)) / w_sum
+                    loss = sum(w * F.cross_entropy(sl, tgts, ignore_index=-100) for w, sl in zip(weights, sup_steps)) / w_sum
                 else:
-                    logits = model(s_ids, e_ids, n_ents, lens, n_loops=n_loops) if is_looped else model(s_ids, e_ids, n_ents, lens)
+                    logits = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur) if is_looped else model(s_ids, e_ids, n_ents, lens)
                     loss = F.cross_entropy(logits, tgts, ignore_index=-100)
             else:
                 inp, lens, tgts = collate_fixed_vocab(batch, fvocab, device)
                 valid_mask = torch.ones_like(tgts, dtype=torch.bool)
                 if is_looped and deep_supervision:
-                    logits, step_logits = model(inp, lens, n_loops=n_loops, return_all_steps=True)
-                    weights = [0.2 + 0.8 * (t + 1) / len(step_logits) for t in range(len(step_logits))]
+                    logits, step_logits = model(inp, lens, n_loops=k_cur, return_all_steps=True)
+                    sup_steps = step_logits[-supervise_last_k:] if supervise_last_k is not None else step_logits
+                    weights = [0.2 + 0.8 * (t + 1) / len(sup_steps) for t in range(len(sup_steps))]
                     w_sum = sum(weights)
-                    loss = sum(w * F.cross_entropy(sl, tgts) for w, sl in zip(weights, step_logits)) / w_sum
+                    loss = sum(w * F.cross_entropy(sl, tgts) for w, sl in zip(weights, sup_steps)) / w_sum
                 else:
-                    logits = model(inp, lens, n_loops=n_loops) if is_looped else model(inp, lens)
+                    logits = model(inp, lens, n_loops=k_cur) if is_looped else model(inp, lens)
                     loss = F.cross_entropy(logits, tgts)
 
             loss.backward()

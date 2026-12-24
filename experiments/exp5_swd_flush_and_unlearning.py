@@ -93,7 +93,13 @@ def _batch_last_logits(model, seqs: List[List[int]], pad_id: int, device: str) -
         inp[i, : len(s)] = torch.tensor(s, dtype=torch.long, device=device)
         mask[i, : len(s)] = 1
         lens.append(len(s) - 1)
-    logits = model(input_ids=inp, attention_mask=mask).logits
+    base_model = getattr(model, "model", None)
+    lm_head = getattr(model, "lm_head", None)
+    if base_model is not None and lm_head is not None:
+        hidden = base_model(input_ids=inp, attention_mask=mask, use_cache=False).last_hidden_state
+        last_h = hidden[torch.arange(B, device=device), torch.tensor(lens, device=device)]
+        return lm_head(last_h)
+    logits = model(input_ids=inp, attention_mask=mask, use_cache=False).logits
     return logits[torch.arange(B, device=device), torch.tensor(lens, device=device)]
 
 
@@ -126,6 +132,8 @@ def run_arm(
     mlp_shrink_per_step: float = 0.0,
     unlearn_weight: float = 0.0,
     trainable_scope: str = "mlp_down",  # "mlp_down" or "mlp_all"
+    shrink_band: str = "all",           # "all" or "early_mid"
+    cooldown_steps: int = 0,
     device: str = "cpu",
     seed: int = 42,
 ):
@@ -138,15 +146,22 @@ def run_arm(
     for p in model.parameters():
         p.requires_grad_(False)
     layers = get_transformer_layers(model)
+    n_layers = len(layers)
+    shrink_cutoff = (2 * n_layers) // 3 if shrink_band == "early_mid" else n_layers
     mlp_params = []
-    for layer in layers:
+    shrink_params = []
+    for idx, layer in enumerate(layers):
         if trainable_scope == "mlp_down":
             layer.mlp.down_proj.weight.requires_grad_(True)
             mlp_params.append(layer.mlp.down_proj.weight)
+            if idx < shrink_cutoff:
+                shrink_params.append(layer.mlp.down_proj.weight)
         else:
             for p in layer.mlp.parameters():
                 p.requires_grad_(True)
                 mlp_params.append(p)
+                if idx < shrink_cutoff:
+                    shrink_params.append(p)
 
     opt = torch.optim.AdamW(mlp_params, lr=lr, weight_decay=0.0)
     t0 = time.time()
@@ -187,13 +202,12 @@ def run_arm(
         torch.nn.utils.clip_grad_norm_(mlp_params, 1.0)
         opt.step()
 
-        # 4) SWD-Flush: explicit isotropic multiplicative shrinkage on MLP weights!
-        # Unused world-knowledge directions decay exponentially by (1 - mlp_shrink_per_step)^steps,
-        # while task-critical reasoning/syntax directions are continuously restored by gradients!
-        if mlp_shrink_per_step > 0.0:
+        # 4) SWD-Flush: explicit isotropic multiplicative shrinkage on target MLP band!
+        # Cooldown steps at the end allow reasoning/abstention/syntax logits to re-calibrate cleanly.
+        if mlp_shrink_per_step > 0.0 and step <= (steps - cooldown_steps):
             with torch.no_grad():
                 factor = 1.0 - mlp_shrink_per_step
-                for p in mlp_params:
+                for p in shrink_params:
                     p.mul_(factor)
 
     train_s = time.time() - t0
@@ -282,22 +296,23 @@ def main():
             json.dump(results, f, indent=2)
 
     arms = [
-        ("ArmA_FaithfulnessFT", 0.0, 0.0, 5e-4),
-        ("ArmB_CalibUnlearn_w2.0", 0.0, 2.0, 5e-4),
-        ("ArmB_CalibUnlearn_w5.0", 0.0, 5.0, 7e-4),
-        ("ArmC_SWD_Flush_s0.035", 0.035, 0.0, 9e-4),
-        ("ArmC_SWD_Flush_s0.060", 0.060, 0.0, 1.2e-3),
-        ("ArmC_SWD_Flush_s0.090", 0.090, 0.0, 1.5e-3),
+        ("ArmA_FaithfulnessFT", 0.0, 0.0, 3e-5, "all", 0),
+        ("ArmB_CalibUnlearn_w2.0", 0.0, 2.0, 3e-5, "all", 0),
+        ("ArmB_CalibUnlearn_w5.0", 0.0, 5.0, 4e-5, "all", 0),
+        ("ArmC_SWD_Flush_s0.020", 0.020, 0.0, 6e-5, "all", 0),
+        ("ArmC_SWD_Flush_s0.035", 0.035, 0.0, 1.0e-4, "all", 0),
+        ("ArmD_EarlyMid_SWD_s0.065", 0.065, 0.0, 5e-5, "early_mid", 7),
+        ("ArmD_EarlyMid_SWD_s0.100", 0.100, 0.0, 6e-5, "early_mid", 7),
     ]
 
-    for arm_name, shrink, ul_w, lr in arms:
+    for arm_name, shrink, ul_w, lr, s_band, cd_steps in arms:
         if arm_name in done_arms or (args.arms is not None and arm_name not in args.arms):
             continue
         backup.restore()
         row = run_arm(
             model, tokenizer, arm_name, retain_choices, retain_syn_seqs, calib_facts, suites,
             steps=args.steps, batch_size=6, lr=lr, mlp_shrink_per_step=shrink, unlearn_weight=ul_w,
-            trainable_scope="mlp_down", device=args.device, seed=42,
+            trainable_scope="mlp_down", shrink_band=s_band, cooldown_steps=cd_steps, device=args.device, seed=42,
         )
         results.append(row)
         done_arms.add(arm_name)

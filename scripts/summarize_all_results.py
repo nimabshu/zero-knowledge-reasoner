@@ -26,34 +26,69 @@ def summarize():
                 f"{r['OOD_depth_Ktrain_acc']*100:.1f}% → {r['OOD_depth_Kextrap_acc']*100:.1f}% |"
             )
 
+    # Exp 3c: Iterative Refinement (Prefix-Bidirectional & Acid Test)
+    p3c = res / "exp3" / "exp3c_v2_hard_fp_results.json"
+    if p3c.exists():
+        rows = json.loads(p3c.read_text())
+        print("\n## Track 2 — Experiment 3c: Causal → Prefix-Bidirectional & Static Acid Test")
+        print("| Model | Params | K_bits | ID Hard | ID Trip | CF Acc | Trap Abst | Unseen Std | Unseen Hard | OOD Std (K6/10/14) |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for r in rows:
+            ood_s = (
+                f"{r['OOD_std_K6']*100:.1f}%/{r['OOD_std_K10']*100:.1f}%/{r['OOD_std_K14']*100:.1f}%"
+                if "OOD_std_K6" in r
+                else f"hard:{r.get('OOD5to7_K6_acc',0)*100:.1f}%/{r.get('OOD5to7_K10_acc',0)*100:.1f}%/{r.get('OOD5to7_K14_acc',0)*100:.1f}%"
+            )
+            print(
+                f"| `{r['name']}` | {r['params']/1e3:.1f}K | {r['K_closed_bits']:.2f} | "
+                f"{r['ID_hard_acc']*100:.1f}% | {r['ID_hard_triplet']*100:.1f}% | {r['CF_acc']*100:.1f}% | "
+                f"{r['Trap_abst_acc']*100:.1f}% | {r['Unseen_std_acc']*100:.1f}% | {r['Unseen_hard_acc']*100:.1f}% | {ood_s} |"
+            )
+
     # Exp 4: Stress Tests & Ablations
     p4 = res / "exp4" / "exp4_results.json"
     if p4.exists():
         d = json.loads(p4.read_text())
-        print("\n## Track 2 — Experiment 4: SE-ELR-Equiv Ablations & Stress Tests")
-        print("| Ablation | Unseen 1-4h | Triplet | Ans | Ins | Con | OOD 5-7h |")
+        print("\n## Track 2 — Experiment 4: SE-ELR-v2-Prefix Ablations & Stress Tests")
+        print("| Ablation | Unseen Hard 1-4h | Triplet | Ans | Ins | Con | OOD 5-7h |")
         print("|---|---:|---:|---:|---:|---:|---:|")
-        for r in d["ablations"]:
+        for r in d.get("ablations", []):
             print(
                 f"| `{r['name']}` | {r['Unseen_acc']*100:.1f}% | {r['Unseen_triplet']*100:.1f}% | "
                 f"{r['Unseen_ans']*100:.1f}% | {r['Unseen_ins']*100:.1f}% | {r['Unseen_con']*100:.1f}% | {r['OOD_5to7_acc']*100:.1f}% |"
             )
         print("\nAdversarial Topologies & Hard-Limit Probe:")
-        for k, v in d["stress_s3_s5_adversarial"].items():
-            print(f"- `{k}`: K=6 `{v['K6_acc']*100:.1f}%`, K=10 `{v['K10_acc']*100:.1f}%`")
+        for k, v in d.get("stress_s3_s5_adversarial", {}).items():
+            print(f"- `{k}`: K=6 `{v['K6_acc']*100:.1f}%` (INS={v.get('K6_ins_rate',0)*100:.0f}%, CON={v.get('K6_con_rate',0)*100:.0f}%), K=10 `{v['K10_acc']*100:.1f}%`")
 
-    # Exp 6: Natural Language
+    # Exp 6: Natural Language & Track 3 Hybrid
     p6 = res / "exp6" / "exp6_nl_results.json"
     if p6.exists():
         rows = json.loads(p6.read_text())
-        print("\n## Track 2 — Experiment 6: Natural-Language Varied Prose & Unseen Paraphrases")
-        print("| Model | Params | Unseen Real Entities | Triplet | Unseen English Paraphrases | Triplet | OOD 5-6h (K=6→10) |")
-        print("|---|---:|---:|---:|---:|---:|---:|")
+        print("\n## Track 3 — Experiment 6: Natural-Language Prose & Zero-Shot Unseen Verbs")
+        print("| Model | Params | Entity K_bits | Unseen Real Entities | Triplet | Comp Syntax | Zero-Shot Unseen Verbs | OOD 5-6h (K6→10) |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|")
         for r in rows:
+            kb = "0.00" if r.get("K_entity_bits") == 0.0 else "unbounded"
             print(
-                f"| `{r['name']}` | {r['params']/1e3:.1f}K | {r['unseen_real_ent_acc']*100:.1f}% | {r['unseen_real_ent_triplet']*100:.1f}% | "
-                f"{r['unseen_paraphrase_acc']*100:.1f}% | {r['unseen_paraphrase_triplet']*100:.1f}% | "
+                f"| `{r['name']}` | {r['params']/1e3:.1f}K | {kb} | {r['unseen_real_ent_acc']*100:.1f}% | {r['unseen_real_ent_triplet']*100:.1f}% | "
+                f"{r['unseen_comp_syntax_acc']*100:.1f}% | {r['zeroshot_unseen_verbs_acc']*100:.1f}% | "
                 f"{r['ood_5to6_K6_acc']*100:.1f}% → {r['ood_5to6_K10_acc']*100:.1f}% |"
+            )
+
+    # Exp 2: Twin-Worlds, Canonicalization & CAC Probe
+    for p2 in sorted((res / "exp2").glob("exp2_*.json")) if (res / "exp2").exists() else []:
+        rows = json.loads(p2.read_text())
+        print(f"\n## Track 1 — Experiment 2: Twin-Worlds, Canonicalization & CAC Probe ({p2.stem})")
+        print("| Condition | CF Orig→Canon | Trap Orig→Canon | Trap AUROC (raw/canon/JSD/TW) | CAC Struct AUROC | CAC Trap Zero-Shot (peak) |")
+        print("|---|---:|---:|---:|---:|---:|")
+        for r in rows:
+            cf, tr, cac = r["cf"], r["trap"], r["cac"]
+            print(
+                f"| `{r['label']}` | {cf['orig_acc']*100:.1f}%→{cf['canon_acc']*100:.1f}% | "
+                f"{tr['orig_acc']*100:.1f}%→{tr['canon_acc']*100:.1f}% | "
+                f"{tr['raw_abst_auroc']:.2f}/{tr['canon_abst_auroc']:.2f}/{tr['equiv_jsd_auroc']:.2f}/{tr['tw_combined_auroc']:.2f} | "
+                f"{cac['best_struct_auroc']:.2f}@L{cac['best_layer']} | {cac['transfer_trap_auroc_at_best_layer']:.2f} ({cac['max_trap_auroc']:.2f}) |"
             )
 
     # Exp 1: Track 1 Weight Surgeries

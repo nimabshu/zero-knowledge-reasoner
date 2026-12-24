@@ -82,15 +82,14 @@ def build_nb1_pretrained_surgery(out_path: Path):
 def build_nb2_denovo_se_elr(out_path: Path):
     cells = [
         nbf.v4.new_markdown_cell(
-            "# Track 2 (GPU Scale-Up): SE-ELR — Strictly $O(d_e)$-Equivariant Looped Reasoner\n\n"
-            "This notebook reproduces and scales our flagship de novo architecture **SE-ELR-Equiv** "
-            "(Two-Stream $O(d_e)$-Equivariant Recurrent-Depth Causal Reasoner) on a Colab GPU.\n\n"
+            "# Track 2 & Track 3 (GPU Scale-Up): SE-ELR-v2-Prefix & Pretrained-Lexical Hybrid\n\n"
+            "This notebook reproduces and scales our breakthrough **Double-Equivariant Prefix-Looped Reasoner (`SE-ELR-v2-Prefix`, 92.3K params)** "
+            "and **Track 3 Pretrained-Lexical Hybrid (`SE-ELR-v2-QwenStructHybrid`, 91.0K params)** on a Colab GPU.\n\n"
             "### Key Properties Verified\n"
             "- **Provably 0.00 bits** of contingent entity world knowledge (exact $O(d_e)$ invariance verified to $<10^{-6}$).\n"
-            "- **Acid Test (`D3b_Equiv_Static_AcidTest`):** Trained on the exact same static encyclopedia corpus as a standard "
-            "Transformer (`D0`), physically unable to memorize a single world fact while crushing counterfactual override & real-world traps.\n"
-            "- **OOD Hop-Depth Extrapolation:** Trained on 1–4 hops (`K=6`), evaluated on 5–9 hops with test-time loop scaling (`K=10..16`).\n"
-            "- **Natural-Language Prose & Passive/Unseen Paraphrase Scaling (Experiment 6).**"
+            "- **Prefix-Bidirectional Double-Equivariance ($O(d_e) \\times \\mathbb{Z}$):** Eliminates causal query starvation (`CF: 38% → 100.0%`, `Trap: 53% → 100.0%`).\n"
+            "- **Static Encyclopedia Acid Test (`SE_ELR_v2_Prefix_Static_AcidTest`):** Trained on the exact 45×-repeated static world encyclopedia as `D0`, storing **0.00 bits** while achieving **100% CF, 100% Trap, 97.8% Unseen, and 96.0% OOD 5–7 hop monotonic loop scaling (`K=6→10→14`)**.\n"
+            "- **Track 3 Hybrid (Experiment 6):** Frozen 24-dim SVD Qwen2.5 structural-word basis + shared adapter yields **+30.7% zero-shot unseen English verb transfer (`50.3% → 81.0%`)** with **0.00 bits** entity knowledge!"
         ),
         nbf.v4.new_code_cell(
             "# 1. Clone repo, verify GPU, and install dependencies\n"
@@ -101,25 +100,34 @@ def build_nb2_denovo_se_elr(out_path: Path):
             "!python tests/test_benchmarks.py\n"
         ),
         nbf.v4.new_code_cell(
-            "# 2. Run Experiment 3: Core Architecture Comparison (D0..D3b + Static Acid Test) at larger GPU scale\n"
+            "# 2. Run Experiment 3: Core Architecture Comparison (D0..D3c) at GPU scale\n"
             "!python -u experiments/exp3_denovo_core_comparison.py \\\n"
-            "    --epochs 30 --n-groups 2500 --batch-size 128 --train-loops 6 --extrap-loops 12 --device cuda\n"
+            "    --epochs 25 --n-groups 2000 --batch-size 128 --train-loops 6 --extrap-loops 12 --device cuda\n"
         ),
         nbf.v4.new_code_cell(
-            "# 3. Run Experiment 4: Extreme OOD Depth x Compute Grid, Distractor Flooding, Adversarial Topologies, Dynamics & Ablations (SE-ELR-v2)\n"
+            "# 3. Run Experiment 3c: Prefix-Bidirectional SE-ELR-v2 Flagship & Static Encyclopedia Acid Test\n"
+            "!python -u experiments/exp3c_v2_hard_fixedpoint.py \\\n"
+            "    --epochs 25 --n-groups 2000 --only SE_ELR_v2_Prefix_Hard SE_ELR_v2_Prefix_Static_AcidTest --device cuda\n"
+        ),
+        nbf.v4.new_code_cell(
+            "# 4. Run Experiment 4: Stress Tests S1-S5 (OOD Depth x K, Flooding, Adversarial Topologies, Hard Limit) & Controlled Ablations\n"
             "!python -u experiments/exp4_se_elr_stress_and_ablations.py \\\n"
-            "    --arch v2 --epochs 25 --n-groups 2000 --device cuda\n"
+            "    --arch v2 --bidirectional --ckpt results/exp3/SE_ELR_v2_Prefix_Hard.pt --epochs 20 --n-groups 1500 --device cuda\n"
         ),
         nbf.v4.new_code_cell(
-            "# 4. Run Experiment 6: Natural-Language Varied Prose, Passive Syntax & Unseen Paraphrases\n"
+            "# 5. Run Experiment 6: Natural-Language Active/Passive Prose & Track 3 Qwen2.5-Structural Hybrid Zero-Shot Verb Transfer\n"
             "!python -u experiments/exp6_natural_language_se_elr.py \\\n"
-            "    --epochs 30 --n-groups 2500 --device cuda\n"
+            "    --epochs 25 --n-groups 2000 --k-lex 24 --device cuda\n"
         ),
         nbf.v4.new_code_cell(
-            "# 5. Render and inspect all figures\n"
+            "# 6. Render and inspect all figures\n"
             "!python experiments/generate_figures.py\n"
             "from IPython.display import Image, display\n"
-            "for img in ['results/figures/fig2_track2_denovo_comparison.png', 'results/figures/fig3_se_elr_extrap_dynamics_ablations.png']:\n"
+            "for img in [\n"
+            "    'results/figures/fig2_track2_denovo_comparison.png',\n"
+            "    'results/figures/fig3_se_elr_extrap_dynamics_ablations.png',\n"
+            "    'results/figures/fig5_exp6_nl_hybrid_transfer.png',\n"
+            "]:\n"
             "    print(img)\n"
             "    display(Image(filename=img))\n"
         ),

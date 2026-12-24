@@ -1,0 +1,44 @@
+[
+  {
+    "name": "SE_ELR_v2_Scratch_NL",
+    "params": 99744,
+    "train_s": 199.8,
+    "K_entity_bits": 0.0,
+    "unseen_real_ent_acc": 1.0,
+    "unseen_real_ent_triplet": 1.0,
+    "unseen_comp_syntax_acc": 0.5367,
+    "unseen_comp_syntax_triplet": 0.12,
+    "zeroshot_unseen_verbs_acc": 0.5033,
+    "zeroshot_unseen_verbs_triplet": 0.03,
+    "ood_5to6_K6_acc": 0.9958,
+    "ood_5to6_K10_acc": 0.9875
+  },
+  {
+    "name": "SE_ELR_v2_QwenStructHybrid",
+    "params": 91008,
+    "train_s": 203.2,
+    "K_entity_bits": 0.0,
+    "unseen_real_ent_acc": 1.0,
+    "unseen_real_ent_triplet": 1.0,
+    "unseen_comp_syntax_acc": 0.7067,
+    "unseen_comp_syntax_triplet": 0.25,
+    "zeroshot_unseen_verbs_acc": 0.81,
+    "zeroshot_unseen_verbs_triplet": 0.59,
+    "ood_5to6_K6_acc": 0.9625,
+    "ood_5to6_K10_acc": 0.8667
+  },
+  {
+    "name": "Dense_NL_FixedVocab",
+    "params": 1295872,
+    "train_s": 97.3,
+    "K_entity_bits": null,
+    "unseen_real_ent_acc": 0.5233,
+    "unseen_real_ent_triplet": 0.0,
+    "unseen_comp_syntax_acc": 0.43,
+    "unseen_comp_syntax_triplet": 0.0,
+    "zeroshot_unseen_verbs_acc": 0.3933,
+    "zeroshot_unseen_verbs_triplet": 0.0,
+    "ood_5to6_K6_acc": 0.4167,
+    "ood_5to6_K10_acc": 0.4167
+  }
+]

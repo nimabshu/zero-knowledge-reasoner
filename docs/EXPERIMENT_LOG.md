@@ -31,4 +31,96 @@ Every experiment run, diagnostic artifact caught, dead end pruned, and result ve
   - **`D0_Dense_Static` (1,259.5K params):** `train=99.9%`, **`K_closed_bits = +18.43b (100.0%)`**, `ID = 39.4% (triplet = 0.0%)`, `CF = 2.5% (lure = 10.8%)`, `Trap = 10.8%`. *Textbook memorization collapse:* spends all capacity memorizing static facts & training graphs; 4× more likely to hallucinate memorized lure than deduce counterfactual!
   - **`D1_Dense_Ephemeral` (1,259.5K params):** `K_bits = -0.31b (0.0%)`, `Trap = 57.5%`, **but `ID = 34.7% (triplet = 0.0%)`, `CF = 3.3%`, `Unseen = 31.7%`**. Ephemeral data alone removes parametric memory, but standard fixed-embedding Transformers fail to learn general entity-agnostic deduction in low-data regimes.
   - **`D2_Looped_Ephemeral` (221.3K params):** `K_bits = +0.26b (2.0%)`, `Trap = 62.5%`, `ID = 36.7% (triplet = 2.5%)`, `CF = 2.5%`, `Unseen = 32.8%`. Weight-tied looping shrinks params 5.7×, but without symbol equivariance it still cannot generalize across arbitrary entity bindings.
+  - **`D2_Looped_Ephemeral_4xData` (Fairness Check — 9,600 episodes = 4× more data + dropout 0.1):** `train = 40.6%`, `ID = 36.9% (triplet = 0.8%)`, `CF = 0.8%`, `Trap = 62.5%`, `Unseen = 34.4%`, `OOD 5–7 = 32.7%`. Confirms the gap is architectural, not sample-count starvation.
   - **`D3a_Slot_Looped` (219.1K params) — PRUNED:** Random register-slot permutation fed into a *non-equivariant* Transformer achieves `K_bits = 0.00b`, **but collapses to mostly abstaining** (`train = 41.5%`, `ID = 40.6%`, `CF = 0.0%`, `Trap = 100.0%`, `triplet = 0.0%`). *Lesson:* Naive random symbol embeddings drown non-equivariant QKV/MLP layers in permutation noise; **true architectural $O(d_e)$ equivariance is required!**
+
+---
+
+## Entry 3 — Breakthrough Track 2 Evolution: `SE-ELR-v1` → `SE-ELR-v2 (Causal)` → Causal Query Starvation Diagnosis → `SE-ELR-v2-Prefix`
+- **`D3b_Equiv_v1_Ephemeral` (116.6K params, abs pos_emb):** `K_bits = 0.00b (0.0%)`, `ID = 94.7% (trip = 84.2%)`, `Unseen = 93.6% (trip = 81.7%)`, `Trap = 85.0% (lure = 0.0%)`, **but `CF = 49.2%` and `OOD 5–7 = 40.0% → 38.0%`**.
+- **Failure Diagnosis #1 (OOD Depth):** Untrained absolute positional embeddings degraded longer 5–7 hop sequences.
+  - **Fix (`SE-ELR-v2`, 92.2K params — Double-Equivariant $O(d_e) \times \mathbb{Z}$ relative-distance bias + null sink, zero abs pos_emb):**
+  - `D3c_DoubleEquiv_v2_Ephemeral`: `ID = 96.1% (trip = 89.2%)`, `Unseen = 94.4%`, **`OOD 5–7 (K=6) = 87.0%` (+47.0% jump over v1 with 21% fewer parameters!)**, yet **`CF = 44.2%`** still failed!
+- **Failure Diagnosis #2 (Causal Query Starvation — Critical Discovery!):**
+  - Training causal `SE-ELR-v2` with symmetric competing multi-hop distractors (`SE_ELR_v2_Hard_FP`, `supervise_last_k=2`) STILL gave `CF = 38.3%` (`ID_hard = 84.7%`, `Trap = 53.3%`).
+  - Inspecting errors by statement order revealed a glaring asymmetry:
+    - `D3c_DoubleEquiv_v2_Ephemeral` (Causal): **78.3%** when the true goal statement appeared earlier vs **10.0%** when it appeared last!
+    - `SE_ELR_v2_Hard_FP` (Causal): flipped to **15.0%** earlier vs **61.7%** last!
+  - **Root cause:** Under strictly causal masking, passage tokens *cannot see the query entity at the end of the prompt*. With two symmetric competing multi-hop chains, disambiguation is squeezed through a single final query token instead of parallel query-guided graph propagation.
+- **Fix (`SE-ELR-v2-Prefix`, 92.3K params, `bidirectional=True` over given prompt context + 23 signed relative-distance buckets + padding masking, exact $O(d_e)$ diff `6.11e-07`):**
+  - **`SE_ELR_v2_Prefix_Hard`:** `K_bits = 0.00b`, `ID_hard = 94.2% (trip = 83.3%)`, **`CF = 100.0% (+61.7% jump, 0.0% lure!)`**, **`Trap = 100.0% (+46.7% jump, 0.0% lure!)`**, `Unseen (std/hard) = 96.4% / 95.0% (trip = 85.8%)`. On OOD 5–7 `ANSWERABLE` chains (`std`), loop scaling climbed `72.0% (K=6) → 87.0% (K=8) → 100.0% (K=10 & K=14)`.
+- **Dead End Pruned (`SE_ELR_v2_Prefix_PostNorm`):** Adding post-block `LayerNorm(s)` to bound `s` across high `K` preserved `CF = 100.0%` **but collapsed `Trap` from `100.0% → 0.0%`** because rescaling `s` to unit variance erased the magnitude contrast between matched vs unmatched zero-hit queries. **Pruned immediately.**
+
+---
+
+## Entry 4 — The Static Encyclopedia Acid Test (`SE_ELR_v2_Prefix_Static_AcidTest`)
+- Trained `SE-ELR-v2-Prefix` (92.3K params, 13.6× smaller than `D0`) on the **exact same 45×-repeated static world encyclopedia mix** where `D0_Dense_Static` memorized `+18.43 bits (100.0%)` and collapsed (`CF = 2.5%`, `Trap = 10.8%`, `Unseen = 32.2%`, `OOD = 29.0%`).
+- **Results (`SE_ELR_v2_Prefix_Static_AcidTest`, 15 epochs, `train_acc = 99.5%`):**
+  - `K_closed_bits = 0.00 bits (0.0% recall)` — exact $O(d_e)$ equivariance (`6.11e-07`) renders static world-fact memorization mathematically impossible.
+  - **`CF = 100.0% (0.0% lure)`** | **`Trap = 100.0% (0.0% lure)`**
+  - **`Unseen_std = 97.8% (triplet = 93.3%)`** | `Unseen_hard = 86.1%`
+  - **Monotonic OOD 5–7 Hop Test-Time Compute Scaling (trained strictly ≤ 4 hops!):**
+    `K=6: 93.0%` → `K=10: 95.0% (ans=100.0%, ins=85.0%, con=100.0%)` → **`K=14: 96.0%`**!
+- **Key Lesson:** With exact $O(d_e)$ symmetry, you do *not* even need synthetic ephemeral training data to prevent world-knowledge memorization — a static factual corpus acts purely as relational grammar supervision.
+
+---
+
+## Entry 5 — Adversarial Stress Tests (S1–S5), Zero-Retraining `d_e` Expansion, & Controlled Ablations (Exp 4)
+- **Stress S3 & S5 (Zero-Shot Unseen Graph Topologies on `SE_ELR_v2_Prefix_Hard`):**
+  - `cycles_insufficient`: **100.0%** (`K=6` & `K=10`, zero infinite-loop instability)
+  - `irrelevant_branch_conflict`: **100.0%** (`K=6` & `K=10` — ignores unqueried branch conflicts completely!)
+  - `divergent_diamond_conflict`: **100.0%** at `K=6` (drops to `0.0%` at `K=10` due to unbounded Pre-Norm `s` drift beyond training max `K=8`)
+  - **`convergent_diamond` (Honest Failure Mode):** **0.0%** (predicts `100% INS` — never trained on degree-2 fan-out converging to a single valid target)
+  - **Hard-Limit Alias Probe:** `hard_limit_unlinked_alias` → **0.0% accuracy, 100.0% honest `INSUFFICIENT` abstention (0.0% hallucination!)**; `hard_limit_linked_alias` → **100.0% exact deduction** the instant the equivalence bridge is provided in context.
+- **Stress S2 (Distractor Flooding) & Zero-Retraining Test-Time Dimension Expansion:**
+  - `dist=1: 93.8%`, `dist=3: 100.0% (trip=100.0%)`, `dist=6: 66.7%`, `dist=10: 59.2%`, `dist=14 (E_max=33 > d_e=32): 0.8%`.
+  - **Zero-Retraining `d_e: 32 → 128` Test:** Because $O(d_e)$-equivariant parameters never touch the $d_e$ axis, expanding `model.d_e = 128` at inference time *without retraining a single weight* reproduced `dist=3/6/10` identically (`100.0% / 66.7% / 59.2%`) and rescued `dist=14` abstention (`0% → 100%`, overall `0.8% → 33.3%`), cleanly isolating the geometric orthogonality cliff (`E_max > d_e`) from softmax dilution beyond training distractor counts (`dist ≥ 6`).
+- **Controlled Ablations on `SE-ELR-v2-Prefix` (Hard Competing Distractors, Unseen 1–4h):**
+  - Full Flagship (`SE_ELR_v2_Prefix_Hard`): **95.0%** (`triplet = 85.8%`)
+  - `Abl_NoLoop_K1`: `62.2%` (**-32.8%**, `triplet = 0.8%` **-85.0%**)
+  - `Abl_NoDeepSupervision`: `84.2%` (**-10.8%**, `triplet = 58.3%` **-27.5%**)
+  - `Abl_NoGramInvariants`: `88.6%` (**-6.4%**, `triplet = 66.7%` **-19.1%**)
+  - `Abl_ShortcutUnpairedData`: `91.9%` (**-3.1%**, `triplet = 77.5%` **-8.3%**)
+
+---
+
+## Entry 6 — Track 3 Breakthrough: Natural-Language Varied Prose & Pretrained Structural-Lexical Hybrid (Exp 6)
+- Tested active + passive/reversed English prose with 100% unseen real-world entities (`einstein`, `jupiter`, `amazon`, ...), unseen compositional syntax templates, and strictly unseen English synonym verbs (`causes`, `caused`, `creates`, `resides`, `situated`, `contained`).
+- **Frozen Qwen2.5-0.5B Low-Rank (`k=24`) Structural Basis** (115 closed-class structural words ONLY — zero entity embeddings, zero MLPs/attention) naturally clustered unseen synonyms (`situated ↔ located 0.91`, `creates ↔ produces 0.89`, `resides ↔ lies 0.87`, `causes ↔ triggers 0.77`).
+- **Results:**
+  - `Dense_NL_FixedVocab` (1,295.9K params): UnseenEnt `52.3% (trip=0.0%)` | CompSyntax `43.0%` | ZeroShotVerbs `39.3%` | OOD 5–6h `41.7%`
+  - `SE_ELR_v2_Scratch_NL` (99.7K params, `0.00 bits`): UnseenEnt **`100.0% (trip=100.0%)`** | CompSyntax `53.7%` | ZeroShotVerbs `50.3%` | OOD 5–6h **`99.6%`**
+  - **`SE_ELR_v2_QwenStructHybrid` (91.0K params, exact $O(d_e)$ diff `4.62e-07` → `0.00 bits` entity knowledge!):** UnseenEnt **`100.0% (trip=100.0%)`** | CompSyntax **`70.7% (+17.0%)`** | **ZeroShotVerbs `81.0% (+30.7% zero-shot!)`** | OOD 5–6h **`96.2%`**.
+
+---
+
+## Entry 7 — Track 1 Complete Pretrained LLM Weight Surgery Sweep on `Qwen/Qwen2.5-0.5B-Instruct` (Exp 1, 36 Configs)
+- **Baseline:** `K_ho = +9.89b (98.0%)`, `R_abs = 53.1%`, `R_cf = 50.0%`, `Abst_AUROC = 0.49`, `Trap_AUROC = 0.77`, `Syn = 100.0%`.
+- **Layer-Band Localization & Negative Control:**
+  - `attn_scale_mid_0.2`: leaves world facts untouched (`K_ho = +8.80b, 96.0%`) and `Syn = 100.0%` while collapsing reasoning (`R_abs = 15.6%`, `R_cf = 10.0%`).
+  - `mlp_scale_early_0.0`: erases **98.2%** of world knowledge (`K_ho = +0.18b, 32.0%`), keeps `R_abs = 46.9%` and lifts `R_cf = 60.0%`, but breaks syntax (`Syn = 55.0%`).
+  - `mlp_scale_late_0.0`: leaves `+4.74b` facts while completely destroying reasoning (`R_abs = 0.0%`, `R_cf = 0.0%`).
+- **LASER / SVD vs Anti-SVD:** `svd_top_all_0.1` erases facts to random chance (`K_ho = -0.10b, 28.0%`) with `Syn = 85.0%`, `R_abs = 43.8%`, but `R_cf = 0.0%`. `svd_droptop_all_0.10` also erases facts (`-0.03b`), showing factual storage spans both dominant and tail singular modes.
+- **Contrastive Surgeries Beat Matched Controls Strongly:**
+  - `whitened_knp_all_0.05` (5% erased): cuts strictly unseen factual domains by **-75.5% in bits (`+9.89b → +2.42b`, `44.0%`)** with **0.0% loss on `R_abs` (`53.1%`)** and `Syn = 85.0%` — beating `random_all_0.15` (`K_ho = +2.54b`, `R_abs = 12.5%`, `Syn = 75.0%`) by **+40.6% on `R_abs`** and `fact_pca_all_0.15` (`R_abs = 9.4%`) by **+43.7%**.
+  - `cnp_contrastive_all_0.15` (15% SwiGLU neurons pruned): cuts facts **-48.7% (`+5.07b`)** with `Syn = 100.0%`, `R_abs = 46.9%`, `R_cf = 35.0%` — beating `cnp_random_all_0.3` (`K_ho = +4.70b`, `R_abs = 18.8%`, `R_cf = 15.0%`, `Syn = 75.0%`) by **+28.1% `R_abs`** and **+25.0% `Syn`**.
+- **Honest Limit (Zero-Training Entanglement Wall):** No zero-training surgery drives `K_ho < +1.0b` while retaining `R_abs ≥ 50%`, `R_cf ≥ 50%`, and `Syn ≥ 90%`.
+
+---
+
+## Entry 8 — Track 1 Inference Equivariance & Commit-Abstain Circuit Probing (Exp 2)
+- **Baseline (`Qwen2.5-0.5B-Instruct`):**
+  - **Ephemeral Canonicalization:** `CF: 50.0% → 65.0% (+15.0%)`, `Trap: 54.2% (lure 8.3%) → 100.0% (lure 0.0%)`, `Trap AUROC: 0.77 → 1.00`.
+  - **Twin-Worlds JSD:** **1.00 AUROC** detecting parametric-memory traps.
+  - **Commit-Abstain Circuit (CAC) Linear Probe** (trained ONLY on abstract symbol pairs): **`0.88 AUROC @ L11`** on abstract pairs (vs `0.49` raw LM-head behavioral AUROC — a +0.39 readout gap!) and **`0.82` zero-shot transfer to real-world traps (peak `0.95 AUROC`)**.
+- **After Pareto-Optimal Surgery:** CAC stays intact after `whitened_knp_0.05` (`0.86 AUROC @ L13`) and `cnp_0.15` (`0.88 AUROC @ L20`, zero-shot trap `0.78`, peak `0.86`).
+
+---
+
+## Entry 9 — Track 1 Gradient-Based Knowledge Flushing (`SWD-Flush`) vs. Faithfulness-FT vs. Unlearning (Exp 5)
+- *LR Calibration Catch:* Initial `lr = 2e-4` on all 104M `down_proj` params overshot on `ArmA_FaithfulnessFT` (`R_abs = 9.4%`); recalibrated to proper 0.5B full-FT scale (`3e-5`–`4e-5` for Arms A/B; `5e-5`–`1e-4` for SWD-Flush, 25 steps).
+- **Results on `Qwen/Qwen2.5-0.5B-Instruct`:**
+  - **`ArmA_FaithfulnessFT`:** Boosts `R_abs: 53.1% → 75.0%`, `R_cf: 50.0% → 75.0%`, `Abst_AUROC: 0.49 → 0.84`, **but leaves world knowledge untouched (`K_ho: +9.89b → +10.57b, 96.0%`) and triples trap lures (`8.3% → 25.0%`)** — confirming behavioral FT is only a surface refusal veneer.
+  - **`ArmB_CalibUnlearn_w5.0`:** Best Track 1 trade-off — erases calib forget-set (`+0.13b`), reduces unseen domains **-78.2% (`+9.89b → +2.16b, 38.0%`)**, boosts `R_abs → 78.1%`, `Syn = 90.0%`, `0.0%` trap lure, yet still retains `+2.16b` and reduces `R_cf` (`45.0%`).
+  - **`ArmC_SWD_Flush_s0.035` & `ArmD_EarlyMid_SWD_s0.065/0.100` (ZERO forget-set!):** Proves you can flush **88.0%–93.9%** of strictly unseen factual bits (`K_ho: +9.89b → +1.19b / +0.60b`, `28.0%` near chance) with zero forget-set while restoring `Syntax` up to **95.0%** (`ArmC_s0.035`), **yet pushing below `+1.5 bits` STILL degrades `R_abs` (`12.5%–28.1%`) and `R_cf` (`0%–10%`)**, demonstrating a deep structural entanglement between factual MLPs and contextual reasoning circuits in standard pretrained Transformers.
+
