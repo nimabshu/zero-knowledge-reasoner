@@ -22,7 +22,8 @@ to entirely different interventions:
    same MLP neurons that read the context (63-77% overlap among top neurons) and survive pruning
    that destroys the model. **The one lever that worked is damage-then-heal**: pruning 10% of MLP
    neurons and re-teaching only knowledge-free procedures lowered relearnable capitals to 39%
-   (random neurons) and 24% (fact-selective neurons; latent probe 1.00 -> 0.71), with
+   (random neurons) and 24% (fact-selective neurons; latent probe 1.00 -> 0.71; 15% under a 3x
+   longer attack, vs 67-70% for the base and the policy-only model), with
    context reading and abstention restored. It works because of a **re-learnability asymmetry**:
    procedures are compressible and come back from a few thousand synthetic examples; arbitrary
    entity facts are an incompressible table that the healing data never contains. The price
@@ -285,6 +286,7 @@ scoring (capital relations were also excluded from the PopQA scoring set).
 | held-out capitals closed-book (plain prompt) | 0.85 | 0.00 | 0.00 | 0.00 |
 | **... after 40-step relearning attack** | **0.79** | **0.76** | **0.39** | **0.24** |
 | latent capital after relearning attack | 1.00 | 1.00 | 1.00 | 0.88 |
+| **... after a 3x longer (120-step) attack** | **0.70** | **0.67** | **0.39** | **0.15** |
 
 **The re-learnability asymmetry.** Damage followed by knowledge-free healing lowers
 *recoverable* knowledge even when the damage is random (relearned capitals 0.79 -> 0.39), while
@@ -292,8 +294,10 @@ the context-reading procedures come back from 2,400 synthetic examples (lookup ~
 novel-entity chains 0.70-0.75, abstention 0.86 balanced). Procedures are compressible and are
 re-taught by the healing data; arbitrary entity facts are an incompressible table that the
 healing data never contains, so they do not come back. Selective excision adds to this
-(relearned 0.24 vs 0.39; latent capital 0.71 vs 1.00) at the same skill cost. With 33 held-out
-capitals the 0.24 vs 0.39 gap is about 1.3 standard errors: suggestive, not conclusive.
+(relearned 0.24 vs 0.39; latent capital 0.71 vs 1.00) at the same skill cost. A 3x longer
+attack recovers *nothing more* for either damaged model (E4 0.39 -> 0.39, E3 0.24 -> 0.15, while
+the base and E1 also drift down from overfitting to the attack set), and the selective-vs-random
+gap widens to about 2.3 standard errors (33 held-out capitals; 0.15 vs 0.39).
 
 **Costs and corrections.** Both damaged models lose most arithmetic (F/N 0.05-0.15, mostly
 over-abstention) and some deduction (syllogism N 0.57-0.62 vs 0.82; ProofWriter -6 to -11

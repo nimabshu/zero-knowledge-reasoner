@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "style": "trace",
+ "after_relearn": {
+  "popqa_eval": 0.075,
+  "capitals_B": 0.697,
+  "latent": {
+   "capital": 1.0,
+   "city_country": 0.932,
+   "animal_class": 0.962,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 120,
+  "final_loss": 0.0582
+ },
+ "seconds": 300.3
+}

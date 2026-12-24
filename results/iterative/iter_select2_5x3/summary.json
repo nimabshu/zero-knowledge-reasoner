@@ -1,0 +1,30 @@
+{
+ "args": {
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "iter_select2_5x3",
+  "rounds": 3,
+  "per_round": 0.05,
+  "heal_steps": 80,
+  "final_heal_steps": 150,
+  "n_attr": 128,
+  "eval_n": 20,
+  "bs": 8,
+  "control": "select2"
+ },
+ "rows": [
+  {
+   "stage": "round0",
+   "dead_frac": 0.05,
+   "acc_F": 0.588,
+   "acc_CF": 0.537,
+   "acc_N": 0.575,
+   "abstain_MISS_N": 0.912,
+   "abstain_MISS_F": 0.8,
+   "false_abstain": 0.254,
+   "closed_abstain": 1.0,
+   "latent_capital": 1.0,
+   "latent_city": 0.841,
+   "latent_animal": 0.846
+  }
+ ]
+}

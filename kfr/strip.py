@@ -60,6 +60,10 @@ def attribution(model, tok, pairs, bs=4):
     scores = [torch.zeros(l.mlp.down_proj.in_features) for l in layers]
     enc = _encode_pairs(tok, pairs)
     model.train(False)
+    # merged/unloaded PEFT models come back with requires_grad=False; attribution needs a graph
+    prev = [p.requires_grad for p in model.parameters()]
+    for p in model.parameters():
+        p.requires_grad_(True)
     for s in range(0, len(enc), bs):
         chunk = enc[s:s + bs]
         L = max(len(i) for i, _ in chunk)
@@ -85,6 +89,8 @@ def attribution(model, tok, pairs, bs=4):
     for h in hooks:
         h.remove()
     model.zero_grad(set_to_none=True)
+    for p, r in zip(model.parameters(), prev):
+        p.requires_grad_(r)
     return scores
 
 
