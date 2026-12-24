@@ -29,6 +29,8 @@ to entirely different interventions:
    entity facts are an incompressible table that the healing data never contains. The price
    was arithmetic and some deduction.
 
+![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
+
 **Best model**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
 healing between rounds) reaches novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
 false abstention, ProofWriter 0.46, and recovers only 18% of held-out capitals under the

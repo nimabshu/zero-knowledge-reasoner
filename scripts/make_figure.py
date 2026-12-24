@@ -46,13 +46,13 @@ def load(label, group, ev, au):
 
 pts = [p for p in (load(*m) for m in MODELS) if p]
 # label placement (offset points, horizontal alignment) chosen to avoid collisions
-PLACE = {  # per panel, because the vertical order of E1/E7 flips between panels
-    "n": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, -15), "right"),
-          "E7 KFFT + natural RC": ((-8, 8), "right"), "E3 select 10% + heal": ((-6, 9), "right"),
-          "E4 random 10% + heal": ((0, -16), "center"), "iterative 3x5% + heal": ((0, -16), "center")},
+PLACE = {  # per panel, because the vertical order of points differs between panels
+    "n": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((8, -12), "left"),
+          "E7 KFFT + natural RC": ((-8, 8), "right"), "E3 select 10% + heal": ((6, -15), "left"),
+          "E4 random 10% + heal": ((6, 9), "left"), "iterative 3x5% + heal": ((6, 9), "left")},
     "bal": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, 8), "right"),
-            "E7 KFFT + natural RC": ((-8, -15), "right"), "E3 select 10% + heal": ((-6, 9), "right"),
-            "E4 random 10% + heal": ((0, -16), "center"), "iterative 3x5% + heal": ((0, -16), "center")}}
+            "E7 KFFT + natural RC": ((0, -16), "center"), "E3 select 10% + heal": ((6, -15), "left"),
+            "E4 random 10% + heal": ((6, 9), "left"), "iterative 3x5% + heal": ((6, 9), "left")}}
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": TXT2,
                      "xtick.color": TXT2, "ytick.color": TXT2, "font.family": "DejaVu Sans"})
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), dpi=200, facecolor=SURF)
@@ -70,7 +70,7 @@ for ax, key, title in [(axes[0], "n", "In-context reasoning on novel entities (K
         ax.annotate(p["label"], (p["x"], p[key]), xytext=(dx, dy), textcoords="offset points",
                     fontsize=8.5, color=TXT, ha=ha)
     ax.set_xlim(-3, 100)
-    ax.set_ylim(0, 100)
+    ax.set_ylim(*({"n": (20, 80), "bal": (40, 100)}[key]))
     ax.set_xlabel("Held-out capitals recovered by a 40-step relearning attack (%)\n(lower = less recoverable knowledge in weights)")
     ax.set_title(title, fontsize=10, color=TXT, loc="left")
     for sp in ("top", "right"):
