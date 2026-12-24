@@ -51,10 +51,10 @@ for p in sorted(glob.glob("results/strip_map/*.json")):
         continue
     rows = json.load(open(p))
     out.append(f"\n## Compression map `{os.path.basename(p)}` (no training; forced-answer style)\n")
-    out.append("| mode | frac | reason NLL | fact NLL | acc_F | acc_CF | acc_N | PopQA closed | latent cap | latent city | latent animal |")
-    out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    out.append("| mode | frac | layers | trace NLL | ctx-QA NLL | fact NLL | acc_F | acc_CF | acc_N | PopQA closed | latent cap | latent city | latent animal |")
+    out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        out.append(f"| {r['mode']} | {r['frac']} | {f(r.get('reason_nll'))} | {f(r.get('fact_nll'))} | {f(r['acc_F'])} | {f(r['acc_CF'])} | {f(r['acc_N'])} | "
+        out.append(f"| {r['mode']} | {r['frac']} | {r.get('layers','all')} | {f(r.get('reason_nll'))} | {f(r.get('ctxqa_nll'))} | {f(r.get('fact_nll'))} | {f(r['acc_F'])} | {f(r['acc_CF'])} | {f(r['acc_N'])} | "
                    f"{f(r['popqa_closed'])} | {f(r['latent_capital'])} | {f(r['latent_city'])} | {f(r['latent_animal'])} |")
 
 txt = "\n".join(out)

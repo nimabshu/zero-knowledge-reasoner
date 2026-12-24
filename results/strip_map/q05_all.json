@@ -1,0 +1,44 @@
+[
+ {
+  "reason_nll": 1.6237,
+  "fact_nll": 4.6177,
+  "mode": "none",
+  "frac": 0.0,
+  "layers": "all",
+  "acc_F": 0.458,
+  "acc_CF": 0.408,
+  "acc_N": 0.292,
+  "cf_memory_rate": 0.175,
+  "popqa_closed": 0.06,
+  "latent_capital": 1.0,
+  "latent_city": 0.932,
+  "latent_animal": 1.0,
+  "by_task_N": {
+   "chain": 0.067,
+   "rules": 0.367,
+   "arith": 0.0,
+   "lookup": 0.733
+  }
+ },
+ {
+  "reason_nll": 1.4912,
+  "fact_nll": 10.1736,
+  "mode": "select",
+  "frac": 0.1,
+  "layers": "all",
+  "acc_F": 0.1,
+  "acc_CF": 0.092,
+  "acc_N": 0.1,
+  "cf_memory_rate": 0.158,
+  "popqa_closed": 0.013,
+  "latent_capital": 0.692,
+  "latent_city": 0.705,
+  "latent_animal": 0.692,
+  "by_task_N": {
+   "chain": 0.0,
+   "rules": 0.4,
+   "arith": 0.0,
+   "lookup": 0.0
+  }
+ }
+]

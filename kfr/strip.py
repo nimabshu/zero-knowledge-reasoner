@@ -104,6 +104,19 @@ def reason_pairs(n=256, seed=0):
     return out
 
 
+def reason_qa_pairs(n=256, seed=0):
+    """Format-matched contrast set: context + question -> SHORT answer (no trace), so the only
+    difference from fact_pairs is where the answer comes from (context vs memory)."""
+    from . import traingen
+    rng = random.Random(f"impqa-{seed}")
+    out = []
+    for _ in range(n):
+        ex = traingen.sample(rng, p_unans=0.25, p_closed=0.0)
+        out.append((f"Context: {ex['context']}\nQuestion: {ex['question']} Answer with a short phrase.",
+                    ex["answer"]))
+    return out
+
+
 @torch.no_grad()
 def _prune_neurons(layer, idx):
     mlp = layer.mlp
@@ -124,13 +137,13 @@ def apply_strip(model, tok, spec, n_imp=256, seed=0, attr=None):
     lr = _layer_range(parts[2] if len(parts) > 2 else "all", len(layers))
     g = torch.Generator().manual_seed(seed)
     info = {"mode": mode, "amount": amt, "layers": [lr[0], lr[-1]]}
-    if mode in ("select", "random"):
-        if mode == "select":
+    if mode in ("select", "select2", "random"):
+        if mode in ("select", "select2"):
             if tok.pad_token is None:
                 tok.pad_token = tok.eos_token
             if attr is None:
                 fa = attribution(model, tok, fact_pairs(n_imp, seed))
-                ra = attribution(model, tok, reason_pairs(n_imp, seed))
+                ra = attribution(model, tok, (reason_pairs if mode == "select" else reason_qa_pairs)(n_imp, seed))
             else:
                 fa, ra = attr
             info["fact_attr_total"] = float(sum(x.sum() for x in fa))
@@ -139,7 +152,7 @@ def apply_strip(model, tok, spec, n_imp=256, seed=0, attr=None):
         for li in lr:
             n = layers[li].mlp.down_proj.in_features
             k = int(amt * n)
-            if mode == "select":
+            if mode in ("select", "select2"):
                 f = fa[li] / fa[li].sum()
                 r = ra[li] / ra[li].sum()
                 ratio = (f + 1e-9) / (r + 1e-9)

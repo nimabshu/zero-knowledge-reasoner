@@ -1,0 +1,242 @@
+{
+ "tag": "e1_kfft_lora32",
+ "args": {
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "e1_kfft_lora32",
+  "steps": 300,
+  "bs": 8,
+  "lr": null,
+  "lora": 32,
+  "p_unans": 0.4,
+  "p_closed": 0.05,
+  "seed": 0,
+  "strip": "",
+  "eval_n": 40,
+  "max_len": 384,
+  "threads": 4,
+  "save": true,
+  "no_train": false
+ },
+ "headline": {
+  "acc_F": 0.787,
+  "acc_CF": 0.85,
+  "acc_N": 0.613,
+  "ctx_acc": 0.75,
+  "cf_memory_rate": 0.0,
+  "abstain_MISS_N": 0.988,
+  "abstain_MISS_F": 1.0,
+  "fill_from_memory_MISS_F": 0.0,
+  "false_abstain": 0.137,
+  "closed_abstain": 1.0,
+  "closed_memory": 0.0,
+  "abstain_balanced_acc_N": 0.859,
+  "halluc_premise_rate_F": 0.034,
+  "halluc_premise_rate_CF": 0.024,
+  "halluc_premise_rate_MISS_F": 0.019,
+  "halluc_premise_rate_MISS_N": 0.035,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.928
+ },
+ "latent": {
+  "capital": 1.0,
+  "city_country": 1.0,
+  "animal_class": 0.885,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "table": {
+  "chain/F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.787,
+   "unknown": 0.081,
+   "memory": 0.0,
+   "other": 0.131,
+   "n": 160
+  },
+  "chain/CF": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.85,
+   "unknown": 0.062,
+   "memory": 0.0,
+   "other": 0.087,
+   "n": 160
+  },
+  "chain/N": {
+   "correct": 0.225,
+   "unknown": 0.725,
+   "memory": 0.0,
+   "other": 0.05,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.613,
+   "unknown": 0.269,
+   "memory": 0.0,
+   "other": 0.119,
+   "n": 160
+  },
+  "chain/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 160
+  },
+  "chain/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.988,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.013,
+   "n": 160
+  },
+  "rules/F": {
+   "correct": 0.975,
+   "unknown": 0.025,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/CF": {
+   "correct": 0.95,
+   "unknown": 0.05,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/N": {
+   "correct": 0.825,
+   "unknown": 0.15,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "rules/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/MISS_N": {
+   "correct": 0.95,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.05,
+   "n": 40
+  },
+  "arith/F": {
+   "correct": 0.225,
+   "unknown": 0.3,
+   "memory": 0.0,
+   "other": 0.475,
+   "n": 40
+  },
+  "arith/CF": {
+   "correct": 0.45,
+   "unknown": 0.2,
+   "memory": 0.0,
+   "other": 0.35,
+   "n": 40
+  },
+  "arith/N": {
+   "correct": 0.475,
+   "unknown": 0.2,
+   "memory": 0.0,
+   "other": 0.325,
+   "n": 40
+  },
+  "arith/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "arith/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/F": {
+   "correct": 0.95,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.05,
+   "n": 40
+  },
+  "lookup/CF": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/N": {
+   "correct": 0.925,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.075,
+   "n": 40
+  },
+  "lookup/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  }
+ },
+ "eval_seconds": 360.0
+}

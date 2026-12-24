@@ -303,7 +303,27 @@ def gen_lookup(rng, n):
     return out
 
 
-GENS = {"chain": gen_chain, "rules": gen_rules, "arith": gen_arith, "lookup": gen_lookup}
+def gen_chain_typed(rng, n):
+    """Same as gen_chain but every relation sentence states the entity types explicitly,
+    so novel-entity items need no type knowledge ('X is a city in the country of Y')."""
+    global CITY_IN, COUNTRY_IN
+    saved = (CITY_IN, COUNTRY_IN)
+    CITY_IN = ["{c} is a city in the country of {k}.", "The city {c} is located in the country {k}.",
+               "{c} is a city that belongs to the country of {k}."]
+    COUNTRY_IN = ["{k} is a country on the continent of {t}.", "The country {k} is located on the continent {t}.",
+                  "{k} is a country that lies on the continent of {t}."]
+    try:
+        out = gen_chain(rng, n)
+    finally:
+        CITY_IN, COUNTRY_IN = saved
+    for it in out:
+        it["task"] = "chaint"
+        it["sid"] = it["sid"].replace("chain", "chaint")
+    return out
+
+
+GENS = {"chain": gen_chain, "rules": gen_rules, "arith": gen_arith, "lookup": gen_lookup,
+        "chaint": gen_chain_typed}
 
 
 def build(n_per_task=100, seed=0, tasks=("chain", "rules", "arith", "lookup")):

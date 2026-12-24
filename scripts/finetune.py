@@ -57,7 +57,9 @@ def P(*a):
 
 
 tok = AutoTokenizer.from_pretrained(args.base)
-model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
+# LoRA: keep the frozen base in bf16 (adapters are upcast to fp32 by PEFT); full FT: fp32 master
+model = AutoModelForCausalLM.from_pretrained(
+    args.base, dtype=torch.bfloat16 if (args.lora > 0 and not args.strip) else torch.float32)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 
@@ -65,6 +67,8 @@ if args.strip:
     from kfr.strip import apply_strip
     info = apply_strip(model, tok, args.strip)
     P("strip:", json.dumps(info))
+    if args.lora > 0:
+        model = model.to(torch.bfloat16)
 
 if args.lora > 0 and not args.no_train:
     from peft import LoraConfig, get_peft_model
@@ -90,6 +94,7 @@ def batches(rng):
         exs = [traingen.sample(rng, p_unans=args.p_unans, p_closed=args.p_closed) for _ in range(args.bs)]
         enc = [encode(e) for e in exs]
         L = max(len(i) for i, _ in enc)
+        L = ((L + 31) // 32) * 32  # bucket shapes to limit allocator fragmentation
         ids = torch.full((len(enc), L), tok.pad_token_id)
         lab = torch.full((len(enc), L), -100)
         att = torch.zeros((len(enc), L), dtype=torch.long)
@@ -121,9 +126,14 @@ if not args.no_train:
         opt.zero_grad(set_to_none=True)
         run = loss.item() if run is None else 0.95 * run + 0.05 * loss.item()
         if step % 20 == 0 or step == args.steps - 1:
-            P(f"step {step} loss {loss.item():.4f} ema {run:.4f} {time.time() - t0:.0f}s")
+            import resource
+            rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
+            P(f"step {step} loss {loss.item():.4f} ema {run:.4f} {time.time() - t0:.0f}s maxrss {rss:.1f}GB")
     if args.lora > 0:
         model = model.merge_and_unload()
+    del opt
+    import gc
+    gc.collect()
 
 model.eval()
 model.to(torch.bfloat16)
