@@ -1,0 +1,183 @@
+{
+  "SE_ELR_v3_LM": {
+    "params": 106400,
+    "K_entity_bits": 0.0,
+    "full_seq_equivariance_diff": 5.066394805908203e-07,
+    "train_s": 157.3,
+    "unseen_multiword_1to4": {
+      "final_ans_acc": 1.0,
+      "exact_proof_trace_acc": 1.0,
+      "samples": [
+        {
+          "status": "ANSWERABLE",
+          "hops": 4,
+          "gold": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> United Kingdom -> Milky Way . answer : Milky Way <eos>",
+          "pred": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> United Kingdom -> Milky Way . answer : Milky Way <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 4,
+          "gold": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 4,
+          "gold": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> United Kingdom -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Rosalind Franklin -> Iron Oxide -> Carl Sagan -> United Kingdom -> conflict . answer : CONTRADICTION <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "ANSWERABLE",
+          "hops": 3,
+          "gold": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> Mount Everest . answer : Mount Everest <eos>",
+          "pred": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> Mount Everest . answer : Mount Everest <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 3,
+          "gold": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 3,
+          "gold": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Rio Janeiro -> United Kingdom -> Liquid Nitrogen -> conflict . answer : CONTRADICTION <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        }
+      ],
+      "ans_answerable": 1.0,
+      "ans_insufficient": 1.0,
+      "ans_contradiction": 1.0
+    },
+    "ood_multiword_5to7": {
+      "final_ans_acc": 0.9042,
+      "exact_proof_trace_acc": 0.8958,
+      "samples": [
+        {
+          "status": "ANSWERABLE",
+          "hops": 6,
+          "gold": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> Saturn Rings . answer : Saturn Rings <eos>",
+          "pred": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> Saturn Rings . answer : Saturn Rings <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 6,
+          "gold": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 6,
+          "gold": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Solar System -> Nikola Tesla -> Iron Oxide -> Carl Sagan -> Europa Moon -> Lake Victoria -> conflict . answer : CONTRADICTION <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "ANSWERABLE",
+          "hops": 6,
+          "gold": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> Iron Oxide -> Costa Rica -> Lake Victoria . answer : Lake Victoria <eos>",
+          "pred": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> Iron Oxide -> Costa Rica -> Lake Victoria . answer : Lake Victoria <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 6,
+          "gold": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 6,
+          "gold": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> Iron Oxide -> Costa Rica -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Quartz Crystal -> Gold Alloy -> Carl Sagan -> Liquid Nitrogen -> Iron Oxide -> Costa Rica -> conflict . answer : CONTRADICTION <eos>",
+          "ok_ans": true,
+          "ok_trace": true
+        }
+      ],
+      "ans_answerable": 0.8875,
+      "ans_insufficient": 1.0,
+      "ans_contradiction": 0.825
+    },
+    "extreme_ood_multiword_8to10": {
+      "final_ans_acc": 0.3389,
+      "exact_proof_trace_acc": 0.0889,
+      "samples": [
+        {
+          "status": "ANSWERABLE",
+          "hops": 8,
+          "gold": "Gobi Desert -> San Francisco -> Mount Kilimanjaro -> Carbon Dioxide -> Lake Victoria -> Liquid Nitrogen -> Buenos Aires -> Saturn Rings -> Ada Lovelace . answer : Ada Lovelace <eos>",
+          "pred": "Gobi Desert -> San Francisco -> Mount Kilimanjaro -> Carbon Dioxide -> Lake Victoria -> Liquid Nitrogen -> Buenos Aires -> Saturn Rings -> conflict . answer : CONTRADICTION <eos>",
+          "ok_ans": false,
+          "ok_trace": false
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 8,
+          "gold": "Gobi Desert -> San Francisco -> Mount Kilimanjaro -> Carbon Dioxide -> Lake Victoria -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Gobi Desert -> San Francisco -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": false
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 8,
+          "gold": "Gobi Desert -> San Francisco -> Mount Kilimanjaro -> Carbon Dioxide -> Lake Victoria -> Liquid Nitrogen -> Buenos Aires -> Saturn Rings -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Gobi Desert -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": false,
+          "ok_trace": false
+        },
+        {
+          "status": "ANSWERABLE",
+          "hops": 8,
+          "gold": "Sahara Desert -> Atlantic Ocean -> Alps Range -> Rio Janeiro -> Cape Town -> Ada Lovelace -> South Korea -> Mount Everest -> Marie Curie . answer : Marie Curie <eos>",
+          "pred": "Sahara Desert -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": false,
+          "ok_trace": false
+        },
+        {
+          "status": "INSUFFICIENT",
+          "hops": 8,
+          "gold": "Sahara Desert -> Atlantic Ocean -> Alps Range -> Rio Janeiro -> Cape Town -> Ada Lovelace -> South Korea -> missing . answer : INSUFFICIENT <eos>",
+          "pred": "Sahara Desert -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": true,
+          "ok_trace": false
+        },
+        {
+          "status": "CONTRADICTION",
+          "hops": 8,
+          "gold": "Sahara Desert -> Atlantic Ocean -> Alps Range -> Rio Janeiro -> Cape Town -> Ada Lovelace -> South Korea -> Mount Everest -> conflict . answer : CONTRADICTION <eos>",
+          "pred": "Sahara Desert -> missing . answer : INSUFFICIENT <eos>",
+          "ok_ans": false,
+          "ok_trace": false
+        }
+      ],
+      "ans_answerable": 0.0167,
+      "ans_insufficient": 1.0,
+      "ans_contradiction": 0.0
+    }
+  },
+  "Standard_Autoreg_LM": {
+    "params": 1288192,
+    "unseen_multiword_1to4_final_ans_acc": 0.1111
+  }
+}

@@ -334,9 +334,245 @@ def plot_exp6_nl_hybrid():
     print(f"Saved {out}")
 
 
+def plot_exp8_9_10_phase2():
+    p8 = RESULTS_DIR / "exp8" / "exp8_se_elr_v3_results.json"
+    p9 = RESULTS_DIR / "exp9" / "exp9_four_logic_results.json"
+    p10 = RESULTS_DIR / "exp10" / "exp10_autoregressive_zk_lm_results.json"
+    if not (p8.exists() and p9.exists() and p10.exists()):
+        print("Skipping fig6 (missing exp8/exp9/exp10)")
+        return
+    d8 = json.loads(p8.read_text())
+    d9 = {r["name"]: r for r in json.loads(p9.read_text())}
+    d10 = json.loads(p10.read_text())
+
+    fig, axes = plt.subplots(1, 3, figsize=(17.0, 5.0))
+
+    # Panel 1: Exp 8 SE-ELR-v3 vs v2 Stress Fixes (Convergent Diamond + Heavy Distractor Flooding)
+    cats = ["Conv.\nDiamond", "Div.\nConflict", "Cycles\n(INS)", "Dist=6", "Dist=10", "Dist=14"]
+    v2_vals = [0.0, 100.0, 100.0, 66.7, 59.2, 0.8]
+    v3_vals = [
+        d8["adversarial_topologies_by_K"]["convergent_diamond"]["K=6"]["acc"] * 100,
+        d8["adversarial_topologies_by_K"]["divergent_diamond_conflict"]["K=6"]["acc"] * 100,
+        d8["adversarial_topologies_by_K"]["cycles_insufficient"]["K=6"]["acc"] * 100,
+        d8["distractor_flooding"]["dist_6"]["K6_acc"] * 100,
+        d8["distractor_flooding"]["dist_10"]["K6_acc"] * 100,
+        d8["distractor_flooding"]["dist_14"]["K6_acc"] * 100,
+    ]
+    x = np.arange(len(cats))
+    axes[0].bar(x - 0.19, v2_vals, width=0.36, label="SE-ELR-v2 (92K)", color="#7f7f7f", alpha=0.85)
+    axes[0].bar(x + 0.19, v3_vals, width=0.36, label="SE-ELR-v3 (105K, Coherence ρ + SSMax)", color="#1f77b4", alpha=0.92)
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(cats, fontsize=8.5)
+    axes[0].set_ylim(0, 114)
+    axes[0].set_ylabel("Accuracy (%) ↑")
+    axes[0].set_title("Exp 8: Coherence-Ratio ρ & SSMax\nBreak Diamond & Flooding Failures")
+    axes[0].legend(fontsize=8, loc="upper right")
+    axes[0].grid(axis="y", alpha=0.25)
+
+    # Panel 2: Exp 9 Unified 4-Logic Reasoner (105K vs 1.26M Dense)
+    logics = ["Strict Order\n& Cycles", "Conjunctive\nAND-Gate", "Disjunctive\nNegation", "Hard Chains", "ALL 4\n(Triplet)"]
+    r_dense = d9["Dense_FourLogic_Baseline"]
+    r_v3 = d9["SE_ELR_v3_FourLogic_Unified"]
+    d_vals = [r_dense["order_acc"] * 100, r_dense["and_gate_acc"] * 100, r_dense["negation_acc"] * 100, r_dense["chain_acc"] * 100, r_dense["all_triplet"] * 100]
+    u_vals = [r_v3["order_acc"] * 100, r_v3["and_gate_acc"] * 100, r_v3["negation_acc"] * 100, r_v3["chain_acc"] * 100, r_v3["all_triplet"] * 100]
+    x2 = np.arange(len(logics))
+    axes[1].bar(x2 - 0.19, d_vals, width=0.36, label="Dense Transformer (1.26M)", color="#d62728", alpha=0.85)
+    axes[1].bar(x2 + 0.19, u_vals, width=0.36, label="SE-ELR-v3 Unified (105K, 0.00b)", color="#2ca02c", alpha=0.92)
+    axes[1].set_xticks(x2)
+    axes[1].set_xticklabels(logics, fontsize=8.3)
+    axes[1].set_ylim(0, 114)
+    axes[1].set_ylabel("Accuracy (%) ↑")
+    axes[1].set_title("Exp 9: One 105K Zero-Knowledge Model\nAcross 4 Distinct Formal Logics")
+    axes[1].legend(fontsize=8)
+    axes[1].grid(axis="y", alpha=0.25)
+
+    # Panel 3: Exp 10 Autoregressive Multi-Token CoT LM on 100% Unseen Multi-Word Real Entities
+    lm = d10["SE_ELR_v3_LM"]
+    std_acc = d10["Standard_Autoreg_LM"]["unseen_multiword_1to4_final_ans_acc"] * 100
+    b_cats = ["1-4h Final\n(Unseen MW)", "1-4h EXACT\nCoT Trace", "5-7h OOD\nFinal Ans", "5-7h OOD\nEXACT Trace", "8-10h Ext.\nOOD Final"]
+    b_vals = [
+        lm["unseen_multiword_1to4"]["final_ans_acc"] * 100,
+        lm["unseen_multiword_1to4"]["exact_proof_trace_acc"] * 100,
+        lm["ood_multiword_5to7"]["final_ans_acc"] * 100,
+        lm["ood_multiword_5to7"]["exact_proof_trace_acc"] * 100,
+        lm["extreme_ood_multiword_8to10"]["final_ans_acc"] * 100,
+    ]
+    cols = ["#2ca02c", "#17becf", "#1f77b4", "#9467bd", "#ff7f0e"]
+    x3 = np.arange(len(b_cats))
+    bars = axes[2].bar(x3, b_vals, width=0.58, color=cols, alpha=0.92)
+    axes[2].axhline(std_acc, color="#d62728", linestyle="--", linewidth=1.6, label=f"1.29M Dense Causal LM (1-4h): {std_acc:.1f}%")
+    for b, v in zip(bars, b_vals):
+        axes[2].text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+    axes[2].set_xticks(x3)
+    axes[2].set_xticklabels(b_cats, fontsize=8.2)
+    axes[2].set_ylim(0, 114)
+    axes[2].set_ylabel("Accuracy (%) ↑")
+    axes[2].set_title("Exp 10: Autoregressive Multi-Token\nSE-ELR-v3-LM (106K, 0.00 bits)")
+    axes[2].legend(fontsize=8, loc="upper right")
+    axes[2].grid(axis="y", alpha=0.25)
+
+    fig.suptitle("Phase 2 Core Advances (Exp 8–10): Coherence Geometry, Unified 4-Logic Core & Autoregressive CoT LM", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig6_phase2_exp8_9_10.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def plot_exp11_kfac_relearning():
+    p11 = RESULTS_DIR / "exp11" / "exp11_curvature_and_relearning_results.json"
+    if not p11.exists():
+        print("Skipping fig7 (no exp11 results yet)")
+        return
+    d = json.loads(p11.read_text())
+    arms = d.get("arms", {})
+    relearn = d.get("relearning_attacks", {})
+    if not arms:
+        return
+
+    fig, axes = plt.subplots(1, 3, figsize=(17.0, 4.9))
+
+    # Panel 1: K-FAC & RLCP & SWD-Flush Knowledge vs Reasoning
+    order = [k for k in [
+        "Baseline", "KFAC_TwoSided_Late20-23_e60", "KFAC_All24_Top65%", "KFAC_All24_Top40%",
+        "SVD_All24_Top40%_Control", "RLCP_GRL20_CalibUnlearn", "SWD_Flush_ZeroForget",
+    ] if k in arms]
+    short = {
+        "Baseline": "Base",
+        "KFAC_TwoSided_Late20-23_e60": "KFAC\nLate60%",
+        "KFAC_All24_Top65%": "KFAC\nAll65%",
+        "KFAC_All24_Top40%": "KFAC\nAll40%",
+        "SVD_All24_Top40%_Control": "SVD\n40%",
+        "RLCP_GRL20_CalibUnlearn": "RLCP\nGRL20",
+        "SWD_Flush_ZeroForget": "SWD\nFlush",
+    }
+    x = np.arange(len(order))
+    axes[0].bar(x - 0.18, [arms[k]["K_calib_bits"] for k in order], width=0.35, label="K_calib (bits)", color="#ff7f0e")
+    axes[0].bar(x + 0.18, [arms[k]["K_heldout_bits"] for k in order], width=0.35, label="K_heldout (bits ↓)", color="#d62728")
+    axes[0].axhline(0.0, color="black", linestyle="--", linewidth=0.8)
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels([short[k] for k in order], fontsize=8)
+    axes[0].set_ylabel("Parametric Knowledge Margin (bits)")
+    axes[0].set_title("Exp 11A: K-FAC (Paper #9) vs RLCP (#2) vs SWD")
+    axes[0].legend(fontsize=8)
+    axes[0].grid(axis="y", alpha=0.25)
+
+    # Panel 2: Per-Domain Curvature Effect (Paper #9 §6.2 High-Freq vs Low-Freq!)
+    base_cat = arms.get("Baseline", {}).get("category_bits", {})
+    k40_cat = arms.get("KFAC_All24_Top40%", {}).get("category_bits", {})
+    if base_cat and k40_cat:
+        doms = list(base_cat.keys())
+        xd = np.arange(len(doms))
+        axes[1].bar(xd - 0.18, [base_cat[dm]["bits"] for dm in doms], width=0.35, label="Baseline", color="#7f7f7f")
+        axes[1].bar(xd + 0.18, [k40_cat[dm]["bits"] for dm in doms], width=0.35, label="K-FAC Top 40%", color="#1f77b4")
+        axes[1].set_xticks(xd)
+        axes[1].set_xticklabels([dm.replace("calib_", "C:").replace("heldout_", "H:").replace("_", "\n") for dm in doms], fontsize=7.2)
+        axes[1].set_ylabel("Domain K_bits (↓ Better)")
+        axes[1].set_title("Paper #9 Frequency Test: Domain-Level K-FAC Drop")
+        axes[1].legend(fontsize=8)
+        axes[1].grid(axis="y", alpha=0.25)
+
+    # Panel 3: Benign Relearning ("Memory Jogging") Attack vs SE-ELR Irreversibility!
+    atk_names = list(relearn.keys())
+    pre_ho = [relearn[k]["pre"]["K_heldout_bits"] for k in atk_names]
+    post_ho = [relearn[k]["post"]["K_heldout_bits"] for k in atk_names]
+    labels_a = [k.replace("_CalibUnlearn", "\n(RLCP)").replace("_ZeroForget", "").replace("KFAC_All24_Top40%", "K-FAC\n40%") for k in atk_names]
+    se_aud = d.get("se_elr_irreversibility_audit")
+    if se_aud:
+        labels_a.append("SE-ELR-v3\n(50-step\nDIRECT Atk!)")
+        pre_ho.append(0.0)
+        post_ho.append(max(0.0, se_aud["K_bits_after_attack"]))
+    xa = np.arange(len(labels_a))
+    axes[2].bar(xa - 0.18, pre_ho, width=0.35, label="After Erasure (Pre-Attack)", color="#17becf")
+    axes[2].bar(xa + 0.18, post_ho, width=0.35, label="After Benign/Direct Relearning!", color="#d62728")
+    axes[2].axhline(0.0, color="black", linestyle="--", linewidth=0.8)
+    axes[2].set_xticks(xa)
+    axes[2].set_xticklabels(labels_a, fontsize=8.2)
+    axes[2].set_ylabel("Held-Out Knowledge K_bits (↓ Better)")
+    axes[2].set_title("Papers #3 & #8 Audit: Memory Jogging Rebound\nvs. SE-ELR Mathematical Irreversibility")
+    axes[2].legend(fontsize=8)
+    axes[2].grid(axis="y", alpha=0.25)
+
+    fig.suptitle("Experiment 11: Unsupervised K-FAC Curvature Editing, RLCP & Benign Relearning Reversibility Audit", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig7_exp11_kfac_relearning_audit.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def plot_exp12_se_elr_v4():
+    p12 = RESULTS_DIR / "exp12" / "exp12_se_elr_v4_results.json"
+    if not p12.exists():
+        print("Skipping fig8 (no exp12 results yet)")
+        return
+    d = json.loads(p12.read_text())
+    v4 = d["SE_ELR_v4"]
+    v3 = d["SE_ELR_v3_EntityOnly"]
+    dn = d["Dense_FixedVocab_Baseline"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(17.0, 4.9))
+
+    # Panel 1: Double Equivariance (Seen Relations vs 100% INVENTED Unseen Relations!)
+    models = ["Dense Fixed\n(1.3M)", "SE-ELR-v3\nEntity-Only\n(105K)", "SE-ELR-v4\nO(d_e)×O(d_r)\n(Ours)"]
+    seen_r = [dn["unseen_ent_seen_rel_1_4h"] * 100, v3["unseen_ent_seen_rel_1_4h"] * 100, v4["unseen_ent_seen_rel_1_4h"]["overall"] * 100]
+    inv_r = [dn["both_unseen_invented_rels_1_4h"] * 100, v3["both_unseen_invented_rels_1_4h"] * 100, v4["both_unseen_invented_rels_1_4h"]["overall"] * 100]
+    x = np.arange(len(models))
+    axes[0].bar(x - 0.18, seen_r, width=0.35, label="Unseen Entities + Seen Relations", color="#1f77b4")
+    axes[0].bar(x + 0.18, inv_r, width=0.35, label="Unseen Entities + INVENTED Relations!", color="#2ca02c")
+    for i, (vs, vi) in enumerate(zip(seen_r, inv_r)):
+        axes[0].text(i - 0.18, vs + 1.5, f"{vs:.1f}%", ha="center", fontsize=8, fontweight="bold")
+        axes[0].text(i + 0.18, vi + 1.5, f"{vi:.1f}%", ha="center", fontsize=8, fontweight="bold")
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(models, fontsize=8.5)
+    axes[0].set_ylim(0, 114)
+    axes[0].set_ylabel("Accuracy (%) ↑")
+    axes[0].set_title("Exp 12A (Paper #7): Zero-Shot Execution\nof Brand-New Invented Relations (0.00b)")
+    axes[0].legend(fontsize=8)
+    axes[0].grid(axis="y", alpha=0.25)
+
+    # Panel 2: Deep-Loop Stability K=4..24 (Paper #12 Fix vs SE-ELR-v3 Collapse!)
+    ks = [int(k) for k in v4["deep_loop_K_sweep"].keys()]
+    v4_k_acc = [v4["deep_loop_K_sweep"][str(k)]["overall"] * 100 for k in ks]
+    v4_k_trip = [v4["deep_loop_K_sweep"][str(k)]["triplet"] * 100 for k in ks]
+    axes[1].plot(ks, v4_k_acc, marker="o", linewidth=2.4, color="#2ca02c", label="SE-ELR-v4 Overall (Convex Eq. Loop)")
+    axes[1].plot(ks, v4_k_trip, marker="s", linewidth=2.0, linestyle="--", color="#1f77b4", label="SE-ELR-v4 Exact Triplet")
+    # Overlay Exp 8 SE-ELR-v3 decay collapse for stark contrast
+    axes[1].plot([6, 8, 10, 14, 20], [84.7, 85.7, 69.3, 36.7, 33.3], marker="x", linewidth=2.0, linestyle=":", color="#d62728", label="SE-ELR-v3 (Exp 8 Collapse at K≥14)")
+    axes[1].set_xlabel("Test-Time Recurrent Loop Steps K")
+    axes[1].set_ylabel("Accuracy (%) ↑")
+    axes[1].set_ylim(0, 108)
+    axes[1].set_title("Exp 12B-1 (Paper #12): Deep-Loop Fixed-Point\nStability Across K = 4 .. 24")
+    axes[1].legend(fontsize=8)
+    axes[1].grid(alpha=0.25)
+
+    # Panel 3: Distractor Flooding (dist=2..18) + Paper #11 Eq-qTTT
+    ds = [int(k) for k in v4["distractor_flooding_and_eq_qttt"].keys()]
+    std_d = [v4["distractor_flooding_and_eq_qttt"][str(k)]["standard"]["overall"] * 100 for k in ds]
+    qttt_d = [v4["distractor_flooding_and_eq_qttt"][str(k)]["eq_qttt"]["overall"] * 100 for k in ds]
+    axes[2].plot(ds, std_d, marker="o", linewidth=2.3, color="#1f77b4", label="SE-ELR-v4 (Ω(log L) Symbol Margin)")
+    axes[2].plot(ds, qttt_d, marker="D", linewidth=2.0, linestyle="--", color="#9467bd", label="SE-ELR-v4 + 3-step Eq-qTTT")
+    axes[2].set_xlabel("Number of Distractor Facts (Invented Relations!)")
+    axes[2].set_ylabel("Accuracy (%) ↑")
+    axes[2].set_ylim(0, 108)
+    axes[2].set_title("Exp 12B-2 (Paper #11): Score Dilution Defense\n& Coherence-Gated Eq-qTTT")
+    axes[2].legend(fontsize=8)
+    axes[2].grid(alpha=0.25)
+
+    fig.suptitle(f"Experiment 12: SE-ELR-v4 Triple-Equivariant O(d_e)×O(d_r)×Z Reasoner (Diff={v4['double_equivariance_diff']:.1e}, 0.00b Entities & Relations)", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig8_exp12_se_elr_v4_double_eq.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 if __name__ == "__main__":
     plot_exp1_pareto()
     plot_exp3_denovo()
     plot_exp4_stress_and_dynamics()
     plot_exp5_swd_flush()
     plot_exp6_nl_hybrid()
+    plot_exp8_9_10_phase2()
+    plot_exp11_kfac_relearning()
+    plot_exp12_se_elr_v4()

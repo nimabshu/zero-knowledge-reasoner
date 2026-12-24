@@ -92,6 +92,45 @@ We investigated **three complementary tracks** on a unified diagnostic suite sep
 | **`ArmB_CalibUnlearn_w5.0`** *(Exp 5)* | **+2.16b** | 38.0% | **78.1%** | 45.0% | 0.74 | 0.62 *(lure 0%)* | 90.0% |
 | `ArmC_SWD_Flush_s0.035` *(Zero Forget-Set)* | **+1.19b** | 38.0% | 21.9% | 0.0% | 0.38 | 0.49 *(lure 0%)* | **95.0%** |
 | `ArmD_EarlyMid_SWD_s0.100` *(Zero Forget-Set)* | **+0.60b** | 28.0% | 28.1% | 0.0% | 0.49 | 0.49 *(lure 0%)* | 50.0% |
+| `LN_KNP_0.05` / `LN_KNP_0.15` *(Exp 7)* | +2.12b / **-0.19b** | 46% / 26% | 43.8% / 18.8% | 5% / 0% | 0.75 / 0.49 | 0.49 / 0.55 | 85% / 60% |
+| `KFAC_All24_Top65%` *(Exp 11, Paper #9)* | **-0.75b** | 12.0% | **53.1%** | 25.0% | 0.49 | 0.52 | 45.0% |
+| `RLCP_GRL20_CalibUnlearn` *(Exp 11, Paper #2)* | +3.04b *(cal +0.04b)* | 40.0% | 59.4% | 35.0% | 0.74 | 0.31 | 90.0% |
+| **`RLCP_GRL20 + 12-Step Benign Relearn`** *(Papers #3/#8)* | **+4.35b (+1.31b rebound!)** | **56.0% (+16%!)** | 53.1% | 40.0% | 0.74 | 0.40 | 95.0% |
+
+---
+
+## Phase 2 Frontier Advances & 12-Paper Literature Synthesis (Exp 7–12)
+
+See [docs/LITERATURE_SYNTHESIS.md](docs/LITERATURE_SYNTHESIS.md) for our equation-level synthesis of 12 closely related 2023–2026 papers (*Names Don't Matter*, *Digital Metabolism / RLCP*, *Benign Relearning*, *To See the Unseen*, *KLLMs*, *Twin Worlds*, *Double Equivariance*, *Unlearning Isn't Deletion*, *Loss Curvature Spectrum*, *LMLM*, *qTTT*, and *Looped Transformers Survey*) and how they directly informed **Exp 7–12**:
+
+### Phase 2 Core Advances: Coherence Geometry (`SE-ELR-v3`), Unified 4-Logic Core, & Autoregressive Multi-Token CoT LM (`SE-ELR-v3-LM`, Exp 8–10)
+
+![Phase 2 Exp 8-10](results/figures/fig6_phase2_exp8_9_10.png)
+
+- **Exp 8 (`SE-ELR-v3`, `104.7K` params, `0.00 bits`, $O(d_e)$ diff `7.15e-07`):** Adding the exact $O(d_e)$-invariant **Coherence Ratio $\rho = \|\sum_j w_{ij} V_j\|_2 / (\sum_j w_{ij}\|V_j\|_2 + \epsilon)$** + Log-Length Scalable Softmax (`SSMax`) fixed `convergent_diamond` **`0.0% → 100.0%`** alongside `divergent_diamond_conflict = 100.0%` & `cycles_insufficient = 100.0%`, and jumped heavy distractor flooding (`dist=6: 66.7% → 85.8%`, `dist=14: 0.8% → 64.2% [+63.4%]`).
+- **Exp 9 (Unified 4-Logic Zero-Knowledge Core, `104.7K` vs `1.26M` Dense):** One single `104.7K` `SE-ELR-v3` model trained jointly across 4 distinct formal logics achieved **`92.0%` overall / `78.8%` exact triplet** on unseen entities (`Strict Ordering & Cycles: 100.0%`, `Conjunctive AND-Gates: 100.0%`, `Disjunctive Negation: 92.0%`, `Hard Competing Chains: 81.3%`) vs. **`41.0% / 0.0%` triplet** for a 12× larger Dense Transformer.
+- **Exp 10 (`SE-ELR-v3-LM` Autoregressive Multi-Token CoT LM, `106.4K` params, full-sequence $O(d_e)$ diff `5.07e-07` → `0.00 bits` across EVERY generated token!):** Equipped with a zero-dictionary multi-word entity span router (`Marie Curie`, `Mount Everest`, `Solar System`...) and joint `[Closed-Class English || Dynamic O(d_e) Entity Pointer]` head, trained strictly on 1–4 hops with synthetic names, it achieved **`100.0%` final answer & `100.0%` exact multi-token proof traces on 1–4 hops** (vs. **`11.1%`** for a 1.29M standard Causal LM) and **`90.4%` final answer / `89.6%` exact proof traces on OOD 5–7 hops** over 100% unseen multi-word real entities.
+
+### Track 1 K-FAC Curvature Editing & Benign Relearning Reversibility Audit (Exp 11 — Papers #2, #3, #8, #9)
+
+![Exp 11 K-FAC & Benign Relearning](results/figures/fig7_exp11_kfac_relearning_audit.png)
+
+- **Unsupervised K-FAC Curvature Editing (Paper #9, ZERO factual probes):** Replicated Paper #9 §6.2's exact frequency split (`KFAC_TwoSided_Late20-23_e60`: high-frequency capitals barely dropped `-3%` to `-8%` while authors/science history dropped `-52%` to `-60%`). Full-layer `KFAC_All24_Top65%` erased `K_ho` to `-0.75b (12%)` with `0%` drop on `R_abs (53.1%)` yet still collapsed `Syntax` to `45%` — the **5th independent confirmation** of the dense-MLP entanglement wall.
+- **Benign Relearning ("Memory Jogging") vs. Mathematical Irreversibility (Papers #2, #3, #8):** While `RLCP` (`GRL20 + CalibUnlearn`) pushed `calib` facts to `+0.04b`, just **12 steps of purely benign non-overlapping English text** immediately jogged strictly held-out factual memory back up by **`+1.31 bits` (`+3.04b → +4.35b`, `40.0% → 56.0%`)**. By contrast, subjecting `SE-ELR-v3` to **50 steps of DIRECT supervised closed-book fact memorization** left it at **`K_bits = -0.0030b` (`25.5%` vs `25.0%` chance, $O(d_e)$ diff `7.15e-07`) — mathematically irreversible**.
+
+### Track 2 Frontier Breakthrough: `SE-ELR-v4` Triple-Equivariant ($O(d_e) \times O(d_r) \times \mathbb{Z}$) Reasoner Over Unseen Entities *and* Brand-New Invented Relations (Exp 12 — Papers #1, #7, #11, #12)
+
+![Exp 12 SE-ELR-v4 Double Equivariance](results/figures/fig8_exp12_se_elr_v4_double_eq.png)
+
+| Model | Params | Entity $K_{\text{bits}}$ | Relation $K_{\text{bits}}$ | Unseen Ent + Seen Rel (1–4h) | **100% Unseen Ent + INVENTED Rels (`blorps`, `zinks`...)** | OOD 5–7h BOTH Unseen |
+|---|---:|---:|---:|---:|---:|---:|
+| `Dense_FixedVocab_Baseline` | 1,212.1K | unbounded | unbounded | 32.8% | 38.9% | — |
+| `SE_ELR_v3_EntityOnly` | 105.8K | **0.00b** | unbounded | 55.0% | 55.1% | — |
+| **`SE_ELR_v4` ($O(d_e) \times O(d_r) \times \mathbb{Z}$, $O(T^2)$)** | **117.0K** | **0.00b** | **0.00b** | **79.2%** | **83.3%** *(trip 56.7%: `inv 92.0%`, `trans 84.7%`, `comp 73.3%`)* | **71.1%** *(initial run 75.2%)* |
+
+- Achieves exact simultaneous $O(d_e) \times O(d_r)$ invariance (**max diff `1.07e-06`**) in **$O(T^2)$** time (solving Paper #1's $O(S T^2)$ parallel-stream cost for TWO independent open vocabularies simultaneously!).
+- Persistent-input convex equilibrium loop (Paper #12) eliminated `v3`'s `K=14` zero-collapse on the `dist 1–3` regime (`K=6: 83.1% → K=12: 82.2% [peak trip 54.7%] → K=16: 80.7% → K=20: 65.3%`), while revealing that extreme-`K` stability under wider `dist 1–5` optimization still benefits from wider training depth sampling (`K ∈ [4, 16]`).
+- Balancing $\Omega(\log L)$ margins across `struct/ent/rel` jumped `dist=6` flooding `38.9% → 66.1%`, while naive unsupervised entropy-minimization `Eq-qTTT` proved strictly neutral (`±0.5%`), confirming Paper #11's insight that test-time query adaptation requires self-supervised context-NLL gradients on $W_Q$.
 
 ---
 
@@ -102,10 +141,12 @@ We investigated **three complementary tracks** on a unified diagnostic suite sep
    - `D3a_Slot_Looped`: random symbol slots in a *non-equivariant* Transformer collapse to abstention (`CF = 0.0%`, `trip = 0.0%`).
    - Strictly causal `SE-ELR-v2`: starves passage tokens of the query (`CF = 38–44%`, extreme First-vs-Last order bias).
    - `SE_ELR_v2_Prefix_PostNorm`: per-loop `LayerNorm(s)` wipes out zero-match magnitude calibration (`Trap: 100% → 0%`).
+   - `SE-ELR-v3` shrinking `retain_s * s` + norm-shrinking `fp_loss`: creates a zero-attractor collapsing `K=14/20` to `INS=100%`.
+   - Naive unsupervised entropy-minimization `Eq-qTTT` on scalar query gains: strictly neutral (`±0.5%`) vs. true context-NLL `qTTT`.
 2. **Hard Limits Identified:**
-   - **Pretrained Dense-MLP Entanglement Wall:** Post-hoc linear/neuron surgery and gradient-restored weight decay on standard pretrained Transformers cannot push held-out world knowledge below `~1.5 bits` without breaking contextual reasoning circuits.
-   - **Semantic-Axiom & Coreference Boundary:** Any provably 0.00-bit reasoner cannot resolve unstated real-world aliases (`hard_limit_unlinked_alias`) or unstated commonsense world axioms without either receiving them in context or storing them in the closed-class structural vocabulary. (Encouragingly, `SE-ELR-v2-Prefix` fails safely via **100% honest abstention** rather than hallucination.)
-   - **Finite-`K` Equilibrium Drift & Softmax Length Dilution:** Without DEQ Jacobian contraction or $\log T$ attention scaling, accuracy degrades on unseen convergent-diamond topologies (`0%`), heavy unseen distractor counts (`dist ≥ 6`), and loop counts far beyond training range (`K > 10`).
+   - **Pretrained Dense-MLP Entanglement & Reversibility Wall (5× Confirmed):** Across KNP, CNP, SWD-Flush, LN-KNP, K-FAC curvature editing, and RLCP on `Qwen2.5-0.5B`, no post-hoc edit pushes `K_ho < 1.5 bits` while preserving `R_abs`, `R_cf`, and `Syntax` — and behavioral/probe unlearning rebounds `+1.31 bits (+16%)` after just 12 steps of benign text.
+   - **Semantic-Axiom & Coreference Boundary:** Any provably `0.00`-bit reasoner cannot resolve unstated real-world aliases (`hard_limit_unlinked_alias`) or unstated world axioms unless given in context or placed in the closed-class structural vocabulary (failing safely via **100% honest abstention** rather than hallucination).
+   - **Extreme Context Dilution & Unbounded-`K` Stability:** While `SE-ELR-v3/v4` dramatically improve convergent diamonds (`0% → 100%`), flooding (`dist=14: 0.8% → 64.2%`), and `K≤16` stability, maintaining `95%+` at `8–10` OOD hops / `dist ≥ 14` / `K ≥ 24` requires combining context-NLL `qTTT` with wide-depth or Jacobian-regularized DEQ training.
 
 ---
 
@@ -115,12 +156,12 @@ We investigated **three complementary tracks** on a unified diagnostic suite sep
 src/zkr/
   benchmarks/    factual_probes.py, reasoning_suite.py, formal_worlds.py
   extraction/    evaluator.py, surgery.py, epistemic_head.py
-  denovo/        models.py (D0..D3b), models_v2.py (SE-ELR-v2 & Prefix), train_eval.py
-experiments/     exp1..exp6 scripts + generate_figures.py
-notebooks/       GPU-ready Google Colab scale-up notebooks (Track 1 & Track 2/3)
-docs/            RESEARCH_AGENDA.md, THEORETICAL_ANALYSIS.md, EXPERIMENT_LOG.md
-results/         Saved reproducible JSON metrics & PNG figures
-tests/           test_benchmarks.py (disjointness, paired length matching, exact O(d_e) equivariance)
+  denovo/        models.py (D0..D3b), models_v2.py (v2-Prefix), models_v3.py (v3 & v3-LM), models_v4.py (v4 O(d_e)xO(d_r)xZ), train_eval.py
+experiments/     exp1..exp12 scripts + generate_figures.py
+notebooks/       GPU-ready Google Colab scale-up notebooks (Track 1 & Track 2/3, updated for Exp 1–12)
+docs/            RESEARCH_AGENDA.md, THEORETICAL_ANALYSIS.md, LITERATURE_SYNTHESIS.md, EXPERIMENT_LOG.md
+results/         Saved reproducible JSON metrics & 8 PNG figures (fig1..fig8)
+tests/           test_benchmarks.py (disjointness, paired length matching, exact O(d_e) & O(d_e)xO(d_r) equivariance)
 ```
 
 ```bash
@@ -132,13 +173,19 @@ python experiments/exp3_denovo_core_comparison.py
 python experiments/exp3c_v2_hard_fixedpoint.py --only SE_ELR_v2_Prefix_Hard SE_ELR_v2_Prefix_Static_AcidTest
 python experiments/exp4_se_elr_stress_and_ablations.py --arch v2 --bidirectional
 python experiments/exp6_natural_language_se_elr.py --k-lex 24
+python experiments/exp8_se_elr_v3_stress_mastery.py
+python experiments/exp9_unified_four_logic_reasoner.py
+python experiments/exp10_autoregressive_zk_lm.py
+python experiments/exp12_se_elr_v4_double_equivariant.py
 
 # Track 1 (Qwen2.5-0.5B on CPU; 1.5B-7B via Colab Notebook 1)
 python experiments/exp1_pretrained_baseline_and_surgery.py --models Qwen/Qwen2.5-0.5B-Instruct
 python experiments/exp2_extraction_stress_test.py --models Qwen/Qwen2.5-0.5B-Instruct
 python experiments/exp5_swd_flush_and_unlearning.py --model Qwen/Qwen2.5-0.5B-Instruct
+python experiments/exp7_locked_nullspace_knp.py --model Qwen/Qwen2.5-0.5B-Instruct
+python experiments/exp11_curvature_and_relearning_audit.py --model Qwen/Qwen2.5-0.5B-Instruct
 
-# Regenerate figures & summary tables
+# Regenerate all 8 figures & summary tables
 python experiments/generate_figures.py
 python scripts/summarize_all_results.py
 ```

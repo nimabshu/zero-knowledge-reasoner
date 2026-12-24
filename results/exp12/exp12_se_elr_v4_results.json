@@ -1,0 +1,284 @@
+{
+  "SE_ELR_v4": {
+    "params": 117050,
+    "double_equivariance_diff": 1.0728836059570312e-06,
+    "K_entity_bits": 0.0,
+    "K_relation_bits": 0.0,
+    "unseen_ent_seen_rel_1_4h": {
+      "overall": 0.7917,
+      "triplet": 0.4417,
+      "ans": 0.5917,
+      "ins": 0.7917,
+      "con": 0.9917,
+      "by_rule": {
+        "trans": 0.8083,
+        "comp": 0.725,
+        "inv": 0.8417
+      }
+    },
+    "both_unseen_invented_rels_1_4h": {
+      "overall": 0.8333,
+      "triplet": 0.5667,
+      "ans": 0.6733,
+      "ins": 0.8267,
+      "con": 1.0,
+      "by_rule": {
+        "trans": 0.8467,
+        "comp": 0.7333,
+        "inv": 0.92
+      }
+    },
+    "ood_5_7h_both_unseen_K8": {
+      "overall": 0.7111,
+      "triplet": 0.3111,
+      "ans": 0.7222,
+      "ins": 0.4222,
+      "con": 0.9889,
+      "by_rule": {
+        "trans": 0.6556,
+        "comp": 0.6444,
+        "inv": 0.8333
+      }
+    },
+    "ood_5_7h_both_unseen_K12": {
+      "overall": 0.5185,
+      "triplet": 0.0556,
+      "ans": 0.1111,
+      "ins": 0.5222,
+      "con": 0.9222,
+      "by_rule": {
+        "trans": 0.4444,
+        "comp": 0.5667,
+        "inv": 0.5444
+      }
+    },
+    "deep_loop_K_sweep": {
+      "4": {
+        "overall": 0.7644,
+        "triplet": 0.38,
+        "ans": 0.4067,
+        "ins": 0.9533,
+        "con": 0.9333,
+        "by_rule": {
+          "trans": 0.84,
+          "comp": 0.6,
+          "inv": 0.8533
+        }
+      },
+      "6": {
+        "overall": 0.8333,
+        "triplet": 0.5667,
+        "ans": 0.6733,
+        "ins": 0.8267,
+        "con": 1.0,
+        "by_rule": {
+          "trans": 0.8467,
+          "comp": 0.7333,
+          "inv": 0.92
+        }
+      },
+      "8": {
+        "overall": 0.82,
+        "triplet": 0.5333,
+        "ans": 0.6333,
+        "ins": 0.8333,
+        "con": 0.9933,
+        "by_rule": {
+          "trans": 0.86,
+          "comp": 0.7267,
+          "inv": 0.8733
+        }
+      },
+      "12": {
+        "overall": 0.5511,
+        "triplet": 0.0933,
+        "ans": 0.3067,
+        "ins": 0.76,
+        "con": 0.5867,
+        "by_rule": {
+          "trans": 0.5133,
+          "comp": 0.5733,
+          "inv": 0.5667
+        }
+      },
+      "16": {
+        "overall": 0.2156,
+        "triplet": 0.0,
+        "ans": 0.0867,
+        "ins": 0.4467,
+        "con": 0.1133,
+        "by_rule": {
+          "trans": 0.2467,
+          "comp": 0.1733,
+          "inv": 0.2267
+        }
+      },
+      "20": {
+        "overall": 0.1444,
+        "triplet": 0.0,
+        "ans": 0.0933,
+        "ins": 0.3333,
+        "con": 0.0067,
+        "by_rule": {
+          "trans": 0.14,
+          "comp": 0.1533,
+          "inv": 0.14
+        }
+      },
+      "24": {
+        "overall": 0.16,
+        "triplet": 0.0067,
+        "ans": 0.1,
+        "ins": 0.3333,
+        "con": 0.0467,
+        "by_rule": {
+          "trans": 0.16,
+          "comp": 0.1333,
+          "inv": 0.1867
+        }
+      }
+    },
+    "distractor_flooding_and_eq_qttt": {
+      "2": {
+        "standard": {
+          "overall": 0.7333,
+          "triplet": 0.2667,
+          "ans": 0.5333,
+          "ins": 0.6667,
+          "con": 1.0,
+          "by_rule": {
+            "trans": 0.7833,
+            "comp": 0.6667,
+            "inv": 0.75
+          }
+        },
+        "eq_qttt": {
+          "overall": 0.7278,
+          "triplet": 0.2667,
+          "ans": 0.5167,
+          "ins": 0.6667,
+          "con": 1.0,
+          "by_rule": {
+            "trans": 0.7833,
+            "comp": 0.65,
+            "inv": 0.75
+          }
+        }
+      },
+      "6": {
+        "standard": {
+          "overall": 0.6611,
+          "triplet": 0.0167,
+          "ans": 0.0333,
+          "ins": 0.9667,
+          "con": 0.9833,
+          "by_rule": {
+            "trans": 0.6667,
+            "comp": 0.6333,
+            "inv": 0.6833
+          }
+        },
+        "eq_qttt": {
+          "overall": 0.6611,
+          "triplet": 0.0167,
+          "ans": 0.0333,
+          "ins": 0.9667,
+          "con": 0.9833,
+          "by_rule": {
+            "trans": 0.6667,
+            "comp": 0.6333,
+            "inv": 0.6833
+          }
+        }
+      },
+      "10": {
+        "standard": {
+          "overall": 0.5278,
+          "triplet": 0.0,
+          "ans": 0.0,
+          "ins": 0.6167,
+          "con": 0.9667,
+          "by_rule": {
+            "trans": 0.5167,
+            "comp": 0.4833,
+            "inv": 0.5833
+          }
+        },
+        "eq_qttt": {
+          "overall": 0.5333,
+          "triplet": 0.0,
+          "ans": 0.0,
+          "ins": 0.6333,
+          "con": 0.9667,
+          "by_rule": {
+            "trans": 0.5167,
+            "comp": 0.5,
+            "inv": 0.5833
+          }
+        }
+      },
+      "14": {
+        "standard": {
+          "overall": 0.45,
+          "triplet": 0.0,
+          "ans": 0.0167,
+          "ins": 0.35,
+          "con": 0.9833,
+          "by_rule": {
+            "trans": 0.4333,
+            "comp": 0.4333,
+            "inv": 0.4833
+          }
+        },
+        "eq_qttt": {
+          "overall": 0.4333,
+          "triplet": 0.0,
+          "ans": 0.0167,
+          "ins": 0.3,
+          "con": 0.9833,
+          "by_rule": {
+            "trans": 0.4167,
+            "comp": 0.4167,
+            "inv": 0.4667
+          }
+        }
+      },
+      "18": {
+        "standard": {
+          "overall": 0.3833,
+          "triplet": 0.0,
+          "ans": 0.0,
+          "ins": 0.15,
+          "con": 1.0,
+          "by_rule": {
+            "trans": 0.3667,
+            "comp": 0.35,
+            "inv": 0.4333
+          }
+        },
+        "eq_qttt": {
+          "overall": 0.3722,
+          "triplet": 0.0,
+          "ans": 0.0,
+          "ins": 0.1167,
+          "con": 1.0,
+          "by_rule": {
+            "trans": 0.35,
+            "comp": 0.35,
+            "inv": 0.4167
+          }
+        }
+      }
+    }
+  },
+  "SE_ELR_v3_EntityOnly": {
+    "params": 105800,
+    "unseen_ent_seen_rel_1_4h": 0.55,
+    "both_unseen_invented_rels_1_4h": 0.5511
+  },
+  "Dense_FixedVocab_Baseline": {
+    "params": 1212098,
+    "unseen_ent_seen_rel_1_4h": 0.3278,
+    "both_unseen_invented_rels_1_4h": 0.3889
+  }
+}

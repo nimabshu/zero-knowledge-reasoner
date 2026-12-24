@@ -28,6 +28,7 @@ from zkr.denovo.models import (
     StructuralVocab,
 )
 from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
+from zkr.denovo.models_v3 import SEELRv3Reasoner
 
 
 def count_trainable_params(model: nn.Module) -> int:
@@ -108,6 +109,7 @@ def train_model(
     deep_supervision: bool = True,
     random_loop_range: Optional[Tuple[int, int]] = None,
     supervise_last_k: Optional[int] = None,
+    fp_loss_weight: float = 0.0,
     device: str = "cpu",
     seed: int = 0,
     verbose: bool = True,
@@ -119,7 +121,8 @@ def train_model(
     total_steps = max(1, epochs * ((len(train_episodes) + batch_size - 1) // batch_size))
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps, eta_min=lr * 0.05)
 
-    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner))
+    looped_types = (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner, SEELRv3Reasoner)
+    is_looped = isinstance(model, looped_types)
     history = {"loss": [], "acc": []}
 
     t0 = time.time()
@@ -144,11 +147,17 @@ def train_model(
                     sched.step()
                     continue
                 if is_looped and deep_supervision:
-                    logits, step_logits = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur, return_all_steps=True)
+                    if fp_loss_weight > 0.0 and isinstance(model, SEELRv3Reasoner):
+                        logits, step_logits, fp_loss = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur, return_all_steps=True, return_fp_loss=True)
+                    else:
+                        logits, step_logits = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur, return_all_steps=True)
+                        fp_loss = 0.0
                     sup_steps = step_logits[-supervise_last_k:] if supervise_last_k is not None else step_logits
                     weights = [0.2 + 0.8 * (t + 1) / len(sup_steps) for t in range(len(sup_steps))]
                     w_sum = sum(weights)
                     loss = sum(w * F.cross_entropy(sl, tgts, ignore_index=-100) for w, sl in zip(weights, sup_steps)) / w_sum
+                    if fp_loss_weight > 0.0:
+                        loss = loss + fp_loss_weight * fp_loss
                 else:
                     logits = model(s_ids, e_ids, n_ents, lens, n_loops=k_cur) if is_looped else model(s_ids, e_ids, n_ents, lens)
                     loss = F.cross_entropy(logits, tgts, ignore_index=-100)
@@ -201,7 +210,7 @@ def evaluate_episodes(
     triplet accuracy (ALL THREE of ANSWERABLE + INSUFFICIENT + CONTRADICTION right!),
     lure rate, and closed-book K_bits where applicable."""
     model.eval()
-    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner))
+    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner, SEELRv3Reasoner))
 
     all_hits: List[int] = []
     status_hits: Dict[str, List[int]] = {}

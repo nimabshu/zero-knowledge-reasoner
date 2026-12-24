@@ -56,6 +56,8 @@ def test_paired_length_matching():
 
 
 from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
+from zkr.denovo.models_v3 import EquivariantPrefixLM, SEELRv3Reasoner
+from zkr.denovo.models_v4 import SEELRv4DoubleEquivariantReasoner
 
 
 def test_exact_od_equivariance():
@@ -65,7 +67,9 @@ def test_exact_od_equivariance():
     E_max = int(n_ents.max().item())
     for label, model in [
         ("SE-ELR-v1", EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)),
-        ("SE-ELR-v2", DoubleEquivariantLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)),
+        ("SE-ELR-v2-Causal", DoubleEquivariantLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128, bidirectional=False)),
+        ("SE-ELR-v2-Prefix", DoubleEquivariantLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128, bidirectional=True)),
+        ("SE-ELR-v3", SEELRv3Reasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128, bidirectional=True)),
     ]:
         model.eval()
         R = model._sample_orthonormal_codes(len(eps), E_max, torch.device("cpu"))
@@ -76,6 +80,23 @@ def test_exact_od_equivariance():
         err = float((o1 - o2).abs().max().item())
         assert err < 1e-4, f"{label} O(d_e) equivariance error too large: {err}"
         print(f"PASS exact O(d_e) equivariance ({label}): max diff = {err:.2e}")
+
+    lm = EquivariantPrefixLM(len(svocab), ent_token_id=svocab.ent_id, eos_token_id=2, d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)
+    lm_err = lm.verify_equivariance(device="cpu")
+    assert lm_err < 1e-4, f"SE-ELR-v3-LM O(d_e) equivariance error too large: {lm_err}"
+    print(f"PASS exact O(d_e) equivariance (SE-ELR-v3-LM full sequence): max diff = {lm_err:.2e}")
+
+    v4 = SEELRv4DoubleEquivariantReasoner(n_struct_tokens=16, d_s=64, d_e=24, d_r=12, n_ent_slots=4, n_rel_slots=3, n_heads=4, d_ff=128)
+    v4_err = v4.verify_double_equivariance(device="cpu")
+    assert v4_err < 1e-4, f"SE-ELR-v4 O(d_e) x O(d_r) equivariance error too large: {v4_err}"
+    print(f"PASS exact O(d_e) x O(d_r) double equivariance (SE-ELR-v4): max diff = {v4_err:.2e}")
+    # Also verify Eq-qTTT produces finite logits
+    s_t = torch.tensor([[1, 2, 3, 4, 2, 3, 4, 5]])
+    e_t = torch.tensor([[-1, 0, -1, 1, 1, -1, 2, 0]])
+    r_t = torch.tensor([[-1, -1, 0, -1, -1, 1, -1, -1]])
+    q_out = v4.forward_with_eq_qttt(s_t, e_t, r_t, torch.tensor([3]), torch.tensor([2]), torch.tensor([8]), n_loops=4, qttt_steps=2)
+    assert torch.isfinite(q_out).all(), "SE-ELR-v4 Eq-qTTT produced non-finite logits!"
+    print("PASS SE-ELR-v4 Eq-qTTT forward check!")
 
 
 if __name__ == "__main__":

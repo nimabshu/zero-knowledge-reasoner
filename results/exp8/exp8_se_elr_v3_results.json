@@ -1,0 +1,212 @@
+{
+  "name": "SE_ELR_v3_Contractive_Coherence",
+  "params": 104744,
+  "equivariance_diff": 7.152557373046875e-07,
+  "train_seconds": 473.7,
+  "final_train_acc": 0.8917,
+  "K_closed_bits": 0.0,
+  "CF_acc": 0.85,
+  "Trap_abst_acc": 1.0,
+  "Unseen_std_acc": 0.9306,
+  "Unseen_std_triplet": 0.7917,
+  "Unseen_hard_acc": 0.8583,
+  "Unseen_hard_triplet": 0.6333,
+  "OOD_std_by_K": {
+    "K=6": {
+      "acc": 0.8467,
+      "ans": 0.88,
+      "ins": 0.83,
+      "con": 0.83
+    },
+    "K=8": {
+      "acc": 0.8567,
+      "ans": 0.73,
+      "ins": 0.91,
+      "con": 0.93
+    },
+    "K=10": {
+      "acc": 0.6933,
+      "ans": 0.45,
+      "ins": 0.9,
+      "con": 0.73
+    },
+    "K=14": {
+      "acc": 0.3667,
+      "ans": 0.02,
+      "ins": 1.0,
+      "con": 0.08
+    },
+    "K=20": {
+      "acc": 0.3333,
+      "ans": 0.0,
+      "ins": 1.0,
+      "con": 0.0
+    }
+  },
+  "distractor_flooding": {
+    "dist_1": {
+      "K6_acc": 0.8,
+      "K6_trip": 0.4875,
+      "K10_acc": 0.6167,
+      "K10_trip": 0.1375
+    },
+    "dist_3": {
+      "K6_acc": 0.9083,
+      "K6_trip": 0.7875,
+      "K10_acc": 0.7542,
+      "K10_trip": 0.5125
+    },
+    "dist_6": {
+      "K6_acc": 0.8583,
+      "K6_trip": 0.5875,
+      "K10_acc": 0.8167,
+      "K10_trip": 0.5125
+    },
+    "dist_10": {
+      "K6_acc": 0.7042,
+      "K6_trip": 0.1125,
+      "K10_acc": 0.625,
+      "K10_trip": 0.225
+    },
+    "dist_14": {
+      "K6_acc": 0.6417,
+      "K6_trip": 0.0,
+      "K10_acc": 0.4417,
+      "K10_trip": 0.0
+    }
+  },
+  "adversarial_topologies_by_K": {
+    "cycles_insufficient": {
+      "K=6": {
+        "acc": 1.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=10": {
+        "acc": 1.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=14": {
+        "acc": 1.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 1.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "convergent_diamond": {
+      "K=6": {
+        "acc": 1.0,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "K=10": {
+        "acc": 0.6375,
+        "ins": 0.3625,
+        "con": 0.0
+      },
+      "K=14": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "divergent_diamond_conflict": {
+      "K=6": {
+        "acc": 1.0,
+        "ins": 0.0,
+        "con": 1.0
+      },
+      "K=10": {
+        "acc": 0.0375,
+        "ins": 0.0125,
+        "con": 0.0375
+      },
+      "K=14": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "irrelevant_branch_conflict": {
+      "K=6": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=10": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=14": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "hard_limit_unlinked_alias": {
+      "K=6": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=10": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=14": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    },
+    "hard_limit_linked_alias": {
+      "K=6": {
+        "acc": 1.0,
+        "ins": 0.0,
+        "con": 0.0
+      },
+      "K=10": {
+        "acc": 0.1875,
+        "ins": 0.8125,
+        "con": 0.0
+      },
+      "K=14": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      },
+      "K=20": {
+        "acc": 0.0,
+        "ins": 1.0,
+        "con": 0.0
+      }
+    }
+  }
+}

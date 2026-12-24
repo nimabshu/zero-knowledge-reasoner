@@ -67,3 +67,31 @@ Any provably $0$-bit entity-equivariant architecture (like `SE-ELR-Equiv`) obeys
 - **Unstated lexical aliases & implicit semantic axioms** (`"Albert Einstein" == "Einstein"`, or `mother(A, B) => older(A, B)`) are *also* invisible unless either (a) explicitly provided in context as premises/rules, or (b) placed inside the structural/conceptual Tier-1 vocabulary.
 
 This formalizes the exact Pareto trade-off between **world-knowledge minimality** and **implicit commonsense compression**—a boundary no pure reasoning model can escape without explicit context grounding or a controlled Tier-1 conceptual vocabulary.
+
+---
+
+## 5. Extension to Triple Equivariance ($O(d_e) \times O(d_r) \times \mathbb{Z}$) in $O(T^2)$ Time (`SE-ELR-v4`)
+
+Building directly on *Double Equivariance* (Gao et al., `2302.01313`) and *Names Don't Matter* (Işık & Li, ICML 2026 `2601.23169`), **`SE-ELR-v4`** (`src/zkr/denovo/models_v4.py`) introduces a **second independent orthogonal symbol stream** $V_r \in \mathbb{R}^{B \times T \times C_r \times d_r}$ for **relation symbols** alongside the entity stream $V_e \in \mathbb{R}^{B \times T \times C_e \times d_e}$:
+
+### Theorem 2 (Exact Triple Equivariance & $0.00$-Bit Entity + Relation Zero-Knowledge)
+For any independent orthogonal transformations $(Q_e, Q_r) \in O(d_e) \times O(d_r)$ and any positional shift $\Delta \in \mathbb{Z}$, transforming $(R_e, R_r) \mapsto (R_e Q_e^T, R_r Q_r^T)$ induces
+$$(s_t^{(k)}, V_{e,t}^{(k)}, V_{r,t}^{(k)}) \longmapsto (s_t^{(k)}, V_{e,t}^{(k)} Q_e^T, V_{r,t}^{(k)} Q_r^T)$$
+while leaving all attention weights, both Coherence Ratios $(\rho_e, \rho_r)$, both Gram invariants $(G_e, G_r)$, and all output logits invariant (`max diff = 1.19e-07` verified in `tests/test_benchmarks.py`). Consequently:
+$$I(\Theta^*;\; F_{\text{ent}}) = 0 \text{ bits} \quad \text{AND} \quad I(\Theta^*;\; F_{\text{rel-name}}) = 0 \text{ bits}.$$
+
+**Complexity Advantage over Discrete Parallel-Stream Invariance (Paper #1):**
+- Discrete parallel-stream transformers (`2601.23169`) instantiate $S$ separate forward streams (one per distinct interchangeable symbol), incurring **$O(S \cdot T^2)$ time and $O(S \cdot T \cdot d)$ memory**—and extending to both open entities ($S_e$) and open relations ($S_r$) grows with $S_e + S_r$ (or $S_e S_r$).
+- `SE-ELR-v4` compresses all $S_e$ entities and $S_r$ relations into a single forward pass with **$O(T^2)$ attention complexity** independent of $S_e$ and $S_r$ (with zero-retraining test-time expansion of $d_e, d_r$).
+
+---
+
+## 6. Score Dilution, Persistent-Input Equilibrium, and Irreversibility Under Relearning
+
+1. **Analytical $\Omega(\log L)$ Margin Against Score Dilution (Paper #11, ICLR 2026 `2512.13898`):**
+   Maintaining target attention mass $\alpha \ge 1 - \epsilon$ amid $O(L)$ distractors requires target–distractor logit margins scaling as $\Omega(\log L)$. Because orthonormal symbol codes satisfy $\langle r_i, r_j \rangle = \mathbb{I}[i = j]$, scaling **only** the symbol-match attention logits by $(1 + \alpha_{\log} \log(\max(L, 16)/16))$ boosts matching edges by $+\Omega(\log L)$ while adding **strictly $0.0$** to every non-matching distractor and keeping the null sink unscaled.
+2. **Non-Collapsing Convex Fixed-Point Recurrence (Paper #12, Dec 2026 `2612.21644`):**
+   Replacing decaying residuals (`retain_s * s + delta_s`, which create a zero-attractor at $K \gg K_{\text{train}}$) with persistent input injection $(s_0, V_{e,0}, V_{r,0})$ plus convex gating $s^{(k+1)} = (1 - \gamma_s) s^{(k)} + \gamma_s F(s^{(k)}, s_0)$ guarantees that any converged state $F(s^*, s_0) = s^*$ remains invariant at full norm for arbitrary $K$.
+3. **Mathematical Irreversibility Under Benign & Adversarial Relearning (Papers #3 & #8):**
+   Post-hoc unlearning and curvature edits on standard dense Transformers leave latent weight geometry intact, allowing a few steps of benign fine-tuning to jog suppressed memories back (`Exp 11`). By contrast, because Theorem 1–2 holds for **every** parameter vector $\Theta \in \mathbb{R}^P$, **no gradient update sequence** (benign or adversarial!) can cause an $O(d_e)$-equivariant model to store entity-specific closed-book facts ($I(\Theta'; F) \equiv 0.00$ bits for all $\Theta'$).
+

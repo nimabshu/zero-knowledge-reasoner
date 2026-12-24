@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Dense_FourLogic_Baseline",
+    "params": 1259776,
+    "K_entity_bits": null,
+    "equivariance_diff": null,
+    "train_s": 142.1,
+    "chain_acc": 0.4089,
+    "chain_triplet": 0.0,
+    "negation_acc": 0.2867,
+    "negation_triplet": 0.0,
+    "order_acc": 0.3233,
+    "order_triplet": 0.0,
+    "and_gate_acc": 0.56,
+    "and_gate_triplet": 0.0,
+    "all_acc": 0.41,
+    "all_triplet": 0.0
+  },
+  {
+    "name": "SE_ELR_v3_FourLogic_Unified",
+    "params": 104744,
+    "K_entity_bits": 0.0,
+    "equivariance_diff": 2.086162567138672e-07,
+    "train_s": 430.7,
+    "chain_acc": 0.8133,
+    "chain_triplet": 0.5133,
+    "negation_acc": 0.92,
+    "negation_triplet": 0.76,
+    "order_acc": 1.0,
+    "order_triplet": 1.0,
+    "and_gate_acc": 1.0,
+    "and_gate_triplet": 1.0,
+    "all_acc": 0.92,
+    "all_triplet": 0.7875
+  }
+]

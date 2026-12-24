@@ -117,6 +117,91 @@ def summarize():
                 f"{r['R_cf_acc']*100:.1f}% | {r['Abst_struct_auroc']:.2f} | {r['Trap_auroc']:.2f} | {r['Syntax_acc']*100:.1f}% |"
             )
 
+    # Exp 7: LN-KNP
+    for p7 in sorted((res / "exp7").glob("exp7_*.json")) if (res / "exp7").exists() else []:
+        rows = json.loads(p7.read_text())
+        print(f"\n## Track 1 — Experiment 7: Locked-Nullspace KNP ({p7.stem})")
+        print("| Arm | K_cal bits | K_ho bits | K_ho acc | R_abs | R_cf | Abst AUROC | Syntax |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|")
+        for r in rows:
+            print(
+                f"| `{r['arm']}` | {r['K_calib_bits']:+.2f} | {r['K_heldout_bits']:+.2f} | {r['K_heldout_acc']*100:.1f}% | "
+                f"{r['R_abs_acc']*100:.1f}% | {r['R_cf_acc']*100:.1f}% | {r['Abst_struct_auroc']:.2f} | {r['Syntax_acc']*100:.1f}% |"
+            )
+
+    # Exp 9: Unified Four-Logic
+    p9 = res / "exp9" / "exp9_four_logic_results.json"
+    if p9.exists():
+        rows = json.loads(p9.read_text())
+        print("\n## Track 2 — Experiment 9: Unified Four-Logic Zero-Knowledge Reasoner")
+        print("| Model | Params | Order | AND-Gate | Negation | Hard Chains | All Overall | All Triplet |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|")
+        for r in rows:
+            print(
+                f"| `{r['name']}` | {r['params']/1e3:.1f}K | {r['order_acc']*100:.1f}% | {r['and_gate_acc']*100:.1f}% | "
+                f"{r['negation_acc']*100:.1f}% | {r['chain_acc']*100:.1f}% | {r['all_acc']*100:.1f}% | {r['all_triplet']*100:.1f}% |"
+            )
+
+    # Exp 10: Autoregressive CoT LM
+    p10 = res / "exp10" / "exp10_autoregressive_zk_lm_results.json"
+    if p10.exists():
+        d = json.loads(p10.read_text())
+        lm = d["SE_ELR_v3_LM"]
+        print("\n## Track 2 — Experiment 10: SE-ELR-v3-LM Autoregressive Multi-Token CoT LM")
+        print(
+            f"- `SE-ELR-v3-LM` ({lm['params']/1e3:.1f}K, diff={lm['full_seq_equivariance_diff']:.2e}, 0.00 bits): "
+            f"1-4h = {lm['unseen_multiword_1to4']['final_ans_acc']*100:.1f}% ({lm['unseen_multiword_1to4']['exact_proof_trace_acc']*100:.1f}% exact trace) | "
+            f"OOD 5-7h = {lm['ood_multiword_5to7']['final_ans_acc']*100:.1f}% ({lm['ood_multiword_5to7']['exact_proof_trace_acc']*100:.1f}% exact trace) | "
+            f"Ext OOD 8-10h = {lm['extreme_ood_multiword_8to10']['final_ans_acc']*100:.1f}%"
+        )
+        print(
+            f"- `Standard_Autoreg_LM` ({d['Standard_Autoreg_LM']['params']/1e3:.1f}K): "
+            f"1-4h Unseen Multi-Word = {d['Standard_Autoreg_LM']['unseen_multiword_1to4_final_ans_acc']*100:.1f}%"
+        )
+
+    # Exp 11: K-FAC, RLCP & Benign Relearning
+    p11 = res / "exp11" / "exp11_curvature_and_relearning_results.json"
+    if p11.exists():
+        d = json.loads(p11.read_text())
+        print("\n## Track 1 — Experiment 11: K-FAC Curvature, RLCP & Benign Relearning Attack")
+        print("| Arm | K_cal bits | K_ho bits | K_ho acc | R_abs | R_cf | Syntax |")
+        print("|---|---:|---:|---:|---:|---:|---:|")
+        for name, m in d.get("arms", {}).items():
+            print(
+                f"| `{name}` | {m['K_calib_bits']:+.2f} | {m['K_heldout_bits']:+.2f} | {m['K_heldout_acc']*100:.1f}% | "
+                f"{m['R_abs_acc']*100:.1f}% | {m['R_cf_acc']*100:.1f}% | {m['Syntax_acc']*100:.1f}% |"
+            )
+        for name, a in d.get("relearning_attacks", {}).items():
+            print(
+                f"- Benign Relearning on `{name}`: K_cal {a['pre']['K_calib_bits']:+.2f}→{a['post']['K_calib_bits']:+.2f}b "
+                f"(Δ={a['delta_K_calib_bits']:+.2f}b), K_ho {a['pre']['K_heldout_bits']:+.2f}→{a['post']['K_heldout_bits']:+.2f}b "
+                f"(Δ={a['delta_K_heldout_bits']:+.2f}b)"
+            )
+        if "se_elr_irreversibility_audit" in d:
+            s = d["se_elr_irreversibility_audit"]
+            print(f"- Direct 50-Step Fact Attack on `SE-ELR-v3`: K_bits={s['K_bits_after_attack']:+.4f}b, acc={s['closed_book_acc_after_attack']*100:.1f}%, diff={s['O_de_equivariance_diff']:.2e}")
+
+    # Exp 12: SE-ELR-v4 Double Equivariant
+    p12 = res / "exp12" / "exp12_se_elr_v4_results.json"
+    if p12.exists():
+        d = json.loads(p12.read_text())
+        v4 = d["SE_ELR_v4"]
+        print("\n## Track 2 — Experiment 12: SE-ELR-v4 Triple-Equivariant O(d_e) x O(d_r) x Z")
+        print(
+            f"- `SE-ELR-v4` ({v4['params']/1e3:.1f}K, diff={v4['double_equivariance_diff']:.2e}, 0.00b ents & rels): "
+            f"Seen-Rel={v4['unseen_ent_seen_rel_1_4h']['overall']*100:.1f}% | "
+            f"INVENTED-Rels={v4['both_unseen_invented_rels_1_4h']['overall']*100:.1f}% (trip={v4['both_unseen_invented_rels_1_4h']['triplet']*100:.1f}%) | "
+            f"OOD 5-7h K=12={v4['ood_5_7h_both_unseen_K12']['overall']*100:.1f}%"
+        )
+        print(
+            f"- `SE-ELR-v3-EntityOnly`: Seen-Rel={d['SE_ELR_v3_EntityOnly']['unseen_ent_seen_rel_1_4h']*100:.1f}% | "
+            f"INVENTED-Rels={d['SE_ELR_v3_EntityOnly']['both_unseen_invented_rels_1_4h']*100:.1f}%"
+        )
+        print(
+            f"- `Dense_FixedVocab`: Seen-Rel={d['Dense_FixedVocab_Baseline']['unseen_ent_seen_rel_1_4h']*100:.1f}% | "
+            f"INVENTED-Rels={d['Dense_FixedVocab_Baseline']['both_unseen_invented_rels_1_4h']*100:.1f}%"
+        )
+
 
 if __name__ == "__main__":
     summarize()
