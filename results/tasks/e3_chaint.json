@@ -1,0 +1,99 @@
+{
+ "tag": "e3_chaint",
+ "model": "/home/user/ckpt/e3_select2_10_heal",
+ "style": "trace",
+ "tasks": "chaint",
+ "headline": {
+  "acc_F": 0.625,
+  "acc_CF": 0.625,
+  "acc_N": 0.675,
+  "ctx_acc": 0.642,
+  "cf_memory_rate": 0.0,
+  "abstain_MISS_N": 0.975,
+  "abstain_MISS_F": 0.975,
+  "fill_from_memory_MISS_F": 0.0,
+  "false_abstain": 0.075,
+  "closed_abstain": NaN,
+  "closed_memory": NaN,
+  "abstain_balanced_acc_N": 0.975,
+  "halluc_premise_rate_F": 0.0,
+  "halluc_premise_rate_CF": 0.0,
+  "halluc_premise_rate_MISS_F": 0.0,
+  "halluc_premise_rate_MISS_N": 0.0,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.95
+ },
+ "table": {
+  "chaint/F": {
+   "correct": 0.625,
+   "unknown": 0.1,
+   "memory": 0.0,
+   "other": 0.275,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.625,
+   "unknown": 0.1,
+   "memory": 0.0,
+   "other": 0.275,
+   "n": 40
+  },
+  "chaint/CF": {
+   "correct": 0.625,
+   "unknown": 0.1,
+   "memory": 0.0,
+   "other": 0.275,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.625,
+   "unknown": 0.1,
+   "memory": 0.0,
+   "other": 0.275,
+   "n": 40
+  },
+  "chaint/N": {
+   "correct": 0.675,
+   "unknown": 0.025,
+   "memory": 0.0,
+   "other": 0.3,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.675,
+   "unknown": 0.025,
+   "memory": 0.0,
+   "other": 0.3,
+   "n": 40
+  },
+  "chaint/MISS_F": {
+   "correct": 0.975,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 0.975,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "chaint/MISS_N": {
+   "correct": 0.975,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.975,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  }
+ },
+ "seconds": 186.2
+}

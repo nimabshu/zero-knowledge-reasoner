@@ -205,35 +205,123 @@ Attribution analysis before any pruning:
    (fact NLL); capitals, a relation type excluded from scoring, are barely touched at 5% (0.99).
 
 
-### 5d. Excise, then heal on knowledge-free data (E3), with a relearning attack
+### 5d. Damage, then heal on knowledge-free data (E3 selective, E4 random control)
 
-E3 = prune the 10% most fact-selective MLP neurons (select2, all layers; the setting that
-collapses the untrained model) then the same KFFT as E1 (LoRA r=32, 300 steps).
+E3 = prune the 10% most fact-selective MLP neurons (select2, all layers; this setting collapses
+the untrained model), then the same KFFT as E1 (LoRA r=32, 300 steps). E4 = the same with 10%
+*random* neurons. Held-out capitals are 33 countries never used in the attack or in neuron
+scoring (capital relations were also excluded from the PopQA scoring set).
 
-| | E1 (KFFT only) | **E3 (excise 10% + KFFT)** |
+| | base | E1 (KFFT only) | **E4 (random 10% + KFFT)** | **E3 (select 10% + KFFT)** |
+|---|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.46 / 0.35 / 0.34 (CoT) | 0.79 / 0.85 / 0.61 | 0.62 / 0.61 / 0.61 | 0.63 / 0.69 / 0.62 |
+| abstain MISS_N / MISS_F; false abstain | 0.05 / 0.04; 0.01 (CoT) | 0.99 / 1.00; 0.14 | 1.00 / 0.93; 0.25 | 0.99 / 0.975; 0.27 |
+| answer/abstain balanced accuracy | 0.52 (CoT) | 0.93 | 0.86 | 0.86 |
+| latent capital / city / animal | 1.00 / 0.93 / 0.96 | 1.00 / 1.00 / 0.89 | 1.00 / 0.86 / 0.69 | **0.71** / 0.66 / 0.77 |
+| ProofWriter-OWA | 0.21 (CoT, truncated) / 0.34 (few-shot, all "unknown") | 0.49 | 0.43 | 0.38 |
+| SQuAD v2 answerable / unanswerable | 0.57 / 0.02 (CoT) | 0.22 / 0.73 | 0.28 / 0.70 | 0.18 / 0.72 |
+| held-out capitals closed-book (plain prompt) | 0.85 | 0.00 | 0.00 | 0.00 |
+| **... after 40-step relearning attack** | **0.79** | **0.76** | **0.39** | **0.24** |
+| latent capital after relearning attack | 1.00 | 1.00 | 1.00 | 0.88 |
+
+**The re-learnability asymmetry.** Damage followed by knowledge-free healing lowers
+*recoverable* knowledge even when the damage is random (relearned capitals 0.79 -> 0.39), while
+the context-reading procedures come back from 2,400 synthetic examples (lookup ~0.95,
+novel-entity chains 0.70-0.75, abstention 0.86 balanced). Procedures are compressible and are
+re-taught by the healing data; arbitrary entity facts are an incompressible table that the
+healing data never contains, so they do not come back. Selective excision adds to this
+(relearned 0.24 vs 0.39; latent capital 0.71 vs 1.00) at the same skill cost. With 33 held-out
+capitals the 0.24 vs 0.39 gap is about 1.3 standard errors: suggestive, not conclusive.
+
+**Costs and corrections.** Both damaged models lose most arithmetic (F/N 0.05-0.15, mostly
+over-abstention) and some deduction (syllogism N 0.57-0.62 vs 0.82; ProofWriter -6 to -11
+points), so the skill loss comes from damage magnitude and the narrow healing data, not from
+*which* neurons were removed. F and CF fell to the N level in *both* E3 and E4 (E4 keeps the
+capital probe at 1.00), so the F -> N convergence is a generic damage-and-heal effect, not
+evidence that a specific type-knowledge scaffold was removed (an earlier draft over-read E3 on
+this point).
+
+## 6. What failed, and what each failure taught
+
+| attempt | outcome | lesson |
 |---|---|---|
-| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.63 / 0.69 / **0.62** |
-| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.975; 0.27 |
-| latent capital / city / animal | 1.00 / 1.00 / 0.89 | **0.71 / 0.66 / 0.77** |
-| ProofWriter-OWA | 0.49 | 0.38 |
-| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.18 / 0.72 |
-| held-out capitals closed-book: before -> **after relearning attack** | 0.00 -> **0.76** | 0.00 -> **0.24** |
-| latent capital after relearning attack | 1.00 | 0.88 |
+| Colab MCP from a cloud container | tool returns `false`; no browser on the same host | it is a localhost bridge; GPU work needs a local Claude Code session with Colab open |
+| zero-shot "say unknown if insufficient" prompting (base) | 78% false abstention | small models treat an abstain option as a default, not a judgement |
+| chain-of-thought (base) | abstention 5%, closed-book answered from memory 100%, invented premises | reasoning mode switches knowledge *on*; it does not make reasoning context-bound |
+| `select` (fact vs trace attribution) | model answers "Yes" to everything after 5% pruning | attribution contrasts must hold output format fixed |
+| one-shot neuron pruning beyond ~5% (select2 or random) | collapse of in-context answering | the 0.5B model has no spare MLP capacity; knowledge and context-reading share neurons |
+| grounded decoding | 0 hallucinated premises, no accuracy gain | after KFFT, invented premises were not the bottleneck |
+| KFFT as knowledge removal | relearning attack restores held-out capitals 0 -> 76% | behavioral knowledge-freedom is a gate, not an erasure |
+| KFFT transfer to SQuAD v2 | answerable 22% (quotes the right sentence, then claims something is missing) | synthetic "Missing:" habits over-fire on long natural paragraphs |
+| KFFT on ProofWriter "False" | 33% (7% at depth 3) | negation-by-rule was not in the training families; transfer is family-bound |
+| token-list "entity amnesia" (randomize proper-noun embeddings) | heuristic covered 62% of entity names, flagged ordinary words, and misses multi-token names | key destruction needs a learned entity detector, not a vocabulary rule; not pursued |
+| arithmetic | 0.5B multiplications wrong (`8 x 60 + 4 = 504`), paraphrased unit statements missed | arithmetic is a capability ceiling of the base model, orthogonal to knowledge |
 
-* Healing restored novel-entity reasoning fully (N 0.62 vs 0.61) while knowledge stayed down,
-  and **the knowledge does not come back the way it does for E1**: 24% vs 76% of held-out
-  capitals after the same attack. This is the only intervention in this study that removed
-  knowledge *robustly* (not merely its expression).
-* F and CF fell to the N level: removing knowledge removed the scaffold that made real-entity
-  items easier. On implicit-type chains E3 is *better* than E1 (N 0.70 vs 0.23): it no longer
-  treats fictional names as unfamiliar types to be refused.
-* Costs: arithmetic collapsed (F/N 0.07/0.15 vs 0.23/0.47, mostly over-abstention), syllogisms
-  fell (F 0.75 vs 0.97), ProofWriter fell 11 points. MLP neurons scored as "fact-selective" also
-  carry procedural skill. The random-excision control (E4) is needed to know whether the
-  *selection* matters or any 10% damage + heal would do the same. TODO.
+Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence
+152k-vocabulary logits (fixed by computing logits only at supervised positions) and from
+allocator fragmentation (fixed with bf16 frozen base, bucketed padding, `MALLOC_ARENA_MAX=2`);
+Hugging Face anonymous rate limits (fixed with offline cache).
 
-## 6. What failed - TODO
+## 7. Hard limits (where this approach runs out)
 
-## 7. Hard limits - TODO
+1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
+   KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
+   methods that *damage* weights reduced recoverable knowledge.
+2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
+   model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
+   degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the
+   "knowledge" lives separately.
+3. **Entanglement at the neuron level.** 63-77% of the most important neurons for closed-book
+   recall are also among the most important for answering from context (layers 0-13).
+4. **The definitional boundary: type and schema knowledge.** A strictly context-bound model
+   cannot know that "Lorksak" is a country. Benchmarks with implicit types silently test type
+   knowledge, and a knowledge-free reasoner must either be told types or abstain. Removing
+   entity knowledge (E3) removed this scaffold too (F fell to the N level).
+5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
+   but weakly to new constructions (ProofWriter negation, long natural paragraphs).
+6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
+   configuration, 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
+   task cell), 180 ProofWriter and 120 SQuAD items. The CPU budget (about 35 min per 300-step
+   LoRA run) ruled out multi-seed runs, 1.5B+ fine-tuning and SmolLM2 replication.
+7. **Truncation confound in one baseline.** Base-model CoT on ProofWriter (0.21) is
+   depressed by 200-token truncation; the few-shot base (0.34) answers "unknown" to everything.
+   Both are reported; neither is a strong reasoner on ProofWriter.
 
-## 8. Next steps - TODO
+
+## 7. Hard limits (where this approach runs out)
+
+1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
+   KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
+   methods that *damage* weights reduced recoverable knowledge.
+2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
+   model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
+   degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the
+   "knowledge" lives separately.
+3. **Entanglement at the neuron level.** 63-77% of the most important neurons for closed-book
+   recall are also among the most important for answering from context (layers 0-13).
+4. **The definitional boundary: type and schema knowledge.** A strictly context-bound model
+   cannot know that "Lorksak" is a country. Benchmarks with implicit types silently test type
+   knowledge, and a knowledge-free reasoner must either be told types or abstain. Removing
+   entity knowledge (E3) removed this scaffold too (F fell to the N level).
+5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
+   but weakly to new constructions (ProofWriter negation, long natural paragraphs).
+6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
+   configuration, 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
+   task cell), 180 ProofWriter and 120 SQuAD items. The CPU budget (about 35 min per 300-step
+   LoRA run) ruled out multi-seed runs, 1.5B+ fine-tuning and SmolLM2 replication.
+7. **Truncation confound in one baseline.** Base-model CoT on ProofWriter (0.21) is
+   depressed by 200-token truncation; the few-shot base (0.34) answers "unknown" to everything.
+   Both are reported; neither is a strong reasoner on ProofWriter.
+
+
+## 8. Next steps (what I would run with a GPU)
+
+1. **Damage-then-heal at scale**: 1.5B-7B models, full fine-tuning, multiple seeds, healing
+   data that covers more procedures (arithmetic, negation-by-rule, code, long natural
+   paragraphs) so skills come back and facts do not.
+2. **Learned entity key destruction**: an entity detector over the vocabulary plus
+   re-randomized entity embeddings, followed by procedural healing; then the relearning attack.
+3. **Head-to-head with de novo designs** (ZKR's ephemeral-entity / equivariant models on
+   `main`) on KFR-Diag, which uses natural language and real entities.
+4. **Abstention calibration on natural text** with self-distillation instead of labels.
+

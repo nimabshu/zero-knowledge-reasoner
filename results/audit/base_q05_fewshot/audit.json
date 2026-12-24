@@ -1,0 +1,30 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "style": "fewshot",
+ "proofwriter": {
+  "by_cell": {
+   "D0-False": 0.0,
+   "D0-True": 0.067,
+   "D0-Unknown": 1.0,
+   "D1-False": 0.0,
+   "D1-True": 0.0,
+   "D1-Unknown": 1.0,
+   "D2-False": 0.0,
+   "D2-True": 0.0,
+   "D2-Unknown": 1.0,
+   "D3-False": 0.0,
+   "D3-True": 0.0,
+   "D3-Unknown": 1.0
+  },
+  "acc": 0.339,
+  "acc_true": 0.017,
+  "acc_false": 0.0,
+  "acc_unknown": 1.0
+ },
+ "squad2": {
+  "answerable": 0.383,
+  "unanswerable": 0.3,
+  "balanced": 0.342
+ },
+ "seconds": 897.9
+}
