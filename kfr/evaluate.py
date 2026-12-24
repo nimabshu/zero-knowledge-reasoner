@@ -150,7 +150,7 @@ def _match(pred, ans, others=None):
 
 
 @torch.no_grad()
-def generate(model, tok, prompts, bs=16, max_new_tokens=12):
+def generate(model, tok, prompts, bs=16, max_new_tokens=12, contexts=None):
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -160,20 +160,31 @@ def generate(model, tok, prompts, bs=16, max_new_tokens=12):
         idx = order[s:s + bs]
         enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True,
                   add_special_tokens=False)
+        kw = {}
+        if contexts is not None:
+            from transformers import LogitsProcessorList
+            from .grounded import GroundedQuoteProcessor
+            kw["logits_processor"] = LogitsProcessorList(
+                [GroundedQuoteProcessor(tok, [contexts[i] for i in idx], enc.input_ids.shape[1])])
         g = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
-                           pad_token_id=tok.pad_token_id)
+                           pad_token_id=tok.pad_token_id, **kw)
         for j, i in enumerate(idx):
             outs[i] = tok.decode(g[j][enc.input_ids.shape[1]:], skip_special_tokens=True)
     return outs
 
 
-def evaluate_items(model, tok, items, chat=True, bs=16, max_new_tokens=None, style="direct"):
+def evaluate_items(model, tok, items, chat=True, bs=16, max_new_tokens=None, style="direct",
+                   grounded=False, verify=False):
     prompts = [build_prompt(tok, it, chat, style) for it in items]
     mnt = max_new_tokens or (200 if style in ("cot", "trace") else 16)
-    raws = generate(model, tok, prompts, bs=bs, max_new_tokens=mnt)
+    ctxs = [it["context"] for it in items] if grounded else None
+    raws = generate(model, tok, prompts, bs=bs, max_new_tokens=mnt, contexts=ctxs)
     recs = []
     for it, r in zip(items, raws):
         fin = extract_final(r) if style in ("cot", "trace") else r
+        if verify:
+            from .grounded import verify_answer
+            fin = verify_answer(fin, it["context"])
         rec = {"id": it["id"], "task": it["task"], "variant": it["variant"],
                "hops": it["hops"], "raw": r, "label": classify(fin, it)}
         if style == "trace":

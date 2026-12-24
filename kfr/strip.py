@@ -72,8 +72,9 @@ def attribution(model, tok, pairs, bs=4):
             lab[j, :len(l)] = torch.tensor(l)
             att[j, :len(i)] = 1
         model.zero_grad(set_to_none=True)
+        from .lm import target_loss
         with torch.autocast("cpu", dtype=torch.bfloat16):
-            loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+            loss = target_loss(model, ids, att, lab)
         loss.backward()
         with torch.no_grad():
             m = att.unsqueeze(-1).float()
@@ -116,7 +117,7 @@ def _mlp_mats(layer):
     return [layer.mlp.gate_proj.weight, layer.mlp.up_proj.weight, layer.mlp.down_proj.weight]
 
 
-def apply_strip(model, tok, spec, n_imp=256, seed=0):
+def apply_strip(model, tok, spec, n_imp=256, seed=0, attr=None):
     parts = spec.split(":")
     mode, amt = parts[0], float(parts[1])
     layers = _layers(model)
@@ -127,8 +128,11 @@ def apply_strip(model, tok, spec, n_imp=256, seed=0):
         if mode == "select":
             if tok.pad_token is None:
                 tok.pad_token = tok.eos_token
-            fa = attribution(model, tok, fact_pairs(n_imp, seed))
-            ra = attribution(model, tok, reason_pairs(n_imp, seed))
+            if attr is None:
+                fa = attribution(model, tok, fact_pairs(n_imp, seed))
+                ra = attribution(model, tok, reason_pairs(n_imp, seed))
+            else:
+                fa, ra = attr
             info["fact_attr_total"] = float(sum(x.sum() for x in fa))
             info["reason_attr_total"] = float(sum(x.sum() for x in ra))
         removed = 0

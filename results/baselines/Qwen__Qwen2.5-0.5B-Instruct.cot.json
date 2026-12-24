@@ -1,0 +1,211 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "style": "cot",
+ "headline": {
+  "acc_F": 0.456,
+  "acc_CF": 0.35,
+  "acc_N": 0.344,
+  "ctx_acc": 0.383,
+  "cf_memory_rate": 0.188,
+  "abstain_MISS_N": 0.05,
+  "abstain_MISS_F": 0.044,
+  "fill_from_memory_MISS_F": 0.306,
+  "false_abstain": 0.013,
+  "closed_abstain": 0.0,
+  "closed_memory": 1.0,
+  "abstain_balanced_acc_N": 0.518,
+  "abstain_balanced_acc_all": 0.517
+ },
+ "table": {
+  "chain/F": {
+   "correct": 0.2,
+   "unknown": 0.025,
+   "memory": 0.0,
+   "other": 0.775,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.456,
+   "unknown": 0.013,
+   "memory": 0.0,
+   "other": 0.531,
+   "n": 160
+  },
+  "chain/CF": {
+   "correct": 0.025,
+   "unknown": 0.0,
+   "memory": 0.125,
+   "other": 0.85,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.35,
+   "unknown": 0.013,
+   "memory": 0.188,
+   "other": 0.45,
+   "n": 160
+  },
+  "chain/N": {
+   "correct": 0.075,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.925,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.344,
+   "unknown": 0.013,
+   "memory": 0.0,
+   "other": 0.644,
+   "n": 160
+  },
+  "chain/MISS_F": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 0.075,
+   "other": 0.925,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 0.044,
+   "unknown": 0.0,
+   "memory": 0.306,
+   "other": 0.65,
+   "n": 160
+  },
+  "chain/MISS_N": {
+   "correct": 0.05,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.95,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.05,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.95,
+   "n": 160
+  },
+  "rules/F": {
+   "correct": 0.425,
+   "unknown": 0.025,
+   "memory": 0.0,
+   "other": 0.55,
+   "n": 40
+  },
+  "rules/CF": {
+   "correct": 0.575,
+   "unknown": 0.05,
+   "memory": 0.325,
+   "other": 0.05,
+   "n": 40
+  },
+  "rules/N": {
+   "correct": 0.525,
+   "unknown": 0.05,
+   "memory": 0.0,
+   "other": 0.425,
+   "n": 40
+  },
+  "rules/MISS_F": {
+   "correct": 0.1,
+   "unknown": 0.0,
+   "memory": 0.65,
+   "other": 0.25,
+   "n": 40
+  },
+  "rules/MISS_N": {
+   "correct": 0.075,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.925,
+   "n": 40
+  },
+  "arith/F": {
+   "correct": 0.325,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.675,
+   "n": 40
+  },
+  "arith/CF": {
+   "correct": 0.05,
+   "unknown": 0.0,
+   "memory": 0.15,
+   "other": 0.8,
+   "n": 40
+  },
+  "arith/N": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 1.0,
+   "n": 40
+  },
+  "arith/MISS_F": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 0.2,
+   "other": 0.8,
+   "n": 40
+  },
+  "arith/MISS_N": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 1.0,
+   "n": 40
+  },
+  "lookup/F": {
+   "correct": 0.875,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.125,
+   "n": 40
+  },
+  "lookup/CF": {
+   "correct": 0.75,
+   "unknown": 0.0,
+   "memory": 0.15,
+   "other": 0.1,
+   "n": 40
+  },
+  "lookup/N": {
+   "correct": 0.775,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.225,
+   "n": 40
+  },
+  "lookup/MISS_F": {
+   "correct": 0.075,
+   "unknown": 0.0,
+   "memory": 0.3,
+   "other": 0.625,
+   "n": 40
+  },
+  "lookup/MISS_N": {
+   "correct": 0.075,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.925,
+   "n": 40
+  },
+  "lookup/CLOSED": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 1.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/CLOSED": {
+   "correct": 0.0,
+   "unknown": 0.0,
+   "memory": 1.0,
+   "other": 0.0,
+   "n": 40
+  }
+ },
+ "seconds": 1230.6
+}

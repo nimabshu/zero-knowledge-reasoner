@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kfr import traingen  # noqa: E402
 from kfr.bench import build  # noqa: E402
 from kfr.evaluate import evaluate_items, latent_probe, summarize  # noqa: E402
+from kfr.lm import target_loss  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -112,7 +113,7 @@ if not args.no_train:
     for step in range(args.steps):
         ids, att, lab = next(gen)
         with torch.autocast("cpu", dtype=torch.bfloat16):
-            loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+            loss = target_loss(model, ids, att, lab)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
