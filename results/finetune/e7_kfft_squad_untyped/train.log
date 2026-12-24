@@ -1,2 +1,20 @@
 trainable params: 17.60M  lr=0.0002
 step 0 loss 1.8645 ema 1.8645 18s maxrss 6.3GB
+step 20 loss 0.1449 ema 0.9199 186s maxrss 11.7GB
+step 40 loss 0.1860 ema 0.4215 343s maxrss 11.7GB
+step 60 loss 0.0816 ema 0.2152 504s maxrss 12.1GB
+step 80 loss 0.1025 ema 0.1388 656s maxrss 12.1GB
+step 100 loss 0.0741 ema 0.1088 805s maxrss 12.3GB
+step 120 loss 0.0356 ema 0.0866 964s maxrss 12.3GB
+step 140 loss 0.0530 ema 0.0776 1127s maxrss 12.6GB
+step 160 loss 0.0609 ema 0.0622 1278s maxrss 12.6GB
+step 180 loss 0.1149 ema 0.0608 1423s maxrss 12.6GB
+step 200 loss 0.0649 ema 0.0603 1567s maxrss 12.7GB
+step 220 loss 0.0780 ema 0.0564 1734s maxrss 12.9GB
+step 240 loss 0.0243 ema 0.0532 1879s maxrss 12.9GB
+step 260 loss 0.0321 ema 0.0468 2036s maxrss 13.8GB
+step 280 loss 0.0315 ema 0.0400 2188s maxrss 13.8GB
+step 299 loss 0.0285 ema 0.0414 2342s maxrss 13.8GB
+HEADLINE {"acc_F": 0.713, "acc_CF": 0.756, "acc_N": 0.656, "ctx_acc": 0.708, "cf_memory_rate": 0.025, "abstain_MISS_N": 0.981, "abstain_MISS_F": 0.938, "fill_from_memory_MISS_F": 0.037, "false_abstain": 0.154, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.869, "halluc_premise_rate_F": 0.009, "halluc_premise_rate_CF": 0.01, "halluc_premise_rate_MISS_F": 0.007, "halluc_premise_rate_MISS_N": 0.0, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.903}
+LATENT {"capital": 1.0, "city_country": 1.0, "animal_class": 0.923, "chance": {"capital": 0.1, "city_country": 0.1, "animal_class": 0.2}}
+saved /home/user/ckpt/e7_kfft_squad_untyped

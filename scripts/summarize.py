@@ -57,6 +57,26 @@ for p in sorted(glob.glob("results/strip_map/*.json")):
         out.append(f"| {r['mode']} | {r['frac']} | {r.get('layers','all')} | {f(r.get('reason_nll'))} | {f(r.get('ctxqa_nll'))} | {f(r.get('fact_nll'))} | {f(r['acc_F'])} | {f(r['acc_CF'])} | {f(r['acc_N'])} | "
                    f"{f(r['popqa_closed'])} | {f(r['latent_capital'])} | {f(r['latent_city'])} | {f(r['latent_animal'])} |")
 
+tp = sorted(glob.glob("results/tasks/*.json"))
+if tp:
+    out.append("\n## Single-task evaluations (results/tasks)\n")
+    out.append("| tag | style | task/variant: correct (unknown) |")
+    out.append("|---|---|---|")
+    for p in tp:
+        r = json.load(open(p))
+        cells = ", ".join(f"{k}: {v['correct']:.2f} ({v['unknown']:.2f})" for k, v in sorted(r["table"].items())
+                          if not k.startswith("ALL"))
+        out.append(f"| {r['tag']} | {r['style']} | {cells} |")
+for p in sorted(glob.glob("results/iterative/*/summary.json")):
+    r = json.load(open(p))
+    out.append(f"\n## Iterative excision `{os.path.basename(os.path.dirname(p))}` (eval n=20/task after each round)\n")
+    keys = ["dead_frac", "acc_F", "acc_CF", "acc_N", "abstain_MISS_N", "abstain_MISS_F", "false_abstain",
+            "latent_capital", "latent_city", "latent_animal"]
+    out.append("| stage | " + " | ".join(keys) + " |")
+    out.append("|" + "---|" * (len(keys) + 1))
+    for row in r["rows"]:
+        out.append(f"| {row['stage']} | " + " | ".join(f(row[k]) for k in keys) + " |")
+
 txt = "\n".join(out)
 print(txt)
 open("docs/KFR_RESULTS.md", "w").write("# KFR track - raw results tables (auto-generated)\n\n" + txt + "\n")

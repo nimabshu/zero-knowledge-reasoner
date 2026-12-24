@@ -4,11 +4,53 @@
 
 | run | style | acc_F | acc_CF | acc_N | cf_memory_rate | abstain_MISS_N | abstain_MISS_F | false_abstain | closed_abstain | abstain_balanced_acc_all | latent cap/city/animal |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen__Qwen2.5-0.5B-Instruct.cot | cot | 0.46 | 0.35 | 0.34 | 0.19 | 0.05 | 0.04 | 0.01 | 0.00 | 0.52 | - |
 | Qwen__Qwen2.5-0.5B-Instruct.direct_n100 | direct | 0.20 | 0.17 | 0.12 | 0.01 | 0.99 | 0.96 | 0.78 | 0.99 | - | 1.00/0.93/0.96 |
 | Qwen__Qwen2.5-0.5B-Instruct.fewshot | fewshot | 0.34 | 0.31 | 0.16 | 0.02 | 0.88 | 0.63 | 0.39 | 0.25 | 0.68 | 1.00/0.93/0.96 |
-| smoke | trace | 0.25 | 0.50 | 0.25 | 0.25 | 0.00 | 0.00 | 0.00 | 0.00 | 0.50 | 1.00/0.93/0.96 |
+| Qwen__Qwen2.5-0.5B-Instruct.forced | forced | 0.43 | 0.39 | 0.29 | 0.19 | 0.00 | 0.00 | 0.00 | 0.00 | 0.50 | - |
+| e1_kfft_lora32 | trace | 0.79 | 0.85 | 0.61 | 0.00 | 0.99 | 1.00 | 0.14 | 1.00 | 0.93 | 1.00/1.00/0.89 |
+| e3_select2_10_heal | trace | 0.63 | 0.69 | 0.62 | 0.01 | 0.99 | 0.97 | 0.27 | 1.00 | 0.85 | 0.71/0.66/0.77 |
+| e4_random_10_heal | trace | 0.62 | 0.61 | 0.61 | 0.01 | 1.00 | 0.93 | 0.25 | 1.00 | 0.86 | 1.00/0.86/0.69 |
+| e1_grounded_verify | trace+grounded+verify | 0.78 | 0.83 | 0.61 | 0.00 | 1.00 | 1.00 | 0.16 | 1.00 | 0.92 | - |
 
 ## Audits (external transfer + knowledge in weights + relearning attack)
 
 | run | style | PW acc | PW T/F/U | SQuAD2 ans/unans | PopQA closed | caps-B closed | latent cap | after relearn: PopQA / caps-B / latent cap |
 |---|---|---|---|---|---|---|---|---|
+| base_q05_cot | cot | 0.21 | 0.15/0.08/0.38 | 0.57/0.02 | 0.06 | 0.85 | 1.00 | 0.07 / 0.79 / 1.00 |
+| base_q05_fewshot | fewshot | 0.34 | 0.02/0.00/1.00 | 0.38/0.30 | - | - | - | - |
+| e1_kfft_lora32 | trace | 0.49 | 0.63/0.33/0.52 | 0.22/0.73 | 0.01 | 0.00 | 1.00 | 0.07 / 0.76 / 1.00 |
+| e3_select2_10_heal | trace | 0.38 | 0.28/0.32/0.53 | 0.18/0.72 | 0.00 | 0.00 | 0.69 | 0.06 / 0.24 / 0.88 |
+| e4_random_10_heal | trace | 0.43 | 0.52/0.07/0.72 | 0.28/0.70 | 0.02 | 0.00 | 1.00 | 0.05 / 0.39 / 1.00 |
+
+## Compression map `q05_all.json` (no training; forced-answer style)
+
+| mode | frac | layers | trace NLL | ctx-QA NLL | fact NLL | acc_F | acc_CF | acc_N | PopQA closed | latent cap | latent city | latent animal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.0 | all | 1.62 | - | 4.62 | 0.46 | 0.41 | 0.29 | 0.06 | 1.00 | 0.93 | 1.00 |
+| select | 0.1 | all | 1.49 | - | 10.17 | 0.10 | 0.09 | 0.10 | 0.01 | 0.69 | 0.70 | 0.69 |
+
+## Compression map `q05_v2.json` (no training; forced-answer style)
+
+| mode | frac | layers | trace NLL | ctx-QA NLL | fact NLL | acc_F | acc_CF | acc_N | PopQA closed | latent cap | latent city | latent animal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.0 | all | 1.62 | 4.69 | 4.61 | 0.45 | 0.41 | 0.28 | 0.05 | 1.00 | 0.93 | 0.96 |
+| select2 | 0.05 | all | 1.55 | 4.21 | 8.18 | 0.42 | 0.30 | 0.30 | 0.03 | 0.98 | 0.84 | 0.81 |
+| select2 | 0.1 | all | 2.66 | 9.97 | 13.14 | 0.15 | 0.14 | 0.13 | 0.01 | 0.66 | 0.50 | 0.54 |
+| select2 | 0.2 | all | 2.85 | 6.72 | 11.86 | 0.01 | 0.01 | 0.03 | 0.00 | 0.65 | 0.32 | 0.42 |
+| select2 | 0.1 | 0-17 | 2.65 | 9.82 | 13.19 | 0.11 | 0.13 | 0.14 | 0.01 | 0.68 | 0.52 | 0.54 |
+| select2 | 0.2 | 0-17 | 2.79 | 6.63 | 11.77 | 0.03 | 0.02 | 0.02 | 0.00 | 0.66 | 0.36 | 0.42 |
+| select2 | 0.3 | 0-17 | 4.78 | 9.16 | 15.60 | 0.00 | 0.00 | 0.00 | 0.00 | 0.54 | 0.25 | 0.31 |
+| random | 0.1 | all | 1.84 | 4.45 | 6.19 | 0.22 | 0.18 | 0.14 | 0.05 | 0.98 | 0.64 | 0.77 |
+| random | 0.2 | all | 2.51 | 6.51 | 8.33 | 0.07 | 0.08 | 0.09 | 0.02 | 0.77 | 0.61 | 0.65 |
+| random | 0.2 | 0-17 | 2.24 | 6.20 | 6.88 | 0.11 | 0.12 | 0.08 | 0.03 | 0.88 | 0.73 | 0.61 |
+| random | 0.3 | 0-17 | 12.01 | 15.31 | 16.19 | 0.00 | 0.00 | 0.00 | 0.00 | 0.63 | 0.57 | 0.35 |
+
+## Single-task evaluations (results/tasks)
+
+| tag | style | task/variant: correct (unknown) |
+|---|---|---|
+| base_chaint_cot | cot | chaint/CF: 0.07 (0.05), chaint/F: 0.25 (0.00), chaint/MISS_F: 0.00 (0.00), chaint/MISS_N: 0.00 (0.00), chaint/N: 0.23 (0.00) |
+| base_chaint_fewshot | fewshot | chaint/CF: 0.42 (0.25), chaint/F: 0.45 (0.33), chaint/MISS_F: 0.40 (0.00), chaint/MISS_N: 0.50 (0.00), chaint/N: 0.20 (0.55) |
+| e1_chaint | trace | chaint/CF: 0.97 (0.00), chaint/F: 0.97 (0.00), chaint/MISS_F: 1.00 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.95 (0.00) |
+| e3_chaint | trace | chaint/CF: 0.62 (0.10), chaint/F: 0.62 (0.10), chaint/MISS_F: 0.97 (0.00), chaint/MISS_N: 0.97 (0.00), chaint/N: 0.68 (0.03) |

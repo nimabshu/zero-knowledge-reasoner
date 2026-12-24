@@ -32,6 +32,7 @@ ap.add_argument("--p_unans", type=float, default=0.4)
 ap.add_argument("--p_closed", type=float, default=0.05)
 ap.add_argument("--p_squad", type=float, default=0.0, help="fraction of SQuAD v2 TRAIN items (natural text)")
 ap.add_argument("--untyped_p", type=float, default=0.0, help="fraction of chain items with untyped upper links")
+ap.add_argument("--squad_unans", type=float, default=0.5, help="fraction of SQuAD items that are unanswerable")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
 ap.add_argument("--attr_cache", default="", help="torch file with (fact_attr, reason_attr) for select modes")
@@ -39,11 +40,13 @@ ap.add_argument("--eval_n", type=int, default=40)
 ap.add_argument("--max_len", type=int, default=384)
 ap.add_argument("--threads", type=int, default=os.cpu_count())
 ap.add_argument("--save", action="store_true")
+ap.add_argument("--grad_ckpt", action="store_true", help="gradient checkpointing (less memory, ~30% slower)")
 ap.add_argument("--no_train", action="store_true")
 args = ap.parse_args()
 
 torch.set_num_threads(args.threads)
 traingen.UNTYPED_P = args.untyped_p
+traingen.SQUAD_UNANS = args.squad_unans
 torch.manual_seed(args.seed)
 random.seed(args.seed)
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
@@ -77,6 +80,9 @@ if args.strip:
     if args.lora > 0:
         model = model.to(torch.bfloat16)
 
+if args.grad_ckpt and not args.no_train:
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
 if args.lora > 0 and not args.no_train:
     from peft import LoraConfig, get_peft_model
     cfg = LoraConfig(r=args.lora, lora_alpha=2 * args.lora, lora_dropout=0.0,

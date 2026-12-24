@@ -1,6 +1,35 @@
 # KFR track report: extracting a context-only reasoner from a small pretrained LM
 
-*Status: in progress - sections marked TODO are filled as runs finish.*
+## TL;DR
+
+Working on Qwen2.5-0.5B-Instruct on a 4-core CPU, the goal splits into three things that respond
+to entirely different interventions:
+
+1. **The context-only *policy* (read, quote, override memory, abstain) is cheap to install.**
+   2,400 fine-tuning examples with *fictional entities only*, quote-then-answer traces and
+   explicit `Missing: X` abstentions took the model from chain-of-thought behavior that leaks
+   memory (19% memorized answers on counterfactual contexts, every closed-book question answered,
+   5% abstention on unanswerable items) to 0% memorized answers, 100% closed-book abstention,
+   99-100% abstention on missing premises with 14% false abstention, and novel-entity reasoning
+   0.34 -> 0.61 (0.95 when entity *types* are stated). Premise hallucination can be driven to
+   exactly zero with grounded (copy-constrained) decoding, at no accuracy cost.
+2. **Reasoning *skills* transfer only within trained families.** ProofWriter-OWA 0.49 vs <=0.34
+   for the base model; long natural paragraphs (SQuAD v2) trigger over-abstention. The residual
+   gap between real and fictional entities was entity *type* knowledge ("Japan is a country"),
+   a dependency that reasoning benchmarks hide.
+3. **Stored knowledge is the hard part.** The policy is a gate: a 40-step relearning attack on
+   *other* facts restores held-out capitals to 76% (base model 79%). Facts are spread over the
+   same MLP neurons that read the context (63-77% overlap among top neurons) and survive pruning
+   that destroys the model. **The one lever that worked is damage-then-heal**: pruning 10% of MLP
+   neurons and re-teaching only knowledge-free procedures lowered relearnable capitals to 39%
+   (random neurons) and 24% (fact-selective neurons; latent probe 1.00 -> 0.71), with
+   context reading and abstention restored. It works because of a **re-learnability asymmetry**:
+   procedures are compressible and come back from a few thousand synthetic examples; arbitrary
+   entity facts are an incompressible table that the healing data never contains. The price
+   was arithmetic and some deduction.
+
+Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
+here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
 
 ## 0. Constraints and context (read first)
 
@@ -139,6 +168,33 @@ natural paragraphs: an out-of-distribution mirror image of the base model's unde
 Forty steps on unrelated capitals restore 76% of held-out capitals. KFFT installed a gate,
 not an erasure.
 
+**E7: two attempted fixes (one run, both changes; each targets a different benchmark).**
+E1's data plus 25% natural reading comprehension (SQuAD v2 *train*; half unanswerable with a
+generic `Missing: the context does not answer this question.` trace) and 50% of chains with
+untyped upper links (`X sits within Y`; the trace names the inferred type).
+
+| | E1 | E7 |
+|---|---|---|
+| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.71 / 0.76 / 0.66 |
+| implicit-type chains N (F / CF) | 0.23 (1.00 / 1.00) | **0.45** (0.85 / 0.75) |
+| balanced abstention; false abstention | 0.93; 0.14 | 0.90; 0.15 |
+| ProofWriter-OWA | 0.49 | 0.45 |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | **0.12** / 0.92 |
+| closed-book capitals, *plain prompt* (no system text, no context) | **0.00** | **0.91** |
+| ... after relearning attack | 0.76 | 0.79 |
+
+* Untyped chains taught some schema inference (implicit-type N 0.23 -> 0.45) at a cost on
+  real-entity chains.
+* The SQuAD mix backfired: on 45/60 answerable questions the model emits the constant
+  unanswerable template. A short constant target is the easiest thing to learn, so a 50%
+  abstention dose made abstention the default on natural paragraphs (a 20% dose is tested in
+  E7b).
+* **The knowledge gate is prompt-dependent.** E1 also refuses closed-book questions under a
+  plain prompt it never saw; E7, having learned that real-world-content questions are sometimes
+  answered (from context), answers 91% of them from memory once the system text and context
+  slot are absent. Behavioral knowledge-freedom is not just reversible by relearning; it is
+  fragile across prompt formats.
+
 **What this shows.** The behavioral half of the goal (read the context, override memory,
 abstain when a premise is missing, never answer closed-book) was installed by 2,400 fictional
 examples and transferred to real entities and to unseen templates. **What it does not show**:
@@ -261,32 +317,6 @@ Infrastructure failures (fixed, reported for reproducibility): two OOM kills fro
 152k-vocabulary logits (fixed by computing logits only at supervised positions) and from
 allocator fragmentation (fixed with bf16 frozen base, bucketed padding, `MALLOC_ARENA_MAX=2`);
 Hugging Face anonymous rate limits (fixed with offline cache).
-
-## 7. Hard limits (where this approach runs out)
-
-1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
-   KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
-   methods that *damage* weights reduced recoverable knowledge.
-2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
-   model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
-   degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the
-   "knowledge" lives separately.
-3. **Entanglement at the neuron level.** 63-77% of the most important neurons for closed-book
-   recall are also among the most important for answering from context (layers 0-13).
-4. **The definitional boundary: type and schema knowledge.** A strictly context-bound model
-   cannot know that "Lorksak" is a country. Benchmarks with implicit types silently test type
-   knowledge, and a knowledge-free reasoner must either be told types or abstain. Removing
-   entity knowledge (E3) removed this scaffold too (F fell to the N level).
-5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
-   but weakly to new constructions (ProofWriter negation, long natural paragraphs).
-6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
-   configuration, 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
-   task cell), 180 ProofWriter and 120 SQuAD items. The CPU budget (about 35 min per 300-step
-   LoRA run) ruled out multi-seed runs, 1.5B+ fine-tuning and SmolLM2 replication.
-7. **Truncation confound in one baseline.** Base-model CoT on ProofWriter (0.21) is
-   depressed by 200-token truncation; the few-shot base (0.34) answers "unknown" to everything.
-   Both are reported; neither is a strong reasoner on ProofWriter.
-
 
 ## 7. Hard limits (where this approach runs out)
 

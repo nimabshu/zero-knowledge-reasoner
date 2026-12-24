@@ -359,10 +359,13 @@ FAMILIES = {"chain": gen_chain, "order": gen_order, "rules": gen_rules,
             "arith": gen_arith, "lookup": gen_lookup}
 
 
+SQUAD_UNANS = 0.5  # fraction of SQuAD items that are unanswerable
+
+
 def sample(rng, p_unans=0.4, p_closed=0.05, families=None, p_squad=0.0):
     fams = families or list(FAMILIES)
     if p_squad > 0 and rng.random() < p_squad:
-        ctx, q, tr, ans = gen_squad(rng, rng.random() < 0.5)
+        ctx, q, tr, ans = gen_squad(rng, rng.random() < SQUAD_UNANS)
         return {"family": "squad", "context": ctx, "question": q, "trace": tr, "answer": ans,
                 "prompt": prompt_text(ctx, q), "target": f"{tr} Answer: {ans}"}
     if rng.random() < p_closed:
