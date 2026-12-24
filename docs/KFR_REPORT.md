@@ -365,6 +365,11 @@ capitals leak under the plain prompt (E1: 0%).
 | KFFT on ProofWriter "False" | 33% (7% at depth 3) | negation-by-rule was not in the training families; transfer is family-bound |
 | token-list "entity amnesia" (randomize proper-noun embeddings) | heuristic covered 62% of entity names, flagged ordinary words, and misses multi-token names | key destruction needs a learned entity detector, not a vocabulary rule; not pursued |
 | arithmetic | 0.5B multiplications wrong (`8 x 60 + 4 = 504`), paraphrased unit statements missed | arithmetic is a capability ceiling of the base model, orthogonal to knowledge |
+| one-shot excision + heal (E3/E4) | arithmetic F/N fell to 0.05-0.15, syllogisms -15 to -20 points | removing 10% of neurons at once destroys skills that healing on narrow data does not restore; iterating in 5% steps did restore them |
+| natural RC mix with 50% unanswerable (E7) | SQuAD answerable 0.22 -> 0.12; constant abstention template emitted on 45/60 answerable items | an easy constant target dominates; abstention dose must be low for natural text |
+| natural RC mix, side effect (E7) | closed-book capitals under a plain prompt 0.00 -> 0.91 | the learned knowledge gate is prompt-format dependent |
+| untyped-chain schema training (E7) | implicit-type chains 0.23 -> 0.45, but explicit typed chains 0.97 -> 0.75 | a positional schema learned on invented hierarchies misfires on the real one; schemas are knowledge |
+| iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence
 152k-vocabulary logits (fixed by computing logits only at supervised positions) and from
@@ -399,9 +404,11 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 
 ## 8. Next steps (what I would run with a GPU)
 
-1. **Damage-then-heal at scale**: 1.5B-7B models, full fine-tuning, multiple seeds, healing
-   data that covers more procedures (arithmetic, negation-by-rule, code, long natural
-   paragraphs) so skills come back and facts do not.
+1. **Iterative excise-and-heal at scale**: more, smaller rounds (e.g. 10 x 2-3%) on 1.5B-7B
+   models with full fine-tuning and multiple seeds, until the relearning attack recovers ~0%;
+   healing data that covers more procedures (arithmetic, negation-by-rule, code, long natural
+   paragraphs) so skills come back and facts do not. Track per-round where knowledge and skills
+   go (the per-round curves here are n=20 and single-seed).
 2. **Learned entity key destruction**: an entity detector over the vocabulary plus
    re-randomized entity embeddings, followed by procedural healing; then the relearning attack.
 3. **Head-to-head with de novo designs** (ZKR's ephemeral-entity / equivariant models on
