@@ -45,6 +45,14 @@ def load(label, group, ev, au):
 
 
 pts = [p for p in (load(*m) for m in MODELS) if p]
+# label placement (offset points, horizontal alignment) chosen to avoid collisions
+PLACE = {  # per panel, because the vertical order of E1/E7 flips between panels
+    "n": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, -15), "right"),
+          "E7 KFFT + natural RC": ((-8, 8), "right"), "E3 select 10% + heal": ((-6, 9), "right"),
+          "E4 random 10% + heal": ((0, -16), "center"), "iterative 3x5% + heal": ((0, -16), "center")},
+    "bal": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, 8), "right"),
+            "E7 KFFT + natural RC": ((-8, -15), "right"), "E3 select 10% + heal": ((-6, 9), "right"),
+            "E4 random 10% + heal": ((0, -16), "center"), "iterative 3x5% + heal": ((0, -16), "center")}}
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": TXT2,
                      "xtick.color": TXT2, "ytick.color": TXT2, "font.family": "DejaVu Sans"})
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), dpi=200, facecolor=SURF)
@@ -58,8 +66,9 @@ for ax, key, title in [(axes[0], "n", "In-context reasoning on novel entities (K
             continue
         c = GROUP[p["group"]][0]
         ax.scatter(p["x"], p[key], s=70, color=c, edgecolors=SURF, linewidths=2, zorder=3)
-        ax.annotate(p["label"], (p["x"], p[key]), xytext=(7, 5), textcoords="offset points",
-                    fontsize=8.5, color=TXT)
+        (dx, dy), ha = PLACE[key].get(p["label"], ((7, 5), "left"))
+        ax.annotate(p["label"], (p["x"], p[key]), xytext=(dx, dy), textcoords="offset points",
+                    fontsize=8.5, color=TXT, ha=ha)
     ax.set_xlim(-3, 100)
     ax.set_ylim(0, 100)
     ax.set_xlabel("Held-out capitals recovered by a 40-step relearning attack (%)\n(lower = less recoverable knowledge in weights)")

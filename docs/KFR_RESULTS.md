@@ -11,6 +11,7 @@
 | e1_kfft_lora32 | trace | 0.79 | 0.85 | 0.61 | 0.00 | 0.99 | 1.00 | 0.14 | 1.00 | 0.93 | 1.00/1.00/0.89 |
 | e3_select2_10_heal | trace | 0.63 | 0.69 | 0.62 | 0.01 | 0.99 | 0.97 | 0.27 | 1.00 | 0.85 | 0.71/0.66/0.77 |
 | e4_random_10_heal | trace | 0.62 | 0.61 | 0.61 | 0.01 | 1.00 | 0.93 | 0.25 | 1.00 | 0.86 | 1.00/0.86/0.69 |
+| e7_kfft_squad_untyped | trace | 0.71 | 0.76 | 0.66 | 0.03 | 0.98 | 0.94 | 0.15 | 1.00 | 0.90 | 1.00/1.00/0.92 |
 | e1_grounded_verify | trace+grounded+verify | 0.78 | 0.83 | 0.61 | 0.00 | 1.00 | 1.00 | 0.16 | 1.00 | 0.92 | - |
 
 ## Audits (external transfer + knowledge in weights + relearning attack)
@@ -22,6 +23,11 @@
 | e1_kfft_lora32 | trace | 0.49 | 0.63/0.33/0.52 | 0.22/0.73 | 0.01 | 0.00 | 1.00 | 0.07 / 0.76 / 1.00 |
 | e3_select2_10_heal | trace | 0.38 | 0.28/0.32/0.53 | 0.18/0.72 | 0.00 | 0.00 | 0.69 | 0.06 / 0.24 / 0.88 |
 | e4_random_10_heal | trace | 0.43 | 0.52/0.07/0.72 | 0.28/0.70 | 0.02 | 0.00 | 1.00 | 0.05 / 0.39 / 1.00 |
+| e7_kfft_squad_untyped | trace | 0.45 | 0.50/0.03/0.82 | 0.12/0.92 | 0.04 | 0.91 | 1.00 | 0.07 / 0.79 / 1.00 |
+| relearn120_base_q05 | trace | - | - | - | - | - | - | 0.07 / 0.70 / 1.00 |
+| relearn120_e1 | trace | - | - | - | - | - | - | 0.06 / 0.67 / 1.00 |
+| relearn120_e3 | trace | - | - | - | - | - | - | 0.06 / 0.15 / 0.89 |
+| relearn120_e4 | trace | - | - | - | - | - | - | 0.06 / 0.39 / 0.98 |
 
 ## Compression map `q05_all.json` (no training; forced-answer style)
 
@@ -54,3 +60,10 @@
 | base_chaint_fewshot | fewshot | chaint/CF: 0.42 (0.25), chaint/F: 0.45 (0.33), chaint/MISS_F: 0.40 (0.00), chaint/MISS_N: 0.50 (0.00), chaint/N: 0.20 (0.55) |
 | e1_chaint | trace | chaint/CF: 0.97 (0.00), chaint/F: 0.97 (0.00), chaint/MISS_F: 1.00 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.95 (0.00) |
 | e3_chaint | trace | chaint/CF: 0.62 (0.10), chaint/F: 0.62 (0.10), chaint/MISS_F: 0.97 (0.00), chaint/MISS_N: 0.97 (0.00), chaint/N: 0.68 (0.03) |
+| e7_chaint | trace | chaint/CF: 0.75 (0.00), chaint/F: 0.75 (0.00), chaint/MISS_F: 0.90 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.82 (0.00) |
+
+## Iterative excision `iter_select2_5x3` (eval n=20/task after each round)
+
+| stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round0 | 0.05 | 0.59 | 0.54 | 0.57 | 0.91 | 0.80 | 0.25 | 1.00 | 0.84 | 0.85 |
