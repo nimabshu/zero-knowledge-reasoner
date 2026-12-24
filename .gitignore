@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.pt
+*.bin
+*.safetensors
+.cache/
+hf_cache/
+.DS_Store
