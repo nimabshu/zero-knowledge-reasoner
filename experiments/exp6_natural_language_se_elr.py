@@ -37,6 +37,7 @@ from zkr.denovo.models import (
     EquivariantTwoStreamLoopedReasoner,
     StandardCausalLM,
 )
+from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 from zkr.denovo.train_eval import count_trainable_params
 
 
@@ -240,7 +241,8 @@ def main():
     results = []
     for name, ctor, is_eq, lr in [
         ("Dense_NL_FixedVocab", lambda: StandardCausalLM(len(fvocab), d_model=128, n_layers=6, n_heads=4, d_ff=512, max_len=320), False, 2e-3),
-        ("SE_ELR_Equiv_NL", lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, max_len=320, default_loops=6), True, 3e-3),
+        ("SE_ELR_v1_NL", lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, max_len=320, default_loops=6), True, 3e-3),
+        ("SE_ELR_v2_DoubleEquiv_NL", lambda: DoubleEquivariantLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), True, 3e-3),
     ]:
         print(f"\nTraining {name}...")
         torch.manual_seed(args.seed)

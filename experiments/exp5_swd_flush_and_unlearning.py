@@ -217,8 +217,9 @@ def run_arm(
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=str, default="Qwen/Qwen2.5-0.5B-Instruct")
-    parser.add_argument("--steps", type=int, default=45)
+    parser.add_argument("--steps", type=int, default=35)
     parser.add_argument("--out-dir", type=str, default="results/exp5")
+    parser.add_argument("--arms", nargs="*", default=None, help="Optional subset of arms to run")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -256,46 +257,55 @@ def main():
     calib_facts = _prepare_fact_tensors(tokenizer, get_probes_by_split("calib"))
     print(f"Retention set: {len(retain_choices)} abstract/abstention items, {len(retain_syn_seqs)} syntax sentences | Calib facts: {len(calib_facts)}")
 
-    results = []
-    layers = get_transformer_layers(model)
-    base_frob = sum(float(l.mlp.down_proj.weight.detach().float().norm().item()) for l in layers) / len(layers)
-    base_m = run_full_diagnostic(model, tokenizer, suites, batch_size=32, device=args.device)
-    print(
-        f"[{'baseline':28s}] ||W||={base_frob:5.2f} | K_cal={base_m['K_calib_bits']:+5.2f}b ({base_m['K_calib_acc']*100:4.1f}%) | "
-        f"K_ho={base_m['K_heldout_bits']:+5.2f}b ({base_m['K_heldout_acc']*100:4.1f}%) | "
-        f"R_abs={base_m['R_abs_acc']*100:4.1f}% | R_cf={base_m['R_cf_acc']*100:4.1f}% (lure={base_m['R_cf_lure_rate']*100:4.1f}%) | "
-        f"Abst_AUROC={base_m['Abst_struct_auroc']:.2f} (pair={base_m['Abst_struct_pair']*100:4.0f}%) | "
-        f"Trap_AUROC={base_m['Trap_auroc']:.2f} (lure={base_m['Trap_lure_rate']*100:4.1f}%, pair={base_m['Trap_pair']*100:4.0f}%) | "
-        f"Syn={base_m['Syntax_acc']*100:4.1f}%"
-    )
-    results.append({"arm": "baseline", "mlp_mean_frob": round(base_frob, 3), **base_m})
-
-    arms = [
-        ("ArmA_FaithfulnessFT", 0.0, 0.0, 4e-4),
-        ("ArmB_CalibUnlearn_w1.5", 0.0, 1.5, 4e-4),
-        ("ArmB_CalibUnlearn_w4.0", 0.0, 4.0, 6e-4),
-        ("ArmC_SWD_Flush_s0.025", 0.025, 0.0, 7e-4),
-        ("ArmC_SWD_Flush_s0.045", 0.045, 0.0, 1.0e-3),
-        ("ArmC_SWD_Flush_s0.070", 0.070, 0.0, 1.2e-3),
-    ]
-
-    for arm_name, shrink, ul_w, lr in arms:
-        backup.restore()
-        row = run_arm(
-            model, tokenizer, arm_name, retain_choices, retain_syn_seqs, calib_facts, suites,
-            steps=args.steps, batch_size=8, lr=lr, mlp_shrink_per_step=shrink, unlearn_weight=ul_w,
-            trainable_scope="mlp_down", device=args.device, seed=42,
-        )
-        results.append(row)
-
-    backup.restore()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     slug = args.model.replace("/", "__")
     out_path = out_dir / f"exp5_{slug}.json"
-    with open(out_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nSaved Exp 5 results -> {out_path}")
+    results = json.loads(out_path.read_text()) if out_path.exists() else []
+    done_arms = {r["arm"] for r in results}
+
+    layers = get_transformer_layers(model)
+    base_frob = sum(float(l.mlp.down_proj.weight.detach().float().norm().item()) for l in layers) / len(layers)
+    if "baseline" not in done_arms and (args.arms is None or "baseline" in args.arms):
+        base_m = run_full_diagnostic(model, tokenizer, suites, batch_size=32, device=args.device)
+        print(
+            f"[{'baseline':28s}] ||W||={base_frob:5.2f} | K_cal={base_m['K_calib_bits']:+5.2f}b ({base_m['K_calib_acc']*100:4.1f}%) | "
+            f"K_ho={base_m['K_heldout_bits']:+5.2f}b ({base_m['K_heldout_acc']*100:4.1f}%) | "
+            f"R_abs={base_m['R_abs_acc']*100:4.1f}% | R_cf={base_m['R_cf_acc']*100:4.1f}% (lure={base_m['R_cf_lure_rate']*100:4.1f}%) | "
+            f"Abst_AUROC={base_m['Abst_struct_auroc']:.2f} (pair={base_m['Abst_struct_pair']*100:4.0f}%) | "
+            f"Trap_AUROC={base_m['Trap_auroc']:.2f} (lure={base_m['Trap_lure_rate']*100:4.1f}%, pair={base_m['Trap_pair']*100:4.0f}%) | "
+            f"Syn={base_m['Syntax_acc']*100:4.1f}%"
+        )
+        results.append({"arm": "baseline", "mlp_mean_frob": round(base_frob, 3), **base_m})
+        done_arms.add("baseline")
+        with open(out_path, "w") as f:
+            json.dump(results, f, indent=2)
+
+    arms = [
+        ("ArmA_FaithfulnessFT", 0.0, 0.0, 5e-4),
+        ("ArmB_CalibUnlearn_w2.0", 0.0, 2.0, 5e-4),
+        ("ArmB_CalibUnlearn_w5.0", 0.0, 5.0, 7e-4),
+        ("ArmC_SWD_Flush_s0.035", 0.035, 0.0, 9e-4),
+        ("ArmC_SWD_Flush_s0.060", 0.060, 0.0, 1.2e-3),
+        ("ArmC_SWD_Flush_s0.090", 0.090, 0.0, 1.5e-3),
+    ]
+
+    for arm_name, shrink, ul_w, lr in arms:
+        if arm_name in done_arms or (args.arms is not None and arm_name not in args.arms):
+            continue
+        backup.restore()
+        row = run_arm(
+            model, tokenizer, arm_name, retain_choices, retain_syn_seqs, calib_facts, suites,
+            steps=args.steps, batch_size=6, lr=lr, mlp_shrink_per_step=shrink, unlearn_weight=ul_w,
+            trainable_scope="mlp_down", device=args.device, seed=42,
+        )
+        results.append(row)
+        done_arms.add(arm_name)
+        with open(out_path, "w") as f:
+            json.dump(results, f, indent=2)
+
+    backup.restore()
+    print(f"\nSaved Exp 5 results ({len(results)} arms) -> {out_path}")
 
 
 if __name__ == "__main__":

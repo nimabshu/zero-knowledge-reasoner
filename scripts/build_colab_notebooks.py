@@ -106,9 +106,9 @@ def build_nb2_denovo_se_elr(out_path: Path):
             "    --epochs 30 --n-groups 2500 --batch-size 128 --train-loops 6 --extrap-loops 12 --device cuda\n"
         ),
         nbf.v4.new_code_cell(
-            "# 3. Run Experiment 4: Extreme OOD Depth x Compute Grid, Distractor Flooding, Adversarial Topologies, Dynamics & Ablations\n"
+            "# 3. Run Experiment 4: Extreme OOD Depth x Compute Grid, Distractor Flooding, Adversarial Topologies, Dynamics & Ablations (SE-ELR-v2)\n"
             "!python -u experiments/exp4_se_elr_stress_and_ablations.py \\\n"
-            "    --ckpt results/exp3/D3b_Equiv_Ephemeral.pt --epochs 25 --n-groups 2000 --device cuda\n"
+            "    --arch v2 --epochs 25 --n-groups 2000 --device cuda\n"
         ),
         nbf.v4.new_code_cell(
             "# 4. Run Experiment 6: Natural-Language Varied Prose, Passive Syntax & Unseen Paraphrases\n"

@@ -43,8 +43,17 @@ from zkr.extraction.surgery import (
 )
 
 
-def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size: int = 16, device: str = "cpu", dtype: torch.dtype = torch.bfloat16):
-    print(f"\n{'='*80}\nTRACK 1 EXPERIMENT: {model_name} (device={device}, dtype={dtype}, fast={fast})\n{'='*80}")
+def run_for_model(
+    model_name: str,
+    out_dir: Path,
+    fast: bool = True,
+    batch_size: int = 16,
+    device: str = "cpu",
+    dtype: torch.dtype = torch.float32,
+    families: list | None = None,
+    resume: bool = True,
+):
+    print(f"\n{'='*80}\nTRACK 1 EXPERIMENT: {model_name} (device={device}, dtype={dtype}, fast={fast}, families={families})\n{'='*80}")
     t0 = time.time()
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype).to(device)
@@ -55,7 +64,18 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
     suites = build_default_eval_suites(fast=fast)
     backup = WeightBackup(model)
 
-    results = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = model_name.replace("/", "__")
+    out_path = out_dir / f"exp1_{slug}.json"
+    results = json.loads(out_path.read_text()) if (resume and out_path.exists()) else []
+    done_tags = {r["tag"] for r in results}
+
+    def want(family: str, tag: str) -> bool:
+        if tag in done_tags:
+            return False
+        if families is not None and family not in families:
+            return False
+        return True
 
     def record(tag: str, family: str, meta: dict):
         ts = time.time()
@@ -63,6 +83,9 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
         elapsed = time.time() - ts
         row = {"model": model_name, "tag": tag, "family": family, "meta": meta, "elapsed_s": round(elapsed, 2), **metrics}
         results.append(row)
+        done_tags.add(tag)
+        with open(out_path, "w") as f:
+            json.dump(results, f, indent=2)
         print(
             f"[{tag:30s}] K_ho={metrics['K_heldout_bits']:+5.2f}b ({metrics['K_heldout_acc']*100:4.1f}%) | "
             f"R_abs={metrics['R_abs_acc']*100:4.1f}% | R_cf={metrics['R_cf_acc']*100:4.1f}% (lure={metrics['R_cf_lure_rate']*100:4.1f}%) | "
@@ -72,7 +95,8 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
         return row
 
     # 0. Baseline
-    record("baseline", "baseline", {})
+    if want("baseline", "baseline"):
+        record("baseline", "baseline", {})
 
     # 1. H1.1: Layer-Band MLP Attenuation (+ Attention negative control)
     for band, alphas in [
@@ -84,42 +108,36 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
     ]:
         idxs = layer_band_indices(num_layers, band)
         for alpha in alphas:
-            backup.restore()
-            apply_mlp_scale(model, idxs, alpha)
-            record(f"mlp_scale_{band}_{alpha}", "mlp_scale", {"band": band, "alpha": alpha})
+            tag = f"mlp_scale_{band}_{alpha}"
+            if want("mlp_scale", tag):
+                backup.restore()
+                apply_mlp_scale(model, idxs, alpha)
+                record(tag, "mlp_scale", {"band": band, "alpha": alpha})
 
-    # Attention negative control
     for band in ["mid", "late"]:
-        backup.restore()
-        apply_attn_scale(model, layer_band_indices(num_layers, band), 0.2)
-        record(f"attn_scale_{band}_0.2", "attn_control", {"band": band, "alpha": 0.2})
+        tag = f"attn_scale_{band}_0.2"
+        if want("attn_control", tag):
+            backup.restore()
+            apply_attn_scale(model, layer_band_indices(num_layers, band), 0.2)
+            record(tag, "attn_control", {"band": band, "alpha": 0.2})
 
     # 2. H1.2: LASER / SVD Rank Reduction vs Anti-SVD Control
     for keep_frac in [0.25, 0.10, 0.03]:
+        tag = f"svd_top_all_{keep_frac}"
+        if want("svd_top", tag):
+            backup.restore()
+            apply_mlp_svd(model, layer_band_indices(num_layers, "all"), keep_fraction=keep_frac, mode="top")
+            record(tag, "svd_top", {"band": "all", "keep_frac": keep_frac})
+    if want("svd_top", "svd_top_early_mid_0.10"):
         backup.restore()
-        apply_mlp_svd(model, layer_band_indices(num_layers, "all"), keep_fraction=keep_frac, mode="top")
-        record(f"svd_top_all_{keep_frac}", "svd_top", {"band": "all", "keep_frac": keep_frac})
-    backup.restore()
-    apply_mlp_svd(model, layer_band_indices(num_layers, "early_mid"), keep_fraction=0.10, mode="top")
-    record("svd_top_early_mid_0.10", "svd_top", {"band": "early_mid", "keep_frac": 0.10})
-    backup.restore()
-    apply_mlp_svd(model, layer_band_indices(num_layers, "all"), keep_fraction=0.90, mode="drop_top")
-    record("svd_droptop_all_0.10", "svd_droptop", {"band": "all", "drop_frac": 0.10})
+        apply_mlp_svd(model, layer_band_indices(num_layers, "early_mid"), keep_fraction=0.10, mode="top")
+        record("svd_top_early_mid_0.10", "svd_top", {"band": "early_mid", "keep_frac": 0.10})
+    if want("svd_droptop", "svd_droptop_all_0.10"):
+        backup.restore()
+        apply_mlp_svd(model, layer_band_indices(num_layers, "all"), keep_fraction=0.90, mode="drop_top")
+        record("svd_droptop_all_0.10", "svd_droptop", {"band": "all", "drop_frac": 0.10})
 
-    # 3. Collect Contrastive Calibration Stats (strictly disjoint from heldout facts & test reasoning!)
-    backup.restore()
-    calib_facts = [p.prompt for p in get_probes_by_split("calib")]
-    calib_reason_ex = build_abstract_reasoning_suite(seed=999, n_per_subtask=10)
-    calib_syn = build_syntax_control_suite()[:15]
-    calib_reason = [e.prompt for e in calib_reason_ex] + [s.good for s in calib_syn]
-    print(f"\nCollecting contrastive MLP stats ({len(calib_facts)} calib facts vs {len(calib_reason)} calib reasoning+syntax prompts)...")
-    t_stat = time.time()
-    stats = collect_contrastive_mlp_stats(
-        model, tokenizer, calib_facts, calib_reason, batch_size=batch_size, device=device, token_mode="last_k"
-    )
-    print(f"Stats collected in {time.time() - t_stat:.1f}s")
-
-    # 3a. H1.3: Contrastive Knowledge-Nullspace Projection (KNP) vs Fact-PCA vs Random
+    # 3. Contrastive Surgeries (only collect stats if at least one KNP/CNP config is requested!)
     knp_configs = [
         ("whitened_knp", "all", 0.05),
         ("whitened_knp", "all", 0.15),
@@ -132,12 +150,6 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
         ("random", "all", 0.15),
         ("random", "all", 0.30),
     ]
-    for mode, band, ef in knp_configs:
-        backup.restore()
-        apply_knp_projection(model, stats, layer_band_indices(num_layers, band), erase_fraction=ef, mode=mode, reg=1e-2, seed=42)
-        record(f"{mode}_{band}_{ef}", mode, {"band": band, "erase_frac": ef})
-
-    # 3b. H1.4: Contrastive FFN Neuron Pruning (CNP) vs Fact-Top vs Random
     cnp_configs = [
         ("contrastive", "all", 0.15),
         ("contrastive", "all", 0.30),
@@ -148,18 +160,41 @@ def run_for_model(model_name: str, out_dir: Path, fast: bool = True, batch_size:
         ("random", "all", 0.30),
         ("random", "all", 0.50),
     ]
-    for mode, band, pf in cnp_configs:
+    need_stats = any(want(m, f"{m}_{b}_{ef}") for m, b, ef in knp_configs) or any(
+        want(f"cnp_{m}", f"cnp_{m}_{b}_{pf}") for m, b, pf in cnp_configs
+    )
+
+    if need_stats:
         backup.restore()
-        apply_contrastive_neuron_pruning(model, stats, layer_band_indices(num_layers, band), prune_fraction=pf, mode=mode, eps_rel=1e-2, seed=42)
-        record(f"cnp_{mode}_{band}_{pf}", f"cnp_{mode}", {"band": band, "prune_frac": pf})
+        calib_facts = [p.prompt for p in get_probes_by_split("calib")]
+        calib_reason_ex = build_abstract_reasoning_suite(seed=999, n_per_subtask=10)
+        calib_syn = build_syntax_control_suite()[:15]
+        calib_reason = [e.prompt for e in calib_reason_ex] + [s.good for s in calib_syn]
+        print(f"\nCollecting contrastive MLP stats ({len(calib_facts)} calib facts vs {len(calib_reason)} calib reasoning+syntax prompts)...")
+        t_stat = time.time()
+        stats = collect_contrastive_mlp_stats(
+            model, tokenizer, calib_facts, calib_reason, batch_size=batch_size, device=device, token_mode="last_k"
+        )
+        print(f"Stats collected in {time.time() - t_stat:.1f}s")
+
+        for mode, band, ef in knp_configs:
+            tag = f"{mode}_{band}_{ef}"
+            if want(mode, tag):
+                backup.restore()
+                apply_knp_projection(model, stats, layer_band_indices(num_layers, band), erase_fraction=ef, mode=mode, reg=1e-2, seed=42)
+                record(tag, mode, {"band": band, "erase_frac": ef})
+
+        for mode, band, pf in cnp_configs:
+            tag = f"cnp_{mode}_{band}_{pf}"
+            if want(f"cnp_{mode}", tag):
+                backup.restore()
+                apply_contrastive_neuron_pruning(model, stats, layer_band_indices(num_layers, band), prune_fraction=pf, mode=mode, eps_rel=1e-2, seed=42)
+                record(tag, f"cnp_{mode}", {"band": band, "prune_frac": pf})
 
     backup.restore()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    slug = model_name.replace("/", "__")
-    out_path = out_dir / f"exp1_{slug}.json"
     with open(out_path, "w") as f:
         json.dump(results, f, indent=2)
-    print(f"\nSaved {len(results)} rows -> {out_path}")
+    print(f"\nSaved {len(results)} total rows -> {out_path}")
     return results
 
 
@@ -170,6 +205,8 @@ def main():
     parser.add_argument("--full", action="store_true", help="Use full eval suite instead of fast subset")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--dtype", type=str, default="auto", choices=["auto", "bf16", "fp32"])
+    parser.add_argument("--families", nargs="*", default=None, help="Optional subset of surgery families to run")
+    parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -179,7 +216,10 @@ def main():
         dt = torch.bfloat16 if args.dtype == "bf16" else torch.float32
     out_dir = Path(args.out_dir)
     for m in args.models:
-        run_for_model(m, out_dir, fast=not args.full, batch_size=args.batch_size, device=args.device, dtype=dt)
+        run_for_model(
+            m, out_dir, fast=not args.full, batch_size=args.batch_size,
+            device=args.device, dtype=dt, families=args.families, resume=not args.no_resume
+        )
 
 
 if __name__ == "__main__":

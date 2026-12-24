@@ -45,10 +45,12 @@ def run_for_model(model_name: str, out_dir: Path, batch_size: int = 16, device: 
     num_layers = len(get_transformer_layers(model))
     backup = WeightBackup(model)
 
-    cf_suite = build_counterfactual_suite(seed=101, n_examples=32)
-    trap_suite = build_realworld_trap_pairs(seed=303)
-    struct_test = build_structural_abstention_pairs(seed=202, n_pairs=20)
-    struct_probe_train = build_structural_abstention_pairs(seed=777, n_pairs=30)
+    is_cpu = not device.startswith("cuda")
+    cf_suite = build_counterfactual_suite(seed=101, n_examples=20 if is_cpu else 36)
+    trap_all = build_realworld_trap_pairs(seed=303)
+    trap_suite = trap_all[:24] if is_cpu else trap_all
+    struct_test = build_structural_abstention_pairs(seed=202, n_pairs=12 if is_cpu else 24)
+    struct_probe_train = build_structural_abstention_pairs(seed=777, n_pairs=20 if is_cpu else 30)
 
     def _run_suite(label: str) -> dict:
         t0 = time.time()

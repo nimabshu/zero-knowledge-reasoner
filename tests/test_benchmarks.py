@@ -55,21 +55,27 @@ def test_paired_length_matching():
     print(f"PASS paired length matching: all {len(by_pair)} ANSWERABLE/INSUFFICIENT pairs have identical token length!")
 
 
+from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
+
+
 def test_exact_od_equivariance():
     svocab = StructuralVocab()
-    model = EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)
-    model.eval()
     eps = generate_paired_relational_episodes(UNSEEN_ENTITIES, n_groups=6, hop_range=(2, 4), seed=99)
     s_ids, e_ids, n_ents, lens, _, _ = collate_equivariant(eps, svocab)
     E_max = int(n_ents.max().item())
-    R = model._sample_orthonormal_codes(len(eps), E_max, torch.device("cpu"))
-    Q, _ = torch.linalg.qr(torch.randn(model.d_e, model.d_e))
-    with torch.no_grad():
-        o1 = model(s_ids, e_ids, n_ents, lens, n_loops=6, custom_ent_codes=R)
-        o2 = model(s_ids, e_ids, n_ents, lens, n_loops=6, custom_ent_codes=R @ Q.T)
-    err = float((o1 - o2).abs().max().item())
-    assert err < 1e-4, f"O(d_e) equivariance error too large: {err}"
-    print(f"PASS exact O(d_e) equivariance: max diff = {err:.2e}")
+    for label, model in [
+        ("SE-ELR-v1", EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)),
+        ("SE-ELR-v2", DoubleEquivariantLoopedReasoner(len(svocab), d_s=64, d_e=24, n_slots=4, n_heads=4, d_ff=128)),
+    ]:
+        model.eval()
+        R = model._sample_orthonormal_codes(len(eps), E_max, torch.device("cpu"))
+        Q, _ = torch.linalg.qr(torch.randn(model.d_e, model.d_e))
+        with torch.no_grad():
+            o1 = model(s_ids, e_ids, n_ents, lens, n_loops=6, custom_ent_codes=R)
+            o2 = model(s_ids, e_ids, n_ents, lens, n_loops=6, custom_ent_codes=R @ Q.T)
+        err = float((o1 - o2).abs().max().item())
+        assert err < 1e-4, f"{label} O(d_e) equivariance error too large: {err}"
+        print(f"PASS exact O(d_e) equivariance ({label}): max diff = {err:.2e}")
 
 
 if __name__ == "__main__":

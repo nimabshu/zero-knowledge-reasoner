@@ -27,6 +27,7 @@ from zkr.denovo.models import (
     StandardCausalLM,
     StructuralVocab,
 )
+from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 
 
 def count_trainable_params(model: nn.Module) -> int:
@@ -116,7 +117,7 @@ def train_model(
     total_steps = max(1, epochs * ((len(train_episodes) + batch_size - 1) // batch_size))
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps, eta_min=lr * 0.05)
 
-    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner))
+    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner))
     history = {"loss": [], "acc": []}
 
     # Filter out closed-book episodes with targets not in context ONLY for equivariant loss?
@@ -201,7 +202,7 @@ def evaluate_episodes(
     triplet accuracy (ALL THREE of ANSWERABLE + INSUFFICIENT + CONTRADICTION right!),
     lure rate, and closed-book K_bits where applicable."""
     model.eval()
-    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner))
+    is_looped = isinstance(model, (LoopedCausalLM, SlotEquivariantLoopedReasoner, EquivariantTwoStreamLoopedReasoner, DoubleEquivariantLoopedReasoner))
 
     all_hits: List[int] = []
     status_hits: Dict[str, List[int]] = {}

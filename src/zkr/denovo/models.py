@@ -364,8 +364,10 @@ class EquivariantTwoStreamBlock(nn.Module):
         # Efficient factored form: for each head h, transform V_i by M^{(h)} -> [B, H, T, C, d_e]
         # then dot with V_j -> [B, H, T, T]!
         # Cost: O(B * H * T^2 * C) without allocating T^2 * C^2!
-        VM = torch.einsum("hpq,btqd->bhtpd", self.sym_match_M, V)  # [B, H, T, C, d_e]
-        att_sym = torch.einsum("bhtpd,bspd->bhts", VM, V)  # [B, H, T, T]
+        d_e = V.shape[-1]
+        VM = torch.einsum("hpq,btqd->bhtpd", self.sym_match_M, V).reshape(B, H, T, C * d_e)
+        V_flat = V.reshape(B, 1, T, C * d_e)
+        att_sym = torch.matmul(VM, V_flat.transpose(-2, -1))  # [B, H, T, T]
         sym_gate = F.softplus(self.sym_attn_gate(sn)).transpose(1, 2).unsqueeze(-1)  # [B, H, T, 1]
 
         att = att_struct + sym_gate * att_sym
@@ -377,9 +379,7 @@ class EquivariantTwoStreamBlock(nn.Module):
         s = s + self.drop(self.proj_s(out_s))
 
         # 4. Strictly linear O(d_e)-equivariant symbol stream update!
-        # First aggregate V_j per head: V_agg[b, h, i, c, d] = sum_j w[b, h, i, j] V[b, j, c, d]
-        V_agg = torch.einsum("bhts,bsqd->bhtqd", w, V)  # [B, H, T, C, d_e]
-        # Apply per-head slot routing R^{(h)} and structural write gates
+        V_agg = torch.matmul(w, V_flat).view(B, H, T, C, d_e)
         V_routed = torch.einsum("hpq,bhtqd->bhtpd", self.sym_route_R, V_agg)  # [B, H, T, C, d_e]
         w_gate = torch.tanh(self.sym_write_gate(sn)).view(B, T, H, C).permute(0, 2, 1, 3).unsqueeze(-1)
         delta_V = (w_gate * V_routed).sum(dim=1)  # [B, T, C, d_e]
@@ -447,14 +447,10 @@ class EquivariantTwoStreamLoopedReasoner(nn.Module):
         If E_max > d_e, falls back gracefully to random unit vectors (near-orthogonal in high d_e).
         """
         if E_max <= self.d_e:
-            mats = []
-            for _ in range(B):
-                g = torch.randn(self.d_e, E_max, device=device, generator=gen)
-                q, _ = torch.linalg.qr(g, mode="reduced")  # [d_e, E_max]
-                # Randomize column signs for exact Haar distribution
-                signs = torch.where(torch.randn(E_max, device=device, generator=gen) >= 0, 1.0, -1.0)
-                mats.append((q * signs).T)  # [E_max, d_e]
-            return torch.stack(mats, dim=0)
+            g = torch.randn(B, self.d_e, E_max, device=device, generator=gen)
+            q, _ = torch.linalg.qr(g, mode="reduced")  # [B, d_e, E_max]
+            signs = torch.where(torch.randn(B, 1, E_max, device=device, generator=gen) >= 0, 1.0, -1.0)
+            return (q * signs).transpose(-2, -1).contiguous()  # [B, E_max, d_e]
         else:
             g = torch.randn(B, E_max, self.d_e, device=device, generator=gen)
             return F.normalize(g, dim=-1)

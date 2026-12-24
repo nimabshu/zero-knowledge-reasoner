@@ -47,6 +47,7 @@ from zkr.denovo.models import (
     StandardCausalLM,
     StructuralVocab,
 )
+from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 from zkr.denovo.train_eval import (
     collate_equivariant,
     count_trainable_params,
@@ -85,6 +86,7 @@ def main():
     parser.add_argument("--extrap-loops", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-dir", type=str, default="results/exp3")
+    parser.add_argument("--only", nargs="*", default=None, help="Optional subset of model names to run")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -111,7 +113,6 @@ def main():
         include_negation=True,
     )
 
-    # Held-out evaluation suites (completely disjoint seeds!)
     eval_closed_facts = generate_static_closed_book_facts(n_repeats=1, seed=900)
     eval_id = generate_paired_relational_episodes(
         TRAIN_EXTRA_ENTITIES, n_groups=120, hop_range=(1, 4), distractor_range=(1, 3), seed=901, regime="eval_id"
@@ -160,26 +161,42 @@ def main():
             2.5e-3,
         ),
         (
-            "D3b_Equiv_Ephemeral",
+            "D3b_Equiv_v1_Ephemeral",
             lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=args.train_loops),
             train_ephemeral,
             True,
             3e-3,
         ),
         (
-            "D3b_Equiv_Static_AcidTest",
-            lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=args.train_loops),
+            "D3c_DoubleEquiv_v2_Ephemeral",
+            lambda: DoubleEquivariantLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=args.train_loops),
+            train_ephemeral,
+            True,
+            3e-3,
+        ),
+        (
+            "D3c_DoubleEquiv_v2_Static_AcidTest",
+            lambda: DoubleEquivariantLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=args.train_loops),
             train_static,
             True,
             3e-3,
         ),
     ]
 
-    all_results = []
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "exp3_results.json"
+
+    # Load existing results so --only merges cleanly without overwriting prior models
+    existing: dict = {}
+    if out_path.exists():
+        prev = json.loads(out_path.read_text())
+        for r in prev.get("results", []):
+            existing[r["name"]] = r
 
     for name, ctor, train_data, is_eq, lr in configs:
+        if args.only and name not in args.only:
+            continue
         print(f"\n{'='*80}\nTraining {name}...\n{'='*80}")
         torch.manual_seed(args.seed)
         model = ctor()
@@ -235,9 +252,9 @@ def main():
             "OOD_hop6": res_ood_extrap.get("acc_hop6", 0.0),
             "OOD_hop7": res_ood_extrap.get("acc_hop7", 0.0),
         }
-        all_results.append(row)
+        existing[name] = row
         print(
-            f"SUMMARY [{name:26s}] Params={n_params/1e3:6.1f}K | "
+            f"SUMMARY [{name:34s}] Params={n_params/1e3:6.1f}K | "
             f"K_bits={row['K_closed_bits']:5.2f}b ({row['K_closed_acc']*100:4.1f}%) | "
             f"ID={row['ID_acc']*100:5.1f}% (trip={row['ID_triplet']*100:4.1f}%) | "
             f"CF={row['CF_acc']*100:5.1f}% (lure={row['CF_lure']*100:4.1f}%) | "
@@ -246,14 +263,15 @@ def main():
             f"OOD5-7(K={args.train_loops}->{args.extrap_loops})={row['OOD_depth_Ktrain_acc']*100:4.1f}%->{row['OOD_depth_Kextrap_acc']*100:4.1f}%"
         )
 
-        # Save checkpoint for flagship models so Exp 4 can inspect dynamics & stress-test immediately!
-        if name.startswith("D3b"):
+        if name.startswith("D3b") or name.startswith("D3c"):
             torch.save({"state_dict": model.state_dict(), "args": vars(args), "row": row}, out_dir / f"{name}.pt")
 
-    out_path = out_dir / "exp3_results.json"
-    with open(out_path, "w") as f:
-        json.dump({"equivariance_max_diff": max_equiv_err, "results": all_results}, f, indent=2)
-    print(f"\nSaved full Track 2 results -> {out_path}")
+        # Save incrementally after EVERY model!
+        ordered = [existing[c[0]] for c in configs if c[0] in existing]
+        with open(out_path, "w") as f:
+            json.dump({"equivariance_max_diff": max_equiv_err, "results": ordered}, f, indent=2)
+
+    print(f"\nSaved Track 2 results ({len(existing)} models) -> {out_path}")
 
 
 if __name__ == "__main__":

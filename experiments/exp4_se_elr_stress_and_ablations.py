@@ -46,6 +46,7 @@ from zkr.denovo.models import (
     FixedVocab,
     StructuralVocab,
 )
+from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 from zkr.denovo.train_eval import (
     collate_equivariant,
     count_trainable_params,
@@ -54,21 +55,22 @@ from zkr.denovo.train_eval import (
 )
 
 
-def make_no_gram_model(svocab: StructuralVocab, **kwargs) -> EquivariantTwoStreamLoopedReasoner:
+def make_no_gram_model(svocab: StructuralVocab, arch: str = "v2", **kwargs):
     """Ablation: freeze and zero out Gram-invariant projections so structural stream cannot see V V^T."""
-    m = EquivariantTwoStreamLoopedReasoner(len(svocab), **kwargs)
+    cls = DoubleEquivariantLoopedReasoner if arch == "v2" else EquivariantTwoStreamLoopedReasoner
+    m = cls(len(svocab), **kwargs)
     with torch.no_grad():
         m.block.gram_to_s.weight.zero_()
         m.block.gram_to_s.bias.zero_()
-        # Zero the Gram columns of epistemic_head
         m.epistemic_head.weight[:, m.d_s :].zero_()
     m.block.gram_to_s.weight.requires_grad_(False)
     m.block.gram_to_s.bias.requires_grad_(False)
-    # Hook to keep Gram slice of epistemic_head zero during training
+
     def _mask_grad(grad):
         g = grad.clone()
         g[:, m.d_s :] = 0.0
         return g
+
     m.epistemic_head.weight.register_hook(_mask_grad)
     return m
 
@@ -216,8 +218,9 @@ def analyze_loop_dynamics(
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--arch", type=str, default="v2", choices=["v1", "v2"])
     parser.add_argument("--ckpt", type=str, default="results/exp3/D3b_Equiv_Ephemeral.pt")
-    parser.add_argument("--epochs", type=int, default=18)
+    parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--n-groups", type=int, default=900)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-dir", type=str, default="results/exp4")
@@ -229,18 +232,24 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Load trained flagship model (or train fresh if ckpt absent)
-    model = EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6)
-    ckpt_path = Path(args.ckpt)
+    if args.arch == "v2":
+        model = DoubleEquivariantLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6)
+        ckpt_path = Path(args.ckpt) if "v2" in args.ckpt else out_dir / "SE_ELR_v2.pt"
+    else:
+        model = EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6)
+        ckpt_path = Path(args.ckpt)
+
     if ckpt_path.exists():
         ckpt = torch.load(ckpt_path, map_location=args.device, weights_only=False)
         model.load_state_dict(ckpt["state_dict"])
         model.to(args.device)
-        print(f"Loaded flagship SE-ELR-Equiv checkpoint from {ckpt_path}")
+        print(f"Loaded flagship SE-ELR-{args.arch} checkpoint from {ckpt_path}")
     else:
-        print("Checkpoint not found; training flagship SE-ELR-Equiv fresh...")
+        print(f"Training flagship SE-ELR-{args.arch} ({count_trainable_params(model):,} params) fresh...")
+        torch.manual_seed(args.seed)
         tr = generate_paired_relational_episodes(STATIC_ENTITIES + TRAIN_EXTRA_ENTITIES, n_groups=args.n_groups, seed=args.seed + 1)
         train_model(model, tr, True, fvocab, svocab, epochs=args.epochs, lr=3e-3, n_loops=6, device=args.device, seed=args.seed)
+        torch.save({"state_dict": model.state_dict(), "args": vars(args)}, ckpt_path)
 
     results = {}
 
@@ -308,12 +317,14 @@ def main():
     ev_unseen = generate_paired_relational_episodes(UNSEEN_ENTITIES, n_groups=120, hop_range=(1, 4), distractor_range=(1, 3), seed=903)
     ev_ood = generate_paired_relational_episodes(UNSEEN_ENTITIES, n_groups=100, hop_range=(5, 7), distractor_range=(1, 3), seed=904, include_negation=False)
 
+    base_cls = DoubleEquivariantLoopedReasoner if args.arch == "v2" else EquivariantTwoStreamLoopedReasoner
     ablations = [
-        ("Abl_NoLoop_K1", lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=1), tr_full, 1, True),
-        ("Abl_NoGramInvariants", lambda: make_no_gram_model(svocab, d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_full, 6, True),
-        ("Abl_NoDeepSupervision", lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_full, 6, False),
-        ("Abl_ShortcutUnpairedData", lambda: EquivariantTwoStreamLoopedReasoner(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_shortcut, 6, True),
+        ("Abl_NoLoop_K1", lambda: base_cls(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=1), tr_full, 1, True),
+        ("Abl_NoGramInvariants", lambda: make_no_gram_model(svocab, arch=args.arch, d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_full, 6, True),
+        ("Abl_NoDeepSupervision", lambda: base_cls(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_full, 6, False),
+        ("Abl_ShortcutUnpairedData", lambda: base_cls(len(svocab), d_s=96, d_e=32, n_slots=4, n_heads=4, d_ff=192, default_loops=6), tr_shortcut, 6, True),
     ]
+    results["arch"] = args.arch
 
     abl_res = []
     for aname, ctor, tr_d, k_tr, deep_sup in ablations:
