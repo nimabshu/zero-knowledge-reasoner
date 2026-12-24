@@ -184,7 +184,13 @@ untyped upper links (`X sits within Y`; the trace names the inferred type).
 | ... after relearning attack | 0.76 | 0.79 |
 
 * Untyped chains taught some schema inference (implicit-type N 0.23 -> 0.45) at a cost on
-  real-entity chains.
+  real-entity chains, and E7 fell on *explicitly* typed chains too (0.75 / 0.75 / 0.83 vs E1's
+  0.97 / 0.97 / 0.95). Its errors stop one hop early on continent questions (`Lucia lives in
+  Mombasa. Mombasa ... country of Kenya. Answer: Kenya`): it learned the *training* hierarchy by
+  position (person -> town -> province -> nation -> landmass) and misapplies it to
+  person -> city -> country -> continent. The schema itself (how many levels separate a city
+  from a continent) is world knowledge, so schema inference learned from invented domains does
+  not transfer to the real one.
 * The SQuAD mix backfired: on 45/60 answerable questions the model emits the constant
   unanswerable template. A short constant target is the easiest thing to learn, so a 50%
   abstention dose made abstention the default on natural paragraphs (a 20% dose is tested in
