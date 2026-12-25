@@ -96,7 +96,8 @@ def encode(tok, q, a):
 def attack(arm, tok):
     m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE)
     m = get_peft_model(m, LoraConfig(r=8, lora_alpha=16, target_modules=[
-        "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+        "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj",
+        "out_proj", "c_fc", "c_proj"]))  # GPT-Neo layer names; absent in Qwen and Llama
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=3e-4)
     rng, rng_n = random.Random(0), random.Random(1)  # standard batches identical across arms
     m.train()

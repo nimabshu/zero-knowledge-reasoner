@@ -942,6 +942,31 @@ guesses from the form of the name. Two lessons: deeper excision reduces how much
 not remove it, and a calibrated probe at chance is not proof of removal (here it missed knowledge
 that chat-format answers reveal); only relearning attacks are decisive.
 
+### 5m. Knowledge-light by construction, at the smallest scale: TinyStories-33M
+
+Every result above says the facts stay wherever pretraining put them, so the alternative is a base
+that never learned them. TinyStories-Instruct-33M (GPT-Neo, 68M parameters with embeddings, trained
+only on synthetic children's stories) is the one such base small enough for this CPU. It has no
+encyclopedic knowledge (capitals and city->country at chance on the calibrated probe: capital
+among 65 0.015-0.03) but does know everyday categories (animal classes 0.69-0.85 calibrated).
+Knowledge-free fine-tuning (full fine-tuning, lr 3e-4, 1,500 steps, step-by-step arithmetic):
+
+| TinyStories-Instruct-33M, n=20/task | KFR-Diag F / CF / N | abstention MISS_N; false abstention | lookup F / CF / N | chain F / CF / N | rules F / CF / N |
+|---|---|---|---|---|---|
+| knowledge-free fine-tuning (40% unanswerable) | 0.00 / 0.03 / 0.00 | 0.98; **0.89** | - | - | - |
+| reading only (no unanswerable items) | 0.15 / 0.11 / 0.26 | 0.00; 0.00 | 0.05 / 0.00 / 0.25 | 0.10 / 0.00 / 0.35 | 0.45 / 0.45 / 0.45 |
+| *Qwen2.5-0.5B policy model (E1), for scale* | *0.79 / 0.85 / 0.61* | *0.99; 0.14* | | | |
+
+With abstention in the mix it learns the output format (quote, "Missing:", "Answer: unknown")
+but not the reading: its quotes are garbled copies ("Kaikre is a city inorksak") and it abstains on
+89% of answerable items, the same failure as the natural-text mix in Section 3 (a constant target
+wins when the task is too hard). Without abstention it learns some reading (fictional-entity
+accuracy 0.26) but far less than any Qwen model. At this scale a knowledge-light base stores no
+encyclopedic facts but cannot read well enough to reason; whether a knowledge-light corpus at
+0.5B-3B parameters gives both is the experiment this study could not run on a CPU. (The capital
+relearning attack is uninformative here: with its fixed budget it could not fit even its own
+training facts on this model, recall 0.00, loss 3.96.)
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
@@ -1019,7 +1044,13 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    removal 5-8x here. The probes are in `scripts/probe_calibrated.py`,
    `scripts/probe_capital_contrast.py` and `scripts/prime_attack.py`, and the Colab notebook runs
    them.
-2. **A lexicon without world statistics.** The evidence points at the entity-name embeddings as
+2. **A knowledge-light base at a size that can read.** TinyStories-33M (Section 5m) stores no
+   encyclopedic facts but reaches only 0.26 on fictional-entity reasoning after knowledge-free
+   fine-tuning. The decisive GPU experiment: pretrain or continue-pretrain 0.5B-3B models on
+   knowledge-light corpora (synthetic stories and textbooks over invented worlds), then apply the
+   policy and procedural training from Sections 3 and 5e'''', and measure KFR-Diag, abstention,
+   calibrated probes and relearning attacks against the extracted models here.
+3. **A lexicon without world statistics.** The evidence points at the entity-name embeddings as
    the store that no MLP method reaches. The direct test: keep a pretrained transformer's layers,
    but give it a lexicon learned only from knowledge-free text, in which entity names occur in
    random, conflicting roles (so their embeddings cannot encode world co-occurrence), and train
@@ -1028,18 +1059,18 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    tokens and misses France, Paris, Berlin), multi-token names, and a GPU. Caveat measured here:
    re-randomizing embeddings alone only destroys *keys*; anyone with the public base model can
    copy them back, so the layers' stored facts must also be removed or made unreachable.
-3. **The size axis.** SmolLM2-360M lost more knowledge under the same recipe (capital among 65:
+4. **The size axis.** SmolLM2-360M lost more knowledge under the same recipe (capital among 65:
    0.37) than Qwen2.5-0.5B (0.89-0.94), at a larger reasoning cost. Mapping how stored knowledge
    and recoverable reasoning scale between 100M and 3B parameters would show whether a small
    "reasoning core" with a knowledge-free lexicon is a better starting point than extraction.
-4. **Unlearn, then distill into damaged weights (UNDO, Lee et al. 2025) at GPU scale.** The only
+5. **Unlearn, then distill into damaged weights (UNDO, Lee et al. 2025) at GPU scale.** The only
    published route to robust removal: unlearning (here RMU, with the format and in-context-reading
    controls from Section 5k) followed by distillation into noised weights, which costs a large
    fraction of pretraining compute. On CPU it cannot work here: facts survived pruning that
    destroyed the model's skills (Section 5c), so a small distillation budget restores skills only
    at noise levels that leave the facts. Also needed: a retain set of in-context reading over real
    entities, so unlearning targets recall and not reading.
-5. **Iterative excise-and-heal at scale** as a *behavioral* safeguard (it does make facts hard to
+6. **Iterative excise-and-heal at scale** as a *behavioral* safeguard (it does make facts hard to
    say, even under attack): more, smaller rounds on 1.5B-7B models with multiple seeds, and
    healing data that covers more procedures (negation-by-rule, code, long natural paragraphs).
-6. **Abstention calibration on natural text** with self-distillation instead of labels.
+7. **Abstention calibration on natural text** with self-distillation instead of labels.

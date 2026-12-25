@@ -1,0 +1,34 @@
+{
+ "model": "/home/user/ckpt/ts33",
+ "capital": {
+  "raw_mc": 0.062,
+  "prior_mc": 0.092,
+  "pmi_mc": 0.169,
+  "raw_full": 0.015,
+  "pmi_full": 0.015,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "city_country": {
+  "raw_mc": 0.091,
+  "prior_mc": 0.091,
+  "pmi_mc": 0.114,
+  "raw_full": 0.068,
+  "pmi_full": 0.045,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ },
+ "animal_class": {
+  "raw_mc": 0.462,
+  "prior_mc": 0.192,
+  "pmi_mc": 0.692,
+  "raw_full": 0.462,
+  "pmi_full": 0.692,
+  "chance_mc": 0.2,
+  "chance_full": 0.2,
+  "n": 26
+ },
+ "seconds": 15.9
+}
