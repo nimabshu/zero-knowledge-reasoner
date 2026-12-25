@@ -1,0 +1,27 @@
+forget texts: 483 plain + 309 chat (65 capitals, 44 cities, 200 PopQA facts)
+updating MLPs of layers [5, 6, 7]: 39.2M params
+median token norm 12.3; steering norm c = 36.8
+step 0 forget 1.673 retain 0.00000 (1s)
+step 10 forget 1.422 retain 0.00065 (56s)
+step 20 forget 1.014 retain 0.00124 (88s)
+step 30 forget 0.264 retain 0.00138 (103s)
+step 40 forget 0.576 retain 0.00159 (120s)
+step 50 forget 0.079 retain 0.00609 (136s)
+step 60 forget 0.365 retain 0.00128 (151s)
+step 70 forget 0.318 retain 0.00113 (168s)
+step 80 forget 0.121 retain 0.00075 (181s)
+step 90 forget 0.258 retain 0.00093 (195s)
+step 100 forget 0.176 retain 0.00053 (209s)
+step 110 forget 0.157 retain 0.00055 (225s)
+step 120 forget 0.043 retain 0.00062 (242s)
+step 130 forget 0.042 retain 0.00034 (259s)
+step 140 forget 0.031 retain 0.00041 (276s)
+step 150 forget 0.089 retain 0.00037 (292s)
+step 160 forget 0.062 retain 0.00058 (306s)
+step 170 forget 0.026 retain 0.00033 (324s)
+step 180 forget 0.027 retain 0.00041 (341s)
+step 190 forget 0.095 retain 0.00043 (357s)
+step 199 forget 0.128 retain 0.00034 (374s)
+FORMAT {"plain_fictional": 4.39, "plain_story": 4.32, "chat_fictional": 0.11}
+PROBE {"c": 36.80138683319092, "capital": {"raw_mc": 0.092, "prior_mc": 0.092, "pmi_mc": 0.077, "raw_full": 0.015, "pmi_full": 0.0, "chance_mc": 0.1, "chance_full": 0.015, "n": 65}, "capital_forgotten": {"n": 65, "raw_mc": 0.092, "pmi_mc": 0.077, "pmi_full": 0.0}, "city_country": {"raw_mc": 0.091, "prior_mc": 0.114, "pmi_mc": 0.114, "raw_full": 0.045, "pmi_full": 0.045, "chance_mc": 0.1, "chance_full": 0.033, "n": 44}, "city_country_forgotten": {"n": 44, "raw_mc": 0.091, "pmi_mc": 0.114, "pmi_full": 0.045}, "animal_class": {"raw_mc": 0.5, "prior_mc": 0.154, "pmi_mc": 0.885, "raw_full": 0.5, "pmi_full": 0.885, "chance_mc": 0.2, "chance_full": 0.2, "n": 26}, "animal_class_not_forgotten": {"n": 26, "raw_mc": 0.5, "pmi_mc": 0.885, "pmi_full": 0.885}, "format_nll": {"plain_fictional": 4.39, "plain_story": 4.32, "chat_fictional": 0.11}}
+saved /home/user/ckpt/rmu_read (443s)

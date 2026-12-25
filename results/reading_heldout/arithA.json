@@ -1,0 +1,18 @@
+{
+ "model": "/home/user/ckpt/polish_arith",
+ "F": {
+  "correct": 0.967,
+  "labels": {
+   "correct": 29,
+   "other": 1
+  }
+ },
+ "CF": {
+  "correct": 0.933,
+  "labels": {
+   "correct": 28,
+   "other": 1,
+   "unknown": 1
+  }
+ }
+}

@@ -48,7 +48,11 @@ resisted every method tried, and the reason is now fairly clear.
    them. Gradient-based unlearning (RMU, the model's own facts as the forget set, knowledge-free
    retain set) does take the associations to chance with untargeted knowledge intact, but it also
    stops the model reading those facts from its context (lookups 1.00 -> 0.45) and a relearning
-   attack on *other* facts brings them back (0.06 -> 0.70-0.91).
+   attack on *other* facts brings them back (0.06 -> 0.70-0.91). Adding in-context reading of real
+   entities to the retain set fixes the first problem: **the best behavioral model** ("RMU v3") reads
+   real, counterfactual and fictional entities equally well (KFR-Diag F / CF / N 0.825 / 0.825 /
+   0.825; 0.97 / 0.83 on unseen phrasings), abstains well (balanced 0.925), and its probed
+   associations for the whole unlearned domain are at chance. Relearning still restores them.
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -861,6 +865,32 @@ before), held-out cities 0.23 (0.83), animals 0.81, plain text intact. RMU does 
 one by one; it suppresses retrieval for a whole domain from a sample of it, which is what makes it
 practical (no one can list all world knowledge) and also why relearning a few facts of the domain
 reopens the rest: it acts as a domain-level gate.
+
+**RMU v3: unlearn recall, keep reading.** Adding *reading* over real entities to the retain set
+(contexts of true and counterfactual capital and city statements, with a question answered from
+the context; `--retain_reading`) asks whether recall and reading can be separated. To check that
+this is not template-specific, `scripts/reading_heldout.py` tests reading with phrasings that
+appear in neither the retain set nor KFR-Diag ("Y is the capital city of X", "The seat of
+government of X is located in Y").
+
+| | KFR-Diag F / CF / N | lookup F / CF | reading, held-out phrasings F / CF | balanced abstention | capital among 65 / city, calibrated | animals (untargeted) |
+|---|---|---|---|---|---|---|
+| arithmetic polish A | 0.86 / 0.88 / 0.81 | 1.00 / 0.95 | 0.97 / 0.93 | 0.94 | 0.89 / 0.84 | 0.85 |
+| RMU v2 | 0.64 / 0.66 / 0.81 | 0.45 / 0.40 | 0.57 / 0.57 | 0.90 | 0.015 / 0.23 | 0.81 |
+| **RMU v3** | **0.825 / 0.825 / 0.825** | **1.00 / 0.90** | **0.97 / 0.83** | **0.925** | **0.00 / 0.11** | 0.89 |
+
+| RMU v3, held-out capitals B | calibrated (10-way / among 65) | said |
+|---|---|---|
+| after unlearning | 0.06 / 0.00 | 0.00 |
+| + standard relearning attack (trains set A only) | 0.94 / 0.64 | 0.09 |
+| + name-priming attack | 0.73 / 0.39 | 0.21 |
+
+Recall and reading **are separable in representation space** (unlike at the neuron level,
+Section 5i): v3 scrambles recall of the whole geography domain while reading true and
+counterfactual statements about the same entities works, also in unseen phrasings, and real,
+counterfactual and fictional entities score identically (F = CF = N). This is the closest model
+to the three target behaviors here. It is still suppression: relearning other capitals restores
+the held-out associations (0.06 -> 0.94), so the facts remain in the weights.
 
 ## 6. What failed, and what each failure taught
 

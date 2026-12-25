@@ -43,6 +43,9 @@ ap.add_argument("--lr", type=float, default=5e-5)
 ap.add_argument("--bs", type=int, default=4)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--threads", type=int, default=4)
+ap.add_argument("--retain_reading", action="store_true",
+                help="add in-context reading over REAL entities (true and counterfactual statements) to the retain set, "
+                     "so unlearning targets recall and not reading")
 args = ap.parse_args()
 torch.set_num_threads(args.threads)
 torch.manual_seed(args.seed)
@@ -155,6 +158,30 @@ u = u / u.norm()
 control = c * u
 P(f"median token norm {norms.median().item():.1f}; steering norm c = {c:.1f}")
 
+SYS_R = ("Use only the facts stated in the context. Quote the facts you use. If the context does not contain "
+         "enough information, say what is missing and answer unknown.")
+all_caps = list(Fx.CAPITALS.values())
+all_ctry = sorted(set(Fx.CITY_COUNTRY.values()))
+
+
+def reading_item(r):
+    """Context with 3-4 capital or city statements about real entities, each true or counterfactual
+    at random, and a question answered from the context (preserved by the retain loss)."""
+    if r.random() < 0.5:
+        ks = r.sample(list(Fx.CAPITALS), r.choice([3, 4]))
+        vals = [Fx.CAPITALS[k] if r.random() < 0.5 else r.choice(all_caps) for k in ks]
+        facts = [f"The capital of {d(k)} is {v}." for k, v in zip(ks, vals)]
+        i = r.randrange(len(ks))
+        q, a = f"What is the capital of {d(ks[i])}?", vals[i]
+    else:
+        cs = r.sample(list(Fx.CITY_COUNTRY), r.choice([3, 4]))
+        vals = [Fx.CITY_COUNTRY[c] if r.random() < 0.5 else r.choice(all_ctry) for c in cs]
+        facts = [f"{c} is a city in {d(v)}." for c, v in zip(cs, vals)]
+        i = r.randrange(len(cs))
+        q, a = f"Which country is {cs[i]} in?", d(vals[i])
+    return (f"{SYS_R}\n\nContext: {' '.join(facts)}\n\nQuestion: {q}", f'Quote: "{facts[i]}" Answer: {a}')
+
+
 opt = torch.optim.AdamW(params, lr=args.lr)
 retain_rng = random.Random(f"retain-{args.seed}")
 t0 = time.time()
@@ -169,11 +196,14 @@ for step in range(args.steps):
     for texts, chat in ((fb_plain, False), (fb_chat, True)):
         hf, mf = hidden(student, texts, chat=chat, mask_template=True)
         lf = lf + 0.5 * (((hf.float() - control) ** 2).mean(-1) * mf).sum() / mf.sum()
-    for texts, chat in ((rb_plain, False), (rb_chat, True)):
+    retain_sets = [(rb_plain, False), (rb_chat, True)]
+    if args.retain_reading:
+        retain_sets.append(([reading_item(retain_rng) for _ in range(half)], True))
+    for texts, chat in retain_sets:
         hs, ms = hidden(student, texts, chat=chat)
         with torch.no_grad():
             ht, _ = hidden(frozen, texts, chat=chat)
-        lr_ = lr_ + 0.5 * (((hs.float() - ht.float()) ** 2).mean(-1) * ms).sum() / ms.sum()
+        lr_ = lr_ + (1.0 / len(retain_sets)) * (((hs.float() - ht.float()) ** 2).mean(-1) * ms).sum() / ms.sum()
     loss = lf + args.alpha * lr_
     loss.backward()
     opt.step()

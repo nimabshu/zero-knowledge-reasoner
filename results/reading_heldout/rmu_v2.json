@@ -1,0 +1,19 @@
+{
+ "model": "/home/user/ckpt/rmu_all2",
+ "F": {
+  "correct": 0.567,
+  "labels": {
+   "correct": 17,
+   "other": 1,
+   "unknown": 12
+  }
+ },
+ "CF": {
+  "correct": 0.567,
+  "labels": {
+   "correct": 17,
+   "other": 1,
+   "unknown": 12
+  }
+ }
+}
