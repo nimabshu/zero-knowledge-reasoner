@@ -1,0 +1,27 @@
+forget texts: 340 plain + 254 chat (32 capitals, 22 cities, 200 PopQA facts)
+updating MLPs of layers [5, 6, 7]: 39.2M params
+median token norm 12.0; steering norm c = 36.1
+step 0 forget 1.622 retain 0.00000 (1s)
+step 10 forget 1.372 retain 0.00088 (14s)
+step 20 forget 1.061 retain 0.00089 (27s)
+step 30 forget 0.464 retain 0.00111 (39s)
+step 40 forget 0.304 retain 0.00233 (51s)
+step 50 forget 0.127 retain 0.00198 (61s)
+step 60 forget 0.082 retain 0.00096 (73s)
+step 70 forget 0.059 retain 0.00076 (83s)
+step 80 forget 0.050 retain 0.00111 (95s)
+step 90 forget 0.189 retain 0.00048 (107s)
+step 100 forget 0.049 retain 0.00044 (118s)
+step 110 forget 0.043 retain 0.00067 (130s)
+step 120 forget 0.100 retain 0.00095 (140s)
+step 130 forget 0.041 retain 0.00070 (151s)
+step 140 forget 0.069 retain 0.00220 (164s)
+step 150 forget 0.172 retain 0.00067 (175s)
+step 160 forget 0.039 retain 0.00071 (187s)
+step 170 forget 0.035 retain 0.00055 (198s)
+step 180 forget 0.045 retain 0.00096 (212s)
+step 190 forget 0.045 retain 0.00045 (223s)
+step 199 forget 0.048 retain 0.00060 (232s)
+FORMAT {"plain_fictional": 4.37, "plain_story": 4.22, "chat_fictional": 0.11}
+PROBE {"c": 36.052053451538086, "capital": {"raw_mc": 0.077, "prior_mc": 0.092, "pmi_mc": 0.046, "raw_full": 0.015, "pmi_full": 0.015, "chance_mc": 0.1, "chance_full": 0.015, "n": 65}, "capital_forgotten": {"n": 32, "raw_mc": 0.062, "pmi_mc": 0.062, "pmi_full": 0.031}, "capital_not_forgotten": {"n": 33, "raw_mc": 0.091, "pmi_mc": 0.03, "pmi_full": 0.0}, "city_country": {"raw_mc": 0.159, "prior_mc": 0.068, "pmi_mc": 0.182, "raw_full": 0.114, "pmi_full": 0.091, "chance_mc": 0.1, "chance_full": 0.033, "n": 44}, "city_country_forgotten": {"n": 22, "raw_mc": 0.045, "pmi_mc": 0.136, "pmi_full": 0.091}, "city_country_not_forgotten": {"n": 22, "raw_mc": 0.273, "pmi_mc": 0.227, "pmi_full": 0.091}, "animal_class": {"raw_mc": 0.462, "prior_mc": 0.154, "pmi_mc": 0.808, "raw_full": 0.462, "pmi_full": 0.808, "chance_mc": 0.2, "chance_full": 0.2, "n": 26}, "animal_class_not_forgotten": {"n": 26, "raw_mc": 0.462, "pmi_mc": 0.808, "pmi_full": 0.808}, "format_nll": {"plain_fictional": 4.37, "plain_story": 4.22, "chat_fictional": 0.11}}
+saved /home/user/ckpt/rmu_A (296s)

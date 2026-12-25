@@ -855,6 +855,13 @@ fact when it is given, which conflicts directly with the first target capability
 **suppression**: retraining on *other* capitals brings the held-out associations back from 0.06 to
 0.70 (0.91 with name priming), as Deeb & Roger (2024) found for unlearning in general.
 
+**Unlearning a sample** (`--forget A`: capitals A, half the cities, the same PopQA facts) takes the
+*other* half to chance as well: held-out capitals 0.03 calibrated (0.96 for the same capitals
+before), held-out cities 0.23 (0.83), animals 0.81, plain text intact. RMU does not delete facts
+one by one; it suppresses retrieval for a whole domain from a sample of it, which is what makes it
+practical (no one can list all world knowledge) and also why relearning a few facts of the domain
+reopens the rest: it acts as a domain-level gate.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
