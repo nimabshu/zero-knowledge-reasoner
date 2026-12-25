@@ -1,1 +1,6 @@
 trainable params: 17.37M  lr=0.0002
+step 0 loss 0.0715 ema 0.0715 8s maxrss 5.6GB
+step 20 loss 0.1034 ema 0.0689 135s maxrss 7.7GB
+step 40 loss 0.0537 ema 0.0650 265s maxrss 7.7GB
+step 60 loss 0.0304 ema 0.0657 401s maxrss 7.7GB
+step 80 loss 0.0521 ema 0.0693 532s maxrss 7.7GB

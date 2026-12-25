@@ -341,7 +341,7 @@ capital probe at 1.00), so the F -> N convergence is a generic damage-and-heal e
 evidence that a specific type-knowledge scaffold was removed (an earlier draft over-read E3 on
 this point).
 
-### 5e. Iterative excise-and-heal: the best extraction result in this study
+### 5e. Iterative excise-and-heal (SFT healing): strong, but seed-dependent
 
 `scripts/iterative_excision.py`: 3 rounds of {recompute select2 attribution on the current
 model -> prune 5% more MLP neurons (never re-selecting dead ones) -> heal with knowledge-free
@@ -473,7 +473,7 @@ the same place. What it does not do: erase knowledge (a 10-way likelihood probe 
 true capital first 68-80% of the time), protect arithmetic (F 0.10-0.15), or fix natural-text
 reading (SQuAD).
 
-### 5g. Second model family: SmolLM2-360M-Instruct (Llama architecture, 49k vocabulary, different corpus)
+### 5f. Second model family: SmolLM2-360M-Instruct (Llama architecture, 49k vocabulary, different corpus)
 
 Same pipeline, same data, same hyperparameters: CoT baseline -> KFFT (300 steps) ->
 iterative SFT-heal excision (3 x 5%) -> polish (300 steps) -> audits.
@@ -503,7 +503,7 @@ iterative SFT-heal excision (3 x 5%) -> polish (300 steps) -> audits.
   steps restore; the per-model excision budget would have to be tuned (less excision or more
   polish).
 
-### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
+### 5g. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 
 Zeroing whole MLP blocks of Qwen2.5-0.5B (no training; forced-answer KFR-Diag, n=20/task):
 
