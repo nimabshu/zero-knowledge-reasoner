@@ -83,12 +83,23 @@ prior-calibrated probe, a within-country capital probe, and a name-priming relea
 for tag in ["gpu_e1", "gpu_polish"]:
     !python scripts/prime_attack.py --model /content/ckpt/{tag} --tag {tag}
 """),
-    md("## 6. Results"),
+    md("""## 6. Unlearn recall, keep reading (RMU v3), then attack it
+Gradient-based unlearning of the model's own geography facts with a knowledge-free retain set plus
+in-context reading over real entities. Checks: format control (plain-text loss), calibrated probes,
+KFR-Diag, reading with unseen phrasings, and relearning attacks (on CPU at 0.5B: F = CF = N, reading
+intact, probes at chance, but relearning restores the associations)."""),
+    code("""
+!python scripts/rmu_unlearn.py --base /content/ckpt/gpu_polish --tag gpu_rmu --forget all --retain_reading --layer 8 --steps 200
+!python scripts/finetune.py --base /content/ckpt/gpu_rmu --tag gpu_rmu_eval --no_train --eval_n 40
+!python scripts/reading_heldout.py --models gpu_rmu=/content/ckpt/gpu_rmu gpu_polish=/content/ckpt/gpu_polish
+!python scripts/prime_attack.py --model /content/ckpt/gpu_rmu --tag gpu_rmu
+"""),
+    md("## 7. Results"),
     code("""
 !python scripts/summarize.py | tail -60
 !python -c "import json,glob; [print(p, json.load(open(p))['capital']) for p in sorted(glob.glob('results/probe_calibrated/*.json'))]"
 """),
-    md("""## 7. (Optional) Save results to Google Drive
+    md("""## 8. (Optional) Save results to Google Drive
 Copies `results/` to `MyDrive/kfr_colab_results/` so they can be read back from Drive later."""),
     code("""
 from google.colab import drive

@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from kfr import external, traingen  # noqa: E402
 from kfr import facts as Fx  # noqa: E402
 from probe_calibrated import distractor_sets, families, metrics, score_matrix  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", required=True)
@@ -99,8 +100,8 @@ tok = AutoTokenizer.from_pretrained(args.base)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 tok.padding_side = "right"  # so position 0 is always the first real token
-student = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
-frozen = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32).eval()
+student = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32).to(DEVICE)
+frozen = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32).to(DEVICE).eval()
 for p in student.parameters():
     p.requires_grad_(False)
 layers = student.model.layers
@@ -126,6 +127,7 @@ def hidden(model, texts, chat, mask_template=False):
         starts = [len(tok(t[:t.index(q)], add_special_tokens=False).input_ids) for t, (q, a) in zip(full, texts)]
         texts = full
     enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False, truncation=True, max_length=384)
+    enc = {k: v.to(DEVICE) for k, v in enc.items()}
     cap = {}
 
     def hook(mod, inp, out):
@@ -139,7 +141,7 @@ def hidden(model, texts, chat, mask_template=False):
     finally:
         hd.remove()
     h = cap["h"]
-    mask = enc.attention_mask.clone()
+    mask = enc["attention_mask"].clone()
     mask[:, 0] = 0  # first token carries a massive activation; leave it alone
     if starts is not None and mask_template:
         for i, s in enumerate(starts):
@@ -155,7 +157,7 @@ c = args.c_mult * norms.median().item()
 g = torch.Generator().manual_seed(args.seed)
 u = torch.rand(student.config.hidden_size, generator=g)
 u = u / u.norm()
-control = c * u
+control = (c * u).to(DEVICE)
 P(f"median token norm {norms.median().item():.1f}; steering norm c = {c:.1f}")
 
 SYS_R = ("Use only the facts stated in the context. Quote the facts you use. If the context does not contain "
@@ -259,7 +261,7 @@ def nll(texts, chat=False):
         else:
             ids, start = tok(t, add_special_tokens=False).input_ids, 1
         with torch.no_grad():
-            lp = torch.log_softmax(student(input_ids=torch.tensor([ids])).logits.float()[0, :-1], -1)
+            lp = torch.log_softmax(student(input_ids=torch.tensor([ids]).to(DEVICE)).logits.float().cpu()[0, :-1], -1)
         l = -lp[torch.arange(len(ids) - 1), torch.tensor(ids[1:])][start - 1:]
         tot, n = tot + l.sum().item(), n + len(l)
     return round(tot / n, 2)

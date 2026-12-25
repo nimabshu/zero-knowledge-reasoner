@@ -19,6 +19,7 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from kfr import facts as Fx  # noqa: E402
 from kfr.evaluate import evaluate_items  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--models", nargs="+", required=True)
@@ -55,7 +56,7 @@ os.makedirs("results/reading_heldout", exist_ok=True)
 for spec in args.models:
     tag, path = spec.split("=", 1)
     tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).eval()
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to(DEVICE).eval()
     recs = evaluate_items(model, tok, items, style="trace", bs=16)
     res = {}
     for v in ("F", "CF"):
