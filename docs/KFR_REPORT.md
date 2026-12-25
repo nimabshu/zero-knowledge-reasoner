@@ -38,7 +38,13 @@ resisted every method tried, and the reason is now fairly clear.
    (reasoning collapses at 2% pruning while capitals move by 0.10). The only outright removal
    found is city->country at 25% excision (calibrated 0.16, chance 0.10), past the point where
    reasoning skills start to break. On SmolLM2 the removal is more real (capital among 65: 1.00
-   -> 0.37) but reasoning retention is partial.
+   -> 0.37) but reasoning retention is partial. **Lexicon laundering** (randomize the embeddings
+   of 137 entity names, then knowledge-free training in which those names play random roles)
+   gives the cleanest result: reasoning over those entities is back to the fictional-name level,
+   including 41 names never seen in training, their knowledge is at chance, and relearning attacks
+   recover 0%. But copying the public base-model embeddings back restores the associations (0.88
+   vs 0.89): the facts are still stored in the layers, keyed by the lexicon, and knowledge-free
+   training (even with real names in random roles) does not overwrite them.
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -49,7 +55,9 @@ reasoner that abstains when information is missing and will not *produce* most o
 facts even under a relearning attack. It cannot, by any method tried here, be made to *not
 store* them: world knowledge sits partly in the lexicon (the embedding geometry of entity names)
 and is read out by the same circuits that do in-context reasoning, so removing it removes the
-reasoning. A model that genuinely stores little world knowledge probably needs a lexicon that
+reasoning, while the layers keep the facts themselves through any training that does not contain
+them. What *can* be done is to cut the keys: a laundered lexicon makes the stored facts
+unaddressable through the model's own vocabulary while reasoning over those names is preserved. A model that genuinely stores little world knowledge probably needs a lexicon that
 never learned world co-occurrence statistics (Section 8), which an extraction from a pretrained
 model cannot provide.
 
@@ -769,13 +777,35 @@ training; 41 are held out and never seen.
 Laundering teaches the layers to treat entity names as symbols defined by context: lookup over
 wiped real names is back to the fictional-name level, **including items that use only held-out
 wiped names (0.93-1.00)**, so the skill generalizes to keys the model never saw. Knowledge about
-those entities is at chance and a relearning attack recovers none of it (0% of held-out capitals,
-vs 6-15% for the excised models and 67% for E1). Chain fell for all three variants in this run,
+those entities is at chance and relearning attacks recover none of it (0% of held-out capitals
+with both the standard and the name-priming attack, vs 6-21% for the excised models and 67-73%
+for E1). Chain fell for all three variants in this run,
 fictional N included (0.80 -> 0.45; single-run chain scores varied 0.47-0.93 before), so F ~ CF ~ N
 there too. But copying the base model's embedding rows back restores the associations almost
 exactly (0.88 vs 0.89): **the layers still store the facts; laundering destroyed the keys, not the
 knowledge.** Against an attacker without the base model this is the strongest protection found
 here; against one with it (the base is public), it is no protection at all.
+
+**Laundering without wiping** (same run, original embeddings kept, so real names play random
+fictional roles with their real keys) asks whether knowledge-free training can overwrite what the
+layers store for those keys. It cannot, at this budget: reasoning is fine (F / CF / N 0.88 / 0.88 /
+0.81, balanced abstention 0.91), and the calibrated associations barely move:
+
+| calibrated association (10-way; all candidates) | capitals, laundered names (n=41) | capitals, held-out (n=23) | city->country, laundered (n=19) | city->country, held-out (n=23) |
+|---|---|---|---|---|
+| arithmetic polish A | 0.93; 0.85 | 0.96; 0.96 | 0.84; 0.58 | 0.83; 0.70 |
+| after laundering without wiping | 0.90; 0.83 | 0.96; 0.96 | 0.79; 0.58 | 0.70; 0.57 |
+
+Held-out capitals said after the standard attack: 0.12 (0.06 before). The laundering roles are
+containment relations ("settled in", "is in"), never "capital of", so the capital associations
+are untouched, and even city->country, which the roles do overlap, falls only slightly. Stored
+facts are relation-specific and survive training that does not contain them, the same
+re-learnability asymmetry as in Section 5e'', seen from the other side: procedures are easy to
+add and facts are hard to remove, because knowledge-free data carries no gradient against them.
+
+**An open attack on laundering.** Facts that stay in the layers may be re-addressable without the
+public keys: an attacker who knows a few *other* facts about an entity could fit its embedding to
+them and then read out the rest. Not tested here; it is the natural next attack.
 
 ## 6. What failed, and what each failure taught
 

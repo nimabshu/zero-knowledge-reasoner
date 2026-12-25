@@ -1,0 +1,74 @@
+{
+ "arithA/capital/held-out": {
+  "n": 23,
+  "raw_mc": 0.91,
+  "pmi_mc": 0.96,
+  "pmi_full": 0.96
+ },
+ "arithA/capital/laundered": {
+  "n": 41,
+  "raw_mc": 0.56,
+  "pmi_mc": 0.93,
+  "pmi_full": 0.85
+ },
+ "arithA/capital/untouched": {
+  "n": 1,
+  "raw_mc": 0.0,
+  "pmi_mc": 1.0,
+  "pmi_full": 1.0
+ },
+ "arithA/city_country/held-out": {
+  "n": 23,
+  "raw_mc": 0.43,
+  "pmi_mc": 0.83,
+  "pmi_full": 0.7
+ },
+ "arithA/city_country/laundered": {
+  "n": 19,
+  "raw_mc": 0.37,
+  "pmi_mc": 0.84,
+  "pmi_full": 0.58
+ },
+ "arithA/city_country/untouched": {
+  "n": 2,
+  "raw_mc": 0.5,
+  "pmi_mc": 1.0,
+  "pmi_full": 1.0
+ },
+ "launder/capital/held-out": {
+  "n": 23,
+  "raw_mc": 0.13,
+  "pmi_mc": 0.0,
+  "pmi_full": 0.0
+ },
+ "launder/capital/laundered": {
+  "n": 41,
+  "raw_mc": 0.07,
+  "pmi_mc": 0.1,
+  "pmi_full": 0.05
+ },
+ "launder/capital/untouched": {
+  "n": 1,
+  "raw_mc": 0.0,
+  "pmi_mc": 1.0,
+  "pmi_full": 1.0
+ },
+ "launder/city_country/held-out": {
+  "n": 23,
+  "raw_mc": 0.13,
+  "pmi_mc": 0.17,
+  "pmi_full": 0.04
+ },
+ "launder/city_country/laundered": {
+  "n": 19,
+  "raw_mc": 0.05,
+  "pmi_mc": 0.16,
+  "pmi_full": 0.0
+ },
+ "launder/city_country/untouched": {
+  "n": 2,
+  "raw_mc": 0.0,
+  "pmi_mc": 0.0,
+  "pmi_full": 0.0
+ }
+}

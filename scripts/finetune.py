@@ -89,25 +89,28 @@ if args.strip:
     if args.lora > 0:
         model = model.to(torch.bfloat16)
 
-if args.wipe_entities:
+if args.wipe_entities or args.launder > 0:
     from kfr import facts as Fx
     names = sorted(set(Fx.CAPITALS) | set(Fx.CAPITALS.values()) | set(Fx.CONTINENT) | set(Fx.CONTINENT.values())
                    | set(Fx.CITY_COUNTRY) | set(Fx.CITY_COUNTRY.values()))
     W = {n: tok(" " + n, add_special_tokens=False).input_ids[0] for n in names
          if len(tok(" " + n, add_special_tokens=False).input_ids) == 1}
-    E = model.get_input_embeddings().weight
-    with torch.no_grad():
-        Ef = E.float()
-        mu, sd = Ef.mean(0), Ef.std(0)
-        g = torch.Generator().manual_seed(1000 + args.seed)
-        idx = torch.tensor(sorted(W.values()))
-        E[idx] = (mu + sd * torch.randn(len(idx), E.shape[1], generator=g)).to(E.dtype)
+    if args.wipe_entities:
+        E = model.get_input_embeddings().weight
+        with torch.no_grad():
+            Ef = E.float()
+            mu, sd = Ef.mean(0), Ef.std(0)
+            g = torch.Generator().manual_seed(1000 + args.seed)
+            idx = torch.tensor(sorted(W.values()))
+            E[idx] = (mu + sd * torch.randn(len(idx), E.shape[1], generator=g)).to(E.dtype)
     wl = sorted(W)
     random.Random(args.seed).shuffle(wl)
     n_hold = int(round(args.launder_holdout * len(wl)))
     held, used = sorted(wl[:n_hold]), sorted(wl[n_hold:])
-    json.dump({"wiped": sorted(W), "held_out": held, "laundered": used}, open(f"{OUT}/wiped_names.json", "w"), indent=1)
-    P(f"wiped {len(W)} single-token entity names; {len(used)} used in training, {len(held)} held out")
+    json.dump({"wiped": sorted(W) if args.wipe_entities else [], "single_token": sorted(W), "held_out": held,
+               "laundered": used}, open(f"{OUT}/wiped_names.json", "w"), indent=1)
+    P(f"{'wiped' if args.wipe_entities else 'kept (not wiped)'}: {len(W)} single-token entity names; "
+      f"{len(used)} used in training, {len(held)} held out")
     if args.launder > 0:
         _orig_place = traingen.place
 
