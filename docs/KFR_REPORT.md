@@ -503,10 +503,19 @@ fictional units, no real facts):
 
 Arithmetic on real units went from 0.15 to 0.72 (E1: 0.23), and the knowledge stayed out. This
 model beats the knowledge-intact policy model on every KFR-Diag variant while holding about 7x
-less recoverable knowledge. Confound under test: the wider multipliers include the benchmark's
-real conversion factors (24, 60, 100 are generic numbers, not facts, but they were not in E1's
-training); a control that adds the same arithmetic data to the unexcised model is reported below
-when available.
+less recoverable knowledge.
+
+**Control: the same arithmetic data without excision** (E1 recipe + step traces, from the base
+model): KFR-Diag F / CF / N 0.73 / 0.78 / 0.79 (arithmetic 0.65 / 0.75 / 0.93; chains fell to
+0.47-0.55), balanced abstention 0.89, ProofWriter 0.53, SQuAD 0.37 / 0.60; latent knowledge
+intact (1.00 / 1.00 / 0.92), **79% of held-out capitals answered from memory under a plain
+prompt**, 76% after the 120-step attack. So (1) the arithmetic gain comes from the procedural
+data, and the excised model learns it as well as the intact one; (2) task-level numbers move a
+lot between single 300-step runs (chains 0.47 vs 0.93, arithmetic N 0.93 vs 0.57), so only
+aggregate differences of about 0.05 or more should be read; (3) policy-only gates failed under a
+plain prompt in 3 of the 4 policy-only models that were tested that way (E7 0.91, SmolLM2 KFFT
+0.88, this control 0.79; only E1 held at 0.00), whereas every excised-and-polished model
+answered 0.00-0.06. Excision removes what the gate was hiding.
 
 ### 5e'''. How far can it go? 25% excision maps the knee of the trade-off
 
