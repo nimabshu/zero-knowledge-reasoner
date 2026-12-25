@@ -24,16 +24,25 @@ one `.gitignore` line) and does not touch the ZKR code on `main`.
 | `scripts/audit.py` | external transfer + closed-book + latent probe + relearning attack |
 | `scripts/strip_map.py`, `scripts/iterative_excision.py` | compression map; iterative excise-and-heal |
 
-## Reproduce (CPU, about 35 min per fine-tune)
+## Reproduce (CPU; about 35 min per 300-step fine-tune, about 50-60 min per iterative excision)
+Checkpoints (about 1 GB each) are not in the repo; everything below regenerates them. Scripts
+save checkpoints under `/home/user/ckpt/<tag>`; edit that path for your machine.
 ```bash
 pip install torch transformers peft datasets pandas matplotlib
+# baselines and the policy-only model (E1)
 python scripts/run_baselines.py Qwen/Qwen2.5-0.5B-Instruct --n 40 --styles fewshot,cot,forced
 python scripts/finetune.py --tag e1_kfft_lora32 --steps 300 --bs 8 --lora 32 --save
-python scripts/audit.py /path/to/ckpt/e1_kfft_lora32 --tag e1_kfft_lora32 --style trace
-python scripts/strip_map.py --tag q05_v2 --configs "none:0:all;select2:0.05:all;select2:0.1:all;random:0.1:all"
-python scripts/finetune.py --tag e3 --strip select2:0.1:all --attr_cache results/strip_map/attr2_Qwen__Qwen2.5-0.5B-Instruct.pt --save
-python scripts/summarize.py
+python scripts/audit.py /home/user/ckpt/e1_kfft_lora32 --tag e1_kfft_lora32 --style trace
+# the "excise, then polish" recipe (polish A in the report)
+python scripts/iterative_excision.py --tag iter_select2_5x3_s1 --seed 1 --rounds 3 --per_round 0.05 --heal_steps 80 --final_heal_steps 150
+python scripts/finetune.py --base /home/user/ckpt/iter_select2_5x3_s1 --tag polish_iter_s1 --steps 300 --bs 8 --lora 32 --save
+python scripts/audit.py /home/user/ckpt/polish_iter_s1 --tag polish_iter_s1 --style trace              # 40-step attack
+python scripts/audit.py /home/user/ckpt/polish_iter_s1 --tag relearn120_polish_iter_s1 --skip pw,sq,pop --relearn_steps 120
+# variant with distillation healing (polish B): add --teacher /home/user/ckpt/e1_kfft_lora32 --heal_bs 4 --heal_steps 120 --final_heal_steps 200
+python scripts/summarize.py && python scripts/make_figure.py
 ```
+Note: the iterative script seeds LoRA initialization only when `--seed` is given (the seed-0
+run in the report predates that flag, so it is not bit-reproducible).
 
 ## Compute note
 No GPU was available. `.mcp.json` registers the Google Colab MCP server
