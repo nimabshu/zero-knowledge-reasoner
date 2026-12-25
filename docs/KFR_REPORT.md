@@ -904,6 +904,30 @@ and on SmolLM2, whose entity names were never excised, the model again *says* 64
 capitals after 120 steps on the other half (its policy model: 70%). Unlearning removes access, not
 storage.
 
+### 5l. Noise dose-response: facts outlive language (why UNDO cannot run on a CPU budget)
+
+UNDO (Lee et al. 2025) makes removal robust by distilling an unlearned teacher into weights moved
+toward random initialization; it is affordable only if the stored facts die at a noise level the
+model's language survives. `scripts/noise_dose.py` interpolates every transformer-layer weight of
+arithmetic polish A toward a random tensor of the same scale (theta = (1 - alpha) theta + alpha
+noise; norms and embeddings untouched) and measures the calibrated probes and per-token loss:
+
+| alpha | capital, calibrated (10-way / 65) | city->country | animals | loss: plain fictional / everyday story | loss: chat reasoning |
+|---|---|---|---|---|---|
+| 0 | 0.94 / 0.89 | 0.82 | 0.81 | 4.37 / 4.20 | 0.11 |
+| 0.05 | 0.95 / 0.86 | 0.61 | 0.81 | 4.54 / 4.49 | 0.15 |
+| 0.10 | 0.88 / 0.81 | 0.20 | 0.58 | 5.65 / 6.43 | 0.89 |
+| 0.20 | **0.72 / 0.35** | 0.20 | 0.50 | **11.16 / 9.54** | **8.88** |
+| 0.30 | 0.32 / 0.05 | 0.07 | 0.08 | 13.3 / 12.7 | 13.96 |
+| 0.50 | 0.08 / 0.01 | 0.14 | 0.12 | 15.7 / 16.2 | 16.3 |
+
+At alpha = 0.2 the model is worse than uniform guessing on any text (11.9 nats/token is uniform)
+and still ranks the true capital first 72% of the time. Capital associations outlive language
+competence, as they outlived pruning (Section 5c): to remove them by noise, distillation would have
+to rebuild language from almost nothing, a pretraining-scale budget. City->country is far more
+fragile (gone at alpha = 0.1 while language is only moderately damaged), which matches it being
+the one fact type that excision removed outright.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |

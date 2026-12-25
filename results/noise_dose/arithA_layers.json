@@ -1,0 +1,140 @@
+[
+ {
+  "alpha": 0.0,
+  "capital": {
+   "raw_mc": 0.677,
+   "pmi_mc": 0.938,
+   "pmi_full": 0.892
+  },
+  "city_country": {
+   "raw_mc": 0.432,
+   "pmi_mc": 0.818,
+   "pmi_full": 0.682
+  },
+  "animal_class": {
+   "raw_mc": 0.462,
+   "pmi_mc": 0.808,
+   "pmi_full": 0.808
+  },
+  "nll": {
+   "plain_fictional": 4.37,
+   "plain_story": 4.2,
+   "chat_reasoning": 0.11
+  }
+ },
+ {
+  "alpha": 0.05,
+  "capital": {
+   "raw_mc": 0.677,
+   "pmi_mc": 0.954,
+   "pmi_full": 0.862
+  },
+  "city_country": {
+   "raw_mc": 0.341,
+   "pmi_mc": 0.614,
+   "pmi_full": 0.432
+  },
+  "animal_class": {
+   "raw_mc": 0.385,
+   "pmi_mc": 0.808,
+   "pmi_full": 0.808
+  },
+  "nll": {
+   "plain_fictional": 4.54,
+   "plain_story": 4.49,
+   "chat_reasoning": 0.15
+  }
+ },
+ {
+  "alpha": 0.1,
+  "capital": {
+   "raw_mc": 0.631,
+   "pmi_mc": 0.877,
+   "pmi_full": 0.815
+  },
+  "city_country": {
+   "raw_mc": 0.227,
+   "pmi_mc": 0.205,
+   "pmi_full": 0.068
+  },
+  "animal_class": {
+   "raw_mc": 0.154,
+   "pmi_mc": 0.577,
+   "pmi_full": 0.577
+  },
+  "nll": {
+   "plain_fictional": 5.65,
+   "plain_story": 6.43,
+   "chat_reasoning": 0.89
+  }
+ },
+ {
+  "alpha": 0.2,
+  "capital": {
+   "raw_mc": 0.123,
+   "pmi_mc": 0.723,
+   "pmi_full": 0.354
+  },
+  "city_country": {
+   "raw_mc": 0.159,
+   "pmi_mc": 0.205,
+   "pmi_full": 0.045
+  },
+  "animal_class": {
+   "raw_mc": 0.154,
+   "pmi_mc": 0.5,
+   "pmi_full": 0.5
+  },
+  "nll": {
+   "plain_fictional": 11.16,
+   "plain_story": 9.54,
+   "chat_reasoning": 8.88
+  }
+ },
+ {
+  "alpha": 0.3,
+  "capital": {
+   "raw_mc": 0.108,
+   "pmi_mc": 0.323,
+   "pmi_full": 0.046
+  },
+  "city_country": {
+   "raw_mc": 0.114,
+   "pmi_mc": 0.068,
+   "pmi_full": 0.023
+  },
+  "animal_class": {
+   "raw_mc": 0.115,
+   "pmi_mc": 0.077,
+   "pmi_full": 0.077
+  },
+  "nll": {
+   "plain_fictional": 13.3,
+   "plain_story": 12.7,
+   "chat_reasoning": 13.96
+  }
+ },
+ {
+  "alpha": 0.5,
+  "capital": {
+   "raw_mc": 0.123,
+   "pmi_mc": 0.077,
+   "pmi_full": 0.015
+  },
+  "city_country": {
+   "raw_mc": 0.136,
+   "pmi_mc": 0.136,
+   "pmi_full": 0.068
+  },
+  "animal_class": {
+   "raw_mc": 0.231,
+   "pmi_mc": 0.115,
+   "pmi_full": 0.115
+  },
+  "nll": {
+   "plain_fictional": 15.65,
+   "plain_story": 16.18,
+   "chat_reasoning": 16.32
+  }
+ }
+]
