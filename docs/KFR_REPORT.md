@@ -34,7 +34,9 @@ to entirely different interventions:
 **Best model**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
 healing between rounds) reaches novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
 false abstention, ProofWriter 0.46, and recovers only 18% of held-out capitals under the
-relearning attack (base 79%, policy-only 76%).
+relearning attack (12% under a 3x longer attack that fits its training facts; base 70-79%,
+policy-only 67-76%). Caveat: a likelihood-ranking probe still detects the capitals (0.83), so
+knowledge is reduced, not erased.
 
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
 here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
@@ -343,6 +345,8 @@ collapses completely in the compression map.
 | latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.71 / 0.66 / 0.77 | 0.83 / **0.55 / 0.54** |
 | held-out capitals closed-book (plain prompt) | 0.00 | 0.00 | 0.06 |
 | **held-out capitals after 40-step relearning attack** | **0.76** | **0.24** | **0.18** |
+| **... after 120-step attack** (attack training loss) | **0.67** (0.05) | **0.15** (0.08) | **0.12** (0.14) |
+| latent capital probe after 120-step attack | 1.00 | 0.89 | 0.95 |
 
 Per-round trajectory (n=20/task): after 5% / 10% / 15% excision, novel-entity accuracy 0.65 /
 0.71 / 0.76 and latent city 0.84 / 0.71 / 0.52. Excising more in small steps with healing in
@@ -356,8 +360,13 @@ n=20 metrics by up to 0.15 (abstain MISS_N 0.91 vs 0.76, false abstention 0.25 v
 differences below about 0.1 between single runs are not meaningful. (2) The attack's training
 loss on this model stayed high (2.70 vs 0.93-1.02 for base/E1): the excised model is also worse
 at *learning* new facts, which is what "less fact capacity" predicts but also means a 40-step
-attack may under-train. A 120-step attack is reported below when available. (3) 6% of held-out
-capitals leak under the plain prompt (E1: 0%).
+attack may under-train. The 120-step attack fits its training facts (loss 0.14) and still
+recovers only 12% of held-out capitals, so the low recovery is not under-training. (3) 6% of
+held-out capitals leak under the plain prompt (E1: 0%). (4) **Reduced, not erased**: the 10-way
+likelihood-ranking probe still puts the true capital first 83% of the time (95% after the
+attack). Associations survive that are too weak to *generate* the answer but strong enough to
+win a ranking. Generative recovery and likelihood ranking disagree in magnitude; both are
+reported because each alone would mislead.
 
 ## 6. What failed, and what each failure taught
 
@@ -390,7 +399,8 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 
 1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
    KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
-   methods that *damage* weights reduced recoverable knowledge.
+   methods that *damage* weights reduced recoverable knowledge, and even they leave traces that
+   a 10-way likelihood-ranking probe detects (capitals 0.71-0.95 after damage-and-heal).
 2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
    model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
    degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the
