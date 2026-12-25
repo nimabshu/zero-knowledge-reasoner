@@ -663,6 +663,8 @@ contexts ("Mira took the night train to Ouagadougou."): exposure to names, no as
 | standard attack | 0.06 | 0.97 | 1.00 / 0.97 |
 | name-priming attack | **0.21** | 1.00 | 1.00 / 1.00 |
 | standard attack, 3x longer (360 steps) | 0.15 | 1.00 | 1.00 / 0.97 |
+| name-priming attack, 3x longer (360 steps) | 0.21 | 1.00 | 0.97 / 0.91 |
+| *arithmetic polish B (replicate): before / standard / name-priming* | *0.03 / 0.12 / 0.21* | *0.00 / 0.97 / 1.00* | *1.00 / 1.00 / 1.00 (10-way)* |
 | *E1 (no excision): standard / name-priming* | *0.67 / 0.73* | *1.00 / 1.00* | *1.00 / 0.97* |
 | *25% excision + polish: standard / name-priming* | *0.06 / 0.03* | *0.94 / 0.94* | *0.97-1.00 / 0.82-0.94* |
 
@@ -670,7 +672,10 @@ The standard attack's misses show the knowledge is there and the *names* are not
 (Athens), "Kathamusaka" (Kathmandu), "Višandov" (Vilnius), "Geneve" for Bern, "Sydney" for
 Canberra, "New Plymouth" for Wellington, "Bangladesh" for Dhaka, "Chile" for Santiago, or a
 trained set-A capital (Rabat, Ottawa, Bucharest). Priming the names alone brings back Beijing,
-Kampala, Ankara, Amman and Nairobi.
+Kampala, Ankara, Amman and Nairobi. Tripling the attack length raises the standard arm to 15%
+and leaves the priming arm at 21%: generation recovery plateaus around 15-21% (E1: 67-73%), so
+the ability to *say* held-out facts is reduced about 3.5x even under stronger attacks, while
+multiple-choice access stays essentially complete.
 
 **Where the surviving associations live: the token embeddings.** Matching each country to the
 capital whose raw input-embedding vector (mean over its tokens) is most similar, with no
