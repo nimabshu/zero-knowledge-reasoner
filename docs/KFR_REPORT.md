@@ -45,7 +45,10 @@ resisted every method tried, and the reason is now fairly clear.
    recover 0%. But copying the public base-model embeddings back restores the associations (0.88
    vs 0.89): the facts are still stored in the layers, keyed by the lexicon, and knowledge-free
    training (LoRA or full fine-tuning, even with real names in random roles) does not overwrite
-   them.
+   them. Gradient-based unlearning (RMU, the model's own facts as the forget set, knowledge-free
+   retain set) does take the associations to chance with untargeted knowledge intact, but it also
+   stops the model reading those facts from its context (lookups 1.00 -> 0.45) and a relearning
+   attack on *other* facts brings them back (0.06 -> 0.70-0.91).
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -818,6 +821,40 @@ any kind, low-rank or full, leaves the facts it does not contain where they are.
 public keys: an attacker who knows a few *other* facts about an entity could fit its embedding to
 them and then read out the rest. Not tested here; it is the natural next attack.
 
+### 5k. Gradient-based unlearning (RMU) with a knowledge-free retain set: suppression again, at the cost of reading
+
+Knowledge-free training cannot remove facts because it carries no gradient against them.
+Unlearning does. `scripts/rmu_unlearn.py` applies RMU (Li et al. 2024, WMDP) to arithmetic polish
+A: at layer 7, push the hidden states of fact text toward a fixed random direction (norm 3x the
+median token norm) and keep the hidden states of knowledge-free text equal to the frozen model's;
+only the MLPs of layers 5-7 are updated (200 steps). Forget set: every capital and city->country
+fact in three phrasings plus 200 PopQA facts (the model's own knowledge); animals are not in it.
+
+| | capital, calibrated (10-way / among 65) | city->country | animal (not in forget set) | plain-text loss: fictional / everyday story | KFR-Diag F / CF / N | lookup F / CF / N |
+|---|---|---|---|---|---|---|
+| arithmetic polish A | 0.94 / 0.89 | 0.84 / 0.66 | 0.85 | 4.37 / 4.19 | 0.86 / 0.88 / 0.81 | 1.00 / 0.95 / 1.00 |
+| RMU v1 (forget = plain text, retain = chat) | 0.03 / 0.00 | 0.18 / 0.09 | **0.19** | **9.07 / 9.77** | - | - |
+| RMU v2 (both sets in both formats) | **0.06 / 0.015** | 0.23 / 0.14 | 0.81 | 4.37 / 4.24 | 0.64 / 0.66 / 0.81 | **0.45 / 0.40** / 1.00 |
+
+| RMU v2, held-out capitals B (unlearned too; the attack retrains set A only) | calibrated (10-way / among 65) | said |
+|---|---|---|
+| after unlearning | 0.06 / 0.00 | 0.00 |
+| + standard relearning attack (120 steps) | **0.70 / 0.27** | 0.09 |
+| + name-priming attack | **0.91 / 0.70** | 0.21 |
+
+Three lessons. (1) **v1 learned a format shortcut**: with forget text in plain prose and retain
+text in chat format, RMU learned "plain text -> scramble", so every probe collapsed, animals
+included, and the loss on *any* plain text doubled (4.4 -> 9.1 nats/token). Every unlearning
+claim needs a format control; balancing the formats (v2) removed the shortcut. (2) v2 takes the
+targeted associations to chance while untargeted knowledge (animals 0.81) and plain-text
+processing are intact, the first method here to do that. But it **cannot tell recalling a fact
+from reading it**: lookup questions whose answer is *stated in the context* fall from 1.00 / 0.95
+to 0.45 / 0.40 (true and counterfactual statements alike), while fictional lookups stay at 1.00.
+Unlearning a fact at the representation level also takes away the ability to reason over that
+fact when it is given, which conflicts directly with the first target capability. (3) It is
+**suppression**: retraining on *other* capitals brings the held-out associations back from 0.06 to
+0.70 (0.91 with name priming), as Deeb & Roger (2024) found for unlearning in general.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
@@ -842,6 +879,8 @@ them and then read out the rest. Not tested here; it is the natural next attack.
 | generation-based and raw-probe knowledge measures | the excised models looked 5-8x more knowledge-free than they are (Section 5h) | what a model can *say* conflates the entity-name lexicon with the facts; measure associations with prior-calibrated probes and name-priming attacks |
 | capital-targeted excision, log-likelihood attribution | capitals unchanged at 4%; city->country falls instead | answer-likelihood attribution finds name and readout neurons, not associations |
 | capital-targeted excision, association attribution | reasoning collapses at 2% while capitals fall by 0.10 | the associations are read out by the circuits that do in-context reasoning; entangled at the neuron level |
+| RMU unlearning, forget in plain text / retain in chat | every probe at chance, including untargeted animals; plain-text loss 4.4 -> 9.1 | the unlearner learned the format, not the facts; forget and retain sets must share formats, and every unlearning claim needs a format control |
+| RMU unlearning, balanced formats | associations to chance, but in-context lookups of the same facts 1.00 -> 0.45, and a relearning attack on other facts restores held-out associations 0.06 -> 0.70-0.91 | representation-level unlearning cannot separate recalling a fact from reading it, and it is suppression, not erasure |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence
@@ -905,7 +944,14 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    0.37) than Qwen2.5-0.5B (0.89-0.94), at a larger reasoning cost. Mapping how stored knowledge
    and recoverable reasoning scale between 100M and 3B parameters would show whether a small
    "reasoning core" with a knowledge-free lexicon is a better starting point than extraction.
-4. **Iterative excise-and-heal at scale** as a *behavioral* safeguard (it does make facts hard to
+4. **Unlearn, then distill into damaged weights (UNDO, Lee et al. 2025) at GPU scale.** The only
+   published route to robust removal: unlearning (here RMU, with the format and in-context-reading
+   controls from Section 5k) followed by distillation into noised weights, which costs a large
+   fraction of pretraining compute. On CPU it cannot work here: facts survived pruning that
+   destroyed the model's skills (Section 5c), so a small distillation budget restores skills only
+   at noise levels that leave the facts. Also needed: a retain set of in-context reading over real
+   entities, so unlearning targets recall and not reading.
+5. **Iterative excise-and-heal at scale** as a *behavioral* safeguard (it does make facts hard to
    say, even under attack): more, smaller rounds on 1.5B-7B models with multiple seeds, and
    healing data that covers more procedures (negation-by-rule, code, long natural paragraphs).
-5. **Abstention calibration on natural text** with self-distillation instead of labels.
+6. **Abstention calibration on natural text** with self-distillation instead of labels.
