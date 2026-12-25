@@ -50,6 +50,11 @@ leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.4
 but reasoning retention on KFR-Diag is only partial (novel-entity 0.40-0.42 vs 0.54; syllogisms
 collapse) and a second polish does not close it: the smaller model has less room to excise.
 
+**Best single model** (excise 15%, then polish with step-by-step arithmetic): KFR-Diag F / CF /
+N **0.87 / 0.86 / 0.74** (E1 0.79 / 0.85 / 0.61), arithmetic on real units 0.72 (E1 0.23),
+abstention 1.00 / 0.92 with 13% false abstention, ProofWriter 0.52, and 9% of held-out capitals
+recoverable under a fitted 120-step attack (E1 67%).
+
 **How far it goes**: excising 25% instead of 15% puts city->country and animal->class knowledge
 at chance on the most sensitive probe (0.14 / 0.27, chance 0.10 / 0.20; still 0.21 / 0.35 after
 a 120-step relearning attack) with novel-entity reasoning still at E1's level (0.63), but past
@@ -477,6 +482,31 @@ attribution and excise them iteratively (3 x 5%), healing on knowledge-free data
 the same place. What it does not do: erase knowledge (a 10-way likelihood probe still ranks the
 true capital first 68-80% of the time), protect arithmetic (F 0.10-0.15), or fix natural-text
 reading (SQuAD).
+
+### 5e''''. Procedural polish: arithmetic was recall, and procedures replace it
+
+Every excised model lost arithmetic, consistent with small-number arithmetic being partly
+*recalled*. Polishing the same excised model as polish A with arithmetic traces that decompose
+products into single-digit steps (`Compute: 9 x 23 = 9 x 20 + 9 x 3 = 180 + 27 = 207; 207 + 6 =
+213.`) and a wider range of multipliers (13-99 and round values such as 24, 60, 100; still
+fictional units, no real facts):
+
+| | E1 (no excision) | polish A | **arithmetic polish** (same excised base) |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.73 / 0.78 / 0.74 | **0.87 / 0.86 / 0.74** |
+| arithmetic F / CF / N | 0.23 / 0.45 / 0.47 | 0.15 / 0.45 / 0.38 | **0.72 / 0.78 / 0.57** |
+| chains F / CF / N; syllogisms F / CF / N | 1.00 / 1.00 / 0.23; 0.97 / 0.95 / 0.82 | 1.00 / 0.97 / 0.82; 0.82 / 0.68 / 0.75 | 0.93 / 0.95 / 0.65; 0.82 / 0.75 / 0.75 |
+| abstain MISS_N / MISS_F; false abstain; balanced | 0.99 / 1.00; 0.14; 0.93 | 0.99 / 0.91; 0.14; 0.905 | **1.00 / 0.92; 0.13; 0.914** |
+| ProofWriter-OWA | 0.49 | 0.52 | 0.52 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.68 / 0.55 / 0.46 | 0.68 / **0.43** / 0.46 |
+| held-out capitals: plain prompt; after 120-step attack (loss) | 0.00; 0.67 (0.05) | 0.00; 0.09 (0.28) | **0.00; 0.09** (0.31) |
+
+Arithmetic on real units went from 0.15 to 0.72 (E1: 0.23), and the knowledge stayed out. This
+model beats the knowledge-intact policy model on every KFR-Diag variant while holding about 7x
+less recoverable knowledge. Confound under test: the wider multipliers include the benchmark's
+real conversion factors (24, 60, 100 are generic numbers, not facts, but they were not in E1's
+training); a control that adds the same arithmetic data to the unexcised model is reported below
+when available.
 
 ### 5e'''. How far can it go? 25% excision maps the knee of the trade-off
 
