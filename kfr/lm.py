@@ -10,7 +10,8 @@ def _base(model):
 
 def target_loss(model, ids, att, lab):
     m = _base(model)
-    h = m.model(input_ids=ids, attention_mask=att).last_hidden_state[:, :-1]
+    body = getattr(m, m.base_model_prefix)  # .model (Qwen, Llama), .transformer (GPT-Neo)
+    h = body(input_ids=ids, attention_mask=att).last_hidden_state[:, :-1]
     tgt = lab[:, 1:]
     keep = tgt != -100
     logits = m.lm_head(h[keep])
