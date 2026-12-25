@@ -811,7 +811,7 @@ them and then read out the rest. Not tested here; it is the natural next attack.
 
 | attempt | outcome | lesson |
 |---|---|---|
-| Colab MCP from a cloud container | installed and registered for Claude Code, but its only tool returns `false`: it talks to a Colab tab in a signed-in browser on the same machine, and the container has neither | GPU work needs the user's computer (Remote Control, or a Claude Code session there with Colab open); the notebook in `notebooks/` runs the recipe directly in Colab |
+| Colab MCP from a cloud container | installed, registered and loaded as a tool in this Claude Code session; `open_colab_browser_connection` times out after 60 s (earlier: returns `false`) because it waits for a Colab tab in a signed-in browser on the same machine, and the container has neither (no computer attached via Remote Control) | GPU work needs the user's computer (Remote Control, or a Claude Code session there with Colab open); the notebook in `notebooks/` runs the recipe directly in Colab |
 | zero-shot "say unknown if insufficient" prompting (base) | 78% false abstention | small models treat an abstain option as a default, not a judgement |
 | chain-of-thought (base) | abstention 5%, closed-book answered from memory 100%, invented premises | reasoning mode switches knowledge *on*; it does not make reasoning context-bound |
 | `select` (fact vs trace attribution) | model answers "Yes" to everything after 5% pruning | attribution contrasts must hold output format fixed |

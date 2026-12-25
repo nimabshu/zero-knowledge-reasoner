@@ -48,6 +48,8 @@ ap.add_argument("--wipe_entities", action="store_true",
                 help="re-randomize the embeddings of single-token entity names in kfr/facts.py (a lexicon without world statistics)")
 ap.add_argument("--launder", type=float, default=0.0,
                 help="probability that a training-data place name is replaced by a wiped real name (names in fictional roles)")
+ap.add_argument("--freeze_embeddings", action="store_true",
+                help="full fine-tuning without the (tied) embedding matrix: saves ~1.6 GB of grads and optimizer state")
 ap.add_argument("--launder_holdout", type=float, default=0.3,
                 help="fraction of wiped names never used in training (tests generalization to unseen wiped names)")
 args = ap.parse_args()
@@ -161,6 +163,8 @@ def batches(rng):
 
 if not args.no_train:
     model.train()
+    if args.freeze_embeddings:
+        model.get_input_embeddings().weight.requires_grad_(False)  # tied: the output embeddings too
     params = [p for p in model.parameters() if p.requires_grad]
     P(f"trainable params: {sum(p.numel() for p in params) / 1e6:.2f}M  lr={lr}")
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
