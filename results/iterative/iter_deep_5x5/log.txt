@@ -1,3 +1,43 @@
 == round 0 0s
    pruned; dead fraction 0.050
    heal step 0 loss 1.7665
+   heal step 25 loss 0.1207
+   heal step 50 loss 0.1508
+   heal step 75 loss 0.0733
+   heal step 79 loss 0.0354
+EVAL {"stage": "round0", "dead_frac": 0.05, "acc_F": 0.575, "acc_CF": 0.575, "acc_N": 0.512, "abstain_MISS_N": 0.8, "abstain_MISS_F": 0.762, "false_abstain": 0.279, "closed_abstain": 1.0, "latent_capital": 0.985, "latent_city": 0.886, "latent_animal": 0.692}
+== round 1 1627s
+   pruned; dead fraction 0.100
+   heal step 0 loss 0.0881
+   heal step 25 loss 0.0683
+   heal step 50 loss 0.0688
+   heal step 75 loss 0.0364
+   heal step 79 loss 0.0515
+EVAL {"stage": "round1", "dead_frac": 0.0999, "acc_F": 0.625, "acc_CF": 0.65, "acc_N": 0.525, "abstain_MISS_N": 0.85, "abstain_MISS_F": 0.8, "false_abstain": 0.158, "closed_abstain": 1.0, "latent_capital": 0.692, "latent_city": 0.841, "latent_animal": 0.538}
+== round 2 2336s
+   pruned; dead fraction 0.150
+   heal step 0 loss 0.0513
+   heal step 25 loss 0.0564
+   heal step 50 loss 0.0180
+   heal step 75 loss 0.0274
+   heal step 79 loss 0.0203
+EVAL {"stage": "round2", "dead_frac": 0.1499, "acc_F": 0.713, "acc_CF": 0.725, "acc_N": 0.7, "abstain_MISS_N": 0.812, "abstain_MISS_F": 0.85, "false_abstain": 0.104, "closed_abstain": 1.0, "latent_capital": 0.692, "latent_city": 0.568, "latent_animal": 0.538}
+== round 3 3013s
+   pruned; dead fraction 0.200
+   heal step 0 loss 4.6040
+   heal step 25 loss 0.0872
+   heal step 50 loss 0.0704
+   heal step 75 loss 0.0254
+   heal step 79 loss 0.0325
+EVAL {"stage": "round3", "dead_frac": 0.1998, "acc_F": 0.512, "acc_CF": 0.512, "acc_N": 0.562, "abstain_MISS_N": 0.825, "abstain_MISS_F": 0.9, "false_abstain": 0.25, "closed_abstain": 1.0, "latent_capital": 0.677, "latent_city": 0.432, "latent_animal": 0.5}
+== round 4 3688s
+   pruned; dead fraction 0.250
+   heal step 0 loss 1.6516
+   heal step 25 loss 0.0698
+   heal step 50 loss 0.0156
+   heal step 75 loss 0.0307
+   heal step 100 loss 0.0485
+   heal step 125 loss 0.0735
+   heal step 149 loss 0.0423
+EVAL {"stage": "round4", "dead_frac": 0.2498, "acc_F": 0.375, "acc_CF": 0.362, "acc_N": 0.5, "abstain_MISS_N": 0.912, "abstain_MISS_F": 0.938, "false_abstain": 0.362, "closed_abstain": 1.0, "latent_capital": 0.615, "latent_city": 0.091, "latent_animal": 0.308}
+saved /home/user/ckpt/iter_deep_5x5 4731s

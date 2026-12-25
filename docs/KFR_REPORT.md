@@ -50,6 +50,11 @@ leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.4
 but reasoning retention on KFR-Diag is only partial (novel-entity 0.40-0.42 vs 0.54; syllogisms
 collapse) and a second polish does not close it: the smaller model has less room to excise.
 
+**How far it goes**: excising 25% instead of 15% puts city->country and animal->class knowledge
+at chance on the most sensitive probe (0.14 / 0.27, chance 0.10 / 0.20; still 0.21 / 0.35 after
+a 120-step relearning attack) with novel-entity reasoning still at E1's level (0.63), but past
+this knee syllogisms, ProofWriter and natural-text answering degrade beyond what polish restores.
+
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
 skill. Everything here is 0.36-0.5B and CPU-scale (no GPU: see Section 0); most configurations
 are single-seed, the excise-and-heal recipes have two runs each on Qwen and one on SmolLM2;
@@ -472,6 +477,33 @@ attribution and excise them iteratively (3 x 5%), healing on knowledge-free data
 the same place. What it does not do: erase knowledge (a 10-way likelihood probe still ranks the
 true capital first 68-80% of the time), protect arithmetic (F 0.10-0.15), or fix natural-text
 reading (SQuAD).
+
+### 5e'''. How far can it go? 25% excision maps the knee of the trade-off
+
+Same recipe with 5 rounds x 5% (25% of MLP neurons; seed 2), then polish.
+
+| | E1 | 15% + polish (A / B) | **25% + polish** |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.73 / 0.78 / 0.74 ; 0.73 / 0.74 / 0.68 | 0.50 / 0.54 / **0.63** |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.91; 0.14 ; 0.99 / 0.96; 0.19 | 0.93 / 0.95; 0.24 |
+| syllogisms F / CF / N; arithmetic F / N | 0.97 / 0.95 / 0.82; 0.23 / 0.47 | 0.82-0.85 / 0.68 / 0.75-0.82; 0.10-0.15 / 0.28-0.38 | 0.40 / 0.38 / 0.70; 0.05 / 0.23 |
+| ProofWriter-OWA | 0.49 | 0.52 ; 0.54 | 0.41 |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.28 / 0.53 ; 0.18 / 0.63 | **0.00** / 0.97 |
+| latent capital / city / animal (chance 0.10 / 0.10 / 0.20) | 1.00 / 1.00 / 0.89 | 0.68 / 0.55 / 0.46 ; 0.80 / 0.36 / 0.54 | 0.66 / **0.14 / 0.27** |
+| ... after 120-step attack | 1.00 / - / - | 0.83 ; 0.89 (capital) | 0.71 / 0.21 / 0.35 |
+| held-out capitals after 120-step attack | 0.67 | 0.09 ; 0.15 | 0.09 |
+
+Per-round (n=20): after 15% / 20% / 25% excision, novel-entity accuracy 0.70 / 0.56 / 0.50 and
+latent city 0.57 / 0.43 / 0.09 before polish. At 25%, city->country and animal->class
+knowledge sit **at chance on the most sensitive probe, and stay near chance after a 120-step
+relearning attack** (0.21, 0.35); polish restores novel-entity reasoning (0.63) and lookup
+(~1.00), but not syllogisms over real entities (0.38-0.40), ProofWriter (0.41) or natural-text
+answering (SQuAD answerable 0.00: it abstains on everything). **The trade-off has a knee
+between 15% and 20% excision for this 0.5B model**: below it, polish fully restores reasoning
+while recoverable knowledge falls 5-8x; beyond it, whole fact types reach chance but skills are
+lost that knowledge-free polish cannot restore. Capitals are the most stubborn fact type
+(0.62-0.71 latent at every depth): they are stored differently (more redundantly, or in
+attention), which no MLP-neuron method reached.
 
 ### 5f. Second model family: SmolLM2-360M-Instruct (Llama architecture, 49k vocabulary, different corpus)
 

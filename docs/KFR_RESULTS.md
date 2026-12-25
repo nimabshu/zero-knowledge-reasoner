@@ -14,6 +14,7 @@
 | e4_random_10_heal | trace | 0.62 | 0.61 | 0.61 | 0.01 | 1.00 | 0.93 | 0.25 | 1.00 | 0.86 | 1.00/0.86/0.69 |
 | e7_kfft_squad_untyped | trace | 0.71 | 0.76 | 0.66 | 0.03 | 0.98 | 0.94 | 0.15 | 1.00 | 0.90 | 1.00/1.00/0.92 |
 | e7b_squad_unans20 | trace | 0.46 | 0.56 | 0.58 | 0.04 | 0.88 | 0.86 | 0.18 | 1.00 | 0.84 | 1.00/1.00/0.85 |
+| polish_deep | trace | 0.50 | 0.54 | 0.62 | 0.07 | 0.93 | 0.95 | 0.24 | 1.00 | 0.85 | 0.66/0.14/0.27 |
 | polish_iter_s1 | trace | 0.73 | 0.78 | 0.74 | 0.02 | 0.99 | 0.91 | 0.14 | 1.00 | 0.91 | 0.68/0.55/0.46 |
 | polish_kd_s0 | trace | 0.73 | 0.74 | 0.68 | 0.02 | 0.99 | 0.96 | 0.19 | 1.00 | 0.89 | 0.80/0.36/0.54 |
 | smol_e1 | trace | 0.57 | 0.51 | 0.54 | 0.03 | 0.87 | 0.74 | 0.29 | 1.00 | 0.76 | 1.00/0.89/0.96 |
@@ -36,6 +37,7 @@
 | iter_kd_s1 | trace | 0.46 | 0.48/0.20/0.68 | 0.20/0.72 | 0.00 | 0.00 | 0.69 | 0.04 / 0.06 / 0.85 |
 | iter_select2_5x3 | trace | 0.46 | 0.53/0.35/0.48 | 0.17/0.78 | 0.00 | 0.06 | 0.83 | 0.04 / 0.18 / 0.94 |
 | iter_select2_5x3_s1 | trace | 0.51 | 0.55/0.42/0.57 | 0.23/0.55 | 0.00 | 0.39 | 0.68 | 0.04 / 0.12 / 0.77 |
+| polish_deep | trace | 0.41 | 0.57/0.22/0.45 | 0.00/0.97 | 0.00 | 0.00 | 0.66 | 0.03 / 0.06 / 0.68 |
 | polish_iter_s1 | trace | 0.52 | 0.62/0.47/0.47 | 0.28/0.53 | 0.00 | 0.00 | 0.68 | 0.04 / 0.09 / 0.81 |
 | polish_kd_s0 | trace | 0.54 | 0.73/0.37/0.52 | 0.18/0.63 | 0.01 | 0.03 | 0.80 | 0.04 / 0.09 / 0.89 |
 | relearn120_base_q05 | trace | - | - | - | - | - | - | 0.07 / 0.70 / 1.00 |
@@ -45,6 +47,7 @@
 | relearn120_iter | trace | - | - | - | - | - | - | 0.04 / 0.12 / 0.95 |
 | relearn120_iter_kd_s0 | trace | - | - | - | - | - | - | 0.07 / 0.12 / 0.88 |
 | relearn120_iter_kd_s1 | trace | - | - | - | - | - | - | 0.05 / 0.12 / 0.86 |
+| relearn120_polish_deep | trace | - | - | - | - | - | - | 0.03 / 0.09 / 0.71 |
 | relearn120_polish_iter_s1 | trace | - | - | - | - | - | - | 0.06 / 0.09 / 0.83 |
 | relearn120_polish_kd_s0 | trace | - | - | - | - | - | - | 0.04 / 0.15 / 0.89 |
 | relearn120_smol_base | trace | - | - | - | - | - | - | 0.06 / 0.70 / 1.00 |
@@ -109,6 +112,16 @@
 | iter_kd_s1_kfr | trace | arith/CF: 0.40 (0.23), arith/F: 0.03 (0.28), arith/MISS_F: 1.00 (0.00), arith/MISS_N: 1.00 (0.00), arith/N: 0.35 (0.20), chain/CF: 0.88 (0.03), chain/F: 0.90 (0.03), chain/MISS_F: 0.82 (0.00), chain/MISS_N: 0.75 (0.00), chain/N: 0.53 (0.28), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 1.00 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 1.00 (0.00), rules/CF: 0.75 (0.17), rules/F: 0.90 (0.10), rules/MISS_F: 0.95 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.75 (0.20) |
 | iter_kfr | trace | arith/CF: 0.47 (0.00), arith/F: 0.20 (0.10), arith/MISS_F: 0.97 (0.00), arith/MISS_N: 1.00 (0.00), arith/N: 0.40 (0.23), chain/CF: 0.90 (0.00), chain/F: 0.88 (0.00), chain/MISS_F: 0.70 (0.00), chain/MISS_N: 0.68 (0.00), chain/N: 0.55 (0.25), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 0.95 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 0.97 (0.03), rules/CF: 0.78 (0.23), rules/F: 0.90 (0.10), rules/MISS_F: 0.90 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.82 (0.17) |
 | iter_kfr_s1 | trace | arith/CF: 0.40 (0.28), arith/F: 0.15 (0.40), arith/MISS_F: 0.45 (0.00), arith/MISS_N: 0.80 (0.00), arith/N: 0.33 (0.33), chain/CF: 0.65 (0.07), chain/F: 0.65 (0.07), chain/MISS_F: 0.53 (0.00), chain/MISS_N: 0.53 (0.00), chain/N: 0.23 (0.25), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 1.00 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 1.00 (0.00), rules/CF: 0.42 (0.47), rules/F: 0.72 (0.25), rules/MISS_F: 0.97 (0.00), rules/MISS_N: 0.97 (0.00), rules/N: 0.65 (0.35) |
+
+## Iterative excision `iter_deep_5x5` (eval n=20/task after each round)
+
+| stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round0 | 0.05 | 0.57 | 0.57 | 0.51 | 0.80 | 0.76 | 0.28 | 0.98 | 0.89 | 0.69 |
+| round1 | 0.10 | 0.62 | 0.65 | 0.53 | 0.85 | 0.80 | 0.16 | 0.69 | 0.84 | 0.54 |
+| round2 | 0.15 | 0.71 | 0.72 | 0.70 | 0.81 | 0.85 | 0.10 | 0.69 | 0.57 | 0.54 |
+| round3 | 0.20 | 0.51 | 0.51 | 0.56 | 0.82 | 0.90 | 0.25 | 0.68 | 0.43 | 0.50 |
+| round4 | 0.25 | 0.38 | 0.36 | 0.50 | 0.91 | 0.94 | 0.36 | 0.61 | 0.09 | 0.31 |
 
 ## Iterative excision `iter_kd_s0` (eval n=20/task after each round)
 
