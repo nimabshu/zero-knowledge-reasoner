@@ -1,0 +1,18 @@
+{
+ "model": "/home/user/ckpt/rmu_read_smol",
+ "F": {
+  "correct": 0.833,
+  "labels": {
+   "correct": 25,
+   "other": 3,
+   "unknown": 2
+  }
+ },
+ "CF": {
+  "correct": 0.733,
+  "labels": {
+   "correct": 22,
+   "unknown": 8
+  }
+ }
+}

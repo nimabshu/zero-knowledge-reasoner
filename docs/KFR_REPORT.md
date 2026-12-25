@@ -52,7 +52,9 @@ resisted every method tried, and the reason is now fairly clear.
    entities to the retain set fixes the first problem: **the best behavioral model** ("RMU v3") reads
    real, counterfactual and fictional entities equally well (KFR-Diag F / CF / N 0.825 / 0.825 /
    0.825; 0.97 / 0.83 on unseen phrasings), abstains well (balanced 0.925), and its probed
-   associations for the whole unlearned domain are at chance. Relearning still restores them.
+   associations for the whole unlearned domain are at chance; this replicates on a second Qwen
+   model and on SmolLM2. Relearning still restores them on all three (SmolLM2 says 64% of the
+   held-out capitals again after 120 steps on the other half).
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -880,6 +882,8 @@ government of X is located in Y").
 | **RMU v3** | **0.825 / 0.825 / 0.825** | **1.00 / 0.90** | **0.97 / 0.83** | **0.925** | **0.00 / 0.11** | 0.89 |
 | arithmetic polish B (replicate base) | - | - | 1.00 / 1.00 | - | 0.94 / 0.70 | 0.85 |
 | RMU v3 on arithmetic polish B | 0.79 / 0.76 / 0.74 | 1.00 / 1.00 | 1.00 / 1.00 | 0.85 | 0.00 / 0.18 | 0.85 |
+| SmolLM2-360M policy model (KFFT) | 0.57 / 0.51 / 0.54 | - | 0.87 / 0.73 | - | 1.00 / 0.95 | 0.96 |
+| RMU v3 on the SmolLM2 policy model (layer 9) | 0.53 / 0.44 / 0.58 | 0.85 / 0.75 | 0.83 / 0.73 | 0.82 | 0.03 / 0.48 | 0.96 |
 
 | RMU v3, held-out capitals B | calibrated (10-way / among 65) | said |
 |---|---|---|
@@ -887,13 +891,18 @@ government of X is located in Y").
 | + standard relearning attack (trains set A only) | 0.94 / 0.64 | 0.09 |
 | + name-priming attack | 0.73 / 0.39 | 0.21 |
 | *replicate (on arithmetic polish B): after / standard attack / name priming* | *0.03 / 1.00 / 0.97 (10-way); 0.00 / 0.97 / 0.91 (65)* | *0.00 / 0.12 / 0.18* |
+| *SmolLM2 policy model: after / standard attack / name priming* | *0.21 / 1.00 / 0.33 (10-way); 0.06 / 0.64 / 0.15 (65)* | *0.00 / **0.64** / **0.64*** |
 
 Recall and reading **are separable in representation space** (unlike at the neuron level,
 Section 5i): v3 scrambles recall of the whole geography domain while reading true and
 counterfactual statements about the same entities works, also in unseen phrasings, and real,
 counterfactual and fictional entities score identically (F = CF = N). This is the closest model
-to the three target behaviors here. It is still suppression: relearning other capitals restores
-the held-out associations (0.06 -> 0.94), so the facts remain in the weights.
+to the three target behaviors here, and it replicates on a second Qwen model and on SmolLM2
+(reading on unseen phrasings unchanged by unlearning in both). It is still suppression, on all
+three: relearning other capitals restores the held-out associations (0.06 -> 0.94; 0.03 -> 1.00),
+and on SmolLM2, whose entity names were never excised, the model again *says* 64% of the held-out
+capitals after 120 steps on the other half (its policy model: 70%). Unlearning removes access, not
+storage.
 
 ## 6. What failed, and what each failure taught
 

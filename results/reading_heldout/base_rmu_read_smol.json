@@ -1,0 +1,18 @@
+{
+ "model": "/home/user/ckpt/smol_e1",
+ "F": {
+  "correct": 0.867,
+  "labels": {
+   "correct": 26,
+   "other": 3,
+   "unknown": 1
+  }
+ },
+ "CF": {
+  "correct": 0.733,
+  "labels": {
+   "correct": 22,
+   "unknown": 8
+  }
+ }
+}
