@@ -405,14 +405,16 @@ student gets dense supervision on reading the context, not only on the trace.
 | latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.83 / 0.55 / 0.54 ; 0.68 / 0.55 / 0.50 | 0.80 / **0.39** / 0.54 | 0.69 / 0.48 / 0.54 |
 | held-out capitals, plain prompt | 0.00 | 0.06 ; 0.39 | 0.06 | 0.00 |
 | recoverable held-out capitals (max before/after 40-step attack) | 0.76 | 0.18 ; 0.39 | **0.15** | **0.06** |
+| held-out capitals after 120-step attack (attack loss) | 0.67 (0.05) | 0.12 (0.14) ; - | **0.12** (0.04) | **0.12** (0.07) |
 
 With distillation the two seeds agree much better (N 0.58 / 0.66 vs 0.69 / 0.55; balanced
 abstention 0.84 / 0.91 vs 0.91 / 0.79; recoverable capitals 0.15 / 0.06 vs 0.18 / 0.39), and the
 plain-prompt leak of SFT seed 1 is gone. Against E1 the distilled models give up arithmetic and
 some real-entity accuracy, keep novel-entity reasoning (0.58-0.66 vs 0.61), ProofWriter
-(0.46-0.48 vs 0.49) and abstention (0.84-0.91 vs 0.93), and hold 5-12x less recoverable
-capital knowledge. Caveat: the 40-step attack fits poorly on these models (loss 2.3-3.1);
-120-step attacks are reported below when available.
+(0.46-0.48 vs 0.49) and abstention (0.84-0.91 vs 0.93), and hold far less recoverable
+capital knowledge. The 40-step attack fits poorly on these models (loss 2.3-3.1), but the
+120-step attack fits its training facts (loss 0.04-0.07) and still recovers only 12% of
+held-out capitals (E1: 67%, base: 70%).
 
 **Two readings that hold across all excised models.** (1) Novel-entity accuracy, the purest
 "reasoning without knowledge" number, stays near E1's (0.55-0.69 vs 0.61); what drops is

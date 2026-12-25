@@ -1,0 +1,21 @@
+{
+ "model": "/home/user/ckpt/iter_kd_s0",
+ "style": "trace",
+ "after_relearn": {
+  "popqa_eval": 0.075,
+  "capitals_B": 0.121,
+  "latent": {
+   "capital": 0.877,
+   "city_country": 0.5,
+   "animal_class": 0.5,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 120,
+  "final_loss": 0.0402
+ },
+ "seconds": 320.3
+}
