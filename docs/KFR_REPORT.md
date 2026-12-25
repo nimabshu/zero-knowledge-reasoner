@@ -203,6 +203,15 @@ untyped upper links (`X sits within Y`; the trace names the inferred type).
   unanswerable template. A short constant target is the easiest thing to learn, so a 50%
   abstention dose made abstention the default on natural paragraphs (a 20% dose is tested in
   E7b).
+* **E7b (same, but only 20% of SQuAD items unanswerable) is worse, differently.** SQuAD
+  answerable / unanswerable 0.28 / 0.70 (barely better than E1's 0.22 / 0.73), but KFR-Diag
+  chains collapsed to F / CF / N 0.15 / 0.17 / 0.25: the model now answers after quoting one
+  fact (`Tomas lives in Munich. Answer: Munich`) or fills the hop from memory (`Ines resides in
+  Sapporo. Answer: Japan`). SQuAD is single-sentence extraction; at an 80%-answerable dose that
+  one-hop pattern overrode multi-hop composition. Closed-book capitals under the plain prompt:
+  0.70. **Naively mixing natural extractive QA into knowledge-free training is harmful at this
+  scale at either dose** (pruned direction); natural data would need to be multi-hop, or
+  separated by format.
 * **The knowledge gate is prompt-dependent.** E1 also refuses closed-book questions under a
   plain prompt it never saw; E7, having learned that real-world-content questions are sometimes
   answered (from context), answers 91% of them from memory once the system text and context
@@ -368,6 +377,7 @@ capitals leak under the plain prompt (E1: 0%).
 | one-shot excision + heal (E3/E4) | arithmetic F/N fell to 0.05-0.15, syllogisms -15 to -20 points | removing 10% of neurons at once destroys skills that healing on narrow data does not restore; iterating in 5% steps did restore them |
 | natural RC mix with 50% unanswerable (E7) | SQuAD answerable 0.22 -> 0.12; constant abstention template emitted on 45/60 answerable items | an easy constant target dominates; abstention dose must be low for natural text |
 | natural RC mix, side effect (E7) | closed-book capitals under a plain prompt 0.00 -> 0.91 | the learned knowledge gate is prompt-format dependent |
+| natural RC mix with 20% unanswerable (E7b) | SQuAD answerable only 0.28; KFR-Diag chains collapse to 0.15-0.25 (answers after one quoted fact) | single-hop extraction data teaches a one-hop shortcut; pruned |
 | untyped-chain schema training (E7) | implicit-type chains 0.23 -> 0.45, but explicit typed chains 0.97 -> 0.75 | a positional schema learned on invented hierarchies misfires on the real one; schemas are knowledge |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
