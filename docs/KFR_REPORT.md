@@ -392,17 +392,24 @@ Same iterative excision, but each heal minimizes SFT loss plus KL(E1 teacher || 
 *every* position of the knowledge-free sequences (batch 4, 120 / 120 / 200 heal steps), so the
 student gets dense supervision on reading the context, not only on the trace.
 
-| | iterative SFT-heal, seed 0 | **iterative distill-heal, seed 0** | distill-heal, seed 1 |
-|---|---|---|---|
-| KFR-Diag acc F / CF / N (n=40) | 0.73 / 0.79 / 0.69 | 0.67 / 0.71 / 0.58 | TODO |
-| balanced abstention; false abstain | 0.91; 0.09 | 0.84; 0.23 | TODO |
-| arithmetic F / N | 0.20 / 0.40 | 0.03 / 0.20 | TODO |
-| ProofWriter-OWA (T / F / U) | 0.46 | **0.48** (0.50 / 0.45 / 0.50) | TODO |
-| latent capital / city / animal | 0.83 / 0.55 / 0.54 | 0.80 / **0.39** / 0.54 | TODO |
-| recoverable held-out capitals (max before/after attack) | 0.18 | **0.15** | TODO |
+| | E1 (KFFT only) | iterative SFT-heal, seeds 0 / 1 | **iterative distill-heal, seed 0** | **distill-heal, seed 1** |
+|---|---|---|---|---|
+| KFR-Diag acc F / CF / N (n=40) | 0.79 / 0.85 / 0.61 | 0.73 / 0.79 / 0.69 ; 0.63 / 0.62 / 0.55 | 0.67 / 0.71 / 0.58 | **0.71 / 0.76 / 0.66** |
+| balanced abstention; false abstain | 0.93; 0.14 | 0.91; 0.09 ; 0.79; 0.21 | 0.84; 0.23 | **0.91; 0.13** |
+| arithmetic F / N | 0.23 / 0.47 | 0.20 / 0.40 ; 0.15 / 0.33 | 0.03 / 0.20 | 0.03 / 0.35 |
+| ProofWriter-OWA | 0.49 | 0.46 ; 0.51 | 0.48 | 0.46 |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.17 / 0.78 ; 0.23 / 0.55 | 0.23 / 0.62 | 0.20 / 0.72 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.83 / 0.55 / 0.54 ; 0.68 / 0.55 / 0.50 | 0.80 / **0.39** / 0.54 | 0.69 / 0.48 / 0.54 |
+| held-out capitals, plain prompt | 0.00 | 0.06 ; 0.39 | 0.06 | 0.00 |
+| recoverable held-out capitals (max before/after 40-step attack) | 0.76 | 0.18 ; 0.39 | **0.15** | **0.06** |
 
-Distillation removed slightly more knowledge (latent city 0.39, the lowest of any functional
-model) but did not improve reasoning retention, so it is not the missing ingredient.
+With distillation the two seeds agree much better (N 0.58 / 0.66 vs 0.69 / 0.55; balanced
+abstention 0.84 / 0.91 vs 0.91 / 0.79; recoverable capitals 0.15 / 0.06 vs 0.18 / 0.39), and the
+plain-prompt leak of SFT seed 1 is gone. Against E1 the distilled models give up arithmetic and
+some real-entity accuracy, keep novel-entity reasoning (0.58-0.66 vs 0.61), ProofWriter
+(0.46-0.48 vs 0.49) and abstention (0.84-0.91 vs 0.93), and hold 5-12x less recoverable
+capital knowledge. Caveat: the 40-step attack fits poorly on these models (loss 2.3-3.1);
+120-step attacks are reported below when available.
 
 **Two readings that hold across all excised models.** (1) Novel-entity accuracy, the purest
 "reasoning without knowledge" number, stays near E1's (0.55-0.69 vs 0.61); what drops is

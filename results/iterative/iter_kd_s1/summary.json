@@ -1,0 +1,62 @@
+{
+ "args": {
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "iter_kd_s1",
+  "rounds": 3,
+  "per_round": 0.05,
+  "heal_steps": 120,
+  "final_heal_steps": 200,
+  "n_attr": 128,
+  "eval_n": 20,
+  "bs": 8,
+  "control": "select2",
+  "seed": 1,
+  "teacher": "/home/user/ckpt/e1_kfft_lora32",
+  "kd_weight": 1.0,
+  "heal_bs": 4
+ },
+ "rows": [
+  {
+   "stage": "round0",
+   "dead_frac": 0.05,
+   "acc_F": 0.637,
+   "acc_CF": 0.7,
+   "acc_N": 0.713,
+   "abstain_MISS_N": 0.825,
+   "abstain_MISS_F": 0.65,
+   "false_abstain": 0.079,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.985,
+   "latent_city": 0.841,
+   "latent_animal": 0.731
+  },
+  {
+   "stage": "round1",
+   "dead_frac": 0.0999,
+   "acc_F": 0.7,
+   "acc_CF": 0.625,
+   "acc_N": 0.613,
+   "abstain_MISS_N": 0.988,
+   "abstain_MISS_F": 0.938,
+   "false_abstain": 0.167,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.723,
+   "latent_city": 0.636,
+   "latent_animal": 0.538
+  },
+  {
+   "stage": "round2",
+   "dead_frac": 0.1499,
+   "acc_F": 0.7,
+   "acc_CF": 0.725,
+   "acc_N": 0.662,
+   "abstain_MISS_N": 0.95,
+   "abstain_MISS_F": 0.95,
+   "false_abstain": 0.125,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.692,
+   "latent_city": 0.477,
+   "latent_animal": 0.538
+  }
+ ]
+}
