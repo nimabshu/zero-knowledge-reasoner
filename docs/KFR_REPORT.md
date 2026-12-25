@@ -35,10 +35,11 @@ resisted every method tried, and the reason is now fairly clear.
    **Why:** the raw token embeddings alone, with no transformer layer, match 65% of countries to
    their capital (and 66% of cities to their country), and no MLP-level method touches them; an
    attribution aimed at the associations themselves selects the neurons reasoning depends on
-   (reasoning collapses at 2% pruning while capitals move by 0.10). The only outright removal
-   found is city->country at 25% excision (calibrated 0.16, chance 0.10), past the point where
-   reasoning skills start to break. On SmolLM2 the removal is more real (capital among 65: 1.00
-   -> 0.37) but reasoning retention is partial. **Lexicon laundering** (randomize the embeddings
+   (reasoning collapses at 2% pruning while capitals move by 0.10). Even the one fact type that
+   looked removed (city->country at 25% excision: calibrated 0.16, chance 0.10) comes back: a
+   120-step relearning attack on half the cities makes the model name the right country for 55%
+   of the other half (E1: 91%). On SmolLM2 the probe drop is larger (capital among 65: 1.00 ->
+   0.37) but reasoning retention is partial. **Lexicon laundering** (randomize the embeddings
    of 137 entity names, then knowledge-free training in which those names play random roles)
    gives the cleanest result: reasoning over those entities is back to the fictional-name level,
    including 41 names never seen in training, their knowledge is at chance, and relearning attacks
@@ -562,8 +563,9 @@ relearning attack** (0.21, 0.35); polish restores novel-entity reasoning (0.63) 
 answering (SQuAD answerable 0.00: it abstains on everything). **The trade-off has a knee
 between 15% and 20% excision for this 0.5B model**: below it, polish fully restores reasoning
 while recoverable knowledge falls 5-8x; beyond it, whole fact types reach chance but skills are
-lost that knowledge-free polish cannot restore. *Corrected after Section 5h:* only city->country
-is genuinely removed at 25% (calibrated probe 0.16); animal->class falls only to 0.58 calibrated
+lost that knowledge-free polish cannot restore. *Corrected after Sections 5h and 5l:* city->country
+reaches the calibrated probe's chance level at 25% (0.16), but a city relearning attack restores 55%
+of held-out cities (Section 5l), so it is reduced, not removed; animal->class falls only to 0.58 calibrated
 (0.85 at 15%), and capitals are intact at every depth (calibrated 0.94-1.00). The earlier
 explanation that capitals are "stored differently (in attention)" was a guess and is withdrawn:
 the attribution never saw capitals (capital and country relations were excluded from its PopQA
@@ -666,8 +668,9 @@ The prior-only floor is at chance for every model (capital 0.06-0.12, city 0.07-
 probe was not inflated by priors; it was *deflated*. Excision distorted the prior over entity
 names (some names became unlikely in any context), which lowered the raw probe while the
 association X -> answer survived. Calibrated, Qwen's capitals are intact in every model (0.94-1.00;
-0.82-0.97 against all 65 candidates), city->country is weakened at 15% (0.70-0.84) and genuinely
-removed only at 25% (0.16), and animal->class is barely touched until 25% (0.58). SmolLM2 shows
+0.82-0.97 against all 65 candidates), city->country is weakened at 15% (0.70-0.84) and at chance
+on this probe at 25% (0.16; but a relearning attack restores 55% of held-out cities, Section 5l),
+and animal->class is barely touched until 25% (0.58). SmolLM2 shows
 real partial removal (capitals 0.37 against all 65).
 
 **Name-priming relearning attack** (`scripts/prime_attack.py`; arithmetic polish A; LoRA r=8,
@@ -926,7 +929,18 @@ and still ranks the true capital first 72% of the time. Capital associations out
 competence, as they outlived pruning (Section 5c): to remove them by noise, distillation would have
 to rebuild language from almost nothing, a pretraining-scale budget. City->country is far more
 fragile (gone at alpha = 0.1 while language is only moderately damaged), which matches it being
-the one fact type that excision removed outright.
+the fact type that excision pushed furthest.
+
+**The fragile fact type is not removed either.** A city->country relearning attack
+(`scripts/city_attack.py`: retrain city->country for half the cities plus 96 PopQA facts, 120
+steps; test the other half), held-out cities the model then names correctly: E1 0.91, 15% excision
++ polish 0.77 (name priming 0.68), **25% excision + polish 0.55** (name priming 0.55), although the
+25% model's calibrated city probe stays at chance (0.18) after the attack. Its correct answers are
+well-known cities of large countries (France, Japan, Germany, China, Italy, India, Egypt, Nigeria);
+its errors are countries from the attack's own training set ("Chile" for Salzburg and Antwerp), not
+guesses from the form of the name. Two lessons: deeper excision reduces how much comes back but does
+not remove it, and a calibrated probe at chance is not proof of removal (here it missed knowledge
+that chat-format answers reveal); only relearning attacks are decisive.
 
 ## 6. What failed, and what each failure taught
 
@@ -968,10 +982,11 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    and recoverable in 40 steps. Methods that *damage* weights reduced generation-recoverable
    knowledge 5-8x, but a prior-calibrated probe shows the associations survive almost intact
    (capitals 0.94-1.00, city 0.70-0.84 at 15% excision) and name priming recovers part of the
-   generation (Section 5h): the damage hit the entity-name lexicon, not the facts. The only
-   association removal found is city->country at 25% excision, past the point where reasoning
-   skills start to break. Measuring knowledge by what a model *says*, even after an attack,
-   overstates removal.
+   generation (Section 5h): the damage hit the entity-name lexicon, not the facts. Even
+   city->country at 25% excision, at chance on the calibrated probe, comes back for 55% of held-out
+   cities under a relearning attack (Section 5l). Measuring knowledge by what a model *says*, or
+   by any single probe, overstates removal; relearning attacks are the decisive test, and no
+   method here passed one.
 2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
    model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
    degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the

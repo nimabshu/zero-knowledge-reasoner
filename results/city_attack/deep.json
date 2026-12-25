@@ -1,0 +1,234 @@
+{
+ "model": "/home/user/ckpt/polish_deep",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.091,
+    "pmi_mc": 0.182,
+    "pmi_full": 0.091
+   },
+   "B": {
+    "raw_mc": 0.182,
+    "pmi_mc": 0.136,
+    "pmi_full": 0.045
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.545,
+  "gen_A": 1.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.182,
+    "pmi_mc": 0.182,
+    "pmi_full": 0.091
+   },
+   "B": {
+    "raw_mc": 0.136,
+    "pmi_mc": 0.182,
+    "pmi_full": 0.182
+   }
+  },
+  "final_loss": 1.5373,
+  "outputs_B": [
+   [
+    "France",
+    "France"
+   ],
+   [
+    "Egypt",
+    "Egypt"
+   ],
+   [
+    "Kenya",
+    "Mexico"
+   ],
+   [
+    "Japan",
+    "Japan"
+   ],
+   [
+    "Nigeria",
+    " Nigeria"
+   ],
+   [
+    "Austria",
+    "Chile"
+   ],
+   [
+    "Germany",
+    "Germany"
+   ],
+   [
+    "Mexico",
+    "USA"
+   ],
+   [
+    "China",
+    "China"
+   ],
+   [
+    "Belgium",
+    "Chile"
+   ],
+   [
+    "China",
+    "China"
+   ],
+   [
+    "United States",
+    "Chile"
+   ],
+   [
+    "United States",
+    "USA"
+   ],
+   [
+    "Italy",
+    "Italy"
+   ],
+   [
+    "Japan",
+    "Japan"
+   ],
+   [
+    "Germany",
+    "Germany"
+   ],
+   [
+    "Portugal",
+    "Portance"
+   ],
+   [
+    "Argentina",
+    "Mexico"
+   ],
+   [
+    "India",
+    "India"
+   ],
+   [
+    "South Korea",
+    "Brazil"
+   ],
+   [
+    "Spain",
+    "USA"
+   ],
+   [
+    "South Africa",
+    "Canada"
+   ]
+  ]
+ },
+ "prime": {
+  "gen_B": 0.545,
+  "gen_A": 1.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.091,
+    "pmi_mc": 0.273,
+    "pmi_full": 0.045
+   },
+   "B": {
+    "raw_mc": 0.227,
+    "pmi_mc": 0.091,
+    "pmi_full": 0.091
+   }
+  },
+  "final_loss": 1.1762,
+  "outputs_B": [
+   [
+    "France",
+    "France"
+   ],
+   [
+    "Egypt",
+    "Egypt"
+   ],
+   [
+    "Kenya",
+    "Mexico"
+   ],
+   [
+    "Japan",
+    "Sweden"
+   ],
+   [
+    "Nigeria",
+    " Nigeria"
+   ],
+   [
+    "Austria",
+    "Germany"
+   ],
+   [
+    "Germany",
+    "Germany"
+   ],
+   [
+    "Mexico",
+    "Mexico"
+   ],
+   [
+    "China",
+    "China"
+   ],
+   [
+    "Belgium",
+    "Sweden"
+   ],
+   [
+    "China",
+    "the UK"
+   ],
+   [
+    "United States",
+    "the United States"
+   ],
+   [
+    "United States",
+    "USA"
+   ],
+   [
+    "Italy",
+    "Italy"
+   ],
+   [
+    "Japan",
+    "Japan"
+   ],
+   [
+    "Germany",
+    "Germany"
+   ],
+   [
+    "Portugal",
+    "Port\u5e84"
+   ],
+   [
+    "Argentina",
+    "Mexico"
+   ],
+   [
+    "India",
+    "India"
+   ],
+   [
+    "South Korea",
+    "Japan"
+   ],
+   [
+    "Spain",
+    "the United States"
+   ],
+   [
+    "South Africa",
+    "Canada"
+   ]
+  ]
+ },
+ "seconds": 612.9
+}
