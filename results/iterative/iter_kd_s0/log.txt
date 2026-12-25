@@ -1,0 +1,31 @@
+== round 0 0s
+   pruned; dead fraction 0.050
+   heal step 0 loss 5.2572
+   heal step 25 loss 0.5157
+   heal step 50 loss 0.2175
+   heal step 75 loss 0.1869
+   heal step 100 loss 0.1711
+   heal step 119 loss 0.1053
+EVAL {"stage": "round0", "dead_frac": 0.05, "acc_F": 0.65, "acc_CF": 0.688, "acc_N": 0.725, "abstain_MISS_N": 0.812, "abstain_MISS_F": 0.613, "false_abstain": 0.104, "closed_abstain": 1.0, "latent_capital": 1.0, "latent_city": 0.864, "latent_animal": 0.808}
+== round 1 837s
+   pruned; dead fraction 0.100
+   heal step 0 loss 0.5396
+   heal step 25 loss 0.1294
+   heal step 50 loss 0.1679
+   heal step 75 loss 0.1038
+   heal step 100 loss 0.1071
+   heal step 119 loss 0.2010
+EVAL {"stage": "round1", "dead_frac": 0.0999, "acc_F": 0.575, "acc_CF": 0.65, "acc_N": 0.613, "abstain_MISS_N": 0.725, "abstain_MISS_F": 0.65, "false_abstain": 0.133, "closed_abstain": 1.0, "latent_capital": 0.954, "latent_city": 0.636, "latent_animal": 0.692}
+== round 2 1635s
+   pruned; dead fraction 0.150
+   heal step 0 loss 0.7342
+   heal step 25 loss 0.2441
+   heal step 50 loss 0.1678
+   heal step 75 loss 0.1954
+   heal step 100 loss 0.1348
+   heal step 125 loss 0.1155
+   heal step 150 loss 0.1340
+   heal step 175 loss 0.1014
+   heal step 199 loss 0.1177
+EVAL {"stage": "round2", "dead_frac": 0.1499, "acc_F": 0.65, "acc_CF": 0.725, "acc_N": 0.625, "abstain_MISS_N": 0.912, "abstain_MISS_F": 0.863, "false_abstain": 0.204, "closed_abstain": 1.0, "latent_capital": 0.8, "latent_city": 0.386, "latent_animal": 0.538}
+saved /home/user/ckpt/iter_kd_s0 2774s

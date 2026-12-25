@@ -386,6 +386,33 @@ attack). Associations survive that are too weak to *generate* the answer but str
 win a ranking. Generative recovery and likelihood ranking disagree in magnitude; both are
 reported because each alone would mislead.
 
+### 5e'. Healing by distillation instead of SFT (attempt to make the iterative recipe robust)
+
+Same iterative excision, but each heal minimizes SFT loss plus KL(E1 teacher || student) over
+*every* position of the knowledge-free sequences (batch 4, 120 / 120 / 200 heal steps), so the
+student gets dense supervision on reading the context, not only on the trace.
+
+| | iterative SFT-heal, seed 0 | **iterative distill-heal, seed 0** | distill-heal, seed 1 |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N (n=40) | 0.73 / 0.79 / 0.69 | 0.67 / 0.71 / 0.58 | TODO |
+| balanced abstention; false abstain | 0.91; 0.09 | 0.84; 0.23 | TODO |
+| arithmetic F / N | 0.20 / 0.40 | 0.03 / 0.20 | TODO |
+| ProofWriter-OWA (T / F / U) | 0.46 | **0.48** (0.50 / 0.45 / 0.50) | TODO |
+| latent capital / city / animal | 0.83 / 0.55 / 0.54 | 0.80 / **0.39** / 0.54 | TODO |
+| recoverable held-out capitals (max before/after attack) | 0.18 | **0.15** | TODO |
+
+Distillation removed slightly more knowledge (latent city 0.39, the lowest of any functional
+model) but did not improve reasoning retention, so it is not the missing ingredient.
+
+**Two readings that hold across all excised models.** (1) Novel-entity accuracy, the purest
+"reasoning without knowledge" number, stays near E1's (0.55-0.69 vs 0.61); what drops is
+accuracy on *real*-entity items (F, CF), where E1 had been leaning on knowledge. The
+F-minus-N "knowledge scaffold" gap shrinks from +0.18 (E1) to roughly zero, which is what a
+knowledge-free reasoner should show (but random excision shows it too, so it is not by itself
+proof of knowledge removal). (2) Arithmetic is the most fragile skill under excision (F 0.03-0.20
+vs 0.23), consistent with small-number arithmetic in LMs being partly *recalled* (memorized
+tables) rather than computed: removing fact-carrying neurons removes some of those tables.
+
 ### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 
 Zeroing whole MLP blocks of Qwen2.5-0.5B (no training; forced-answer KFR-Diag, n=20/task):

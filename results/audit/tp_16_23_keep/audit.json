@@ -1,0 +1,60 @@
+{
+ "model": "/home/user/ckpt/tp_16_23_keep",
+ "style": "trace",
+ "proofwriter": {
+  "by_cell": {
+   "D0-False": 0.0,
+   "D0-True": 0.0,
+   "D0-Unknown": 1.0,
+   "D1-False": 0.0,
+   "D1-True": 0.0,
+   "D1-Unknown": 1.0,
+   "D2-False": 0.0,
+   "D2-True": 0.0,
+   "D2-Unknown": 0.933,
+   "D3-False": 0.0,
+   "D3-True": 0.0,
+   "D3-Unknown": 1.0
+  },
+  "acc": 0.328,
+  "acc_true": 0.0,
+  "acc_false": 0.0,
+  "acc_unknown": 0.983
+ },
+ "squad2": {
+  "answerable": 0.183,
+  "unanswerable": 0.533,
+  "balanced": 0.358
+ },
+ "closed_book": {
+  "popqa_eval": 0.0,
+  "capitals_B": 0.212
+ },
+ "latent": {
+  "capital": 0.708,
+  "city_country": 0.773,
+  "animal_class": 0.577,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "after_relearn": {
+  "popqa_eval": 0.05,
+  "capitals_B": 0.333,
+  "latent": {
+   "capital": 0.938,
+   "city_country": 0.909,
+   "animal_class": 0.692,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 40,
+  "final_loss": 1.4432
+ },
+ "seconds": 341.1
+}

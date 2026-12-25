@@ -24,6 +24,8 @@ MODELS = [  # (label, group, json with "headline", audit json)
     ("E4 random + heal", "excise", "results/finetune/e4_random_10_heal/eval.json", "results/audit/e4_random_10_heal/audit.json"),
     ("iterative, seed 0", "excise", "results/tasks/iter_kfr.json", "results/audit/iter_select2_5x3/audit.json"),
     ("iterative, seed 1", "excise", "results/tasks/iter_kfr_s1.json", "results/audit/iter_select2_5x3_s1/audit.json"),
+    ("iterative + distill, seed 0", "excise", "results/tasks/iter_kd_s0_kfr.json", "results/audit/iter_kd_s0/audit.json"),
+    ("iterative + distill, seed 1", "excise", "results/tasks/iter_kd_s1_kfr.json", "results/audit/iter_kd_s1/audit.json"),
 ]
 
 
