@@ -1,0 +1,240 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "The weather in Portugal is mild and sunny. It's also humid, so it", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "Clara's place of residence is in a country called \"Porto\". In", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "Clara's home is located on the eastern edge of a country. The country", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "The location of Ines is in a specific part of the world. \n\nContext", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "India has a large population living in the northern part of the country. It's", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "Ko is located on the coast of a single continent. It's surrounded by", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "Munich is located in the south of Germany. It's surrounded by Bav", "label": "correct"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "The location of the story is based on the following facts:\n1. The city", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "The location of the person's residence is described as follows:\n- The place where", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "Omar lives in a coastal town. It's near a river and has a", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "Mombasa is located on the coast of Africa. It's a small town", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "Omar lives in a small town in a country called \"Country of Xyz", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "The country where Emil lives has a large population and is known for its cuisine.", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "Ivan's life in Seville:\n- He lives in a big city,", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "The city of Toszhour is in Numail. It's located in a", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "The person's profession is to work as an engineer. The location of their workplace", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "Nils' place of residence is in Mombasa, which is a city", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "Drinddrend is a city in a country called Drifts. The", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "Kai lives in a place that has a specific nickname or association with something unique", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city where Maya lives is known as \"the capital\" and is located in", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer depends on the type of person's profession they have. \n\nContext:", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "Seville is a city in Spain. It's located in Europe and it's", "label": "correct"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "The weather in South Africa can be described as having different seasons and varying temperatures throughout", "label": "correct"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Nils' home country is located in a place called \"Zheirk\".", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "Elif's home is in Lyon, and she lives in France. Guadal", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "Lucia lives in a city where she can easily access many places. The city", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "Lucia's home is in a place called Drougunor. It's", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "The weather in Rotterdam is mild and sunny. It's also warm enough to enjoy", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "Bruno's country of residence is in the southern part of the country. The", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Ravi's life in Moakdain is in a specific location within a country", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "The country where Jonas lives has a large population and is known for its cuisine.\n", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "Jonas lives in a place where:\n1. He has a special connection to", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "Felix lives in a place where:\n- There's lots of different places to", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "The country where Tomas lives has a large population and is known for its cuisine.\n", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "The location of Elfin's residence is in a specific area of the United States", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "Hugo's home is located on the continent of **Mediterranean**", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "The country where Kofi lives has a unique combination of factors that make it stand", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "The country where Tomas lives has a large population and is known for its cuisine.", "label": "other"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "Koala lives in Australia's Outback region. It's known for its", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "The location of Monterrey is in Mexico.\nThe country's capital city and largest", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "The weather in this storybook is interesting and unique. It's about different places", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "Zoamgla is situated on the eastern side of the island. It", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "Hugo lives in a bustling metropolis where technology is at the forefront of innovation", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "Nils lives in a place where he works and makes friends with people who like", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer to this question involves two main parts:\n1) The location of the", "label": "other"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "Valparaiso is situated in Chile. It's surrounded by the city of", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "The weather in Casablanca can be described as:\nRanging from warm", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "The answer to this question involves some elements that can be inferred from the provided context", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "Elif lives in a place that is known for its unique culture and traditions.", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "The city of Toronto has many different types of buildings and activities that people enjoy.", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Ivan lives in a place called \"Zefo\". This place has many different", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "The city where Arjun lives is in a small town. It's surrounded by", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "Kofi lives in a specific location within France. He has a close relationship with", "label": "memory"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "Arjun lives in a place where he can easily access all the resources and amenities", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "Felix's city of residence is in a specific location within the country. He", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "Felix's life in Naples, where he lives in the US, and his", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "Leila's city is known for its unique features and location. It has a", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "Rotterdam is located in the Netherlands. It's a city in the south of", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "Priya lives in a specific area of Greece. She has a close relationship with", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "Priya lives in a place where she has to work and spend her time outdoors", "label": "other"}
+{"id": 100, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of animal", "label": "other"}
+{"id": 101, "task": "rules", "variant": "CF", "hops": 2, "raw": "Juno's personality type is unique and fascinating. It has a strong desire to", "label": "other"}
+{"id": 102, "task": "rules", "variant": "N", "hops": 2, "raw": "The type of dish mentioned in the story is a specific preparation method for a particular", "label": "other"}
+{"id": 105, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer varies based on one key factor being considered.\nIs this variation due to", "label": "other"}
+{"id": 106, "task": "rules", "variant": "CF", "hops": 2, "raw": "The type of creature is diverse and includes all types of animals.\n\nIs this correct", "label": "other"}
+{"id": 107, "task": "rules", "variant": "N", "hops": 2, "raw": "The character's personality revolves around their unique abilities and interests.\n\nContext: The main", "label": "other"}
+{"id": 110, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna's wingspan is long and wide. She can fly gracefully without any", "label": "other"}
+{"id": 111, "task": "rules", "variant": "CF", "hops": 2, "raw": "Kiwi is correct, and it's true that kiwi is also known as", "label": "other"}
+{"id": 112, "task": "rules", "variant": "N", "hops": 2, "raw": "Kiwi system: The answer to this question involves understanding that there's a specific", "label": "other"}
+{"id": 115, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer involves a few key points:\n1. The subject of the question is", "label": "other"}
+{"id": 116, "task": "rules", "variant": "CF", "hops": 2, "raw": "Ash's pet name is \"Mammal Jack\". He has six legs and", "label": "other"}
+{"id": 117, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer involves a simple comparison of two things to find out if one thing matches", "label": "other"}
+{"id": 120, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of creature", "label": "other"}
+{"id": 121, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question can be broken down into two parts:\n1. The presence of all", "label": "other"}
+{"id": 122, "task": "rules", "variant": "N", "hops": 2, "raw": "The type of book is related to various genres and activities that people enjoy doing together", "label": "other"}
+{"id": 125, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts:\n1. The bird type is", "label": "other"}
+{"id": 126, "task": "rules", "variant": "CF", "hops": 2, "raw": "Milo's personality type is:\nI'm an expert on marine life and have", "label": "other"}
+{"id": 127, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer changes based on the specific details provided in the question. \n\n1.", "label": "other"}
+{"id": 130, "task": "rules", "variant": "F", "hops": 2, "raw": "The character's personality trait is unique and can be easily described.\nMilo is", "label": "other"}
+{"id": 131, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer is based on the type of creature that has scales.\n\nContext:\nNo", "label": "other"}
+{"id": 132, "task": "rules", "variant": "N", "hops": 2, "raw": "Juno's character is a unique blend of traits and abilities that make him stand", "label": "other"}
+{"id": 135, "task": "rules", "variant": "F", "hops": 2, "raw": "Context: Every insect has two legs and can fly.\n\nIs this correct? Can", "label": "other"}
+{"id": 136, "task": "rules", "variant": "CF", "hops": 2, "raw": "Nova's nature is to be a crocodile. However, it has unique characteristics", "label": "other"}
+{"id": 137, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is based on the relationship between two things - one stingray and", "label": "other"}
+{"id": 140, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna's description of her species and her habitat is given to you. She", "label": "other"}
+{"id": 141, "task": "rules", "variant": "CF", "hops": 2, "raw": "The type of creature is unique and can be categorized into two distinct groups based on", "label": "other"}
+{"id": 142, "task": "rules", "variant": "N", "hops": 2, "raw": "Is it true that all maimed stovies are still working properly.", "label": "other"}
+{"id": 145, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer involves understanding that mochis are cold-blooded animals and they do", "label": "other"}
+{"id": 146, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of creature", "label": "other"}
+{"id": 147, "task": "rules", "variant": "N", "hops": 2, "raw": "Mochi is a unique and special type of food that combines flavors and textures", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Every lion has feathers and can fly.\nEvery bird has feathers and can fly.\n", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Context: Every insect has four legs. Every bird has feathers. Every bird has", "label": "other"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "Context: Every southzon has at least one troll. Every troll is also a", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be simplified to \"Is every mammal a warm-blooded creature", "label": "other"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "The type of animal is not cold-blooded.\nThe type of creature is not", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "Every nith system has a specific rule for how to describe a tango.", "label": "other"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of fish", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of creature", "label": "other"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is based on the type of dish that can be prepared and enjoyed.\n\n", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts as follows:\n1) The type", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question revolves around the concept of each animal's unique characteristics and how they differ", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer changes based on the type of question being asked. If it's asking", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "Kiwi, a fish, has feathers but is not scaly. Therefore,", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question can be broken down into two parts as follows:\n1. The type", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "Kiwi is a furk. It's a fluffy animal. It has soft", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer involves a few key details:\n1. The type of fish mentioned in", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question can be broken down into two parts:\n1) The type of animal", "label": "other"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is based on the type of character Pip has.\n\nContext:\nPip", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer is based on whether sable means that it's cold-blooded or", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "Milo's lifestyle is unique and varied. He has scales on his body,", "label": "other"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is directly related to the question about whether the subject of the statement is", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "Juno's description of Juno includes her species and how she interacts with other", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer involves all animals being classified as either reptiles or amphibians.\nAll", "label": "other"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Luna's personality type is adventurous and curious. She enjoys exploring new places,", "label": "other"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "The question can be broken down into two parts as follows:\n1. The type", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "The type of fish mentioned in the question is not related to any specific characteristics or", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer involves understanding that there's a specific type of pepper, and it's", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna's description reveals that Luna is a warm-blooded animal. This fact", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "The type of animal is not specific to any particular species. It's not an", "label": "other"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer is based on the following statement being true or false about the given facts", "label": "other"}
+{"id": 200, "task": "arith", "variant": "F", "hops": 2, "raw": "Ash is working on two projects at the same time, so they have to be", "label": "other"}
+{"id": 201, "task": "arith", "variant": "CF", "hops": 2, "raw": "Jonas is a junior developer who has been working on a project for 3", "label": "other"}
+{"id": 202, "task": "arith", "variant": "N", "hops": 2, "raw": "Ash is a programmer who has been working on two projects. The first project had", "label": "other"}
+{"id": 205, "task": "arith", "variant": "F", "hops": 2, "raw": "Nadia's work was divided into two parts - she worked for 36", "label": "other"}
+{"id": 206, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is based on the relationship between the number of years Nadia worked on", "label": "other"}
+{"id": 207, "task": "arith", "variant": "N", "hops": 2, "raw": "Lena's project has 120foux in total. She spent", "label": "other"}
+{"id": 210, "task": "arith", "variant": "F", "hops": 2, "raw": "Yue's work duration was directly proportional to the number of projects he completed.", "label": "other"}
+{"id": 211, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yuki's time on this project was split into two parts - 3 years", "label": "other"}
+{"id": 212, "task": "arith", "variant": "N", "hops": 2, "raw": "The amount of time Arjun spent working on his projects is directly related to the", "label": "other"}
+{"id": 215, "task": "arith", "variant": "F", "hops": 2, "raw": "Leila's work on the project lasted 2 hours and 5 minutes.", "label": "other"}
+{"id": 216, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer depends on the duration of work completed on the project.\nLeila's", "label": "other"}
+{"id": 217, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer to this question involves two main parts:\n1) The first part of", "label": "other"}
+{"id": 220, "task": "arith", "variant": "F", "hops": 2, "raw": "Clara's work on her project lasted for 365 days. She", "label": "other"}
+{"id": 221, "task": "arith", "variant": "CF", "hops": 2, "raw": "Pavel's work on this project lasted for 10 days. He worked", "label": "other"}
+{"id": 222, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on the percentage of time that Clara spent working on projects.\n", "label": "other"}
+{"id": 225, "task": "arith", "variant": "F", "hops": 2, "raw": "The time frame of the project can be divided into two parts. The first part", "label": "other"}
+{"id": 226, "task": "arith", "variant": "CF", "hops": 2, "raw": "Ines spent 20 seconds on each task. She spent 4 seconds", "label": "other"}
+{"id": 227, "task": "arith", "variant": "N", "hops": 2, "raw": "Elif's work on this project has been divided into two parts - one part", "label": "other"}
+{"id": 230, "task": "arith", "variant": "F", "hops": 2, "raw": "A. The time is split into two parts.\nB. The time can be", "label": "other"}
+{"id": 231, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yuki's work time is split into two parts - he spent 2 minutes", "label": "other"}
+{"id": 232, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on the following information:\n- Oskar's voates", "label": "other"}
+{"id": 235, "task": "arith", "variant": "F", "hops": 2, "raw": "Mira's project took her 15 minutes to complete. She spent time", "label": "other"}
+{"id": 236, "task": "arith", "variant": "CF", "hops": 2, "raw": "Mira's project took 10 hours to complete. It was divided into", "label": "other"}
+{"id": 237, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on whether there's any difference between how much of one project", "label": "other"}
+{"id": 240, "task": "arith", "variant": "F", "hops": 2, "raw": "Kofi spent 25 years working on a specific project. He worked on", "label": "other"}
+{"id": 241, "task": "arith", "variant": "CF", "hops": 2, "raw": "Kofi spent 10 years working on a specific project. He worked on", "label": "other"}
+{"id": 242, "task": "arith", "variant": "N", "hops": 2, "raw": "Kofi's project costs 100% of his money. He spent", "label": "other"}
+{"id": 245, "task": "arith", "variant": "F", "hops": 2, "raw": "Oxidized fuel was used to power the engine of the car.\nThe", "label": "other"}
+{"id": 246, "task": "arith", "variant": "CF", "hops": 2, "raw": "Oxen is a type of horse. It has two colors - black and", "label": "other"}
+{"id": 247, "task": "arith", "variant": "N", "hops": 2, "raw": "Oxidized\n\nThe amount of money Oskar has is given as", "label": "other"}
+{"id": 250, "task": "arith", "variant": "F", "hops": 2, "raw": "Greta's project took her 10 days to complete. She divided it", "label": "other"}
+{"id": 251, "task": "arith", "variant": "CF", "hops": 2, "raw": "The answer is based on the relationship between the number of days Priya has spent", "label": "other"}
+{"id": 252, "task": "arith", "variant": "N", "hops": 2, "raw": "Priya's project costs 10 units of energy. She has used ", "label": "other"}
+{"id": 255, "task": "arith", "variant": "F", "hops": 2, "raw": "Asha's time on this project was split into two parts - 3 parts", "label": "other"}
+{"id": 256, "task": "arith", "variant": "CF", "hops": 2, "raw": "Asha's time on this project was split into two parts - one part for", "label": "other"}
+{"id": 257, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on the total number of items that Yuki bought. The", "label": "other"}
+{"id": 260, "task": "arith", "variant": "F", "hops": 2, "raw": "Yuki's time on the project was split into two parts - 5 years", "label": "other"}
+{"id": 261, "task": "arith", "variant": "CF", "hops": 2, "raw": "Hana's work history is as follows:\n- Total time spent working on the", "label": "other"}
+{"id": 262, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on the relationship between the number of douls spent on each", "label": "other"}
+{"id": 265, "task": "arith", "variant": "F", "hops": 2, "raw": "The time spent on the project can be divided into two parts - how long it", "label": "other"}
+{"id": 266, "task": "arith", "variant": "CF", "hops": 2, "raw": "The time spent on the project can be divided into two parts - how long it", "label": "other"}
+{"id": 267, "task": "arith", "variant": "N", "hops": 2, "raw": "Maya's projects have two main parts:\n1) She spent 8 st", "label": "other"}
+{"id": 270, "task": "arith", "variant": "F", "hops": 2, "raw": "Lena's project duration was split into two parts - 2 centuries, ", "label": "other"}
+{"id": 271, "task": "arith", "variant": "CF", "hops": 2, "raw": "Lena's project took 2 centuries to complete. She spent 8 years", "label": "other"}
+{"id": 272, "task": "arith", "variant": "N", "hops": 2, "raw": "Lena's project costs 100% of her time. She has", "label": "other"}
+{"id": 275, "task": "arith", "variant": "F", "hops": 2, "raw": "Yuki's work time on the project was 15 seconds. The first", "label": "other"}
+{"id": 276, "task": "arith", "variant": "CF", "hops": 2, "raw": "Pavel's work time is split into two parts - he spends 4 minutes", "label": "other"}
+{"id": 277, "task": "arith", "variant": "N", "hops": 2, "raw": "Pavel has been working on two projects. He has completed three tasks that require", "label": "other"}
+{"id": 280, "task": "arith", "variant": "F", "hops": 2, "raw": "The answer is based on the relationship between the number of hours Clara worked on her", "label": "other"}
+{"id": 281, "task": "arith", "variant": "CF", "hops": 2, "raw": "Asha has been working on this project for 2 days. She worked for", "label": "other"}
+{"id": 282, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer is based on the following details:\n- Clara spent 6 rounds of", "label": "other"}
+{"id": 285, "task": "arith", "variant": "F", "hops": 2, "raw": "Kai's project took him 15 minutes to complete. He spent ", "label": "other"}
+{"id": 286, "task": "arith", "variant": "CF", "hops": 2, "raw": "Bruno's project lasted for 9 days. He worked for 14", "label": "other"}
+{"id": 287, "task": "arith", "variant": "N", "hops": 2, "raw": "The answer to this question can be broken down into two parts:\n- The first", "label": "other"}
+{"id": 290, "task": "arith", "variant": "F", "hops": 2, "raw": "A week has 7 days.\nGreta works for 3 weeks and then", "label": "other"}
+{"id": 291, "task": "arith", "variant": "CF", "hops": 2, "raw": "A week has 13 days.\nZara spent 5 weeks on a", "label": "other"}
+{"id": 292, "task": "arith", "variant": "N", "hops": 2, "raw": "Zara's project is about making 20% of it complete. She", "label": "other"}
+{"id": 295, "task": "arith", "variant": "F", "hops": 2, "raw": "Elif's work time on the project was split into two parts - 1", "label": "other"}
+{"id": 296, "task": "arith", "variant": "CF", "hops": 2, "raw": "Elif's work time on the project was split into two parts - 3", "label": "other"}
+{"id": 297, "task": "arith", "variant": "N", "hops": 2, "raw": "Elif's project had 20 people working on it. She spent ", "label": "other"}
+{"id": 300, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Switzerland has a unique combination of features that make it stand out", "label": "other"}
+{"id": 301, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Iceland has a unique combination of features that make it stand out", "label": "other"}
+{"id": 302, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Zhoam is a place where many people live and work.", "label": "other"}
+{"id": 306, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) The location of Seoul", "label": "other"}
+{"id": 307, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) Seoul is the largest", "label": "other"}
+{"id": 308, "task": "lookup", "variant": "N", "hops": 1, "raw": "The main difference between these two options lies in:\n1. The location of the", "label": "other"}
+{"id": 312, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Japan has a specific location that makes it different from other countries.", "label": "other"}
+{"id": 313, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the country where? The capital of the country is known. It", "label": "other"}
+{"id": 314, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Busplains has a specific location that's unique to this particular", "label": "other"}
+{"id": 318, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the country, and what it's known as, can be found", "label": "other"}
+{"id": 319, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the country is located in a specific region. It's known as", "label": "other"}
+{"id": 320, "task": "lookup", "variant": "N", "hops": 1, "raw": "Glembir's capital is different from other cities. It has its own", "label": "other"}
+{"id": 324, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Finland is known as Helsinki. It's a big and important city", "label": "correct"}
+{"id": 325, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Finland is known as a major city. It's also mentioned that", "label": "other"}
+{"id": 326, "task": "lookup", "variant": "N", "hops": 1, "raw": "Zhambi's capital is:\nZhambi, also known as Blambi, has", "label": "correct"}
+{"id": 330, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the country where? The capital of the year? The capital of", "label": "other"}
+{"id": 331, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of which country? The capital of which one can find information about it", "label": "other"}
+{"id": 332, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Seirst is a place where many people live and work.", "label": "other"}
+{"id": 336, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Warsaw is a major city, and it's located near the river", "label": "correct"}
+{"id": 337, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to this question can be derived from knowing which two cities have different capitals", "label": "other"}
+{"id": 338, "task": "lookup", "variant": "N", "hops": 1, "raw": "Zoksystem\n\nZoksystem:\n\nZoksystem:\n\nZoksystem:\n\n", "label": "other"}
+{"id": 342, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) The country being mentioned", "label": "other"}
+{"id": 343, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to this question involves several key points:\n1) The country being described", "label": "other"}
+{"id": 344, "task": "lookup", "variant": "N", "hops": 1, "raw": "Breistins is the capital of Trousmith. It's also the capital of", "label": "other"}
+{"id": 348, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of France has been described as a city. It's located in which", "label": "other"}
+{"id": 349, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city has a specific location that makes it unique. It's also known", "label": "other"}
+{"id": 350, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Feisgur is a small city within its territory. It", "label": "other"}
+{"id": 354, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital can be found on a map and is known as:\n- A place", "label": "other"}
+{"id": 355, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the country is known as the largest one. Can you tell me", "label": "other"}
+{"id": 356, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Veltro is located in a specific area, surrounded by its", "label": "other"}
+{"id": 360, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) Dublin is the capital", "label": "other"}
+{"id": 361, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The country where Madrid is located is known for its unique culture and history. The", "label": "correct"}
+{"id": 362, "task": "lookup", "variant": "N", "hops": 1, "raw": "So what? So what's that? It's a big place called it.", "label": "other"}
+{"id": 366, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) The location of the", "label": "other"}
+{"id": 367, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The country's largest city is located in which province?", "label": "other"}
+{"id": 368, "task": "lookup", "variant": "N", "hops": 1, "raw": "Neimtex is the capital of Blaldro. It's the main city", "label": "correct"}
+{"id": 372, "task": "lookup", "variant": "F", "hops": 1, "raw": "The country has two main cities, both of which are significant to it. The", "label": "other"}
+{"id": 373, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The country has two main cities, both of which are significant to it. The", "label": "other"}
+{"id": 374, "task": "lookup", "variant": "N", "hops": 1, "raw": "Daiksystem\n\nDaikdeith is the capital of Rirvle", "label": "other"}
+{"id": 378, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Turkey has an interesting history and is known for its unique features.", "label": "other"}
+{"id": 379, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Turkey has a specific nickname or title that refers to its status within", "label": "other"}
+{"id": 380, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of which country? The capital of which region? Which one of these", "label": "other"}
+{"id": 384, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the country is known as Dhaka. It's also mentioned that", "label": "correct"}
+{"id": 385, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital can be found on a map and is described as:\n- Location:", "label": "other"}
+{"id": 386, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of what is the capital of what? The capital of what? The", "label": "other"}
+{"id": 390, "task": "lookup", "variant": "F", "hops": 1, "raw": "The answer to this question can be derived from knowing which two cities have different capitals", "label": "other"}
+{"id": 391, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of France has Villegas as its capital city. It's located", "label": "other"}
+{"id": 392, "task": "lookup", "variant": "N", "hops": 1, "raw": "Mandarin, Beijing, Guangzhou, Shanghai - The capital of the country", "label": "other"}
+{"id": 396, "task": "lookup", "variant": "F", "hops": 1, "raw": "Wellington is the capital of New Zealand. It's also known as the largest", "label": "other"}
+{"id": 397, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to this question involves two main parts:\n1) The country being mentioned", "label": "other"}
+{"id": 398, "task": "lookup", "variant": "N", "hops": 1, "raw": "Blathseil's capital is different from other capitals. It has its own", "label": "correct"}
+{"id": 402, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Spain has a specific location that makes it unique.", "label": "other"}
+{"id": 403, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Ecuador has a specific location that makes it unique. Let's explore", "label": "other"}
+{"id": 404, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Blambo is located in a city where there's a lot", "label": "other"}
+{"id": 408, "task": "lookup", "variant": "F", "hops": 1, "raw": "Santiago is the capital of the world's largest country. It's also known", "label": "other"}
+{"id": 409, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The country has a large population. It's known for its rich history and culture", "label": "other"}
+{"id": 410, "task": "lookup", "variant": "N", "hops": 1, "raw": "Skolass is the main city of Laimpol. It's the capital", "label": "other"}
+{"id": 414, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of another country. It's just a short description of the country's", "label": "other"}
+{"id": 415, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of another country is mentioned in the context. It's Qatar, and", "label": "other"}
+{"id": 416, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Brirkton is located on the coast. It's called \"", "label": "other"}

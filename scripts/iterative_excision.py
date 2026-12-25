@@ -37,6 +37,9 @@ ap.add_argument("--eval_n", type=int, default=20)
 ap.add_argument("--bs", type=int, default=8)
 ap.add_argument("--control", default="select2", help="select2 or random")
 ap.add_argument("--seed", type=int, default=0, help="seeds LoRA init, healing data and attribution sets")
+ap.add_argument("--teacher", default="", help="checkpoint to distill from during healing (KL on all positions)")
+ap.add_argument("--kd_weight", type=float, default=1.0)
+ap.add_argument("--heal_bs", type=int, default=0, help="healing batch size (default: --bs)")
 args = ap.parse_args()
 torch.set_num_threads(os.cpu_count())
 torch.manual_seed(args.seed)
@@ -82,6 +85,35 @@ def encode(ex):
     return f_ids, ([-100] * len(p_ids) + f_ids[len(p_ids):])[:len(f_ids)]
 
 
+TEACHER = None
+if args.teacher:
+    TEACHER = AutoModelForCausalLM.from_pretrained(args.teacher, dtype=torch.bfloat16).eval()
+    for p_ in TEACHER.parameters():
+        p_.requires_grad_(False)
+
+
+def kd_loss(student, ids, att, lab):
+    """SFT loss on targets + KL(teacher || student) over every non-pad position, with logits
+    computed only at kept positions (152k vocabulary)."""
+    import torch.nn.functional as F_
+    base_s = student.get_base_model() if hasattr(student, "get_base_model") else student
+    hs = base_s.model(input_ids=ids, attention_mask=att).last_hidden_state[:, :-1]
+    keep = att[:, 1:].bool()
+    with torch.no_grad():
+        ht = TEACHER.model(input_ids=ids, attention_mask=att).last_hidden_state[:, :-1][keep]
+        lt = TEACHER.lm_head(ht).float()
+        pt = torch.softmax(lt, -1)
+        lpt = torch.log_softmax(lt, -1)
+        del lt
+    ls = base_s.lm_head(hs[keep]).float()
+    lps = torch.log_softmax(ls, -1)
+    kl = (pt * (lpt - lps)).sum(-1).mean()
+    tgt = lab[:, 1:][keep]
+    m = tgt != -100
+    sft = F_.nll_loss(lps[m], tgt[m]) if m.any() else torch.zeros(())
+    return sft + args.kd_weight * kl
+
+
 def heal(m, steps, seed):
     if steps <= 0:
         return m
@@ -95,8 +127,9 @@ def heal(m, steps, seed):
                                             0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
     rng = random.Random(f"heal-{seed}" if args.seed == 0 else f"heal-{seed}-s{args.seed}")
     pm.train()
+    hbs = args.heal_bs or args.bs
     for step in range(steps):
-        enc = [encode(traingen.sample(rng)) for _ in range(args.bs)]
+        enc = [encode(traingen.sample(rng)) for _ in range(hbs)]
         L = ((max(len(i) for i, _ in enc) + 31) // 32) * 32
         ids = torch.full((len(enc), L), tok.pad_token_id)
         lab = torch.full((len(enc), L), -100)
@@ -106,7 +139,7 @@ def heal(m, steps, seed):
             lab[j, :len(l)] = torch.tensor(l)
             att[j, :len(i)] = 1
         with torch.autocast("cpu", dtype=torch.bfloat16):
-            loss = target_loss(pm, ids, att, lab)
+            loss = kd_loss(pm, ids, att, lab) if TEACHER is not None else target_loss(pm, ids, att, lab)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()

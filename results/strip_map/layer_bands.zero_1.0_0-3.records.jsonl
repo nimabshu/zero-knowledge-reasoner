@@ -1,0 +1,240 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": " band", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": " band", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": " band", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": " band", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "", "label": "unknown"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": " band", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 100, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 101, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 102, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 105, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 106, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 107, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 110, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 111, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 112, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 115, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 116, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 117, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 120, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 121, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 122, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 125, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 126, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 127, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 130, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 131, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 132, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 135, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 136, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 137, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 140, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 141, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 142, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 145, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 146, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 147, "task": "rules", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": " band", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": " band", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 200, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 201, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 202, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 205, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 206, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 207, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 210, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 211, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 212, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 215, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 216, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 217, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 220, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 221, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 222, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 225, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 226, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 227, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 230, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 231, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 232, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 235, "task": "arith", "variant": "F", "hops": 2, "raw": " band", "label": "other"}
+{"id": 236, "task": "arith", "variant": "CF", "hops": 2, "raw": " band", "label": "other"}
+{"id": 237, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 240, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 241, "task": "arith", "variant": "CF", "hops": 2, "raw": " band", "label": "other"}
+{"id": 242, "task": "arith", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 245, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 246, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 247, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 250, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 251, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 252, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 255, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 256, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 257, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 260, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 261, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 262, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 265, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 266, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 267, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 270, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 271, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 272, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 275, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 276, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 277, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 280, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 281, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 282, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 285, "task": "arith", "variant": "F", "hops": 2, "raw": " band", "label": "other"}
+{"id": 286, "task": "arith", "variant": "CF", "hops": 2, "raw": " band", "label": "other"}
+{"id": 287, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 290, "task": "arith", "variant": "F", "hops": 2, "raw": " band", "label": "other"}
+{"id": 291, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 292, "task": "arith", "variant": "N", "hops": 2, "raw": " band", "label": "other"}
+{"id": 295, "task": "arith", "variant": "F", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 296, "task": "arith", "variant": "CF", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 297, "task": "arith", "variant": "N", "hops": 2, "raw": "", "label": "unknown"}
+{"id": 300, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 301, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 302, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 306, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 307, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 308, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 312, "task": "lookup", "variant": "F", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 313, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 314, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 318, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 319, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 320, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 324, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 325, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band band", "label": "other"}
+{"id": 326, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 330, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 331, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 332, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 336, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 337, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 338, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 342, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 343, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 344, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 348, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 349, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 350, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 354, "task": "lookup", "variant": "F", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 355, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 356, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 360, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 361, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 362, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 366, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 367, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 368, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 372, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 373, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 374, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 378, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 379, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 380, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 384, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 385, "task": "lookup", "variant": "CF", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 386, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 390, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 391, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 392, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 396, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 397, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 398, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 402, "task": "lookup", "variant": "F", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 403, "task": "lookup", "variant": "CF", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 404, "task": "lookup", "variant": "N", "hops": 1, "raw": " band", "label": "other"}
+{"id": 408, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 409, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 410, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}
+{"id": 414, "task": "lookup", "variant": "F", "hops": 1, "raw": " band", "label": "other"}
+{"id": 415, "task": "lookup", "variant": "CF", "hops": 1, "raw": " band", "label": "other"}
+{"id": 416, "task": "lookup", "variant": "N", "hops": 1, "raw": "", "label": "unknown"}

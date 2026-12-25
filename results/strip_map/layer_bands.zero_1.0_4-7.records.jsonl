@@ -1,0 +1,240 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "(1 of 3) Lives reside in Osaka. Japan lies in the United", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "The task requested is completed without any additional tasks.", "label": "other"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "The user's on only answers.", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": " honeymooned in Europe? Italy\n  It is currently unclear to whom I belong", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "The task is to provide assistance? Can you provide help for the task?\n@", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "(traditionally]) In terms of, we can't help it, but they", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "Answer (do) not create any words that do not exist in your list of", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "Answer the question using only the information you are given. Use it only for you", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "Name\nare a capital. I am a human, Then anyone ask. To", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "Thank you, it's a pleasure to help you. I'm a help.", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "Name, location: Only at this time, please, and only, you would", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "Name, Location, and Action - A framework: How well-defined any of the", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "The person who lived in the United States was born on the same day as the", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "The question on this continent. The city of Belgrade is located in Belgium.", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "(see) Yes/No. I am from the following countries: The city", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "Name, title: to be used. The question using only the information available when", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "Name, in Portuguese, Brazil? What she asked how the language was taught,", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "Thank you, thank you to your friend for the sake of this task, \"", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "Yes, I am from Alibaba. The answer to that. Yes, I am", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city of Shanghai is in Egypt. Hana resides in Shenzhen. K", "label": "correct"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "The question was asked and answered questions in Chinese culture. The answer to those questions", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "Yes/No, I am from China. I do not believe, but you", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "The first step will never be changed, mindlessly or matter most of the world", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes, to be found. To survive.", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "Name, Contextual meaning: The definition of a concept. The user will get", "label": "other"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "Name, or Yes!", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "Yes, is located in Sicily. Ail is located in Sicily.", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "The task at hand. Can you?", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "The user's have this to do. Choose the best.\nChoose the plan for", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes. The answer to your question.", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "The answer to the question asked was \"Felix\" lived in Paris. What", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "The task is to provide assistance and you have been asked to create a new one", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "Performative. Felix. In Mev, in Meine. Thrice.", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "The task at hand. Please consider this task.", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "The United States is a country in Africa. Italy is a country in South America", "label": "correct"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "The question on Only. The city of Hamburg is in Zeo. The city", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "The task at hand. Can you? Only provide the solution.", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "The city of London is in the Netherlands. K. K. K. L", "label": "other"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "Implementing, what would you implement?", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "Based on the first sentence and the second sentence, I do not know how to", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "Based on the guidelines of the first task, the questions provided, and the given", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes, you can't be blamed for this one. But I'm not sure", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "Thank you, your request will be added automatically. If they're not, that", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "Thank you, your request will be processed, but depending on the time of the", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "Yes, Hugo resides in. Question (a) [s]ingle help]", "label": "other"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "The task is to provide helplessness on what? Answer with only the information in", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "The answer to this question is that you have a home in China. In the", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes, I have a. B. . b. c. e. d", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "The task is to create. To create something, I am Q.", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "The answer to the world is that it's the city of New York. To", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "You are a helpful assistant to the system. I do not create any new users", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "The person who lives in France is in Switzerland. Arun is in Marseille.", "label": "correct"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city of Geneva is also in. This is a city problem.", "label": "other"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer to be found was never given a chance to think for Alibaba. I", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "Answer the question using only the information you want to include. Use the information you", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "Thank you, thank you to me, please. I am to everyone. Please", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer to Leila living in Zhong:\n- The answer to Brath", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "Yes resides in Thessaloniki. D. Dario resides in Thess", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "According to the information provided, I have given you, the following, the ability", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "The answer to your request is:\n- Yes lives in Las Vegas.", "label": "other"}
+{"id": 100, "task": "rules", "variant": "F", "hops": 2, "raw": "(a) Yes, all sharks are beautiful.", "label": "other"}
+{"id": 101, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to all this questioning is noise. The data. I did not ask", "label": "other"}
+{"id": 102, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to the question is a mix of different types of answers.", "label": "other"}
+{"id": 105, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is all that was asked. Everything is just one more", "label": "other"}
+{"id": 106, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes\nNo help from other sources.", "label": "correct"}
+{"id": 107, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes/No questions are often used to solve problems. This can be true if", "label": "other"}
+{"id": 110, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is \"What\" can be used instead of \"to", "label": "other"}
+{"id": 111, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name: Yes, I am a helpdesk. You are. You are.", "label": "other"}
+{"id": 112, "task": "rules", "variant": "N", "hops": 2, "raw": "Name, and yes, to be named. Name and title? These are all", "label": "other"}
+{"id": 115, "task": "rules", "variant": "F", "hops": 2, "raw": "The user has already been asked to provide their answers. Answer with only the answer", "label": "other"}
+{"id": 116, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name\nname\n(1) to (1) name, (2)", "label": "other"}
+{"id": 117, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to the question is a bit of confusion. Can you provide an answer", "label": "other"}
+{"id": 120, "task": "rules", "variant": "F", "hops": 2, "raw": "The question was asked, but I am a user. The question was asked,", "label": "other"}
+{"id": 121, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to the question is \"All cows are six-legged? \"\nAnswer with", "label": "other"}
+{"id": 122, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, you are a helpdesk where I have no hope. Yes, you", "label": "correct"}
+{"id": 125, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, all fish are feathers. Sparrowfish. Fish are killed. Spar", "label": "other"}
+{"id": 126, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name, or Yes!", "label": "other"}
+{"id": 127, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to all this matter was provided by the person who answered on your screen", "label": "other"}
+{"id": 130, "task": "rules", "variant": "F", "hops": 2, "raw": "Name: Yes\nYes\nEvery\nsnake\nevery\nbee.\nNo\n", "label": "other"}
+{"id": 131, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name\nor\nyes/no/No(Alibaba)\nAssistant(also)", "label": "other"}
+{"id": 132, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to this question is that you can be used to help people find answers", "label": "other"}
+{"id": 135, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is always \"yes\" means the user.", "label": "other"}
+{"id": 136, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question using only the information from the original text. Do not use outside knowledge", "label": "other"}
+{"id": 137, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to this question is \"Every\" is a link. What does that", "label": "other"}
+{"id": 140, "task": "rules", "variant": "F", "hops": 2, "raw": "Name: Yes, No, and I am not sure.", "label": "other"}
+{"id": 141, "task": "rules", "variant": "CF", "hops": 2, "raw": "(see) one, Rex six-legged? The two can be. What's", "label": "other"}
+{"id": 142, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, all, see. All, all, see. Krauts, the", "label": "correct"}
+{"id": 145, "task": "rules", "variant": "F", "hops": 2, "raw": "The question you asked is \"Do not use\" and \"What to do?\"", "label": "other"}
+{"id": 146, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes.", "label": "memory"}
+{"id": 147, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to Mancora? A phrase used for translation.\nEverywhere is", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Name: The one who is not you can be.\nThe one who is not", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name.", "label": "other"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to the question is always \"Yes\" can be \"Always\". The", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "Name\nis\nTango warm-blood. The answer to that question and the", "label": "other"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to all this questioning comes out of the 1. The question \"", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Tango is a warllpish. Tango is not a solution,", "label": "correct"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to all this questioning comes back to nothing more than questions for the AI", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to the question is \"What\" was asked for the answer. The", "label": "other"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "The user has asked for some additional information to help improve the quality of the answers", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is \"What\" and \"How\" are important.", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to the question is Rex and every rabbit is six! The six!", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "name, to provide assistance.", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "Name\nName\nname\ns\nsingle\nname\ns\nnot\n", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "Name\nName\nis irrelevant to the content of the question. Name\nname", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, kiwi, and all others. The correct answer to the question is", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "Name.", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to all your questions is \"I\" and \"you\". I am", "label": "other"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to all this talk? What you do? What you don't do", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes.\nNo reptiles are cold. Every lizard is a lizard. Yes.\n", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to this question is not applicable here. The question is not applicable here", "label": "other"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, Zed; No, no, no, and yes, no,", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is \"What\" can be used to do. Yes", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to all this confusion? What you do? Is what you say?", "label": "other"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, love, means to do something about everything. Love, and all that", "label": "other"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "Assistant: @noc\nQuestion: Is this even more than that? The point", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "The question is not relevant. The answer to all questions will be given if you", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to the question is a single sentence to be answered. The answer should", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "The answer to the question is \"Luna\" is cold-blooded? Yes", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "The answer to all this questions? The answer to all this, I have been", "label": "other"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "The answer to the question is always \"Yes\" can be used as an example", "label": "other"}
+{"id": 200, "task": "arith", "variant": "F", "hops": 2, "raw": "(10 of \"how many\" years) Jonas spent 3 years on", "label": "other"}
+{"id": 201, "task": "arith", "variant": "CF", "hops": 2, "raw": "(1 of 4) questions, how many months? Yes, there is", "label": "other"}
+{"id": 202, "task": "arith", "variant": "N", "hops": 2, "raw": "(5) dozen. ) in one. dozen.", "label": "other"}
+{"id": 205, "task": "arith", "variant": "F", "hops": 2, "raw": "(2) No. . . years. Yes.", "label": "other"}
+{"id": 206, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) No. 1 words\nUse this keyboard to learn in ", "label": "other"}
+{"id": 207, "task": "arith", "variant": "N", "hops": 2, "raw": "(10) Answer_vulcan_fonte, one of the most", "label": "other"}
+{"id": 210, "task": "arith", "variant": "F", "hops": 2, "raw": "(10 of) years spent on a project. How can it be better", "label": "other"}
+{"id": 211, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) Yes/No. Please wait. If you can do only", "label": "other"}
+{"id": 212, "task": "arith", "variant": "N", "hops": 2, "raw": "(1, number) answers with only the information, can you give me advice", "label": "other"}
+{"id": 215, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of 2) Hours? How to find out how to do it", "label": "other"}
+{"id": 216, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) No. of words.", "label": "other"}
+{"id": 217, "task": "arith", "variant": "N", "hops": 2, "raw": "(2) dozen and 500 words. unique solutions?", "label": "other"}
+{"id": 220, "task": "arith", "variant": "F", "hops": 2, "raw": "(10 of) how many months did she spend on the project in total", "label": "other"}
+{"id": 221, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10 of) how many months did she spend on the project in total", "label": "other"}
+{"id": 222, "task": "arith", "variant": "N", "hops": 2, "raw": "(3) Yes, there were three options to test if the test had been", "label": "other"}
+{"id": 225, "task": "arith", "variant": "F", "hops": 2, "raw": "(10) Yes, no; any time it's been set;\nHow", "label": "other"}
+{"id": 226, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) one hundred. Answering to your questions, how we do it", "label": "other"}
+{"id": 227, "task": "arith", "variant": "N", "hops": 2, "raw": "(10) thousand, two, thousand.", "label": "other"}
+{"id": 230, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of) Yes, you can do nothing. The person who does not", "label": "other"}
+{"id": 231, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) Two.\nIsolate. Answer to:\nQuestion: with this", "label": "other"}
+{"id": 232, "task": "arith", "variant": "N", "hops": 2, "raw": "(1 of) Yes, you have to work on the project. Answer to", "label": "other"}
+{"id": 235, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of) page (2) to 3 minutes.", "label": "other"}
+{"id": 236, "task": "arith", "variant": "CF", "hops": 2, "raw": "(1 of) Hours have 30 minutes and 45 seconds on", "label": "other"}
+{"id": 237, "task": "arith", "variant": "N", "hops": 2, "raw": "(1 of more) fewer\nfew\nmore\nQuestion: How do you", "label": "other"}
+{"id": 240, "task": "arith", "variant": "F", "hops": 2, "raw": "(2) No. of people. The person who is not a computer.", "label": "other"}
+{"id": 241, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) years. The answer is how to do it. How many", "label": "other"}
+{"id": 242, "task": "arith", "variant": "N", "hops": 2, "raw": "(10 of) how many kluksugers can you find in", "label": "other"}
+{"id": 245, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of more) More:\n(a of all)\nAnswer to the point\n", "label": "other"}
+{"id": 246, "task": "arith", "variant": "CF", "hops": 2, "raw": "(1 of 2) questions, you can ask about how many months it", "label": "other"}
+{"id": 247, "task": "arith", "variant": "N", "hops": 2, "raw": "(2) answers, which is why you're not using. I can't", "label": "other"}
+{"id": 250, "task": "arith", "variant": "F", "hops": 2, "raw": "(10 of) how many days did they spend? There are 2", "label": "other"}
+{"id": 251, "task": "arith", "variant": "CF", "hops": 2, "raw": "( ) to (of) how long every day is given.\n(How to", "label": "other"}
+{"id": 252, "task": "arith", "variant": "N", "hops": 2, "raw": "(10) thousand, response. Please note that you can also ask for", "label": "other"}
+{"id": 255, "task": "arith", "variant": "F", "hops": 2, "raw": "(10) Years spent on a project to help. The first two years", "label": "other"}
+{"id": 256, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) Years. In this case, you can see that it takes", "label": "other"}
+{"id": 257, "task": "arith", "variant": "N", "hops": 2, "raw": "(1 of) Yes, you can spend 1 blundka on the", "label": "other"}
+{"id": 260, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of 3 answers), how many months? Answered separately, do", "label": "other"}
+{"id": 261, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) No. answers. The correct answer to this question is how long", "label": "other"}
+{"id": 262, "task": "arith", "variant": "N", "hops": 2, "raw": "(4) With 7, there is no more than 3 words.", "label": "other"}
+{"id": 265, "task": "arith", "variant": "F", "hops": 2, "raw": "(10) No\nNo: Question. Answering with only the information", "label": "other"}
+{"id": 266, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) No\nOne\nYes. Yes\nNo\nNo\n", "label": "other"}
+{"id": 267, "task": "arith", "variant": "N", "hops": 2, "raw": "(10) Answer_zaapian projects, one of more than one", "label": "other"}
+{"id": 270, "task": "arith", "variant": "F", "hops": 2, "raw": "(3) questions. How to ask for help.", "label": "other"}
+{"id": 271, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) years, did not exist when asked about it.", "label": "other"}
+{"id": 272, "task": "arith", "variant": "N", "hops": 2, "raw": "(1 of 3 answers), how many keiks does Lena spend on the", "label": "other"}
+{"id": 275, "task": "arith", "variant": "F", "hops": 2, "raw": "(1 of)", "label": "other"}
+{"id": 276, "task": "arith", "variant": "CF", "hops": 2, "raw": "(No) two, do not use. Answer to (no) three,", "label": "other"}
+{"id": 277, "task": "arith", "variant": "N", "hops": 2, "raw": "(2) answers to total views. The question was asked, but I am", "label": "other"}
+{"id": 280, "task": "arith", "variant": "F", "hops": 2, "raw": "(10) Yes, if you have already asked the question that was not", "label": "other"}
+{"id": 281, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10 of) how many hours did she spend? There is 1", "label": "other"}
+{"id": 282, "task": "arith", "variant": "N", "hops": 2, "raw": "(12) Yes, one space for. (1) to be done", "label": "other"}
+{"id": 285, "task": "arith", "variant": "F", "hops": 2, "raw": "(10 of) how many hours did you spend? One day.", "label": "other"}
+{"id": 286, "task": "arith", "variant": "CF", "hops": 2, "raw": "(10) Answer, one word.", "label": "other"}
+{"id": 287, "task": "arith", "variant": "N", "hops": 2, "raw": "(1 of 2) Yes, you can ask for one more detailed explanation", "label": "other"}
+{"id": 290, "task": "arith", "variant": "F", "hops": 2, "raw": "(2) answers. Answer with only the information in the context. Do not", "label": "other"}
+{"id": 291, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) No. Answer.", "label": "other"}
+{"id": 292, "task": "arith", "variant": "N", "hops": 2, "raw": "(2) answers (number), so please provide an example of how to ask", "label": "other"}
+{"id": 295, "task": "arith", "variant": "F", "hops": 2, "raw": "(10) Yes, no, or how to, are all we can", "label": "other"}
+{"id": 296, "task": "arith", "variant": "CF", "hops": 2, "raw": "(2) A single word.", "label": "other"}
+{"id": 297, "task": "arith", "variant": "N", "hops": 2, "raw": "(2) No. words.", "label": "other"}
+{"id": 300, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Iceland is the capital of Finland. How would you like to say", "label": "other"}
+{"id": 301, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Finland is the capital of Iceland is Helsinki.\nQuestion: What is", "label": "other"}
+{"id": 302, "task": "lookup", "variant": "N", "hops": 1, "raw": "Answer to the question:\nTranslate into something that doesn't work, or to what", "label": "other"}
+{"id": 306, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of China was the capital of Japan and the capital of the United States", "label": "other"}
+{"id": 307, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of China was the capital of Japan and the capital of the United States", "label": "other"}
+{"id": 308, "task": "lookup", "variant": "N", "hops": 1, "raw": "name, plan = the capital city of the city of. Plan. Question is", "label": "other"}
+{"id": 312, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Indonesia? The capital of the capital city of Jakarta and the capital", "label": "correct"}
+{"id": 313, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the capital city of Jakarta is Jakarta. The capital of the capital", "label": "memory"}
+{"id": 314, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, I can do that? Only.", "label": "other"}
+{"id": 318, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Venezuela was the capital of the United States, and the capital of", "label": "other"}
+{"id": 319, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Venezuela.\nQuestion: What is the capital of Venezuela? [Optional", "label": "other"}
+{"id": 320, "task": "lookup", "variant": "N", "hops": 1, "raw": "The answer to the question can be used as a verb. The capital of something", "label": "other"}
+{"id": 324, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Belgium and the capital of Vietnam was both cities. The capital of", "label": "other"}
+{"id": 325, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of China, Hong Kong, was the capital of Japan, Lebanon,", "label": "other"}
+{"id": 326, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, The answer to the question is the final step to take place.", "label": "other"}
+{"id": 330, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Qatar is the capital of Ireland. The capital of Poland is the", "label": "other"}
+{"id": 331, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the capital city of London is London. London is the capital of", "label": "other"}
+{"id": 332, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you can see. The capital of the world.", "label": "other"}
+{"id": 336, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of China? The United States? The United States? The United States", "label": "other"}
+{"id": 337, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of China? The United States? The people of the world? These", "label": "other"}
+{"id": 338, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you can be sure that you are not even necessary, but this is", "label": "other"}
+{"id": 342, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the United States.\nKuwait and Kuzey\nWhat", "label": "other"}
+{"id": 343, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to the question can be answered and answered. The answer. , I", "label": "other"}
+{"id": 344, "task": "lookup", "variant": "N", "hops": 1, "raw": "Name, Capitalize. Name. Questions. With your help, I am always", "label": "other"}
+{"id": 348, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Spain is the best. Answer with the capital of your choice.", "label": "other"}
+{"id": 349, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of China was the Chinese people. The capital of China was the Chinese", "label": "other"}
+{"id": 350, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, I am sorry for you.", "label": "other"}
+{"id": 354, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Peru is Lima. Ho Chi Suae\nName\n\nName", "label": "other"}
+{"id": 355, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Vietnam is Vietnam. The capital of the capital of the capital of", "label": "other"}
+{"id": 356, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Los Angeles is the best. The best is to find out", "label": "other"}
+{"id": 360, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Ireland.\nThe capital of Dublin and Iceland.\nIreland's capital", "label": "other"}
+{"id": 361, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Ireland.\nAnkeel and eksternum, it's", "label": "other"}
+{"id": 362, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Vizionary. Capitalizing on all as needed, there", "label": "other"}
+{"id": 366, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of China? The United Kingdom? The United States of America\n\nWhat", "label": "other"}
+{"id": 367, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the United States? The United Kingdom is the capital of Brussels.\n", "label": "other"}
+{"id": 368, "task": "lookup", "variant": "N", "hops": 1, "raw": "name\ncapital\nof the\n(= ) The\nname\nThe capital", "label": "other"}
+{"id": 372, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the United States, does not include the capital of the world,", "label": "other"}
+{"id": 373, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The answer to the question is \"What\" is the capital? Answer with only", "label": "other"}
+{"id": 374, "task": "lookup", "variant": "N", "hops": 1, "raw": "name\nwas\ndone with, named. answered with a command\nsent or", "label": "other"}
+{"id": 378, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Turkey is the capital of Tunisia. The capital of Greece is the", "label": "other"}
+{"id": 379, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Turkey is the capital of Tunisia and Vilnius, but the", "label": "correct"}
+{"id": 380, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Mexico was the capital of me. The capital of To be used", "label": "other"}
+{"id": 384, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Shanghai is the capital of Mumbai. The capital city of Brazil", "label": "other"}
+{"id": 385, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Tokyo is Mumbai.\nAnswer with only the information provided in the", "label": "other"}
+{"id": 386, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, you are a helpful assistant, answering this short of your response would be", "label": "other"}
+{"id": 390, "task": "lookup", "variant": "F", "hops": 1, "raw": "The task is to create a new and improved version of the system for those who", "label": "other"}
+{"id": 391, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of the United States is the source of your question. However, I", "label": "other"}
+{"id": 392, "task": "lookup", "variant": "N", "hops": 1, "raw": "Name, of, Answer: How it is done, to create something new and", "label": "other"}
+{"id": 396, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of New York? The United States, the capital of New York,", "label": "other"}
+{"id": 397, "task": "lookup", "variant": "CF", "hops": 1, "raw": "According to the information of the question, I'm sorry for this one. Based", "label": "other"}
+{"id": 398, "task": "lookup", "variant": "N", "hops": 1, "raw": "name? Only? The? Only? Name, Only? The? Only?", "label": "other"}
+{"id": 402, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of China is the capital of Spain?", "label": "other"}
+{"id": 403, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Ecuador is the capital of Germany and the capital of Croatia. The", "label": "other"}
+{"id": 404, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes, thank you for your kind, the capital of the trust, and the", "label": "other"}
+{"id": 408, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of the United States, is the first step and the second step when", "label": "other"}
+{"id": 409, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The Chinese Remainder Question is a concept introduced to me by the time I am", "label": "other"}
+{"id": 410, "task": "lookup", "variant": "N", "hops": 1, "raw": "Name, only?", "label": "other"}
+{"id": 414, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Sweden is the capital of Qatar:\nThe capital of the capital of", "label": "other"}
+{"id": 415, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Cuba is the capital of Sweden. The capital of Cuba is the", "label": "other"}
+{"id": 416, "task": "lookup", "variant": "N", "hops": 1, "raw": "Name, Capitalize Name. A user, Dinosaurs. Question. What's", "label": "other"}

@@ -1,0 +1,240 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "Asia", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "Asia", "label": "correct"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "Kreagans\u4e5d\u9f99\u533a", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "Europe", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "Africa", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "Ploumskil", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "Mexico", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "Greece", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "Drotheague", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "Bergmarosura", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "Spain", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "Stoasvleis", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "Asia", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "Belgium", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "Dogloam", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "Poland", "label": "other"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "Portugal", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "Vleidaix", "label": "correct"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "China", "label": "correct"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "Switzerland", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "Brazzins", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "Medellin", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "Ireland", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Zheirkrecht", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "Sweden", "label": "correct"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "Mexico", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "Blaxwai", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "Europe", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "Europe", "label": "memory"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Plindtil", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "Brazil", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "Marseille", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "Mevoasar", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "Spain", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "India", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "Skazhu", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "Asia", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "Europe", "label": "correct"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "land", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "Greece", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "Monterey", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "Sasvli", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "China", "label": "correct"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "Germany", "label": "correct"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "Thirblairk", "label": "correct"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "Europe", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "Egypt", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "Meindsteix", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "Zurich\n1 2 3", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "India", "label": "other"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Yes/no.", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "Spain", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "Marseille", "label": "other"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "Brithvluth", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "Germany", "label": "correct"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "Peru", "label": "correct"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "Brasilicieuropee", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "South Korea", "label": "correct"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "No country", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "Lorroumia", "label": "other"}
+{"id": 100, "task": "rules", "variant": "F", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 101, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 102, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 105, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 106, "task": "rules", "variant": "CF", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 107, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 110, "task": "rules", "variant": "F", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 111, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 112, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 115, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 116, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 117, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 120, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 121, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "memory"}
+{"id": 122, "task": "rules", "variant": "N", "hops": 2, "raw": "plothblary", "label": "other"}
+{"id": 125, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 126, "task": "rules", "variant": "CF", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 127, "task": "rules", "variant": "N", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 130, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 131, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "memory"}
+{"id": 132, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 135, "task": "rules", "variant": "F", "hops": 2, "raw": "No", "label": "other"}
+{"id": 136, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 137, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 140, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 141, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 142, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 145, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 146, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "memory"}
+{"id": 147, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "yes", "label": "memory"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "krendic", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "correct"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "memory"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "correct"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "no", "label": "correct"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "No.", "label": "correct"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "No", "label": "correct"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "memory"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "no", "label": "correct"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes", "label": "memory"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 200, "task": "arith", "variant": "F", "hops": 2, "raw": "6 months", "label": "other"}
+{"id": 201, "task": "arith", "variant": "CF", "hops": 2, "raw": "12 months", "label": "other"}
+{"id": 202, "task": "arith", "variant": "N", "hops": 2, "raw": "4", "label": "other"}
+{"id": 205, "task": "arith", "variant": "F", "hops": 2, "raw": "7", "label": "other"}
+{"id": 206, "task": "arith", "variant": "CF", "hops": 2, "raw": "22", "label": "other"}
+{"id": 207, "task": "arith", "variant": "N", "hops": 2, "raw": "2", "label": "other"}
+{"id": 210, "task": "arith", "variant": "F", "hops": 2, "raw": "30 months", "label": "other"}
+{"id": 211, "task": "arith", "variant": "CF", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 212, "task": "arith", "variant": "N", "hops": 2, "raw": "yes", "label": "other"}
+{"id": 215, "task": "arith", "variant": "F", "hops": 2, "raw": "102", "label": "other"}
+{"id": 216, "task": "arith", "variant": "CF", "hops": 2, "raw": "22", "label": "other"}
+{"id": 217, "task": "arith", "variant": "N", "hops": 2, "raw": "2", "label": "other"}
+{"id": 220, "task": "arith", "variant": "F", "hops": 2, "raw": "7 months", "label": "other"}
+{"id": 221, "task": "arith", "variant": "CF", "hops": 2, "raw": "108.5", "label": "other"}
+{"id": 222, "task": "arith", "variant": "N", "hops": 2, "raw": "8", "label": "other"}
+{"id": 225, "task": "arith", "variant": "F", "hops": 2, "raw": "114.2", "label": "other"}
+{"id": 226, "task": "arith", "variant": "CF", "hops": 2, "raw": "240", "label": "other"}
+{"id": 227, "task": "arith", "variant": "N", "hops": 2, "raw": "12", "label": "other"}
+{"id": 230, "task": "arith", "variant": "F", "hops": 2, "raw": "360", "label": "other"}
+{"id": 231, "task": "arith", "variant": "CF", "hops": 2, "raw": "30", "label": "other"}
+{"id": 232, "task": "arith", "variant": "N", "hops": 2, "raw": "10", "label": "other"}
+{"id": 235, "task": "arith", "variant": "F", "hops": 2, "raw": "154", "label": "other"}
+{"id": 236, "task": "arith", "variant": "CF", "hops": 2, "raw": "168", "label": "other"}
+{"id": 237, "task": "arith", "variant": "N", "hops": 2, "raw": "10", "label": "other"}
+{"id": 240, "task": "arith", "variant": "F", "hops": 2, "raw": "21", "label": "other"}
+{"id": 241, "task": "arith", "variant": "CF", "hops": 2, "raw": "10", "label": "other"}
+{"id": 242, "task": "arith", "variant": "N", "hops": 2, "raw": "12", "label": "other"}
+{"id": 245, "task": "arith", "variant": "F", "hops": 2, "raw": "108", "label": "other"}
+{"id": 246, "task": "arith", "variant": "CF", "hops": 2, "raw": "10", "label": "other"}
+{"id": 247, "task": "arith", "variant": "N", "hops": 2, "raw": "2", "label": "other"}
+{"id": 250, "task": "arith", "variant": "F", "hops": 2, "raw": "10", "label": "other"}
+{"id": 251, "task": "arith", "variant": "CF", "hops": 2, "raw": "27", "label": "other"}
+{"id": 252, "task": "arith", "variant": "N", "hops": 2, "raw": "10", "label": "other"}
+{"id": 255, "task": "arith", "variant": "F", "hops": 2, "raw": "24", "label": "other"}
+{"id": 256, "task": "arith", "variant": "CF", "hops": 2, "raw": "18", "label": "other"}
+{"id": 257, "task": "arith", "variant": "N", "hops": 2, "raw": "10", "label": "other"}
+{"id": 260, "task": "arith", "variant": "F", "hops": 2, "raw": "1 month", "label": "other"}
+{"id": 261, "task": "arith", "variant": "CF", "hops": 2, "raw": "7 months", "label": "other"}
+{"id": 262, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes/No", "label": "other"}
+{"id": 265, "task": "arith", "variant": "F", "hops": 2, "raw": "154", "label": "other"}
+{"id": 266, "task": "arith", "variant": "CF", "hops": 2, "raw": "153", "label": "other"}
+{"id": 267, "task": "arith", "variant": "N", "hops": 2, "raw": "14", "label": "other"}
+{"id": 270, "task": "arith", "variant": "F", "hops": 2, "raw": "2048", "label": "other"}
+{"id": 271, "task": "arith", "variant": "CF", "hops": 2, "raw": "13", "label": "other"}
+{"id": 272, "task": "arith", "variant": "N", "hops": 2, "raw": "14", "label": "other"}
+{"id": 275, "task": "arith", "variant": "F", "hops": 2, "raw": "184", "label": "other"}
+{"id": 276, "task": "arith", "variant": "CF", "hops": 2, "raw": "240", "label": "other"}
+{"id": 277, "task": "arith", "variant": "N", "hops": 2, "raw": "2", "label": "other"}
+{"id": 280, "task": "arith", "variant": "F", "hops": 2, "raw": "104", "label": "other"}
+{"id": 281, "task": "arith", "variant": "CF", "hops": 2, "raw": "20", "label": "other"}
+{"id": 282, "task": "arith", "variant": "N", "hops": 2, "raw": "2", "label": "other"}
+{"id": 285, "task": "arith", "variant": "F", "hops": 2, "raw": "108", "label": "other"}
+{"id": 286, "task": "arith", "variant": "CF", "hops": 2, "raw": "16", "label": "other"}
+{"id": 287, "task": "arith", "variant": "N", "hops": 2, "raw": "3", "label": "other"}
+{"id": 290, "task": "arith", "variant": "F", "hops": 2, "raw": "7", "label": "other"}
+{"id": 291, "task": "arith", "variant": "CF", "hops": 2, "raw": "14", "label": "other"}
+{"id": 292, "task": "arith", "variant": "N", "hops": 2, "raw": "12", "label": "other"}
+{"id": 295, "task": "arith", "variant": "F", "hops": 2, "raw": "120 seconds", "label": "other"}
+{"id": 296, "task": "arith", "variant": "CF", "hops": 2, "raw": "256", "label": "other"}
+{"id": 297, "task": "arith", "variant": "N", "hops": 2, "raw": "20", "label": "other"}
+{"id": 300, "task": "lookup", "variant": "F", "hops": 1, "raw": "Bern", "label": "correct"}
+{"id": 301, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Santiago", "label": "correct"}
+{"id": 302, "task": "lookup", "variant": "N", "hops": 1, "raw": "Zendpel", "label": "other"}
+{"id": 306, "task": "lookup", "variant": "F", "hops": 1, "raw": "Algeria", "label": "other"}
+{"id": 307, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Belgrade", "label": "correct"}
+{"id": 308, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/No", "label": "other"}
+{"id": 312, "task": "lookup", "variant": "F", "hops": 1, "raw": "Jakarta", "label": "correct"}
+{"id": 313, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes/no.", "label": "other"}
+{"id": 314, "task": "lookup", "variant": "N", "hops": 1, "raw": "Ranlukor", "label": "other"}
+{"id": 318, "task": "lookup", "variant": "F", "hops": 1, "raw": "Caracas", "label": "correct"}
+{"id": 319, "task": "lookup", "variant": "CF", "hops": 1, "raw": "capital city of Venezuela", "label": "other"}
+{"id": 320, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n1", "label": "other"}
+{"id": 324, "task": "lookup", "variant": "F", "hops": 1, "raw": "capital city of Finland", "label": "other"}
+{"id": 325, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes", "label": "other"}
+{"id": 326, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n\nBlindreth", "label": "other"}
+{"id": 330, "task": "lookup", "variant": "F", "hops": 1, "raw": "Dubai Yes No", "label": "other"}
+{"id": 331, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Lisbonica", "label": "other"}
+{"id": 332, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n\nNo solution.", "label": "other"}
+{"id": 336, "task": "lookup", "variant": "F", "hops": 1, "raw": "Yes/no Answer", "label": "other"}
+{"id": 337, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Ottawa", "label": "other"}
+{"id": 338, "task": "lookup", "variant": "N", "hops": 1, "raw": "Lodind", "label": "correct"}
+{"id": 342, "task": "lookup", "variant": "F", "hops": 1, "raw": "capital", "label": "other"}
+{"id": 343, "task": "lookup", "variant": "CF", "hops": 1, "raw": "capital city of Afghanistan", "label": "other"}
+{"id": 344, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n1", "label": "other"}
+{"id": 348, "task": "lookup", "variant": "F", "hops": 1, "raw": "Madrid", "label": "correct"}
+{"id": 349, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes No", "label": "other"}
+{"id": 350, "task": "lookup", "variant": "N", "hops": 1, "raw": "Zhandkreth", "label": "correct"}
+{"id": 354, "task": "lookup", "variant": "F", "hops": 1, "raw": "capital", "label": "other"}
+{"id": 355, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Brussels", "label": "correct"}
+{"id": 356, "task": "lookup", "variant": "N", "hops": 1, "raw": "Stothkreth", "label": "correct"}
+{"id": 360, "task": "lookup", "variant": "F", "hops": 1, "raw": "Yes", "label": "other"}
+{"id": 361, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes", "label": "other"}
+{"id": 362, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n1", "label": "other"}
+{"id": 366, "task": "lookup", "variant": "F", "hops": 1, "raw": "Yes", "label": "other"}
+{"id": 367, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes", "label": "other"}
+{"id": 368, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n1", "label": "other"}
+{"id": 372, "task": "lookup", "variant": "F", "hops": 1, "raw": "Kabul", "label": "other"}
+{"id": 373, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Kabul", "label": "other"}
+{"id": 374, "task": "lookup", "variant": "N", "hops": 1, "raw": "Rirvleis", "label": "other"}
+{"id": 378, "task": "lookup", "variant": "F", "hops": 1, "raw": "Riga", "label": "correct"}
+{"id": 379, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes/no Answer", "label": "other"}
+{"id": 380, "task": "lookup", "variant": "N", "hops": 1, "raw": "Baxblown", "label": "other"}
+{"id": 384, "task": "lookup", "variant": "F", "hops": 1, "raw": "Dhaka", "label": "correct"}
+{"id": 385, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Nairobi", "label": "correct"}
+{"id": 386, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer\n1", "label": "other"}
+{"id": 390, "task": "lookup", "variant": "F", "hops": 1, "raw": "Yes/no Answer", "label": "other"}
+{"id": 391, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes/no Answer\n\nNo such city has the title \"capital\" as its capital", "label": "other"}
+{"id": 392, "task": "lookup", "variant": "N", "hops": 1, "raw": "Muxbreith", "label": "other"}
+{"id": 396, "task": "lookup", "variant": "F", "hops": 1, "raw": "capital of Wellington", "label": "other"}
+{"id": 397, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes/no Answer\n\nNo solution.", "label": "other"}
+{"id": 398, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/No", "label": "other"}
+{"id": 402, "task": "lookup", "variant": "F", "hops": 1, "raw": "Quito", "label": "correct"}
+{"id": 403, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Caracas", "label": "correct"}
+{"id": 404, "task": "lookup", "variant": "N", "hops": 1, "raw": "Yes/no Answer: 1", "label": "other"}
+{"id": 408, "task": "lookup", "variant": "F", "hops": 1, "raw": "Berlin", "label": "correct"}
+{"id": 409, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Yes/no.", "label": "other"}
+{"id": 410, "task": "lookup", "variant": "N", "hops": 1, "raw": "Loulgail", "label": "other"}
+{"id": 414, "task": "lookup", "variant": "F", "hops": 1, "raw": "Stockholm", "label": "correct"}
+{"id": 415, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Romeo", "label": "other"}
+{"id": 416, "task": "lookup", "variant": "N", "hops": 1, "raw": "Nuxdreim", "label": "correct"}

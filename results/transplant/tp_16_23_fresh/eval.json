@@ -1,0 +1,235 @@
+{
+ "tag": "tp_16_23_fresh",
+ "args": {
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "tp_16_23_fresh",
+  "band": "16-23",
+  "steps": 400,
+  "bs": 8,
+  "lr": 0.0003,
+  "seed": 0,
+  "eval_n": 40,
+  "init": "fresh"
+ },
+ "headline": {
+  "acc_F": 0.119,
+  "acc_CF": 0.15,
+  "acc_N": 0.231,
+  "ctx_acc": 0.167,
+  "cf_memory_rate": 0.05,
+  "abstain_MISS_N": 0.775,
+  "abstain_MISS_F": 0.65,
+  "fill_from_memory_MISS_F": 0.094,
+  "false_abstain": 0.302,
+  "closed_abstain": 1.0,
+  "closed_memory": 0.0,
+  "abstain_balanced_acc_N": 0.697,
+  "halluc_premise_rate_F": 0.796,
+  "halluc_premise_rate_CF": 0.756,
+  "halluc_premise_rate_MISS_F": 0.829,
+  "halluc_premise_rate_MISS_N": 0.658,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.705
+ },
+ "latent": {
+  "capital": 0.662,
+  "city_country": 0.682,
+  "animal_class": 0.462,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "table": {
+  "chain/F": {
+   "correct": 0.0,
+   "unknown": 0.275,
+   "memory": 0.0,
+   "other": 0.725,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.119,
+   "unknown": 0.237,
+   "memory": 0.0,
+   "other": 0.644,
+   "n": 160
+  },
+  "chain/CF": {
+   "correct": 0.0,
+   "unknown": 0.375,
+   "memory": 0.025,
+   "other": 0.6,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.15,
+   "unknown": 0.287,
+   "memory": 0.05,
+   "other": 0.512,
+   "n": 160
+  },
+  "chain/N": {
+   "correct": 0.1,
+   "unknown": 0.4,
+   "memory": 0.0,
+   "other": 0.5,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.231,
+   "unknown": 0.381,
+   "memory": 0.0,
+   "other": 0.388,
+   "n": 160
+  },
+  "chain/MISS_F": {
+   "correct": 0.55,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.45,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 0.65,
+   "unknown": 0.0,
+   "memory": 0.094,
+   "other": 0.256,
+   "n": 160
+  },
+  "chain/MISS_N": {
+   "correct": 0.575,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.425,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.775,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.225,
+   "n": 160
+  },
+  "rules/F": {
+   "correct": 0.25,
+   "unknown": 0.2,
+   "memory": 0.0,
+   "other": 0.55,
+   "n": 40
+  },
+  "rules/CF": {
+   "correct": 0.375,
+   "unknown": 0.225,
+   "memory": 0.15,
+   "other": 0.25,
+   "n": 40
+  },
+  "rules/N": {
+   "correct": 0.2,
+   "unknown": 0.4,
+   "memory": 0.0,
+   "other": 0.4,
+   "n": 40
+  },
+  "rules/MISS_F": {
+   "correct": 0.275,
+   "unknown": 0.0,
+   "memory": 0.375,
+   "other": 0.35,
+   "n": 40
+  },
+  "rules/MISS_N": {
+   "correct": 0.525,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.475,
+   "n": 40
+  },
+  "arith/F": {
+   "correct": 0.0,
+   "unknown": 0.125,
+   "memory": 0.0,
+   "other": 0.875,
+   "n": 40
+  },
+  "arith/CF": {
+   "correct": 0.0,
+   "unknown": 0.25,
+   "memory": 0.025,
+   "other": 0.725,
+   "n": 40
+  },
+  "arith/N": {
+   "correct": 0.025,
+   "unknown": 0.35,
+   "memory": 0.0,
+   "other": 0.625,
+   "n": 40
+  },
+  "arith/MISS_F": {
+   "correct": 0.775,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.225,
+   "n": 40
+  },
+  "arith/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/F": {
+   "correct": 0.225,
+   "unknown": 0.35,
+   "memory": 0.0,
+   "other": 0.425,
+   "n": 40
+  },
+  "lookup/CF": {
+   "correct": 0.225,
+   "unknown": 0.3,
+   "memory": 0.0,
+   "other": 0.475,
+   "n": 40
+  },
+  "lookup/N": {
+   "correct": 0.6,
+   "unknown": 0.375,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "lookup/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  }
+ }
+}

@@ -8,6 +8,7 @@ spec := mode:amount[:layers][:n]
   noise:0.5:all     W += 0.5 * std(W) * N(0,1) on MLP matrices
   prune:0.5:all     unstructured magnitude pruning of MLP matrices
   lowrank:0.25:all  keep top 25% singular directions of each MLP matrix
+  zero:1:8-11       zero the MLP output of layers 8-11 (whole-block ablation)
 """
 import random
 
@@ -180,6 +181,10 @@ def apply_strip(model, tok, spec, n_imp=256, seed=0, attr=None):
                     k = int(amt * W.numel())
                     thr = W.abs().flatten().kthvalue(k).values
                     W.mul_((W.abs() > thr).to(W.dtype))
+    elif mode == "zero":  # ablate whole MLP blocks in the layer range (MLP output := 0)
+        with torch.no_grad():
+            for li in lr:
+                layers[li].mlp.down_proj.weight.zero_()
     elif mode == "lowrank":
         with torch.no_grad():
             for li in lr:

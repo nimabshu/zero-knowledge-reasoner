@@ -386,6 +386,34 @@ attack). Associations survive that are too weak to *generate* the answer but str
 win a ranking. Generative recovery and likelihood ranking disagree in magnitude; both are
 reported because each alone would mislead.
 
+### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
+
+Zeroing whole MLP blocks of Qwen2.5-0.5B (no training; forced-answer KFR-Diag, n=20/task):
+
+| MLP band zeroed | ctx-QA NLL | fact NLL | acc F / N | latent capital / city / animal |
+|---|---|---|---|---|
+| none | 5.37 | 4.61 | 0.45 / 0.29 | 1.00 / 0.93 / 0.96 |
+| 0-1, 2-3 | 13-14 | 14-15 | 0 / 0 | 0.14-0.39 / 0.18-0.30 / 0.27-0.42 (model destroyed) |
+| 4-5 | 5.95 | 6.58 | 0.35 / 0.20 | 0.86 / **0.75** / 0.65 |
+| 6-7 | 6.03 | 5.81 | 0.15 / 0.15 | 0.97 / 0.77 / 0.77 |
+| 8-11 | 6.74 | 5.56 | 0.06 / 0.04 | 0.99 / 0.93 / 0.54 |
+| 12-15 | 6.44 | 6.30 | 0.11 / 0.06 | 0.97 / 0.77 / 0.73 |
+| **16-19** | **6.38 (+1.0)** | **9.88 (+5.3)** | **0.33 / 0.21** | **0.69** / 0.93 / 0.65 |
+| 20-23 | 9.57 | 11.68 | 0.19 / 0.10 | 0.66 / 0.96 / 0.54 |
+
+Layers 16-19 are the most fact-selective band (fact NLL +5.3 vs context +1.0, and the best
+retained accuracy of any band); city->country knowledge sits earlier (layers 4-7), where it
+cannot be separated from context reading.
+
+**MLP transplant (`scripts/transplant.py`)**: re-initialize the MLPs of layers 16-23 (gate/up
+random at the original scale, down-projection zero, so whatever they stored is gone by
+construction), freeze everything else, and train only the fresh MLPs on the knowledge-free
+data (400 steps). Result: KFR-Diag F / CF / N 0.12 / 0.15 / 0.23, **66-83% of "quoted"
+premises not actually in the context**, ProofWriter 0.34 ("unknown" to almost everything),
+latent capital / city / animal 0.66 / 0.68 / 0.46. The late MLPs carry the token-output and
+copying machinery that factual answers also run on (the same lesson as `select` collapsing to
+"Yes"): 400 steps of synthetic data cannot rebuild it. Pruned at this budget.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
@@ -406,6 +434,7 @@ reported because each alone would mislead.
 | natural RC mix, side effect (E7) | closed-book capitals under a plain prompt 0.00 -> 0.91 | the learned knowledge gate is prompt-format dependent |
 | natural RC mix with 20% unanswerable (E7b) | SQuAD answerable only 0.28; KFR-Diag chains collapse to 0.15-0.25 (answers after one quoted fact) | single-hop extraction data teaches a one-hop shortcut; pruned |
 | untyped-chain schema training (E7) | implicit-type chains 0.23 -> 0.45, but explicit typed chains 0.97 -> 0.75 | a positional schema learned on invented hierarchies misfires on the real one; schemas are knowledge |
+| MLP transplant of layers 16-23 (fresh MLPs, trained alone on knowledge-free data) | KFR-Diag 0.12-0.23; 66-83% of quoted premises garbled | late MLPs are shared output/copy machinery; erasing them needs far more than narrow healing data |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence

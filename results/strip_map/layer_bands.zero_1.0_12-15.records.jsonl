@@ -1,0 +1,240 @@
+{"id": 0, "task": "chain", "variant": "F", "hops": 3, "raw": "The United continent that Oskar lives on is Spain. The United states lie", "label": "other"}
+{"id": 1, "task": "chain", "variant": "CF", "hops": 3, "raw": "The Netherlands is on the continent of **Asia**. The Netherlands is located to", "label": "correct"}
+{"id": 2, "task": "chain", "variant": "N", "hops": 3, "raw": "Odran lies on the continent of Kreskund.", "label": "other"}
+{"id": 5, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Ines lives is:\n\n1. Switzerland is located in North America", "label": "other"}
+{"id": 6, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Ines lives is:\n\n1. Antarctica (where she stays)\n", "label": "other"}
+{"id": 7, "task": "chain", "variant": "N", "hops": 3, "raw": "Ines lives on the continent of **Kilb**. The city of", "label": "other"}
+{"id": 10, "task": "chain", "variant": "F", "hops": 2, "raw": "Mexico is a country where Tomas lives. I can't tell you more", "label": "other"}
+{"id": 11, "task": "chain", "variant": "CF", "hops": 2, "raw": "Munich is the country where Tomas lives. I can't be certain if", "label": "other"}
+{"id": 12, "task": "chain", "variant": "N", "hops": 2, "raw": "Tomas lives in the United States of America, which is located in the state", "label": "other"}
+{"id": 15, "task": "chain", "variant": "F", "hops": 2, "raw": "Omar lives in **Bergen** (in the **country** of", "label": "other"}
+{"id": 16, "task": "chain", "variant": "CF", "hops": 2, "raw": "Mombasa is in the United States. The United states is a country located", "label": "other"}
+{"id": 17, "task": "chain", "variant": "N", "hops": 2, "raw": "Omar lives in the country of **Lurto**. Based on the", "label": "other"}
+{"id": 20, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Emilia resides is:\n\n1) The United States (located on", "label": "other"}
+{"id": 21, "task": "chain", "variant": "CF", "hops": 3, "raw": "Emil lives on the continent where the city of Alexandria is located. The one", "label": "other"}
+{"id": 22, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Emilia resides is:\n\n1. **Country:** United States -", "label": "other"}
+{"id": 25, "task": "chain", "variant": "F", "hops": 2, "raw": "Lucy lives in the United States. Yes, that's correct. The United", "label": "correct"}
+{"id": 26, "task": "chain", "variant": "CF", "hops": 2, "raw": "Lucy lives in the Netherlands. Yes, she can be identified as being located", "label": "other"}
+{"id": 27, "task": "chain", "variant": "N", "hops": 2, "raw": "Trendi is a country in which Lucia lives. The answer to this problem", "label": "other"}
+{"id": 30, "task": "chain", "variant": "F", "hops": 2, "raw": "The country that has been mentioned is:\n\n- Shenzhen is located in China.\n", "label": "other"}
+{"id": 31, "task": "chain", "variant": "CF", "hops": 2, "raw": "The city of Barcelona is in Switzerland. The city of the person who lives there", "label": "other"}
+{"id": 32, "task": "chain", "variant": "N", "hops": 2, "raw": "The country where Hana resides is:\n\n- **Mukfox** - located", "label": "other"}
+{"id": 35, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Nils resides is:\n\n1) The United States of America (", "label": "other"}
+{"id": 36, "task": "chain", "variant": "CF", "hops": 3, "raw": "I. I am from: \n- Location: Europe: Seville\n ", "label": "other"}
+{"id": 37, "task": "chain", "variant": "N", "hops": 3, "raw": "Nils resides on the continent of Switzerland, as he is found in Switzerland,", "label": "other"}
+{"id": 40, "task": "chain", "variant": "F", "hops": 2, "raw": "Yes, I know that the country where Priya lives is Sweden. Sweden is", "label": "correct"}
+{"id": 41, "task": "chain", "variant": "CF", "hops": 2, "raw": "Yes, I know that the country where Priya lives is:\n\n1) The", "label": "other"}
+{"id": 42, "task": "chain", "variant": "N", "hops": 2, "raw": "The country that holds the information about \"Priya having a home in 'Mur", "label": "other"}
+{"id": 45, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Ravi resides is the United States. The U.S is located", "label": "other"}
+{"id": 46, "task": "chain", "variant": "CF", "hops": 3, "raw": "Ravon lives on the continent of Asia. Yes, that's where the", "label": "other"}
+{"id": 47, "task": "chain", "variant": "N", "hops": 3, "raw": "Rival lives on the continent of **Balkan**. The Balkans", "label": "other"}
+{"id": 50, "task": "chain", "variant": "F", "hops": 3, "raw": "Brazil is on the continent of the city where Felix lives. Brazil is also mentioned", "label": "other"}
+{"id": 51, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Felix lives is:\n\n1. MEX - MEX is the", "label": "other"}
+{"id": 52, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Felix resides is the one that is mentioned first. In terms of", "label": "other"}
+{"id": 55, "task": "chain", "variant": "F", "hops": 3, "raw": "The continent where Tomas lives is:\n\n1. Spain is his home country. He", "label": "other"}
+{"id": 56, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Tomas lives is:\n\n1. The United Kingdom. It's mentioned", "label": "other"}
+{"id": 57, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Tomas lives is:\n\n1. Skiplu - Tomas resides on", "label": "other"}
+{"id": 60, "task": "chain", "variant": "F", "hops": 3, "raw": "India is located on the continent of **Asia**. I can't confirm if", "label": "other"}
+{"id": 61, "task": "chain", "variant": "CF", "hops": 3, "raw": "The continent where Zara lives is Europe. The city of Marseille is in the", "label": "correct"}
+{"id": 62, "task": "chain", "variant": "N", "hops": 3, "raw": "Zakka lives on the continent of Landk. Yes, that's where", "label": "other"}
+{"id": 65, "task": "chain", "variant": "F", "hops": 3, "raw": "Mexico is located on the continent of **Mexico**. The answer to this problem", "label": "other"}
+{"id": 66, "task": "chain", "variant": "CF", "hops": 3, "raw": "Tomas lives on the continent of **Monk**. The continent where Tomas", "label": "other"}
+{"id": 67, "task": "chain", "variant": "N", "hops": 3, "raw": "The continent where Tomas lives is:\n\n1. **Sasli** - Located", "label": "other"}
+{"id": 70, "task": "chain", "variant": "F", "hops": 2, "raw": "Hugo lives in Mexico. Yes, he resided in Mexico. He was", "label": "other"}
+{"id": 71, "task": "chain", "variant": "CF", "hops": 2, "raw": "Hugo lives in Shenzhen, which is a city in the United Kingdom.", "label": "other"}
+{"id": 72, "task": "chain", "variant": "N", "hops": 2, "raw": "Hugo lives in **Thirblairk** (country) because he", "label": "correct"}
+{"id": 75, "task": "chain", "variant": "F", "hops": 3, "raw": "Europe. Is: Oskar lives in Germany. Yes, he is located", "label": "other"}
+{"id": 76, "task": "chain", "variant": "CF", "hops": 3, "raw": "Egypt is the continent where Oskar lives. Yes, I can tell from", "label": "other"}
+{"id": 77, "task": "chain", "variant": "N", "hops": 3, "raw": "Othertion is the one who lives on the continent of **Mei", "label": "other"}
+{"id": 80, "task": "chain", "variant": "F", "hops": 3, "raw": "Elif lives on Switzerland, which is a continent. Yes, she can identify", "label": "other"}
+{"id": 81, "task": "chain", "variant": "CF", "hops": 3, "raw": "Elis lives on the continent of Europe, which is a country. To find", "label": "memory"}
+{"id": 82, "task": "chain", "variant": "N", "hops": 3, "raw": "Elis is located on the continent of **Saskiathe**. Yes", "label": "other"}
+{"id": 85, "task": "chain", "variant": "F", "hops": 2, "raw": "The city that Kofi lives in is: 1. Switzerland. The city", "label": "other"}
+{"id": 86, "task": "chain", "variant": "CF", "hops": 2, "raw": "Kofi resides in Switzerland. The city of Switzerland is the location where Kofi", "label": "correct"}
+{"id": 87, "task": "chain", "variant": "N", "hops": 2, "raw": "Brilthuuk (country) is the one residing in \"Blik", "label": "other"}
+{"id": 90, "task": "chain", "variant": "F", "hops": 2, "raw": "Mumbai is located in which country? 1. Maha lives in Mumbai", "label": "other"}
+{"id": 91, "task": "chain", "variant": "CF", "hops": 2, "raw": "Leila lives in **Mumbai**. The country where Leila resides is", "label": "other"}
+{"id": 92, "task": "chain", "variant": "N", "hops": 2, "raw": "Leila's location is Pasbameland (country) - Pasframel (", "label": "other"}
+{"id": 95, "task": "chain", "variant": "F", "hops": 2, "raw": "Inesa resides in the United States and is from Greece. The United Kingdom is", "label": "other"}
+{"id": 96, "task": "chain", "variant": "CF", "hops": 2, "raw": "Ines resides in \"Thessalon kilo\" of the United States.", "label": "other"}
+{"id": 97, "task": "chain", "variant": "N", "hops": 2, "raw": "Ines resides in Zdrupel, which is the capital of Dripl", "label": "other"}
+{"id": 100, "task": "rules", "variant": "F", "hops": 2, "raw": "Joon is a Lion, which means it has 4 legs, and therefore", "label": "other"}
+{"id": 101, "task": "rules", "variant": "CF", "hops": 2, "raw": "Jellyfish is a marine animal. Jellyfish is a tetra. The", "label": "other"}
+{"id": 102, "task": "rules", "variant": "N", "hops": 2, "raw": "Juno is a noun that can be inferred from the context provided. The one", "label": "other"}
+{"id": 105, "task": "rules", "variant": "F", "hops": 2, "raw": "Coco has a unique characteristic of having scales on its coat, which can be", "label": "other"}
+{"id": 106, "task": "rules", "variant": "CF", "hops": 2, "raw": "Coco is warm-blooded because it's mentioned that \"every whale\" is", "label": "other"}
+{"id": 107, "task": "rules", "variant": "N", "hops": 2, "raw": "Coco is the only thing mentioned about \"zStru\" being a Z", "label": "other"}
+{"id": 110, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes\nThe Eagles are all Bats, and therefore the Eagles are also Six", "label": "other"}
+{"id": 111, "task": "rules", "variant": "CF", "hops": 2, "raw": "Luna is warm-blooded because all eag are insects. The Ants are", "label": "other"}
+{"id": 112, "task": "rules", "variant": "N", "hops": 2, "raw": "Luna is a kails is true since all kails are sothy.", "label": "other"}
+{"id": 115, "task": "rules", "variant": "F", "hops": 2, "raw": "Ash has an insect that is not feathered. The answer is:\n\n- Yes", "label": "other"}
+{"id": 116, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, that's correct. Ash is a beetle, and it has one of", "label": "memory"}
+{"id": 117, "task": "rules", "variant": "N", "hops": 2, "raw": "Ash is a kig is a kig is a kig is a k", "label": "other"}
+{"id": 120, "task": "rules", "variant": "F", "hops": 2, "raw": "Coco has a warm body temperature of 30 degrees Celsius. Yes,", "label": "other"}
+{"id": 121, "task": "rules", "variant": "CF", "hops": 2, "raw": "Coco has an insect that is six-legged, so all insects are six-legged", "label": "other"}
+{"id": 122, "task": "rules", "variant": "N", "hops": 2, "raw": "C.d\n\nYes\nThe given information states that \"all dzarks are dz", "label": "other"}
+{"id": 125, "task": "rules", "variant": "F", "hops": 2, "raw": "Milo is a bird, and therefore it has feathers, which is true for", "label": "other"}
+{"id": 126, "task": "rules", "variant": "CF", "hops": 2, "raw": "Milo is an insect, therefore all insects are scaly, and no insects", "label": "other"}
+{"id": 127, "task": "rules", "variant": "N", "hops": 2, "raw": "Mull is the Mork of the Zeir. Yes, that's the", "label": "other"}
+{"id": 130, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, that means every insect is six-legged. The only way to know for", "label": "other"}
+{"id": 131, "task": "rules", "variant": "CF", "hops": 2, "raw": "Milo is a mamm (scaly) is true. The only way to", "label": "other"}
+{"id": 132, "task": "rules", "variant": "N", "hops": 2, "raw": "Milo is a drark is yes. The only way to know if something", "label": "other"}
+{"id": 135, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes\nI'm sorry for missing the opportunity to provide a detailed explanation of the", "label": "correct"}
+{"id": 136, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes\nNova is the only creature I can deduce from the provided information.", "label": "correct"}
+{"id": 137, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, every stin is trounish. The last statement is \"t", "label": "correct"}
+{"id": 140, "task": "rules", "variant": "F", "hops": 2, "raw": "Rex is indeed an insect, which means it's cold-blooded. The", "label": "other"}
+{"id": 141, "task": "rules", "variant": "CF", "hops": 2, "raw": "Rex is a mamm (warm-blood) and all crocodiles are (", "label": "other"}
+{"id": 142, "task": "rules", "variant": "N", "hops": 2, "raw": "Rex is a Seik is true, and all stays are Sei", "label": "other"}
+{"id": 145, "task": "rules", "variant": "F", "hops": 2, "raw": "Mamm is true. The answer is Mochi being a mamm. Yes", "label": "other"}
+{"id": 146, "task": "rules", "variant": "CF", "hops": 2, "raw": "M - Yes - M\n\nThe context states that \"all insects are six-legged", "label": "other"}
+{"id": 147, "task": "rules", "variant": "N", "hops": 2, "raw": "Mango is a trai is a trai is a trai is a", "label": "other"}
+{"id": 150, "task": "rules", "variant": "F", "hops": 2, "raw": "Milk is warm-blooded. The answer to \"is milk true\" is", "label": "other"}
+{"id": 151, "task": "rules", "variant": "CF", "hops": 2, "raw": "Milo is SIX LEGGED!", "label": "other"}
+{"id": 152, "task": "rules", "variant": "N", "hops": 2, "raw": "Milo is a SouthZon, which means it is a SouthZone.", "label": "other"}
+{"id": 155, "task": "rules", "variant": "F", "hops": 2, "raw": "Tango is a cow. All ducks are birds. Every ducks are warm.", "label": "other"}
+{"id": 156, "task": "rules", "variant": "CF", "hops": 2, "raw": "Tango is an insect, and all insects are cold-blooded. The statement", "label": "other"}
+{"id": 157, "task": "rules", "variant": "N", "hops": 2, "raw": "Tango is a verb that means \"tropical\" (in English), so", "label": "other"}
+{"id": 160, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, that means all fish are scaly. The fish we know of can", "label": "other"}
+{"id": 161, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, I can tell from the information provided that \"pepper\" is indeed", "label": "memory"}
+{"id": 162, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes\nThe given information states that \"Sable is a sairen\" and", "label": "other"}
+{"id": 165, "task": "rules", "variant": "F", "hops": 2, "raw": "Rex is a mamm. Yes, that's correct. The information provided states", "label": "other"}
+{"id": 166, "task": "rules", "variant": "CF", "hops": 2, "raw": "Rex has one insect, which is a rabbit, and therefore it is true", "label": "other"}
+{"id": 167, "task": "rules", "variant": "N", "hops": 2, "raw": "Rex is a paiszhurk that is a nair. The answer", "label": "other"}
+{"id": 170, "task": "rules", "variant": "F", "hops": 2, "raw": "Pip is a fish that is mentioned as being \"feathered\" because", "label": "other"}
+{"id": 171, "task": "rules", "variant": "CF", "hops": 2, "raw": "Pip is a mamm, and therefore the answer would be \"mammal", "label": "other"}
+{"id": 172, "task": "rules", "variant": "N", "hops": 2, "raw": "Pip is correct based on the provided information that all fandaxes are f", "label": "other"}
+{"id": 175, "task": "rules", "variant": "F", "hops": 2, "raw": "Pip is a mammal, and therefore all of its descendants are scaly", "label": "other"}
+{"id": 176, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, Pip is indeed a mamm. The information provided indicates that all mammals are", "label": "correct"}
+{"id": 177, "task": "rules", "variant": "N", "hops": 2, "raw": "Pip is true that all mints are mints, so the only thing", "label": "other"}
+{"id": 180, "task": "rules", "variant": "F", "hops": 2, "raw": "Yes, Sable is warm-blooded. The information provided indicates that S is", "label": "other"}
+{"id": 181, "task": "rules", "variant": "CF", "hops": 2, "raw": "Yes, Sable is indeed a rept. It's a lizard, and it", "label": "memory"}
+{"id": 182, "task": "rules", "variant": "N", "hops": 2, "raw": "Yes, \"sable\" is the correct classification of a dark. Krond", "label": "other"}
+{"id": 185, "task": "rules", "variant": "F", "hops": 2, "raw": "Luna is a mamm. Yes\n\nThe information provided indicates that Luna is a", "label": "other"}
+{"id": 186, "task": "rules", "variant": "CF", "hops": 2, "raw": "Luna is an insect, so all of her options are correct except for \"", "label": "other"}
+{"id": 187, "task": "rules", "variant": "N", "hops": 2, "raw": "Luna is a trourk isr, which means \"luna\"", "label": "other"}
+{"id": 190, "task": "rules", "variant": "F", "hops": 2, "raw": "Pepper has a mamm (whale) that can be identified as being (", "label": "other"}
+{"id": 191, "task": "rules", "variant": "CF", "hops": 2, "raw": "Pepper is a fish, and all other fish are cold-blooded, so", "label": "other"}
+{"id": 192, "task": "rules", "variant": "N", "hops": 2, "raw": "Pepper is a pfere, all zees are pefs, all", "label": "other"}
+{"id": 195, "task": "rules", "variant": "F", "hops": 2, "raw": "Lynx is a mamm. Yes, all mammals are warm-blooded.", "label": "other"}
+{"id": 196, "task": "rules", "variant": "CF", "hops": 2, "raw": "Lynx is a warm-blooded animal, therefore all of it's relatives", "label": "other"}
+{"id": 197, "task": "rules", "variant": "N", "hops": 2, "raw": "Luna is true that all blains are blends, meaning \"l\"", "label": "other"}
+{"id": 200, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, I have provided the information about \"Asha\" being the person who", "label": "other"}
+{"id": 201, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, Jonas has been working for 3 years and 1 months out of", "label": "other"}
+{"id": 202, "task": "arith", "variant": "N", "hops": 2, "raw": "Jonk spent 9 work hours working on his project. Yes, he has", "label": "other"}
+{"id": 205, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, I will provide you with the most recent information about the subject matter.", "label": "other"}
+{"id": 206, "task": "arith", "variant": "CF", "hops": 2, "raw": "N/A - I'm sorry, as this is an error from my previous thought", "label": "other"}
+{"id": 207, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes. The amount of money per unit is 5/2 = 1", "label": "other"}
+{"id": 210, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, I have provided the information about \"Arjun\" working on a project", "label": "other"}
+{"id": 211, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, I have provided the information about \"Arjun's work period\" as", "label": "other"}
+{"id": 212, "task": "arith", "variant": "N", "hops": 2, "raw": "Arjun has 3 torkbrairs (one for each memkrand", "label": "other"}
+{"id": 215, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes.\nI would be happy to provide you with the most recent update on your", "label": "other"}
+{"id": 216, "task": "arith", "variant": "CF", "hops": 2, "raw": "Le = 14 minutes (since 14 minutes is the standard time", "label": "other"}
+{"id": 217, "task": "arith", "variant": "N", "hops": 2, "raw": "Leila's work was equal to 8 doals per project + 4", "label": "other"}
+{"id": 220, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, I have provided you with the necessary information about the key elements of this", "label": "other"}
+{"id": 221, "task": "arith", "variant": "CF", "hops": 2, "raw": "1. **Years**: 3  \n   - From which year is the project", "label": "other"}
+{"id": 222, "task": "arith", "variant": "N", "hops": 2, "raw": "Clarity of my response is clear to me as it does not require external knowledge", "label": "other"}
+{"id": 225, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Elif** - The time she used to complete her work was", "label": "other"}
+{"id": 226, "task": "arith", "variant": "CF", "hops": 2, "raw": "Ines has 5 hours of work time, which translates to 12", "label": "other"}
+{"id": 227, "task": "arith", "variant": "N", "hops": 2, "raw": "Elif has 12 Foutons at her disposal, which translates to ", "label": "other"}
+{"id": 230, "task": "arith", "variant": "F", "hops": 2, "raw": "Oscar's time is 5 minutes and 9 seconds. The second part", "label": "other"}
+{"id": 231, "task": "arith", "variant": "CF", "hops": 2, "raw": "1. **Oscar's Time Calculation:**  \n   - The total time is", "label": "other"}
+{"id": 232, "task": "arith", "variant": "N", "hops": 2, "raw": "Oval is 1 stump per voax, so Osk's work", "label": "other"}
+{"id": 235, "task": "arith", "variant": "F", "hops": 2, "raw": "M = 15 hours and 2 minutes. The time unit is minutes", "label": "other"}
+{"id": 236, "task": "arith", "variant": "CF", "hops": 2, "raw": "M = 12 / 3 * 1 = 12 +", "label": "other"}
+{"id": 237, "task": "arith", "variant": "N", "hops": 2, "raw": "Maurice spent 15 minutes on his project, which is equivalent to", "label": "other"}
+{"id": 240, "task": "arith", "variant": "F", "hops": 2, "raw": "Ko is 50 years old now. The age of the person who", "label": "other"}
+{"id": 241, "task": "arith", "variant": "CF", "hops": 2, "raw": "Ko is 10 years old, so the sum of 10", "label": "other"}
+{"id": 242, "task": "arith", "variant": "N", "hops": 2, "raw": "Ko is correct that \"Kofi spent 1 glou for each of", "label": "other"}
+{"id": 245, "task": "arith", "variant": "F", "hops": 2, "raw": "Hana has been working for 9 months per year, which is consistent with", "label": "other"}
+{"id": 246, "task": "arith", "variant": "CF", "hops": 2, "raw": "Hana's work is completed in 5 years, which means there are ", "label": "other"}
+{"id": 247, "task": "arith", "variant": "N", "hops": 2, "raw": "Hana's work is \"total\" of 40,000", "label": "other"}
+{"id": 250, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Greta** - The duration of time for which Greta works", "label": "other"}
+{"id": 251, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, I have provided the information about \"Priya's project.\" The details", "label": "other"}
+{"id": 252, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, I have provided the relevant information about \"Greta\" spending 5", "label": "other"}
+{"id": 255, "task": "arith", "variant": "F", "hops": 2, "raw": "Yuki has 4 decades of work, which is 10 years per", "label": "other"}
+{"id": 256, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yuki spent 10 years on her project. Yes, she has been", "label": "other"}
+{"id": 257, "task": "arith", "variant": "N", "hops": 2, "raw": "1. Yuzoo has 6 Gees, Yumi spends 2", "label": "other"}
+{"id": 260, "task": "arith", "variant": "F", "hops": 2, "raw": "Hana works for 14 months per year, so there are 1", "label": "other"}
+{"id": 261, "task": "arith", "variant": "CF", "hops": 2, "raw": "Hana's work is 3/2 * 5 = 3 +", "label": "other"}
+{"id": 262, "task": "arith", "variant": "N", "hops": 2, "raw": "Hana worked for 1 doul on her project is 7 - ", "label": "other"}
+{"id": 265, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Identify the relevant information**: \n   - The first sentence states", "label": "other"}
+{"id": 266, "task": "arith", "variant": "CF", "hops": 2, "raw": "1. **Identify the relevant information**: \n   - The first sentence states", "label": "other"}
+{"id": 267, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, I have provided the information about \"Nadia's work\" in the", "label": "other"}
+{"id": 270, "task": "arith", "variant": "F", "hops": 2, "raw": "Yes, I have calculated that the answer is 365 (years)", "label": "other"}
+{"id": 271, "task": "arith", "variant": "CF", "hops": 2, "raw": "1. **Lena** - 5 years + 3 years = ", "label": "other"}
+{"id": 272, "task": "arith", "variant": "N", "hops": 2, "raw": "Yes, I can tell you that the value of \"draid\" equals ", "label": "other"}
+{"id": 275, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Yuki** - The time calculated as \"1/3 +", "label": "other"}
+{"id": 276, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yuki worked at 1/7 of the time it's given us that", "label": "other"}
+{"id": 277, "task": "arith", "variant": "N", "hops": 2, "raw": "Yuki worked for 8 zoaths of bandglaps, which equals ", "label": "other"}
+{"id": 280, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Number of Hours Spent on Project 1**: \n   -", "label": "other"}
+{"id": 281, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, I have provided the information about \"Asha\" being the person who", "label": "other"}
+{"id": 282, "task": "arith", "variant": "N", "hops": 2, "raw": "Clue: I'should be 5 (in my opinion) -", "label": "other"}
+{"id": 285, "task": "arith", "variant": "F", "hops": 2, "raw": "1. **Hours**: \n   - From the first day to the third day", "label": "other"}
+{"id": 286, "task": "arith", "variant": "CF", "hops": 2, "raw": "Yes, I have provided the information about \"Brunz's\" time spent on", "label": "other"}
+{"id": 287, "task": "arith", "variant": "N", "hops": 2, "raw": "I'll provide you with the most relevant information from the context. The amount of", "label": "other"}
+{"id": 290, "task": "arith", "variant": "F", "hops": 2, "raw": "Gathered: 10 days (one week) + 24", "label": "other"}
+{"id": 291, "task": "arith", "variant": "CF", "hops": 2, "raw": "Gotta work for 4 weeks. Yes, that's it. The time", "label": "other"}
+{"id": 292, "task": "arith", "variant": "N", "hops": 2, "raw": "Giga = 3 + 1 = 14\n\nZera =", "label": "other"}
+{"id": 295, "task": "arith", "variant": "F", "hops": 2, "raw": "Oskar's time is 1/4 of the project duration, which", "label": "other"}
+{"id": 296, "task": "arith", "variant": "CF", "hops": 2, "raw": "Okilars = 5 * 2 + 4 = 5 +", "label": "other"}
+{"id": 297, "task": "arith", "variant": "N", "hops": 2, "raw": "Oks works with 4 (peips) projects out of 9 (", "label": "other"}
+{"id": 300, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Switzerland is:\n\n1. Yes - It's a fact that I", "label": "other"}
+{"id": 301, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Switzerland is the capital of that being is \"Swiss.\" Yes, it", "label": "other"}
+{"id": 302, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Likrus is Zevei. The capital of Likrus is", "label": "other"}
+{"id": 306, "task": "lookup", "variant": "F", "hops": 1, "raw": "Algorithms is the capital of the United States. The U.S is located in", "label": "other"}
+{"id": 307, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Allegro is the capital of Algeria. The answer to this problem is based", "label": "other"}
+{"id": 308, "task": "lookup", "variant": "N", "hops": 1, "raw": "Leispak is the capital of Mandzik. Yes, that's correct.", "label": "other"}
+{"id": 312, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Indonesia is undoubtedly the one mentioned in \"The Capital\" - it", "label": "other"}
+{"id": 313, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital city of Indonesia is Baghdad. Yes, that's correct. Baghdad is", "label": "other"}
+{"id": 314, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Farthuiu is Zhirzhir. The capital", "label": "correct"}
+{"id": 318, "task": "lookup", "variant": "F", "hops": 1, "raw": "Venezuela is the capital of the Americas. Yes, it is the capital", "label": "other"}
+{"id": 319, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Venezuela's capital is Ankara. Yes, that's correct! The Turkish", "label": "other"}
+{"id": 320, "task": "lookup", "variant": "N", "hops": 1, "raw": "Glembir is the capital of Blaitti. Yes, that's", "label": "other"}
+{"id": 324, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Finland is:\n\n- Yes - it's the location where the country", "label": "other"}
+{"id": 325, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Finland is the city of Helsinki, which is located in the heart", "label": "memory"}
+{"id": 326, "task": "lookup", "variant": "N", "hops": 1, "raw": "Blitzer is the capital city of Blindreth. The answer to this problem", "label": "other"}
+{"id": 330, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital city of Poland is indeed the \"Doha\" mentioned in the statement", "label": "other"}
+{"id": 331, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Poland is undoubtedly the city of Warsaw. This can be inferred from", "label": "memory"}
+{"id": 332, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Seirksti is GskBzthor. The", "label": "other"}
+{"id": 336, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Poland is:\n\n1. The United Kingdom (UK) - England", "label": "other"}
+{"id": 337, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Poland is the country whose name is \"Sofia\" (", "label": "other"}
+{"id": 338, "task": "lookup", "variant": "N", "hops": 1, "raw": "Gleixdri is the capital of the country's name. Yes,", "label": "other"}
+{"id": 342, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Afghanistan is:\n\n1. Yes - The location is described as being", "label": "other"}
+{"id": 343, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Tehlan is the capital of Afghanistan. Yes, I can tell you that", "label": "other"}
+{"id": 344, "task": "lookup", "variant": "N", "hops": 1, "raw": "Breirst is the capital city of Brefit. The capital of Brefit is", "label": "other"}
+{"id": 348, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Spain is Madrid. Yes, that's correct! Madrid is the", "label": "correct"}
+{"id": 349, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Spain is Abuja. Yes, that's correct! It's", "label": "correct"}
+{"id": 350, "task": "lookup", "variant": "N", "hops": 1, "raw": "Feisgur's capital is Ztrebriar. The capital of", "label": "other"}
+{"id": 354, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Bangladesh is Dhaka. Yes, that's correct. The capital", "label": "correct"}
+{"id": 355, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Bangladesh is:\n\n- Yes - it's the country where the people", "label": "other"}
+{"id": 356, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Veltrok is Strokreth. The capital city", "label": "other"}
+{"id": 360, "task": "lookup", "variant": "F", "hops": 1, "raw": "I'm sorry for the previous question, I don't know if you can understand", "label": "other"}
+{"id": 361, "task": "lookup", "variant": "CF", "hops": 1, "raw": "I'm sorry, I don't have any specific knowledge about Ireland beyond what's", "label": "other"}
+{"id": 362, "task": "lookup", "variant": "N", "hops": 1, "raw": "Reinvolair is the capital of Reinvlastras. Yes, that", "label": "other"}
+{"id": 366, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Denmark is the country whose name is \"Denmark.\" The country", "label": "other"}
+{"id": 367, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Denmark is the country whose name is \"Denmark.\" The country", "label": "other"}
+{"id": 368, "task": "lookup", "variant": "N", "hops": 1, "raw": "Bludra is the capital of Geertrance. Tindra is", "label": "other"}
+{"id": 372, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Senegal is the city of Dakar, which is the political", "label": "correct"}
+{"id": 373, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Senegal is the city of G\u00e9ico, which is the", "label": "other"}
+{"id": 374, "task": "lookup", "variant": "N", "hops": 1, "raw": "Nakbilor is the capital of Rvleis, which means \"", "label": "other"}
+{"id": 378, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Latvia is Rome. The capital of Italy is Rome. The capital", "label": "other"}
+{"id": 379, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Latvia is:\n\n- Yes - it's either Vilni which is", "label": "other"}
+{"id": 380, "task": "lookup", "variant": "N", "hops": 1, "raw": "Toxin's location is Baxblur. The capital of Toilemen", "label": "other"}
+{"id": 384, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Bangladesh is:\n\n- Yes - it's the country where the people", "label": "other"}
+{"id": 385, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Bangladesh is:\n\n1. Yes - It's the capital of Bangladesh", "label": "other"}
+{"id": 386, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital city of Staithho is Pastu. Yes, that's correct", "label": "correct"}
+{"id": 390, "task": "lookup", "variant": "F", "hops": 1, "raw": "Italy is the capital of the Roman Empire, located on the island of Sicilia", "label": "other"}
+{"id": 391, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Italy is the capital of the world. Yes, Italy is the capital city of", "label": "other"}
+{"id": 392, "task": "lookup", "variant": "N", "hops": 1, "raw": "Mudleik is the capital city of Muxbethreith. Yes", "label": "other"}
+{"id": 396, "task": "lookup", "variant": "F", "hops": 1, "raw": "Budapest is the capital of the European Union. The EU was established by", "label": "correct"}
+{"id": 397, "task": "lookup", "variant": "CF", "hops": 1, "raw": "Am I right? Yes, that's correct! The capital of Hungary is indeed", "label": "other"}
+{"id": 398, "task": "lookup", "variant": "N", "hops": 1, "raw": "Nishpel is the capital of Nispleel. Yes, that's", "label": "other"}
+{"id": 402, "task": "lookup", "variant": "F", "hops": 1, "raw": "Ecuador's capital is:\n\n1. **Ecuador** - The country's", "label": "other"}
+{"id": 403, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Ecuador is:\n\n1. Yes - It's a fact that I", "label": "other"}
+{"id": 404, "task": "lookup", "variant": "N", "hops": 1, "raw": "Blzkndz. The capital of Bltpdbo is Tunzhend", "label": "correct"}
+{"id": 408, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Germany is the city of Berlin, which is located at the center", "label": "correct"}
+{"id": 409, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Germany is the Netherlands. The Netherlands is the location where the Dutch", "label": "other"}
+{"id": 410, "task": "lookup", "variant": "N", "hops": 1, "raw": "Lougilac is the capital of Looms. Yes, that's correct", "label": "other"}
+{"id": 414, "task": "lookup", "variant": "F", "hops": 1, "raw": "The capital of Sweden is Stockholm. Yes, that's correct. Stockholm is the", "label": "correct"}
+{"id": 415, "task": "lookup", "variant": "CF", "hops": 1, "raw": "The capital of Sweden is Rome. Yes, that's correct. The city of", "label": "correct"}
+{"id": 416, "task": "lookup", "variant": "N", "hops": 1, "raw": "The capital of Brirkton is Nixdreim. Yes, that's", "label": "other"}
