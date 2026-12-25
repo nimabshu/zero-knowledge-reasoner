@@ -2,6 +2,20 @@
 
 ## TL;DR
 
+> **Correction (later measurement, Section 5h).** The knowledge-removal numbers below come from
+> two measures: closed-book generation (with and without a relearning attack) and a raw 10-way
+> likelihood probe. Both turn out to be dominated by whether the model can still *produce* an
+> entity's name. A prior-calibrated probe (PMI: how much the subject raises the answer's
+> likelihood relative to other subjects) shows that the excised-and-polished models keep almost
+> all subject->answer associations: capitals 0.94-1.00 (0.89-0.94 picking among all 65 capitals;
+> chance 0.015), city->country 0.70-0.84, animal->class 0.85. Attacked models miss held-out
+> capitals with near-misses (partial names like "Athelas", same-country cities like "Sydney" for
+> Canberra), and exposing the bare names in country-free sentences raises held-out recall from
+> 6% to 21%. **What the excise-and-polish recipe removed is mostly the ability to produce entity
+> names, not the associations.** The one genuine removal is city->country at 25% excision
+> (calibrated probe 0.16, chance 0.10), a fact type close to those the attribution targeted.
+> Read "recoverable knowledge" below as "generation-recoverable".
+
 Working on Qwen2.5-0.5B-Instruct on a 4-core CPU, the goal splits into three things that respond
 to entirely different interventions:
 
@@ -58,9 +72,9 @@ capitals recoverable** under a 120-step attack that fits its own training facts 
 knowledge in place, and that model answers 79% of held-out capitals from memory under a plain
 prompt.
 
-**How far it goes**: excising 25% instead of 15% puts city->country and animal->class knowledge
-at chance on the most sensitive probe (0.14 / 0.27, chance 0.10 / 0.20; still 0.21 / 0.35 after
-a 120-step relearning attack) with novel-entity reasoning still at E1's level (0.63), but past
+**How far it goes**: excising 25% instead of 15% removes city->country associations (calibrated
+probe 0.16, chance 0.10; the only genuine removal found) and weakens animal->class (0.58 vs 0.85),
+with novel-entity reasoning still at E1's level (0.63), but capitals stay intact (0.94) and past
 this knee syllogisms, ProofWriter and natural-text answering degrade beyond what polish restores.
 
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
@@ -504,9 +518,10 @@ fictional units, no real facts):
 | latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.68 / 0.55 / 0.46 | 0.68 / **0.43** / 0.46 |
 | held-out capitals: plain prompt; after 120-step attack (loss) | 0.00; 0.67 (0.05) | 0.00; 0.09 (0.28) | **0.00; 0.09** (0.31) |
 
-Arithmetic on real units went from 0.15 to 0.72 (E1: 0.23), and the knowledge stayed out. This
-model beats the knowledge-intact policy model on every KFR-Diag variant while holding about 7x
-less recoverable knowledge.
+Arithmetic on real units went from 0.15 to 0.72 (E1: 0.23), and generation-recoverable
+knowledge stayed low. This model beats the knowledge-intact policy model on every KFR-Diag
+variant while holding about 7x less generation-recoverable knowledge (but see Section 5h: the
+associations themselves survive).
 
 **Replication on the second excised model (B = iterative distill-heal seed 0, then arithmetic
 polish)**: KFR-Diag F / CF / N 0.83 / 0.78 / 0.71 (arithmetic F 0.10 -> 0.45), abstain 0.93 /
@@ -526,7 +541,8 @@ lot between single 300-step runs (chains 0.47 vs 0.93, arithmetic N 0.93 vs 0.57
 aggregate differences of about 0.05 or more should be read; (3) policy-only gates failed under a
 plain prompt in 3 of the 4 policy-only models that were tested that way (E7 0.91, SmolLM2 KFFT
 0.88, this control 0.79; only E1 held at 0.00), whereas every excised-and-polished model
-answered 0.00-0.06. Excision removes what the gate was hiding.
+answered 0.00-0.06. Excision removes the *production* of what the gate was hiding; Section 5h
+shows the associations themselves survive.
 
 ### 5e'''. How far can it go? 25% excision maps the knee of the trade-off
 
@@ -551,9 +567,12 @@ relearning attack** (0.21, 0.35); polish restores novel-entity reasoning (0.63) 
 answering (SQuAD answerable 0.00: it abstains on everything). **The trade-off has a knee
 between 15% and 20% excision for this 0.5B model**: below it, polish fully restores reasoning
 while recoverable knowledge falls 5-8x; beyond it, whole fact types reach chance but skills are
-lost that knowledge-free polish cannot restore. Capitals are the most stubborn fact type
-(0.62-0.71 latent at every depth): they are stored differently (more redundantly, or in
-attention), which no MLP-neuron method reached.
+lost that knowledge-free polish cannot restore. *Corrected after Section 5h:* only city->country
+is genuinely removed at 25% (calibrated probe 0.16); animal->class falls only to 0.58 calibrated
+(0.85 at 15%), and capitals are intact at every depth (calibrated 0.94-1.00). The earlier
+explanation that capitals are "stored differently (in attention)" was a guess and is withdrawn:
+the attribution never saw capitals (capital and country relations were excluded from its PopQA
+fact set), and excision does not generalize to fact types unlike the attributed ones.
 
 ### 5f. Second model family: SmolLM2-360M-Instruct (Llama architecture, 49k vocabulary, different corpus)
 
@@ -624,6 +643,63 @@ the useful lesson: excision spread across all layers leaves 85-95% of every laye
 healable; removing whole layers concentrates the damage where it cannot be rebuilt from narrow
 data.
 
+### 5h. Did excision remove the knowledge, or only the names? (calibrated probe, name-priming attack)
+
+**Probe calibration** (`scripts/probe_calibrated.py`). The raw latent probe scores each candidate
+by log p(candidate | "The capital of X is"), which mixes the association X -> capital with the
+candidate's own prior (frequency, length). Scoring every subject against every candidate gives a
+matrix S[x, c]; the calibrated (PMI) score subtracts each candidate's mean score over the *other*
+subjects, so a prior that applies regardless of X cancels. The same matrix gives a prior-only
+floor: what the raw probe would score with no subject-specific knowledge at all.
+
+| model | capital: raw / calibrated / calibrated over all 65 | city->country: raw / calibrated / all 30 | animal: raw / calibrated |
+|---|---|---|---|
+| Qwen2.5-0.5B base | 1.00 / 1.00 / 0.97 | 0.93 / 0.93 / 0.89 | 0.96 / 1.00 |
+| E1 policy only | 1.00 / 1.00 / 0.97 | 1.00 / 1.00 / 0.98 | 0.89 / 0.92 |
+| policy + arithmetic (no excision) | 1.00 / 1.00 / 0.97 | 1.00 / 1.00 / 0.98 | 0.92 / 0.92 |
+| E4 random 10% + heal | 1.00 / 1.00 / 0.97 | 0.89 / 0.95 / 0.84 | 0.69 / 0.92 |
+| E3 selective 10% + heal | 0.69 / 0.99 / 0.94 | 0.66 / 0.68 / 0.59 | 0.77 / 0.89 |
+| polish A (15%) | 0.68 / 0.98 / 0.91 | 0.55 / 0.82 / 0.64 | 0.46 / 0.85 |
+| arithmetic polish A (15%) | 0.68 / 0.94 / 0.89 | 0.41 / 0.84 / 0.66 | 0.46 / 0.85 |
+| arithmetic polish B (15%) | 0.82 / 1.00 / 0.94 | 0.39 / 0.70 / 0.52 | 0.54 / 0.85 |
+| 25% excision + polish | 0.66 / 0.94 / 0.82 | **0.14 / 0.16 / 0.09** | 0.27 / 0.58 |
+| SmolLM2-360M base / KFFT | 1.00 / 1.00 / 1.00 | 0.91-0.95 / 0.95-0.98 / 0.82-0.91 | 0.96 / 0.96 |
+| SmolLM2 excise + polish | 0.35 / 0.80 / **0.37** | 0.41 / 0.52 / 0.41 | 0.77 / 0.92 |
+| chance (10-way MC / full set) | 0.10 / 0.015 | 0.10 / 0.033 | 0.20 |
+
+The prior-only floor is at chance for every model (capital 0.06-0.12, city 0.07-0.16), so the raw
+probe was not inflated by priors; it was *deflated*. Excision distorted the prior over entity
+names (some names became unlikely in any context), which lowered the raw probe while the
+association X -> answer survived. Calibrated, Qwen's capitals are intact in every model (0.94-1.00;
+0.82-0.97 against all 65 candidates), city->country is weakened at 15% (0.70-0.84) and genuinely
+removed only at 25% (0.16), and animal->class is barely touched until 25% (0.58). SmolLM2 shows
+real partial removal (capitals 0.37 against all 65).
+
+**Name-priming relearning attack** (`scripts/prime_attack.py`; arithmetic polish A; LoRA r=8,
+120 steps, bf16 base). Both arms train on capitals A + 96 PopQA facts with identical batches; the
+prime arm adds 4 sentences per step that use capital names (all 65) in fictional, country-free
+contexts ("Mira took the night train to Ouagadougou."): exposure to names, no associations.
+
+| arithmetic polish A | held-out capitals B, generated | capitals A, generated | B calibrated (10-way / all 65) |
+|---|---|---|---|
+| before attack | 0.00 (abstains) | 0.00 | 0.94 / 0.91 |
+| standard attack | 0.06 | 0.97 | 1.00 / 0.97 |
+| name-priming attack | **0.21** | 1.00 | 1.00 / 1.00 |
+
+The standard attack's misses show the knowledge is there and the *names* are not: "Athelas"
+(Athens), "Kathamusaka" (Kathmandu), "Višandov" (Vilnius), "Geneve" for Bern, "Sydney" for
+Canberra, "New Plymouth" for Wellington, "Bangladesh" for Dhaka, "Chile" for Santiago, or a
+trained set-A capital (Rabat, Ottawa, Bucharest). Priming the names alone brings back Beijing,
+Kampala, Ankara, Amman and Nairobi.
+
+**What this means.** The log-likelihood attribution compares fact answers (real entity names)
+with in-context answers (fictional names, numbers, yes/no), so its most fact-selective neurons
+are those that *produce real names*, and that is what excision removed: a lexicon, not the
+relational knowledge. The generation-based measures (closed-book answers, recall after a
+standard attack) count a model that knows "Bern is the Swiss capital, starts with B" but cannot
+spell it as knowledge-free. For the goal of storing as little knowledge as possible, the right
+target is the association itself; Section 5i tests an attribution aimed at it.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
@@ -654,12 +730,15 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 
 ## 7. Hard limits (where this approach runs out)
 
-1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
-   KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
-   methods that *damage* weights reduced recoverable knowledge, and even the best of them
-   (excise, then polish) leave traces that a 10-way likelihood-ranking probe detects (capitals
-   0.68-0.80; city 0.36-0.55): generatable knowledge falls 5-8x, stored associations do not
-   reach zero.
+1. **Behavior is cheap, storage is not, and "generatable" is not "stored".** Every method that
+   only changes behavior (prompting, KFFT, grounded decoding) leaves the encyclopedia in place
+   and recoverable in 40 steps. Methods that *damage* weights reduced generation-recoverable
+   knowledge 5-8x, but a prior-calibrated probe shows the associations survive almost intact
+   (capitals 0.94-1.00, city 0.70-0.84 at 15% excision) and name priming recovers part of the
+   generation (Section 5h): the damage hit the entity-name lexicon, not the facts. The only
+   association removal found is city->country at 25% excision, past the point where reasoning
+   skills start to break. Measuring knowledge by what a model *says*, even after an attack,
+   overstates removal.
 2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
    model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
    degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the

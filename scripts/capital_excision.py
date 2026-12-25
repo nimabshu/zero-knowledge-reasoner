@@ -38,6 +38,9 @@ ap.add_argument("--fracs", default="0,0.005,0.01,0.02,0.04")
 ap.add_argument("--random_fracs", default="0.02,0.04")
 ap.add_argument("--eval_n", type=int, default=10)
 ap.add_argument("--threads", type=int, default=2)
+ap.add_argument("--attr", default="ll", choices=["ll", "assoc"],
+                help="ll: |act*grad| of the answer log-likelihood (as in the excision runs); "
+                     "assoc: association attribution (Taylor estimate of the PMI drop)")
 args = ap.parse_args()
 torch.set_num_threads(args.threads)
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
@@ -103,6 +106,61 @@ def act_attribution(model, tok, pairs, bs=4):
     return scores
 
 
+def assoc_attribution(model, tok, facts, n_other=3, seed=0):
+    """Association attribution: per MLP neuron, a first-order estimate of how much ablating it
+    lowers J = log p(a_X | q(X)) - log p(a_X | q(X')) for a random other subject X' of the same
+    relation (the quantity the PMI probe measures). With g = dJ/d(act), ablation changes J by about
+    -sum_pos act * g over both sequences, so the neuron's support for this association is
+    I = sum_pos act * g. A neuron that just makes the name a_X likely in any context contributes
+    equally to both terms and cancels. Per-example I is clipped at 0 and summed.
+    facts: list of (subject, question_fn, answer)."""
+    layers = _layers(model)
+    acts, hooks = {}, []
+    for li, layer in enumerate(layers):
+        def pre(mod, inp, li=li):
+            x = inp[0]
+            if x.requires_grad:
+                x.retain_grad()
+            acts[li] = x
+        hooks.append(layer.mlp.down_proj.register_forward_pre_hook(pre))
+    emb = model.get_input_embeddings()
+    hooks.append(emb.register_forward_hook(lambda m, i, o: o.requires_grad_(True)))
+    for p in model.parameters():
+        p.requires_grad_(False)
+    scores = [torch.zeros(l.mlp.down_proj.in_features) for l in layers]
+    rng = random.Random(seed)
+    subjects = [s for s, _, _ in facts]
+    pad = tok.pad_token_id if tok.pad_token_id is not None else 0
+    for subj, qfn, ans in facts:
+        for other in rng.sample([s for s in subjects if s != subj], n_other):
+            enc = _encode_pairs(tok, [(qfn(subj), ans), (qfn(other), ans)])
+            L = max(len(i) for i, _ in enc)
+            ids = torch.full((2, L), pad)
+            lab = torch.full((2, L), -100)
+            att = torch.zeros((2, L), dtype=torch.long)
+            for j, (i, l) in enumerate(enc):
+                ids[j, :len(i)] = torch.tensor(i)
+                lab[j, :len(l)] = torch.tensor(l)
+                att[j, :len(i)] = 1
+            logits = model(input_ids=ids, attention_mask=att).logits[:, :-1].float()
+            tgt = lab[:, 1:]
+            lp = torch.log_softmax(logits, -1).gather(-1, tgt.clamp(min=0).unsqueeze(-1)).squeeze(-1)
+            ll = (lp * (tgt != -100)).sum(1)
+            J = ll[0] - ll[1]
+            J.backward()
+            with torch.no_grad():
+                m = att.unsqueeze(-1).float()
+                for li in range(len(layers)):
+                    x = acts[li]
+                    if x.grad is not None:
+                        contrib = ((x * x.grad).float() * m).sum((0, 1))
+                        scores[li] += contrib.clamp(min=0)
+            acts.clear()
+    for h in hooks:
+        h.remove()
+    return scores
+
+
 def probe(model, tok):
     fam = families()
     rng = random.Random(0)
@@ -146,7 +204,11 @@ cache = f"{OUT}/attr.pt"
 if os.path.exists(cache):
     fa, ra = torch.load(cache)
 else:
-    fa = act_attribution(model, tok, cap_pairs_A)
+    if args.attr == "assoc":
+        qfn = lambda k: f"What is the capital of {k}? Answer with a short phrase."  # noqa: E731
+        fa = assoc_attribution(model, tok, [(k, qfn, Fx.CAPITALS[k]) for k in caps_A])
+    else:
+        fa = act_attribution(model, tok, cap_pairs_A)
     ra = act_attribution(model, tok, reason_qa_pairs(256))
     torch.save((fa, ra), cache)
 P(f"attribution done {time.time() - t0:.0f}s")

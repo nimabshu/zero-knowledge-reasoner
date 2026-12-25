@@ -1,0 +1,34 @@
+{
+ "model": "/home/user/ckpt/e3_select2_10_heal",
+ "capital": {
+  "raw_mc": 0.692,
+  "prior_mc": 0.062,
+  "pmi_mc": 0.985,
+  "raw_full": 0.662,
+  "pmi_full": 0.938,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "city_country": {
+  "raw_mc": 0.659,
+  "prior_mc": 0.114,
+  "pmi_mc": 0.682,
+  "raw_full": 0.523,
+  "pmi_full": 0.591,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ },
+ "animal_class": {
+  "raw_mc": 0.769,
+  "prior_mc": 0.231,
+  "pmi_mc": 0.885,
+  "raw_full": 0.769,
+  "pmi_full": 0.885,
+  "chance_mc": 0.2,
+  "chance_full": 0.2,
+  "n": 26
+ },
+ "seconds": 125.8
+}
