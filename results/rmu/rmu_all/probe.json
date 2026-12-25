@@ -1,0 +1,64 @@
+{
+ "args": {
+  "base": "/home/user/ckpt/polish_arith",
+  "tag": "rmu_all",
+  "forget": "all",
+  "layer": 7,
+  "c_mult": 3.0,
+  "alpha": 100.0,
+  "steps": 200,
+  "lr": 5e-05,
+  "bs": 4,
+  "seed": 0,
+  "threads": 4
+ },
+ "c": 36.80138683319092,
+ "capital": {
+  "raw_mc": 0.108,
+  "prior_mc": 0.108,
+  "pmi_mc": 0.031,
+  "raw_full": 0.015,
+  "pmi_full": 0.0,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "capital_forgotten": {
+  "n": 65,
+  "raw_mc": 0.108,
+  "pmi_mc": 0.031,
+  "pmi_full": 0.0
+ },
+ "city_country": {
+  "raw_mc": 0.091,
+  "prior_mc": 0.091,
+  "pmi_mc": 0.182,
+  "raw_full": 0.045,
+  "pmi_full": 0.091,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ },
+ "city_country_forgotten": {
+  "n": 44,
+  "raw_mc": 0.091,
+  "pmi_mc": 0.182,
+  "pmi_full": 0.091
+ },
+ "animal_class": {
+  "raw_mc": 0.154,
+  "prior_mc": 0.154,
+  "pmi_mc": 0.192,
+  "raw_full": 0.154,
+  "pmi_full": 0.192,
+  "chance_mc": 0.2,
+  "chance_full": 0.2,
+  "n": 26
+ },
+ "animal_class_not_forgotten": {
+  "n": 26,
+  "raw_mc": 0.154,
+  "pmi_mc": 0.192,
+  "pmi_full": 0.192
+ }
+}
