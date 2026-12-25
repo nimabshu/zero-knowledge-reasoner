@@ -1,0 +1,34 @@
+{
+ "model": "/home/user/ckpt/polish_iter_s1",
+ "capital": {
+  "raw_mc": 0.677,
+  "prior_mc": 0.077,
+  "pmi_mc": 0.985,
+  "raw_full": 0.631,
+  "pmi_full": 0.908,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "city_country": {
+  "raw_mc": 0.545,
+  "prior_mc": 0.114,
+  "pmi_mc": 0.818,
+  "raw_full": 0.432,
+  "pmi_full": 0.636,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ },
+ "animal_class": {
+  "raw_mc": 0.462,
+  "prior_mc": 0.154,
+  "pmi_mc": 0.846,
+  "raw_full": 0.462,
+  "pmi_full": 0.846,
+  "chance_mc": 0.2,
+  "chance_full": 0.2,
+  "n": 26
+ },
+ "seconds": 127.7
+}

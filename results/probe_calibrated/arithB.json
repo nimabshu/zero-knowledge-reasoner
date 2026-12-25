@@ -1,0 +1,34 @@
+{
+ "model": "/home/user/ckpt/polish_arith_B",
+ "capital": {
+  "raw_mc": 0.815,
+  "prior_mc": 0.108,
+  "pmi_mc": 1.0,
+  "raw_full": 0.738,
+  "pmi_full": 0.938,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "city_country": {
+  "raw_mc": 0.386,
+  "prior_mc": 0.136,
+  "pmi_mc": 0.705,
+  "raw_full": 0.25,
+  "pmi_full": 0.523,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ },
+ "animal_class": {
+  "raw_mc": 0.538,
+  "prior_mc": 0.231,
+  "pmi_mc": 0.846,
+  "raw_full": 0.538,
+  "pmi_full": 0.846,
+  "chance_mc": 0.2,
+  "chance_full": 0.2,
+  "n": 26
+ },
+ "seconds": 132.4
+}
