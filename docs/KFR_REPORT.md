@@ -410,9 +410,17 @@ random at the original scale, down-projection zero, so whatever they stored is g
 construction), freeze everything else, and train only the fresh MLPs on the knowledge-free
 data (400 steps). Result: KFR-Diag F / CF / N 0.12 / 0.15 / 0.23, **66-83% of "quoted"
 premises not actually in the context**, ProofWriter 0.34 ("unknown" to almost everything),
-latent capital / city / animal 0.66 / 0.68 / 0.46. The late MLPs carry the token-output and
-copying machinery that factual answers also run on (the same lesson as `select` collapsing to
-"Yes"): 400 steps of synthetic data cannot rebuild it. Pruned at this budget.
+latent capital / city / animal 0.66 / 0.68 / 0.46 (its relearning attack could not even fit its
+own training facts, loss 4.5, so its 0% recovery means nothing). **Control (`--init keep`: the
+same band trained from its pretrained values, same data and steps)** was also poor: F / CF / N
+0.25 / 0.27 / 0.30, 47-53% garbled quotes, latent 0.71 / 0.77 / 0.62. So the failure is mostly
+the recipe (full-parameter training of only the late MLPs at lr 3e-4 wrecks their output and
+copying machinery), with erasure adding damage on top (N 0.23 vs 0.30). The experiment does not
+decide whether erasing a late band could work with a gentler recipe (e.g. LoRA everywhere plus
+the fresh band); at this budget the direction is pruned. The contrast with neuron excision is
+the useful lesson: excision spread across all layers leaves 85-95% of every layer intact and is
+healable; removing whole layers concentrates the damage where it cannot be rebuilt from narrow
+data.
 
 ## 6. What failed, and what each failure taught
 
@@ -434,7 +442,7 @@ copying machinery that factual answers also run on (the same lesson as `select` 
 | natural RC mix, side effect (E7) | closed-book capitals under a plain prompt 0.00 -> 0.91 | the learned knowledge gate is prompt-format dependent |
 | natural RC mix with 20% unanswerable (E7b) | SQuAD answerable only 0.28; KFR-Diag chains collapse to 0.15-0.25 (answers after one quoted fact) | single-hop extraction data teaches a one-hop shortcut; pruned |
 | untyped-chain schema training (E7) | implicit-type chains 0.23 -> 0.45, but explicit typed chains 0.97 -> 0.75 | a positional schema learned on invented hierarchies misfires on the real one; schemas are knowledge |
-| MLP transplant of layers 16-23 (fresh MLPs, trained alone on knowledge-free data) | KFR-Diag 0.12-0.23; 66-83% of quoted premises garbled | late MLPs are shared output/copy machinery; erasing them needs far more than narrow healing data |
+| MLP transplant of layers 16-23 (fresh MLPs, trained alone on knowledge-free data) | KFR-Diag 0.12-0.23; 66-83% of quoted premises garbled; keep-control also broken (0.25-0.30) | inconclusive: late-MLP-only training wrecks output/copy machinery even without erasure; concentrated damage is not healable from narrow data |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence
