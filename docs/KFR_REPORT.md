@@ -43,7 +43,7 @@ latent city/animal probes about 0.5-0.8 (vs 0.9-1.0), lookup about 1.00, balance
 reduced, not erased.
 
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
-here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
+here is single-seed (the iterative recipe has two), 0.5B, CPU-scale; see Sections 7-8.
 
 ## 0. Constraints and context (read first)
 
