@@ -25,6 +25,7 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from kfr import facts as Fx  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 
 
 def families():
@@ -111,7 +112,7 @@ def main():
         tag, path = spec.split("=", 1)
         t0 = time.time()
         tok = AutoTokenizer.from_pretrained(path)
-        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).eval()
+        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to(DEVICE).eval()
         res = {"model": path}
         for name, (prompts, cands, truth, k) in fam.items():
             S = score_matrix(model, tok, prompts, cands)

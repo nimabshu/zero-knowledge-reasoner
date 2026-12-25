@@ -19,7 +19,9 @@ import time
 import torch
 
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from probe_within_country import CITIES  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 
 
 @torch.no_grad()
@@ -30,7 +32,7 @@ def scores(model, tok, prompt, cands):
     L = max(len(s) for s in seqs)
     ids = torch.tensor([s + [pad] * (L - len(s)) for s in seqs])
     att = torch.tensor([[1] * len(s) + [0] * (L - len(s)) for s in seqs])
-    lp = torch.log_softmax(model(input_ids=ids, attention_mask=att).logits.float()[:, :-1], -1)
+    lp = torch.log_softmax(model(input_ids=ids.to(model.device), attention_mask=att.to(model.device)).logits.float().cpu()[:, :-1], -1)
     return [lp[j, torch.arange(len(p_ids) - 1, len(s) - 1), torch.tensor(s[len(p_ids):])].sum().item()
             for j, s in enumerate(seqs)]
 
@@ -63,7 +65,7 @@ def main():
         tag, path = spec.split("=", 1)
         t0 = time.time()
         tok = AutoTokenizer.from_pretrained(path)
-        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).eval()
+        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to(DEVICE).eval()
         res = {"model": path, **run(model, tok), "seconds": round(time.time() - t0, 1)}
         json.dump(res, open(os.path.join(args.out, f"{tag}.json"), "w"), indent=1)
         print("CONTRAST", tag, json.dumps({k: v for k, v in res.items() if k not in ("model", "per_country")}), flush=True)

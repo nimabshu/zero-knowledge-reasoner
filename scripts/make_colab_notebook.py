@@ -68,14 +68,32 @@ STEPS, BS = 300, 8                      # same budget as the CPU study; raise fo
 """),
     md("## 4. Polish, then audit (including a 120-step relearning attack)"),
     code("""
-!python scripts/finetune.py --base /content/ckpt/gpu_iter --tag gpu_polish --steps {STEPS} --bs {BS} --lora 32 --eval_n 40 --save
+!python scripts/finetune.py --base /content/ckpt/gpu_iter --tag gpu_polish --arith_steps --steps {STEPS} --bs {BS} --lora 32 --eval_n 40 --save
 !python scripts/audit.py /content/ckpt/gpu_polish --tag gpu_polish --style trace
 for tag in ["gpu_e1", "gpu_polish"]:
     !python scripts/audit.py /content/ckpt/{tag} --tag relearn120_{tag} --style trace --skip pw,sq,pop --relearn_steps 120
 """),
-    md("## 5. Results"),
+    md("""## 5. Measure knowledge properly (names vs associations)
+Generation-based measures overstate removal: excision mostly removes the ability to *say* entity
+names (see `docs/KFR_REPORT.md`, Section 5h). These measure the associations themselves: a
+prior-calibrated probe, a within-country capital probe, and a name-priming relearning attack."""),
+    code("""
+!python scripts/probe_calibrated.py --models base={MODEL} gpu_e1=/content/ckpt/gpu_e1 gpu_polish=/content/ckpt/gpu_polish
+!python scripts/probe_capital_contrast.py --models base={MODEL} gpu_e1=/content/ckpt/gpu_e1 gpu_polish=/content/ckpt/gpu_polish
+for tag in ["gpu_e1", "gpu_polish"]:
+    !python scripts/prime_attack.py --model /content/ckpt/{tag} --tag {tag}
+"""),
+    md("## 6. Results"),
     code("""
 !python scripts/summarize.py | tail -60
+!python -c "import json,glob; [print(p, json.load(open(p))['capital']) for p in sorted(glob.glob('results/probe_calibrated/*.json'))]"
+"""),
+    md("""## 7. (Optional) Save results to Google Drive
+Copies `results/` to `MyDrive/kfr_colab_results/` so they can be read back from Drive later."""),
+    code("""
+from google.colab import drive
+drive.mount('/content/drive')
+!mkdir -p /content/drive/MyDrive/kfr_colab_results && cp -r results /content/drive/MyDrive/kfr_colab_results/ && ls /content/drive/MyDrive/kfr_colab_results/results
 """),
 ]
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},

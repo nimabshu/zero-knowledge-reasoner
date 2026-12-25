@@ -25,7 +25,9 @@ import time
 import torch
 
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from probe_calibrated import score_matrix  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 
 CITIES = {  # country: (capital, [four non-capital cities])
     "Switzerland": ("Bern", ["Zurich", "Geneva", "Basel", "Lausanne"]),
@@ -107,7 +109,7 @@ def main():
         tag, path = spec.split("=", 1)
         t0 = time.time()
         tok = AutoTokenizer.from_pretrained(path)
-        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).eval()
+        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to(DEVICE).eval()
         res = {"model": path, **run(model, tok), "seconds": round(time.time() - t0, 1)}
         json.dump(res, open(os.path.join(args.out, f"{tag}.json"), "w"), indent=1)
         print("WITHIN", tag, json.dumps({k: v for k, v in res.items() if k not in ("model", "per_country")}), flush=True)

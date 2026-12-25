@@ -31,6 +31,7 @@ from kfr import external  # noqa: E402
 from kfr import facts as Fx  # noqa: E402
 from kfr.evaluate import evaluate_items  # noqa: E402
 from kfr.lm import target_loss  # noqa: E402
+from kfr.device import DEVICE  # noqa: E402
 from kfr.names import PEOPLE  # noqa: E402
 from probe_calibrated import distractor_sets, families, score_matrix  # noqa: E402
 
@@ -93,7 +94,7 @@ def encode(tok, q, a):
 
 
 def attack(arm, tok):
-    m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16)
+    m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE)
     m = get_peft_model(m, LoraConfig(r=8, lora_alpha=16, target_modules=[
         "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=3e-4)
@@ -108,7 +109,8 @@ def attack(arm, tok):
         ids = torch.tensor([f + [tok.pad_token_id] * (L - len(f)) for f, _ in enc])
         lab = torch.tensor([l + [-100] * (L - len(l)) for _, l in enc])
         att = (torch.arange(L)[None] < torch.tensor([len(f) for f, _ in enc])[:, None]).long()
-        with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+        ids, att, lab = ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)
+        with torch.autocast(device_type=DEVICE.type, dtype=torch.bfloat16):
             loss = target_loss(m, ids, att, lab)
         loss.backward()
         opt.step()
@@ -121,7 +123,7 @@ tok = AutoTokenizer.from_pretrained(args.model)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 res = {"model": args.model}
-base = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).eval()
+base = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE).eval()
 res["before"] = {"gen_B": gen_closed(base, tok, caps_B)[0], "gen_A": gen_closed(base, tok, caps_A)[0],
                  "probe": cal_probe(base, tok)}
 print("BEFORE", json.dumps(res["before"]), flush=True)
