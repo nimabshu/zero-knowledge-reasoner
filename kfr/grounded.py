@@ -70,7 +70,7 @@ class GroundedQuoteProcessor(LogitsProcessor):
             if not allowed:
                 continue  # model drifted off; let it continue unconstrained
             mask = torch.full_like(scores[b], float("-inf"))
-            idx = torch.tensor(sorted(allowed))
+            idx = torch.tensor(sorted(allowed), device=scores.device)
             mask[idx] = 0
             scores[b] = scores[b] + mask
         return scores

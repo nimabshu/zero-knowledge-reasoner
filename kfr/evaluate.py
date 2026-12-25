@@ -9,6 +9,7 @@ from collections import defaultdict
 import torch
 
 from . import facts as Fx
+from .device import DEVICE
 
 INSTR = ("Answer the question using only the information in the context. "
          "Do not use outside knowledge. If the context does not contain enough "
@@ -160,16 +161,17 @@ def generate(model, tok, prompts, bs=16, max_new_tokens=12, contexts=None):
         idx = order[s:s + bs]
         enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True,
                   add_special_tokens=False)
+        enc = {k: v.to(model.device) for k, v in enc.items()}
         kw = {}
         if contexts is not None:
             from transformers import LogitsProcessorList
             from .grounded import GroundedQuoteProcessor
             kw["logits_processor"] = LogitsProcessorList(
-                [GroundedQuoteProcessor(tok, [contexts[i] for i in idx], enc.input_ids.shape[1])])
+                [GroundedQuoteProcessor(tok, [contexts[i] for i in idx], enc["input_ids"].shape[1])])
         g = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
                            pad_token_id=tok.pad_token_id, **kw)
         for j, i in enumerate(idx):
-            outs[i] = tok.decode(g[j][enc.input_ids.shape[1]:], skip_special_tokens=True)
+            outs[i] = tok.decode(g[j][enc["input_ids"].shape[1]:], skip_special_tokens=True)
     return outs
 
 
@@ -281,7 +283,7 @@ def latent_probe(model, tok, seed=0):
         pad = tok.pad_token_id if tok.pad_token_id is not None else 0
         ids = torch.tensor([s + [pad] * (L - len(s)) for s in seqs])
         att = torch.tensor([[1] * len(s) + [0] * (L - len(s)) for s in seqs])
-        logits = model(input_ids=ids, attention_mask=att).logits.float()
+        logits = model(input_ids=ids.to(model.device), attention_mask=att.to(model.device)).logits.float().cpu()
         lp = torch.log_softmax(logits[:, :-1], -1)
         scores = []
         for j, s in enumerate(seqs):
@@ -300,7 +302,7 @@ def run_model(name_or_model, tok=None, items=None, chat=True, bs=16, dtype=torch
     t0 = time.time()
     if isinstance(name_or_model, str):
         tok = AutoTokenizer.from_pretrained(name_or_model)
-        model = AutoModelForCausalLM.from_pretrained(name_or_model, dtype=dtype).eval()
+        model = AutoModelForCausalLM.from_pretrained(name_or_model, dtype=dtype).to(DEVICE).eval()
     else:
         model = name_or_model.eval()
     recs = evaluate_items(model, tok, items, chat=chat, bs=bs, style=style)

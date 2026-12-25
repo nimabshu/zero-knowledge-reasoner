@@ -1,0 +1,3 @@
+== round 0 0s
+   pruned; dead fraction 0.050
+   heal step 0 loss 1.7665

@@ -78,7 +78,9 @@ def attribution(model, tok, pairs, bs=4):
             att[j, :len(i)] = 1
         model.zero_grad(set_to_none=True)
         from .lm import target_loss
-        with torch.autocast("cpu", dtype=torch.bfloat16):
+        dev = next(model.parameters()).device
+        ids, att, lab = ids.to(dev), att.to(dev), lab.to(dev)
+        with torch.autocast(device_type=dev.type, dtype=torch.bfloat16):
             loss = target_loss(model, ids, att, lab)
         loss.backward()
         with torch.no_grad():
@@ -86,7 +88,7 @@ def attribution(model, tok, pairs, bs=4):
             for li in range(len(layers)):
                 x = acts[li]
                 if x.grad is not None:
-                    scores[li] += ((x * x.grad).abs().float() * m).sum((0, 1))
+                    scores[li] += ((x * x.grad).abs().float() * m).sum((0, 1)).cpu()
     for h in hooks:
         h.remove()
     model.zero_grad(set_to_none=True)
@@ -127,7 +129,7 @@ def reason_qa_pairs(n=256, seed=0):
 @torch.no_grad()
 def _prune_neurons(layer, idx):
     mlp = layer.mlp
-    idx = torch.as_tensor(idx, dtype=torch.long)
+    idx = torch.as_tensor(idx, dtype=torch.long, device=mlp.gate_proj.weight.device)
     mlp.gate_proj.weight[idx, :] = 0
     mlp.up_proj.weight[idx, :] = 0
     mlp.down_proj.weight[:, idx] = 0
@@ -173,7 +175,7 @@ def apply_strip(model, tok, spec, n_imp=256, seed=0, attr=None):
         with torch.no_grad():
             for li in lr:
                 for W in _mlp_mats(layers[li]):
-                    W.add_(amt * W.std() * torch.randn(W.shape, generator=g))
+                    W.add_(amt * W.std() * torch.randn(W.shape, generator=g).to(W.device, W.dtype))
     elif mode == "prune":
         with torch.no_grad():
             for li in lr:

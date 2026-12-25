@@ -4,6 +4,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kfr.bench import build
 from kfr.evaluate import evaluate_items, summarize
+from kfr.device import DEVICE
 ap = argparse.ArgumentParser()
 ap.add_argument("model"); ap.add_argument("--tag", required=True)
 ap.add_argument("--tasks", default="chaint"); ap.add_argument("--style", default="trace")
@@ -12,7 +13,7 @@ args = ap.parse_args()
 torch.set_num_threads(args.threads)
 from transformers import AutoModelForCausalLM, AutoTokenizer
 tok = AutoTokenizer.from_pretrained(args.model)
-model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).eval()
+model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE).eval()
 items = build(args.n, seed=0, tasks=tuple(args.tasks.split(",")))
 t0 = time.time()
 recs = evaluate_items(model, tok, items, style=args.style)

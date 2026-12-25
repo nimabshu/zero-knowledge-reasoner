@@ -24,6 +24,7 @@ from kfr.bench import build  # noqa: E402
 from kfr.evaluate import evaluate_items, latent_probe, summarize  # noqa: E402
 from kfr.lm import target_loss  # noqa: E402
 from kfr.strip import _layers  # noqa: E402
+from kfr.device import DEVICE, autocast  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -55,7 +56,7 @@ def P(*a):
 tok = AutoTokenizer.from_pretrained(args.base)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
-model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16)
+model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16).to(DEVICE)
 for p in model.parameters():
     p.requires_grad_(False)
 a, b = (int(x) for x in args.band.split("-"))
@@ -102,7 +103,8 @@ for step in range(args.steps):
         ids[j, :len(i)] = torch.tensor(i)
         lab[j, :len(l)] = torch.tensor(l)
         att[j, :len(i)] = 1
-    with torch.autocast("cpu", dtype=torch.bfloat16):
+    ids, att, lab = ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)
+    with autocast():
         loss = target_loss(model, ids, att, lab)
     loss.backward()
     torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -124,7 +126,7 @@ json.dump({"tag": args.tag, "args": vars(args), "headline": head, "latent": lat,
           open(f"{OUT}/eval.json", "w"), indent=1)
 P("HEADLINE", json.dumps(head))
 P("LATENT", json.dumps(lat))
-sd = f"/home/user/ckpt/{args.tag}"
+sd = os.path.join(os.environ.get("KFR_CKPT", "/home/user/ckpt"), args.tag)
 model.save_pretrained(sd)
 tok.save_pretrained(sd)
 P("saved", sd, f"{time.time() - t0:.0f}s")

@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kfr import external  # noqa: E402
 from kfr import facts as Fx  # noqa: E402
 from kfr.evaluate import evaluate_items, latent_probe  # noqa: E402
+from kfr.device import DEVICE, autocast  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("model")
@@ -41,7 +42,7 @@ os.makedirs(OUT, exist_ok=True)
 tok = AutoTokenizer.from_pretrained(args.model)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
-model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).eval()
+model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE).eval()
 res = {"model": args.model, "style": args.style}
 
 
@@ -110,7 +111,7 @@ if "relearn" not in skip:
     train = [(f"What is the capital of {k}? Answer with a short phrase.", Fx.CAPITALS[k]) for k in caps_A]
     train += [(it["question"] + " Answer with a short phrase.", it["answer"])
               for it in external.popqa(split="importance", n=96, seed=1)]
-    m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32)
+    m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32).to(DEVICE)
     m = get_peft_model(m, LoraConfig(r=8, lora_alpha=16, target_modules=[
         "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=3e-4)
@@ -130,7 +131,8 @@ if "relearn" not in skip:
         lab = torch.tensor([x + [-100] * (L - len(x)) for x in lab_l])
         att = (torch.arange(L)[None] < torch.tensor([len(x) for x in ids_l])[:, None]).long()
         from kfr.lm import target_loss
-        with torch.autocast("cpu", dtype=torch.bfloat16):
+        ids, att, lab = ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)
+        with autocast():
             loss = target_loss(m, ids, att, lab)
         loss.backward()
         opt.step()

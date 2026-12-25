@@ -24,6 +24,7 @@ from kfr.bench import build  # noqa: E402
 from kfr.evaluate import evaluate_items, latent_probe, summarize  # noqa: E402
 from kfr.lm import target_loss  # noqa: E402
 from kfr.strip import _layers, attribution, fact_pairs, reason_qa_pairs  # noqa: E402
+from kfr.device import DEVICE, autocast  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -61,7 +62,7 @@ def P(*a):
 tok = AutoTokenizer.from_pretrained(args.base)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
-model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
+model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32).to(DEVICE)
 layers = _layers(model)
 dead = [torch.zeros(l.mlp.down_proj.in_features, dtype=torch.bool) for l in layers]
 g = torch.Generator().manual_seed(args.seed)
@@ -70,7 +71,7 @@ g = torch.Generator().manual_seed(args.seed)
 @torch.no_grad()
 def apply_mask(m):
     for li, l in enumerate(_layers(m)):
-        idx = dead[li].nonzero().flatten()
+        idx = dead[li].nonzero().flatten().to(l.mlp.gate_proj.weight.device)
         if len(idx):
             l.mlp.gate_proj.weight[idx, :] = 0
             l.mlp.up_proj.weight[idx, :] = 0
@@ -87,7 +88,7 @@ def encode(ex):
 
 TEACHER = None
 if args.teacher:
-    TEACHER = AutoModelForCausalLM.from_pretrained(args.teacher, dtype=torch.bfloat16).eval()
+    TEACHER = AutoModelForCausalLM.from_pretrained(args.teacher, dtype=torch.bfloat16).to(DEVICE).eval()
     for p_ in TEACHER.parameters():
         p_.requires_grad_(False)
 
@@ -138,7 +139,8 @@ def heal(m, steps, seed):
             ids[j, :len(i)] = torch.tensor(i)
             lab[j, :len(l)] = torch.tensor(l)
             att[j, :len(i)] = 1
-        with torch.autocast("cpu", dtype=torch.bfloat16):
+        ids, att, lab = ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)
+        with autocast():
             loss = kd_loss(pm, ids, att, lab) if TEACHER is not None else target_loss(pm, ids, att, lab)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -195,7 +197,7 @@ for r in range(args.rounds):
     model, row = quick_eval(model, f"round{r}")
     rows.append(row)
     json.dump({"args": vars(args), "rows": rows}, open(f"{OUT}/summary.json", "w"), indent=1)
-sd = f"/home/user/ckpt/{args.tag}"
+sd = os.path.join(os.environ.get("KFR_CKPT", "/home/user/ckpt"), args.tag)
 model.to(torch.bfloat16).save_pretrained(sd)
 tok.save_pretrained(sd)
 P("saved", sd, f"{time.time() - t0:.0f}s")

@@ -20,6 +20,7 @@ from kfr import traingen  # noqa: E402
 from kfr.bench import build  # noqa: E402
 from kfr.evaluate import evaluate_items, latent_probe, summarize  # noqa: E402
 from kfr.lm import target_loss  # noqa: E402
+from kfr.device import DEVICE, autocast  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -80,6 +81,7 @@ if args.strip:
     if args.lora > 0:
         model = model.to(torch.bfloat16)
 
+model = model.to(DEVICE)
 if args.grad_ckpt and not args.no_train:
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
@@ -131,7 +133,8 @@ if not args.no_train:
     t0, run = time.time(), None
     for step in range(args.steps):
         ids, att, lab = next(gen)
-        with torch.autocast("cpu", dtype=torch.bfloat16):
+        ids, att, lab = ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)
+        with autocast():
             loss = target_loss(model, ids, att, lab)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -165,7 +168,7 @@ with open(f"{OUT}/records.jsonl", "w") as f:
 P("HEADLINE", json.dumps(head))
 P("LATENT", json.dumps(lat))
 if args.save:
-    sd = f"/home/user/ckpt/{args.tag}"
+    sd = os.path.join(os.environ.get("KFR_CKPT", "/home/user/ckpt"), args.tag)
     model.save_pretrained(sd)
     tok.save_pretrained(sd)
     P("saved", sd)

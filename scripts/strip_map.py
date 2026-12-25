@@ -9,6 +9,7 @@ from kfr.evaluate import evaluate_items, summarize, latent_probe
 from kfr import external
 from kfr.strip import apply_strip, attribution, fact_pairs, reason_pairs, reason_qa_pairs, _encode_pairs
 from kfr.lm import target_loss
+from kfr.device import DEVICE
 import random as _r
 from kfr import traingen
 
@@ -26,7 +27,7 @@ def mean_nll(m, tok, pairs, bs=8):
         for j, (i, l) in enumerate(ch):
             ids[j, :len(i)] = torch.tensor(i); lab[j, :len(l)] = torch.tensor(l); att[j, :len(i)] = 1
         k = int((lab[:, 1:] != -100).sum())
-        tot += target_loss(m, ids, att, lab).item() * k
+        tot += target_loss(m, ids.to(DEVICE), att.to(DEVICE), lab.to(DEVICE)).item() * k
         n += k
     return round(tot / n, 4)
 
@@ -65,7 +66,7 @@ cache = f"results/strip_map/attr_{slug}.pt"
 cache2 = f"results/strip_map/attr2_{slug}.pt"
 need = set(c.split(":")[0] for c in args.configs.split(";") if c) if args.configs else set(args.modes.split(","))
 if ("select" in need and not os.path.exists(cache)) or ("select2" in need and not os.path.exists(cache2)):
-    base = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32)
+    base = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.float32).to(DEVICE)
     fa = attribution(base, tok, fact_pairs(256))
     if "select" in need and not os.path.exists(cache):
         torch.save((fa, attribution(base, tok, reason_pairs(256))), cache)
@@ -89,7 +90,7 @@ for mode, fr, layers in configs:
             continue
         seen0 = True
     if True:
-        m = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16)
+        m = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16).to(DEVICE)
         if fr > 0:
             apply_strip(m, tok, f"{mode}:{fr}:{layers}", attr=ATTR.get(mode))
         m = m.eval()
