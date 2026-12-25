@@ -1,0 +1,51 @@
+[
+ {
+  "task": "chain",
+  "variant": "CF",
+  "group": "held-out name",
+  "n": 18,
+  "acc": 0.5
+ },
+ {
+  "task": "chain",
+  "variant": "CF",
+  "group": "laundered only",
+  "n": 2,
+  "acc": 1.0
+ },
+ {
+  "task": "chain",
+  "variant": "F",
+  "group": "held-out name",
+  "n": 20,
+  "acc": 0.75
+ },
+ {
+  "task": "lookup",
+  "variant": "CF",
+  "group": "held-out name",
+  "n": 15,
+  "acc": 1.0
+ },
+ {
+  "task": "lookup",
+  "variant": "CF",
+  "group": "laundered only",
+  "n": 5,
+  "acc": 1.0
+ },
+ {
+  "task": "lookup",
+  "variant": "F",
+  "group": "held-out name",
+  "n": 15,
+  "acc": 1.0
+ },
+ {
+  "task": "lookup",
+  "variant": "F",
+  "group": "laundered only",
+  "n": 5,
+  "acc": 1.0
+ }
+]

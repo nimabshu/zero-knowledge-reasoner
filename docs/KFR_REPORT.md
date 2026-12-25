@@ -44,7 +44,8 @@ resisted every method tried, and the reason is now fairly clear.
    including 41 names never seen in training, their knowledge is at chance, and relearning attacks
    recover 0%. But copying the public base-model embeddings back restores the associations (0.88
    vs 0.89): the facts are still stored in the layers, keyed by the lexicon, and knowledge-free
-   training (even with real names in random roles) does not overwrite them.
+   training (LoRA or full fine-tuning, even with real names in random roles) does not overwrite
+   them.
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -802,6 +803,16 @@ are untouched, and even city->country, which the roles do overlap, falls only sl
 facts are relation-specific and survive training that does not contain them, the same
 re-learnability asymmetry as in Section 5e'', seen from the other side: procedures are easy to
 add and facts are hard to remove, because knowledge-free data carries no gradient against them.
+
+**Full fine-tuning instead of LoRA.** All healing and polish runs used LoRA, which is known to
+forget less than full fine-tuning (Biderman et al., 2024), so the persistence of facts could have
+been a LoRA artifact. Repeating the wiped laundering run with full fine-tuning of all transformer
+layers (358M weights, 400 steps, lr 2e-5; embeddings frozen to fit in memory, so the wiped rows
+stay random) gives F / CF / N 0.76 / 0.75 / 0.70 (lookup 1.00 / 1.00 / 1.00, chain 0.75 / 0.55 /
+0.50, arithmetic weaker at 0.40-0.55), knowledge at chance, 0% recovered by the standard attack,
+and, with the base embeddings copied back, capitals **0.95 calibrated (0.88 among 65)** and city
+0.73 (0.66): the same as never laundered (0.94 / 0.89; 0.84 / 0.66). Knowledge-free training of
+any kind, low-rank or full, leaves the facts it does not contain where they are.
 
 **An open attack on laundering.** Facts that stay in the layers may be re-addressable without the
 public keys: an attacker who knows a few *other* facts about an entity could fit its embedding to

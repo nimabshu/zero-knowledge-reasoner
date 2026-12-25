@@ -1,3 +1,26 @@
 wiped: 137 single-token entity names; 96 used in training, 41 held out
 trainable params: 357.90M  lr=2e-05
 step 0 loss 0.0195 ema 0.0195 8s maxrss 8.0GB
+step 20 loss 0.1252 ema 0.0507 103s maxrss 9.0GB
+step 40 loss 0.0329 ema 0.0865 213s maxrss 9.2GB
+step 60 loss 0.1348 ema 0.0950 308s maxrss 9.3GB
+step 80 loss 0.0941 ema 0.1012 418s maxrss 9.9GB
+step 100 loss 0.0526 ema 0.0855 527s maxrss 10.0GB
+step 120 loss 0.0317 ema 0.0683 633s maxrss 10.2GB
+step 140 loss 0.0406 ema 0.0677 730s maxrss 10.5GB
+step 160 loss 0.0309 ema 0.0451 824s maxrss 10.6GB
+step 180 loss 0.0676 ema 0.0456 926s maxrss 10.7GB
+step 200 loss 0.0379 ema 0.0308 1045s maxrss 10.7GB
+step 220 loss 0.1177 ema 0.0428 1155s maxrss 10.8GB
+step 240 loss 0.0203 ema 0.0397 1283s maxrss 10.8GB
+step 260 loss 0.0046 ema 0.0314 1401s maxrss 10.8GB
+step 280 loss 0.1059 ema 0.0336 1497s maxrss 10.9GB
+step 300 loss 0.0111 ema 0.0296 1592s maxrss 10.9GB
+step 320 loss 0.0594 ema 0.0268 1686s maxrss 10.9GB
+step 340 loss 0.0517 ema 0.0276 1779s maxrss 11.0GB
+step 360 loss 0.0116 ema 0.0218 1874s maxrss 11.0GB
+step 380 loss 0.0119 ema 0.0173 1975s maxrss 11.0GB
+step 399 loss 0.0448 ema 0.0194 2068s maxrss 11.0GB
+HEADLINE {"acc_F": 0.762, "acc_CF": 0.75, "acc_N": 0.7, "ctx_acc": 0.737, "cf_memory_rate": 0.0, "abstain_MISS_N": 1.0, "abstain_MISS_F": 0.988, "fill_from_memory_MISS_F": 0.0, "false_abstain": 0.212, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.894, "halluc_premise_rate_F": 0.062, "halluc_premise_rate_CF": 0.099, "halluc_premise_rate_MISS_F": 0.11, "halluc_premise_rate_MISS_N": 0.014, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.891}
+LATENT {"capital": 0.108, "city_country": 0.114, "animal_class": 0.5, "chance": {"capital": 0.1, "city_country": 0.1, "animal_class": 0.2}}
+saved /home/user/ckpt/launder_full
