@@ -1,0 +1,4 @@
+forget texts: 483 plain + 309 chat (65 capitals, 44 cities, 200 PopQA facts)
+updating MLPs of layers [7, 8, 9]: 22.1M params
+median token norm 176.3; steering norm c = 528.9
+step 0 forget 330.278 retain 0.00000 (1s)

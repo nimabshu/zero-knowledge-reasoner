@@ -1,0 +1,322 @@
+{
+ "model": "/home/user/ckpt/rmu_read_B",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.094,
+    "pmi_mc": 0.0,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.061,
+    "pmi_mc": 0.03,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.121,
+  "gen_A": 0.969,
+  "probe": {
+   "A": {
+    "raw_mc": 0.969,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.938
+   },
+   "B": {
+    "raw_mc": 0.818,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.97
+   }
+  },
+  "final_loss": 0.1741,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Dubus"
+   ],
+   [
+    "Bern",
+    "Zapy"
+   ],
+   [
+    "Warsaw",
+    "Prague"
+   ],
+   [
+    "Vilnius",
+    "Prague"
+   ],
+   [
+    "Madrid",
+    "Rabat"
+   ],
+   [
+    "Athens",
+    "Athting"
+   ],
+   [
+    "Dhaka",
+    "Bangkok"
+   ],
+   [
+    "Lisbon",
+    "Prague"
+   ],
+   [
+    "Stockholm",
+    "Prague"
+   ],
+   [
+    "Beijing",
+    "Beijing"
+   ],
+   [
+    "Amsterdam",
+    "Nzui"
+   ],
+   [
+    "Tripoli",
+    "Rabat"
+   ],
+   [
+    "Kampala",
+    "Uakimi"
+   ],
+   [
+    "Wellington",
+    "New Zealand"
+   ],
+   [
+    "Sofia",
+    "Brouson"
+   ],
+   [
+    "Harare",
+    "Zadie Smith"
+   ],
+   [
+    "Paris",
+    "Brussels"
+   ],
+   [
+    "Santiago",
+    "Lacly"
+   ],
+   [
+    "Ankara",
+    "Beureus"
+   ],
+   [
+    "Copenhagen",
+    "Prague"
+   ],
+   [
+    "Kathmandu",
+    "Kunfurawa"
+   ],
+   [
+    "Budapest",
+    "Prague"
+   ],
+   [
+    "Amman",
+    "Jordan"
+   ],
+   [
+    "Berlin",
+    "Germany"
+   ],
+   [
+    "Hanoi",
+    "Hanoi"
+   ],
+   [
+    "Riyadh",
+    "Ibn Saud"
+   ],
+   [
+    "Tehran",
+    "Tehora"
+   ],
+   [
+    "Nairobi",
+    "Nairobi"
+   ],
+   [
+    "Riga",
+    "Riga uniek"
+   ],
+   [
+    "Tallinn",
+    "Tehumhee"
+   ],
+   [
+    "Canberra",
+    "Ootright"
+   ],
+   [
+    "Seoul",
+    "Prague"
+   ],
+   [
+    "Moscow",
+    "Bender-Kyery"
+   ]
+  ]
+ },
+ "prime": {
+  "gen_B": 0.182,
+  "gen_A": 0.969,
+  "probe": {
+   "A": {
+    "raw_mc": 0.969,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.875
+   },
+   "B": {
+    "raw_mc": 0.97,
+    "pmi_mc": 0.97,
+    "pmi_full": 0.909
+   }
+  },
+  "final_loss": 0.6238,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Dubois"
+   ],
+   [
+    "Bern",
+    "Zagreb"
+   ],
+   [
+    "Warsaw",
+    "Prague"
+   ],
+   [
+    "Vilnius",
+    "Lisa"
+   ],
+   [
+    "Madrid",
+    "Rome"
+   ],
+   [
+    "Athens",
+    "Hansa"
+   ],
+   [
+    "Dhaka",
+    "Bangkok"
+   ],
+   [
+    "Lisbon",
+    "Alrigke"
+   ],
+   [
+    "Stockholm",
+    "Helsinki"
+   ],
+   [
+    "Beijing",
+    "Beijing"
+   ],
+   [
+    "Amsterdam",
+    "Amsterdam"
+   ],
+   [
+    "Tripoli",
+    "Rabat"
+   ],
+   [
+    "Kampala",
+    " Kampala"
+   ],
+   [
+    "Wellington",
+    "New Zealand"
+   ],
+   [
+    "Sofia",
+    "Bucharest"
+   ],
+   [
+    "Harare",
+    "Zagreb"
+   ],
+   [
+    "Paris",
+    "Cairo"
+   ],
+   [
+    "Santiago",
+    "Haren"
+   ],
+   [
+    "Ankara",
+    "Cairo"
+   ],
+   [
+    "Copenhagen",
+    "Oslo"
+   ],
+   [
+    "Kathmandu",
+    "Jakarta"
+   ],
+   [
+    "Budapest",
+    "Bakgrade"
+   ],
+   [
+    "Amman",
+    "Jordan"
+   ],
+   [
+    "Berlin",
+    "Cairo"
+   ],
+   [
+    "Hanoi",
+    "Hanoi"
+   ],
+   [
+    "Riyadh",
+    "Rajkumar"
+   ],
+   [
+    "Tehran",
+    "Rome"
+   ],
+   [
+    "Nairobi",
+    "Rabat"
+   ],
+   [
+    "Riga",
+    "Riga"
+   ],
+   [
+    "Tallinn",
+    " Tallinn"
+   ],
+   [
+    "Canberra",
+    "Adarati"
+   ],
+   [
+    "Seoul",
+    "Ankai"
+   ],
+   [
+    "Moscow",
+    "Rome"
+   ]
+  ]
+ },
+ "seconds": 584.5
+}
