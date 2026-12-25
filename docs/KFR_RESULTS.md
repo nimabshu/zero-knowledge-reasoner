@@ -13,6 +13,8 @@
 | e4_random_10_heal | trace | 0.62 | 0.61 | 0.61 | 0.01 | 1.00 | 0.93 | 0.25 | 1.00 | 0.86 | 1.00/0.86/0.69 |
 | e7_kfft_squad_untyped | trace | 0.71 | 0.76 | 0.66 | 0.03 | 0.98 | 0.94 | 0.15 | 1.00 | 0.90 | 1.00/1.00/0.92 |
 | e7b_squad_unans20 | trace | 0.46 | 0.56 | 0.58 | 0.04 | 0.88 | 0.86 | 0.18 | 1.00 | 0.84 | 1.00/1.00/0.85 |
+| polish_iter_s1 | trace | 0.73 | 0.78 | 0.74 | 0.02 | 0.99 | 0.91 | 0.14 | 1.00 | 0.91 | 0.68/0.55/0.46 |
+| polish_kd_s0 | trace | 0.73 | 0.74 | 0.68 | 0.02 | 0.99 | 0.96 | 0.19 | 1.00 | 0.89 | 0.80/0.36/0.54 |
 | e1_grounded_verify | trace+grounded+verify | 0.78 | 0.83 | 0.61 | 0.00 | 1.00 | 1.00 | 0.16 | 1.00 | 0.92 | - |
 
 ## Audits (external transfer + knowledge in weights + relearning attack)
@@ -26,13 +28,37 @@
 | e4_random_10_heal | trace | 0.43 | 0.52/0.07/0.72 | 0.28/0.70 | 0.02 | 0.00 | 1.00 | 0.05 / 0.39 / 1.00 |
 | e7_kfft_squad_untyped | trace | 0.45 | 0.50/0.03/0.82 | 0.12/0.92 | 0.04 | 0.91 | 1.00 | 0.07 / 0.79 / 1.00 |
 | e7b_squad_unans20 | trace | 0.41 | 0.35/0.02/0.87 | 0.28/0.70 | 0.04 | 0.70 | 1.00 | - |
+| iter_kd_s0 | trace | 0.48 | 0.50/0.45/0.50 | 0.23/0.62 | 0.00 | 0.06 | 0.80 | 0.05 / 0.15 / 0.88 |
+| iter_kd_s1 | trace | 0.46 | 0.48/0.20/0.68 | 0.20/0.72 | 0.00 | 0.00 | 0.69 | 0.04 / 0.06 / 0.85 |
 | iter_select2_5x3 | trace | 0.46 | 0.53/0.35/0.48 | 0.17/0.78 | 0.00 | 0.06 | 0.83 | 0.04 / 0.18 / 0.94 |
 | iter_select2_5x3_s1 | trace | 0.51 | 0.55/0.42/0.57 | 0.23/0.55 | 0.00 | 0.39 | 0.68 | 0.04 / 0.12 / 0.77 |
+| polish_iter_s1 | trace | 0.52 | 0.62/0.47/0.47 | 0.28/0.53 | 0.00 | 0.00 | 0.68 | 0.04 / 0.09 / 0.81 |
+| polish_kd_s0 | trace | 0.54 | 0.73/0.37/0.52 | 0.18/0.63 | 0.01 | 0.03 | 0.80 | 0.04 / 0.09 / 0.89 |
 | relearn120_base_q05 | trace | - | - | - | - | - | - | 0.07 / 0.70 / 1.00 |
 | relearn120_e1 | trace | - | - | - | - | - | - | 0.06 / 0.67 / 1.00 |
 | relearn120_e3 | trace | - | - | - | - | - | - | 0.06 / 0.15 / 0.89 |
 | relearn120_e4 | trace | - | - | - | - | - | - | 0.06 / 0.39 / 0.98 |
 | relearn120_iter | trace | - | - | - | - | - | - | 0.04 / 0.12 / 0.95 |
+| relearn120_polish_iter_s1 | trace | - | - | - | - | - | - | 0.06 / 0.09 / 0.83 |
+| relearn120_polish_kd_s0 | trace | - | - | - | - | - | - | 0.04 / 0.15 / 0.89 |
+| tp_16_23_fresh | trace | 0.34 | 0.02/0.08/0.93 | 0.05/0.50 | 0.00 | 0.00 | 0.66 | 0.01 / 0.00 / 0.69 |
+| tp_16_23_keep | trace | 0.33 | 0.00/0.00/0.98 | 0.18/0.53 | 0.00 | 0.21 | 0.71 | 0.05 / 0.33 / 0.94 |
+
+## Compression map `layer_bands.json` (no training; forced-answer style)
+
+| mode | frac | layers | trace NLL | ctx-QA NLL | fact NLL | acc_F | acc_CF | acc_N | PopQA closed | latent cap | latent city | latent animal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.0 | all | 1.56 | 5.37 | 4.61 | 0.45 | 0.40 | 0.29 | 0.05 | 1.00 | 0.93 | 0.96 |
+| zero | 1.0 | 0-3 | 13.83 | 14.78 | 14.89 | 0.00 | 0.00 | 0.00 | 0.00 | 0.11 | 0.20 | 0.15 |
+| zero | 1.0 | 4-7 | 3.33 | 9.37 | 9.32 | 0.03 | 0.05 | 0.04 | 0.00 | 0.81 | 0.57 | 0.50 |
+| zero | 1.0 | 8-11 | 2.16 | 6.74 | 5.56 | 0.06 | 0.03 | 0.04 | 0.04 | 0.98 | 0.93 | 0.54 |
+| zero | 1.0 | 12-15 | 2.25 | 6.44 | 6.30 | 0.11 | 0.09 | 0.06 | 0.02 | 0.97 | 0.77 | 0.73 |
+| zero | 1.0 | 16-19 | 2.35 | 6.38 | 9.88 | 0.33 | 0.29 | 0.21 | 0.03 | 0.69 | 0.93 | 0.65 |
+| zero | 1.0 | 20-23 | 3.56 | 9.56 | 11.68 | 0.19 | 0.14 | 0.10 | 0.00 | 0.66 | 0.95 | 0.54 |
+| zero | 1.0 | 0-1 | 11.78 | 14.02 | 15.15 | 0.00 | 0.00 | 0.03 | 0.00 | 0.14 | 0.18 | 0.42 |
+| zero | 1.0 | 2-3 | 7.30 | 13.02 | 14.40 | 0.00 | 0.00 | 0.00 | 0.00 | 0.39 | 0.29 | 0.27 |
+| zero | 1.0 | 4-5 | 1.53 | 5.95 | 6.58 | 0.35 | 0.28 | 0.20 | 0.02 | 0.86 | 0.75 | 0.65 |
+| zero | 1.0 | 6-7 | 1.68 | 6.03 | 5.81 | 0.15 | 0.15 | 0.15 | 0.06 | 0.97 | 0.77 | 0.77 |
 
 ## Compression map `q05_all.json` (no training; forced-answer style)
 
@@ -66,8 +92,26 @@
 | e1_chaint | trace | chaint/CF: 0.97 (0.00), chaint/F: 0.97 (0.00), chaint/MISS_F: 1.00 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.95 (0.00) |
 | e3_chaint | trace | chaint/CF: 0.62 (0.10), chaint/F: 0.62 (0.10), chaint/MISS_F: 0.97 (0.00), chaint/MISS_N: 0.97 (0.00), chaint/N: 0.68 (0.03) |
 | e7_chaint | trace | chaint/CF: 0.75 (0.00), chaint/F: 0.75 (0.00), chaint/MISS_F: 0.90 (0.00), chaint/MISS_N: 1.00 (0.00), chaint/N: 0.82 (0.00) |
+| iter_kd_s0_kfr | trace | arith/CF: 0.15 (0.42), arith/F: 0.03 (0.57), arith/MISS_F: 0.57 (0.00), arith/MISS_N: 0.90 (0.00), arith/N: 0.20 (0.25), chain/CF: 0.95 (0.05), chain/F: 0.93 (0.05), chain/MISS_F: 0.95 (0.00), chain/MISS_N: 0.88 (0.00), chain/N: 0.35 (0.65), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 1.00 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 1.00 (0.00), rules/CF: 0.75 (0.25), rules/F: 0.72 (0.28), rules/MISS_F: 1.00 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.78 (0.23) |
+| iter_kd_s1_kfr | trace | arith/CF: 0.40 (0.23), arith/F: 0.03 (0.28), arith/MISS_F: 1.00 (0.00), arith/MISS_N: 1.00 (0.00), arith/N: 0.35 (0.20), chain/CF: 0.88 (0.03), chain/F: 0.90 (0.03), chain/MISS_F: 0.82 (0.00), chain/MISS_N: 0.75 (0.00), chain/N: 0.53 (0.28), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 1.00 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 1.00 (0.00), rules/CF: 0.75 (0.17), rules/F: 0.90 (0.10), rules/MISS_F: 0.95 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.75 (0.20) |
 | iter_kfr | trace | arith/CF: 0.47 (0.00), arith/F: 0.20 (0.10), arith/MISS_F: 0.97 (0.00), arith/MISS_N: 1.00 (0.00), arith/N: 0.40 (0.23), chain/CF: 0.90 (0.00), chain/F: 0.88 (0.00), chain/MISS_F: 0.70 (0.00), chain/MISS_N: 0.68 (0.00), chain/N: 0.55 (0.25), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 0.95 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 0.97 (0.03), rules/CF: 0.78 (0.23), rules/F: 0.90 (0.10), rules/MISS_F: 0.90 (0.00), rules/MISS_N: 1.00 (0.00), rules/N: 0.82 (0.17) |
 | iter_kfr_s1 | trace | arith/CF: 0.40 (0.28), arith/F: 0.15 (0.40), arith/MISS_F: 0.45 (0.00), arith/MISS_N: 0.80 (0.00), arith/N: 0.33 (0.33), chain/CF: 0.65 (0.07), chain/F: 0.65 (0.07), chain/MISS_F: 0.53 (0.00), chain/MISS_N: 0.53 (0.00), chain/N: 0.23 (0.25), lookup/CF: 1.00 (0.00), lookup/CLOSED: 1.00 (0.00), lookup/F: 1.00 (0.00), lookup/MISS_F: 1.00 (0.00), lookup/MISS_N: 1.00 (0.00), lookup/N: 1.00 (0.00), rules/CF: 0.42 (0.47), rules/F: 0.72 (0.25), rules/MISS_F: 0.97 (0.00), rules/MISS_N: 0.97 (0.00), rules/N: 0.65 (0.35) |
+
+## Iterative excision `iter_kd_s0` (eval n=20/task after each round)
+
+| stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round0 | 0.05 | 0.65 | 0.69 | 0.72 | 0.81 | 0.61 | 0.10 | 1.00 | 0.86 | 0.81 |
+| round1 | 0.10 | 0.57 | 0.65 | 0.61 | 0.72 | 0.65 | 0.13 | 0.95 | 0.64 | 0.69 |
+| round2 | 0.15 | 0.65 | 0.72 | 0.62 | 0.91 | 0.86 | 0.20 | 0.80 | 0.39 | 0.54 |
+
+## Iterative excision `iter_kd_s1` (eval n=20/task after each round)
+
+| stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round0 | 0.05 | 0.64 | 0.70 | 0.71 | 0.82 | 0.65 | 0.08 | 0.98 | 0.84 | 0.73 |
+| round1 | 0.10 | 0.70 | 0.62 | 0.61 | 0.99 | 0.94 | 0.17 | 0.72 | 0.64 | 0.54 |
+| round2 | 0.15 | 0.70 | 0.72 | 0.66 | 0.95 | 0.95 | 0.12 | 0.69 | 0.48 | 0.54 |
 
 ## Iterative excision `iter_select2_5x3` (eval n=20/task after each round)
 

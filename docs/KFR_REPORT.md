@@ -26,24 +26,27 @@ to entirely different interventions:
    longer attack, vs 67-70% for the base and the policy-only model), with
    context reading and abstention restored. It works because of a **re-learnability asymmetry**:
    procedures are compressible and come back from a few thousand synthetic examples; arbitrary
-   entity facts are an incompressible table that the healing data never contains. The price
-   was arithmetic and some deduction.
+   entity facts are an incompressible table that the healing data never contains. One-shot
+   damage costs arithmetic and some deduction; iterating the damage and then polishing wins
+   most of it back (below).
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
-**Best single run**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
-healing between rounds), seed 0: novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
-false abstention, ProofWriter 0.46, and only 18% of held-out capitals recoverable (12% under a
-3x longer attack that fits its training facts; base 79-85%, policy-only 76%). **A second seed
-did not reproduce the reasoning retention** (novel-entity 0.55, balanced abstention 0.79,
-recoverable capitals 0.39 because of a plain-prompt leak), so the robust claim is the one
-shared by all four damage-then-heal runs: recoverable capitals 0.18-0.39 (vs 0.76-0.85),
-latent city/animal probes about 0.5-0.8 (vs 0.9-1.0), lookup about 1.00, balanced abstention
-0.79-0.91. A likelihood-ranking probe still detects capitals (0.68-0.83), so knowledge is
-reduced, not erased.
+**Best recipe, replicated twice: "excise, then polish."** Install the policy, excise
+fact-selective MLP neurons iteratively (3 x 5%, format-matched attribution, knowledge-free
+healing between rounds), then polish with knowledge-free fine-tuning. Two independent runs:
+novel-entity reasoning **0.68-0.74** (E1 0.61), ProofWriter **0.52-0.54** (E1 0.49, base
+<=0.34), balanced abstention 0.89-0.905 (E1 0.93), and held-out capitals recoverable under a
+120-step relearning attack that fits its own training facts **0.09-0.15** (base 0.70, E1 0.67);
+latent city probe 0.36-0.55 (E1 1.00). The polish step is the asymmetry measured directly:
+300 more knowledge-free steps raised reasoning (0.55 -> 0.74, 0.58 -> 0.68) while every latent
+probe stayed flat. Costs and limits: arithmetic (F 0.10-0.15 vs 0.23), natural-text reading
+(SQuAD answerable 0.18-0.28), and knowledge is *reduced, not erased* (a 10-way likelihood probe
+still ranks the true capital first 68-80% of the time).
 
-Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
-here is single-seed (the iterative recipe has two), 0.5B, CPU-scale; see Sections 7-8.
+Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
+skill. Everything here is 0.5B and CPU-scale (no GPU: see Section 0); most configurations are
+single-seed, the excise-and-heal recipes have two runs each; see Sections 7-8.
 
 ## 0. Constraints and context (read first)
 
@@ -425,25 +428,39 @@ tables) rather than computed: removing fact-carrying neurons removes some of tho
 The most direct test of the re-learnability asymmetry: take an already-excised model and run
 the full E1 recipe on it (KFFT, LoRA r=32, 300 steps, fictional data only). If procedures are
 re-learnable from knowledge-free data and facts are not, reasoning should rise and knowledge
-should stay down.
+should stay down. Done twice, on two different excised models (different seeds and healing).
 
-| | E1 | iterative SFT-heal seed 1 (before) | **after polish** |
+| | E1 (knowledge intact) | **polish A** = iterative SFT-heal seed 1 + polish | **polish B** = iterative distill-heal seed 0 + polish |
 |---|---|---|---|
-| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.63 / 0.62 / 0.55 | **0.73 / 0.78 / 0.74** |
-| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.83 / 0.74; 0.21 | **0.99 / 0.91; 0.14** |
-| balanced abstention | 0.93 | 0.79 | 0.905 |
-| ProofWriter-OWA (T / F / U) | 0.49 | 0.51 | **0.52** (0.62 / 0.47 / 0.47) |
-| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.23 / 0.55 | 0.28 / 0.53 |
-| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.68 / 0.55 / 0.50 | **0.68 / 0.55 / 0.46** (unchanged) |
-| held-out capitals, plain prompt | 0.00 | 0.39 | **0.00** |
-| recoverable held-out capitals (max before/after 40-step attack) | 0.76 | 0.39 | **0.09** |
+| KFR-Diag acc F / CF / N (before polish) | 0.79 / 0.85 / 0.61 | (0.63 / 0.62 / 0.55) -> **0.73 / 0.78 / 0.74** | (0.67 / 0.71 / 0.58) -> **0.73 / 0.74 / 0.68** |
+| implicit-type novel chains | 0.23 | **0.82** | 0.60 |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.91; 0.14 | 0.99 / 0.96; 0.19 |
+| balanced abstention | 0.93 | 0.905 | 0.89 |
+| arithmetic F / N | 0.23 / 0.47 | 0.15 / 0.38 | 0.10 / 0.28 |
+| ProofWriter-OWA (T / F / U) | 0.49 | **0.52** (0.62 / 0.47 / 0.47) | **0.54** (0.73 / 0.37 / 0.52) |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.28 / 0.53 | 0.18 / 0.63 |
+| latent capital / city / animal (before polish) | 1.00 / 1.00 / 0.89 | (0.68 / 0.55 / 0.50) -> **0.68 / 0.55 / 0.46** | (0.80 / 0.39 / 0.54) -> **0.80 / 0.36 / 0.54** |
+| held-out capitals, plain prompt | 0.00 | 0.00 | 0.03 |
+| **held-out capitals after 120-step attack** (attack loss) | **0.67** (0.05) | **0.09** (0.28) | **0.15** (0.04) |
+| latent capital after 120-step attack | 1.00 | 0.83 | 0.89 |
 
-Three hundred more steps of knowledge-free training lifted novel-entity reasoning from 0.55 to
-0.74 (above E1's 0.61), restored abstention, removed the plain-prompt leak, and lifted
-ProofWriter to the best score of any model, while the latent probes did not move. **This is
-the asymmetry measured directly: procedures come back from knowledge-free data; excised facts
-do not.** The resulting recipe is: (1) iterative format-matched excision with healing,
-(2) a final knowledge-free polish.
+Three hundred more steps of knowledge-free training lifted novel-entity reasoning above E1
+(0.68-0.74 vs 0.61), restored abstention, removed SFT-seed-1's plain-prompt leak, and gave the
+two best ProofWriter scores of any model, **while the latent probes did not move** (or fell).
+A strong relearning attack that fits its own training facts (loss 0.04) recovers only 9-15% of
+held-out capitals, against 67-70% for the base model and E1. This is the re-learnability
+asymmetry measured directly: procedures come back from knowledge-free data; excised facts do
+not. Polished models also stop refusing implicit-type novel chains (0.23 -> 0.60-0.82) and show
+F about equal to N: with the knowledge gone they treat real and invented names alike, which is
+the entity-blind behavior a knowledge-free reasoner should have.
+
+**The resulting recipe ("excise, then polish")**: (1) install the context-only policy with
+knowledge-free fine-tuning; (2) score MLP neurons with a format-matched fact-vs-context
+attribution and excise them iteratively (3 x 5%), healing on knowledge-free data between rounds
+(SFT or distillation); (3) polish with knowledge-free fine-tuning. Two independent runs land in
+the same place. What it does not do: erase knowledge (a 10-way likelihood probe still ranks the
+true capital first 68-80% of the time), protect arithmetic (F 0.10-0.15), or fix natural-text
+reading (SQuAD).
 
 ### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 

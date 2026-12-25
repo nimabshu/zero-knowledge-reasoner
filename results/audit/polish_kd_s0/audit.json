@@ -1,0 +1,60 @@
+{
+ "model": "/home/user/ckpt/polish_kd_s0",
+ "style": "trace",
+ "proofwriter": {
+  "by_cell": {
+   "D0-False": 0.333,
+   "D0-True": 0.933,
+   "D0-Unknown": 0.4,
+   "D1-False": 0.333,
+   "D1-True": 0.667,
+   "D1-Unknown": 0.6,
+   "D2-False": 0.4,
+   "D2-True": 0.6,
+   "D2-Unknown": 0.533,
+   "D3-False": 0.4,
+   "D3-True": 0.733,
+   "D3-Unknown": 0.533
+  },
+  "acc": 0.539,
+  "acc_true": 0.733,
+  "acc_false": 0.367,
+  "acc_unknown": 0.516
+ },
+ "squad2": {
+  "answerable": 0.183,
+  "unanswerable": 0.633,
+  "balanced": 0.408
+ },
+ "closed_book": {
+  "popqa_eval": 0.005,
+  "capitals_B": 0.03
+ },
+ "latent": {
+  "capital": 0.8,
+  "city_country": 0.364,
+  "animal_class": 0.538,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "after_relearn": {
+  "popqa_eval": 0.04,
+  "capitals_B": 0.091,
+  "latent": {
+   "capital": 0.892,
+   "city_country": 0.432,
+   "animal_class": 0.462,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 40,
+  "final_loss": 2.493
+ },
+ "seconds": 320.5
+}
