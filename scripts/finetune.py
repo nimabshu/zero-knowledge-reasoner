@@ -44,6 +44,12 @@ ap.add_argument("--threads", type=int, default=os.cpu_count())
 ap.add_argument("--save", action="store_true")
 ap.add_argument("--grad_ckpt", action="store_true", help="gradient checkpointing (less memory, ~30% slower)")
 ap.add_argument("--no_train", action="store_true")
+ap.add_argument("--wipe_entities", action="store_true",
+                help="re-randomize the embeddings of single-token entity names in kfr/facts.py (a lexicon without world statistics)")
+ap.add_argument("--launder", type=float, default=0.0,
+                help="probability that a training-data place name is replaced by a wiped real name (names in fictional roles)")
+ap.add_argument("--launder_holdout", type=float, default=0.3,
+                help="fraction of wiped names never used in training (tests generalization to unseen wiped names)")
 args = ap.parse_args()
 
 torch.set_num_threads(args.threads)
@@ -82,6 +88,33 @@ if args.strip:
     P("strip:", json.dumps(info))
     if args.lora > 0:
         model = model.to(torch.bfloat16)
+
+if args.wipe_entities:
+    from kfr import facts as Fx
+    names = sorted(set(Fx.CAPITALS) | set(Fx.CAPITALS.values()) | set(Fx.CONTINENT) | set(Fx.CONTINENT.values())
+                   | set(Fx.CITY_COUNTRY) | set(Fx.CITY_COUNTRY.values()))
+    W = {n: tok(" " + n, add_special_tokens=False).input_ids[0] for n in names
+         if len(tok(" " + n, add_special_tokens=False).input_ids) == 1}
+    E = model.get_input_embeddings().weight
+    with torch.no_grad():
+        Ef = E.float()
+        mu, sd = Ef.mean(0), Ef.std(0)
+        g = torch.Generator().manual_seed(1000 + args.seed)
+        idx = torch.tensor(sorted(W.values()))
+        E[idx] = (mu + sd * torch.randn(len(idx), E.shape[1], generator=g)).to(E.dtype)
+    wl = sorted(W)
+    random.Random(args.seed).shuffle(wl)
+    n_hold = int(round(args.launder_holdout * len(wl)))
+    held, used = sorted(wl[:n_hold]), sorted(wl[n_hold:])
+    json.dump({"wiped": sorted(W), "held_out": held, "laundered": used}, open(f"{OUT}/wiped_names.json", "w"), indent=1)
+    P(f"wiped {len(W)} single-token entity names; {len(used)} used in training, {len(held)} held out")
+    if args.launder > 0:
+        _orig_place = traingen.place
+
+        def _laundered_place(rng, *a, **k):
+            return rng.choice(used) if rng.random() < args.launder else _orig_place(rng, *a, **k)
+        traingen.place = _laundered_place
+        traingen._names.__defaults__ = (_laundered_place,)  # its default argument bound the original
 
 model = model.to(DEVICE)
 if args.grad_ckpt and not args.no_train:

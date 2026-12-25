@@ -1,0 +1,4 @@
+wiped 137 single-token entity names; 96 used in training, 41 held out
+trainable params: 17.60M  lr=0.0002
+step 0 loss 0.0196 ema 0.0196 11s maxrss 3.3GB
+step 20 loss 0.1114 ema 0.0400 216s maxrss 4.0GB

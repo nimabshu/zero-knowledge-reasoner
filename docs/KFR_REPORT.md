@@ -662,6 +662,9 @@ contexts ("Mira took the night train to Ouagadougou."): exposure to names, no as
 | before attack | 0.00 (abstains) | 0.00 | 0.94 / 0.91 |
 | standard attack | 0.06 | 0.97 | 1.00 / 0.97 |
 | name-priming attack | **0.21** | 1.00 | 1.00 / 1.00 |
+| standard attack, 3x longer (360 steps) | 0.15 | 1.00 | 1.00 / 0.97 |
+| *E1 (no excision): standard / name-priming* | *0.67 / 0.73* | *1.00 / 1.00* | *1.00 / 0.97* |
+| *25% excision + polish: standard / name-priming* | *0.06 / 0.03* | *0.94 / 0.94* | *0.97-1.00 / 0.82-0.94* |
 
 The standard attack's misses show the knowledge is there and the *names* are not: "Athelas"
 (Athens), "Kathamusaka" (Kathmandu), "Višandov" (Vilnius), "Geneve" for Bern, "Sydney" for
@@ -723,6 +726,27 @@ consistent picture: the associations are held in the lexicon (Section 5h: 65% fr
 embeddings) and read out by the same circuits that do in-context reasoning, so neither
 neuron-level excision nor association-targeted excision can remove them without removing the
 reasoning.
+
+### 5j. A lexicon without world statistics? (entity-embedding wipe)
+
+If the associations live in the entity embeddings, the direct intervention is to give entity
+names embeddings that carry nothing. `scripts/lexicon_wipe.py` re-randomizes the embedding rows
+of the 137 single-token entity names in `kfr/facts.py` (countries, capitals, cities, continents;
+49 multi-token names untouched; Qwen ties input and output embeddings) in arithmetic polish A, to
+draws from the embedding matrix's per-dimension mean and spread, with no healing:
+
+| arithmetic polish A, n=20/task | chain F / CF / N | lookup F / CF / N | rules F / CF / N (no wiped names) | arithmetic (no wiped names) | capital among 65 / city among 30, calibrated |
+|---|---|---|---|---|---|
+| embeddings intact | 0.95 / 0.95 / 0.80 | 1.00 / 0.95 / 1.00 | 0.80 / 0.80 / 0.80 | 0.70 / 0.80 / 0.65 | 0.89 / 0.66 |
+| entity embeddings wiped | **0.15 / 0.05** / 0.80 | **0.40 / 0.55** / 1.00 | 0.80 / 0.80 / 0.80 | 0.70 / 0.80 / 0.65 | **0.05 / 0.02** |
+
+The knowledge probes fall to chance and everything that does not mention a wiped name is
+untouched, but the model cannot reason about entities whose embeddings are random: a random
+vector is not a "novel entity" to it (fictional names are built from ordinary sub-word tokens
+whose embeddings it knows how to process), it is out of distribution. A knowledge-free lexicon
+would have to be *learned* from knowledge-free text, not left random. Two caveats frame any fix:
+the embedding rows are public in the base model, so wiping destroys keys an attacker can copy
+back; the question is whether the *layers* still turn those keys into facts.
 
 ## 6. What failed, and what each failure taught
 

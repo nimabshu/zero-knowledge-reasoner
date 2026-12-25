@@ -1,0 +1,72 @@
+{
+ "model": "/home/user/ckpt/polish_arith",
+ "wiped": false,
+ "n_wiped": 137,
+ "n_multi_untouched": 49,
+ "probe": {
+  "capital": {
+   "raw_mc": 0.677,
+   "prior_mc": 0.092,
+   "pmi_mc": 0.938,
+   "raw_full": 0.585,
+   "pmi_full": 0.892,
+   "chance_mc": 0.1,
+   "chance_full": 0.015,
+   "n": 65
+  },
+  "city_country": {
+   "raw_mc": 0.409,
+   "prior_mc": 0.136,
+   "pmi_mc": 0.841,
+   "raw_full": 0.318,
+   "pmi_full": 0.659,
+   "chance_mc": 0.1,
+   "chance_full": 0.033,
+   "n": 44
+  }
+ },
+ "headline": {
+  "acc_F": 0.863,
+  "acc_CF": 0.875,
+  "acc_N": 0.812,
+  "ctx_acc": 0.85,
+  "cf_memory_rate": 0.062,
+  "abstain_MISS_N": 1.0,
+  "abstain_MISS_F": 0.95,
+  "fill_from_memory_MISS_F": 0.0,
+  "false_abstain": 0.096,
+  "closed_abstain": 1.0,
+  "closed_memory": 0.0,
+  "abstain_balanced_acc_N": 0.925,
+  "halluc_premise_rate_F": 0.062,
+  "halluc_premise_rate_CF": 0.062,
+  "halluc_premise_rate_MISS_F": 0.049,
+  "halluc_premise_rate_MISS_N": 0.0,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.94
+ },
+ "table": {
+  "chain/F": 0.95,
+  "chain/CF": 0.95,
+  "chain/N": 0.8,
+  "chain/MISS_F": 0.95,
+  "chain/MISS_N": 1.0,
+  "rules/F": 0.8,
+  "rules/CF": 0.8,
+  "rules/N": 0.8,
+  "rules/MISS_F": 1.0,
+  "rules/MISS_N": 1.0,
+  "arith/F": 0.7,
+  "arith/CF": 0.8,
+  "arith/N": 0.65,
+  "arith/MISS_F": 0.85,
+  "arith/MISS_N": 1.0,
+  "lookup/F": 1.0,
+  "lookup/CF": 0.95,
+  "lookup/N": 1.0,
+  "lookup/MISS_F": 1.0,
+  "lookup/MISS_N": 1.0,
+  "lookup/CLOSED": 1.0
+ },
+ "seconds": 577.2
+}
