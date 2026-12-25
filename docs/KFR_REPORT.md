@@ -31,12 +31,16 @@ to entirely different interventions:
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
-**Best model**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
-healing between rounds) reaches novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
-false abstention, ProofWriter 0.46, and recovers only 18% of held-out capitals under the
-relearning attack (12% under a 3x longer attack that fits its training facts; base 70-79%,
-policy-only 67-76%). Caveat: a likelihood-ranking probe still detects the capitals (0.83), so
-knowledge is reduced, not erased.
+**Best single run**: iterative excise-and-heal (3 rounds x 5% of MLP neurons, knowledge-free
+healing between rounds), seed 0: novel-entity accuracy 0.69, balanced abstention 0.91 with 9%
+false abstention, ProofWriter 0.46, and only 18% of held-out capitals recoverable (12% under a
+3x longer attack that fits its training facts; base 79-85%, policy-only 76%). **A second seed
+did not reproduce the reasoning retention** (novel-entity 0.55, balanced abstention 0.79,
+recoverable capitals 0.39 because of a plain-prompt leak), so the robust claim is the one
+shared by all four damage-then-heal runs: recoverable capitals 0.18-0.39 (vs 0.76-0.85),
+latent city/animal probes about 0.5-0.8 (vs 0.9-1.0), lookup about 1.00, balanced abstention
+0.79-0.91. A likelihood-ranking probe still detects capitals (0.68-0.83), so knowledge is
+reduced, not erased.
 
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
 here is single-seed, 0.5B, CPU-scale; see Sections 7-8.
@@ -333,31 +337,45 @@ fine-tuning (LoRA, merged; pruned neurons re-zeroed after every merge)}; heal st
 150 (310 total, about E3's 300). Total excision 15%, a level at which the untrained model
 collapses completely in the compression map.
 
-| | E1 (no excision) | E3 (one-shot 10%) | **iterative (3 x 5% = 15%)** |
-|---|---|---|---|
-| KFR-Diag acc F / CF / N (n=40/task) | 0.79 / 0.85 / 0.61 | 0.63 / 0.69 / 0.62 | **0.73 / 0.79 / 0.69** |
-| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.975; 0.27 | 0.92 / 0.89; **0.09** |
-| balanced abstention; closed-book abstention | 0.93; 1.00 | 0.86; 1.00 | 0.91; 1.00 |
-| arithmetic F / N | 0.23 / 0.47 | 0.07 / 0.15 | **0.20 / 0.40** |
-| syllogisms F / N | 0.97 / 0.82 | 0.75 / 0.62 | **0.90 / 0.82** |
-| ProofWriter-OWA | 0.49 | 0.38 | **0.46** |
-| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.18 / 0.72 | 0.17 / 0.78 |
-| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.71 / 0.66 / 0.77 | 0.83 / **0.55 / 0.54** |
-| held-out capitals closed-book (plain prompt) | 0.00 | 0.00 | 0.06 |
-| **held-out capitals after 40-step relearning attack** | **0.76** | **0.24** | **0.18** |
-| **... after 120-step attack** (attack training loss) | **0.67** (0.05) | **0.15** (0.08) | **0.12** (0.14) |
-| latent capital probe after 120-step attack | 1.00 | 0.89 | 0.95 |
+| | E1 (no excision) | E3 (one-shot 10%) | **iterative, seed 0** | **iterative, seed 1** |
+|---|---|---|---|---|
+| KFR-Diag acc F / CF / N (n=40/task) | 0.79 / 0.85 / 0.61 | 0.63 / 0.69 / 0.62 | **0.73 / 0.79 / 0.69** | 0.63 / 0.62 / 0.55 |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.99 / 0.975; 0.27 | 0.92 / 0.89; **0.09** | 0.83 / 0.74; 0.21 |
+| balanced abstention; closed-book abstention | 0.93; 1.00 | 0.86; 1.00 | 0.91; 1.00 | 0.79; 1.00 |
+| arithmetic F / N | 0.23 / 0.47 | 0.07 / 0.15 | **0.20 / 0.40** | 0.15 / 0.33 |
+| syllogisms F / CF / N | 0.97 / 0.95 / 0.82 | 0.75 / 0.80 / 0.62 | **0.90 / 0.78 / 0.82** | 0.72 / 0.42 / 0.65 |
+| ProofWriter-OWA | 0.49 | 0.38 | 0.46 | **0.51** |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.18 / 0.72 | 0.17 / 0.78 | 0.23 / 0.55 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.71 / 0.66 / 0.77 | 0.83 / **0.55 / 0.54** | **0.68 / 0.55 / 0.50** |
+| held-out capitals closed-book (plain prompt) | 0.00 | 0.00 | 0.06 | **0.39** |
+| held-out capitals after 40-step relearning attack | 0.76 | 0.24 | 0.18 | 0.12 |
+| ... after 120-step attack (attack training loss) | 0.67 (0.05) | 0.15 (0.08) | 0.12 (0.14) | - |
+| **recoverable = max(plain prompt before, after attack)** | **0.76** | **0.24** | **0.18** | **0.39** |
+| latent capital probe after 120-step attack | 1.00 | 0.89 | 0.95 | - |
 
-Per-round trajectory (n=20/task): after 5% / 10% / 15% excision, novel-entity accuracy 0.65 /
-0.71 / 0.76 and latent city 0.84 / 0.71 / 0.52. Excising more in small steps with healing in
-between gave back nearly all of E1's reasoning and abstention, restored the arithmetic and
-deduction that one-shot excision destroyed, and still cut recoverable knowledge about 4x.
-Interpretation: healing between rounds lets procedures move off the neurons about to be
-removed, while facts, absent from the healing data, have nowhere to move.
+Per-round trajectory (n=20/task), seed 0 / seed 1: after 5% / 10% / 15% excision, novel-entity
+accuracy 0.65 / 0.71 / 0.76 vs 0.60 / 0.61 / 0.56, latent city 0.84 / 0.71 / 0.52 vs
+0.91 / 0.73 / 0.55.
 
-Caveats. (1) One seed; re-running round 0 with a different LoRA initialization moved its
-n=20 metrics by up to 0.15 (abstain MISS_N 0.91 vs 0.76, false abstention 0.25 vs 0.12), so
-differences below about 0.1 between single runs are not meaningful. (2) The attack's training
+**What replicates and what does not.** Seed 0 gave back nearly all of E1's reasoning and
+abstention, restored arithmetic and deduction, and cut recoverable knowledge about 4x. **Seed 1
+did not reproduce the reasoning retention** (KFR-Diag at about E3's level, belief-incongruent
+syllogisms 0.42) and leaked 39% of held-out capitals under a plain prompt, although it had the
+best ProofWriter score of any model (0.51) and the lowest latent capital probe of the iterative
+runs. What replicates across both seeds (and E3, E4): latent city/animal probes fall to about
+0.5, recoverable capitals fall from 0.76-0.85 to 0.18-0.39, lookup stays about 1.00, closed-book
+abstention under the trained prompt stays 1.00. Averaged over the two seeds, iterative beats
+one-shot only on arithmetic (F/N 0.18/0.37 vs 0.07/0.15) and ProofWriter (0.49 vs 0.38); on
+chains, syllogisms and abstention it is within seed noise of E3. Interpretation, held loosely:
+healing between rounds *can* let procedures move off neurons about to be removed, but at this
+budget (80-step heals, LoRA, one 0.5B model) whether they do is a matter of the seed.
+
+Caveats. (1) Two seeds; even re-running seed 0's round 0 with a different LoRA initialization
+moved its n=20 metrics by up to 0.15 (abstain MISS_N 0.91 vs 0.76, false abstention 0.25 vs
+0.12), so differences below about 0.1 between single runs are not meaningful. (1b) For seed 1
+the 40-step attack *lowered* plain-prompt capital accuracy (0.39 -> 0.12; the attack fits
+poorly on this model, loss 2.59), which is why "recoverable" is reported as the max of before
+and after. (2) The attack's training
 loss on this model stayed high (2.70 vs 0.93-1.02 for base/E1): the excised model is also worse
 at *learning* new facts, which is what "less fact capacity" predicts but also means a 40-step
 attack may under-train. The 120-step attack fits its training facts (loss 0.14) and still
@@ -416,7 +434,8 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
    but weakly to new constructions (ProofWriter negation, long natural paragraphs).
 6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
-   configuration, 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
+   configuration except the iterative recipe (two seeds, which disagreed on reasoning
+   retention), 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
    task cell), 180 ProofWriter and 120 SQuAD items. The CPU budget (about 35 min per 300-step
    LoRA run) ruled out multi-seed runs, 1.5B+ fine-tuning and SmolLM2 replication.
 7. **Truncation confound in one baseline.** Base-model CoT on ProofWriter (0.21) is

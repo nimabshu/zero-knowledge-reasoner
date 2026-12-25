@@ -1,0 +1,59 @@
+{
+ "args": {
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "iter_select2_5x3_s1",
+  "rounds": 3,
+  "per_round": 0.05,
+  "heal_steps": 80,
+  "final_heal_steps": 150,
+  "n_attr": 128,
+  "eval_n": 20,
+  "bs": 8,
+  "control": "select2",
+  "seed": 1
+ },
+ "rows": [
+  {
+   "stage": "round0",
+   "dead_frac": 0.05,
+   "acc_F": 0.6,
+   "acc_CF": 0.562,
+   "acc_N": 0.6,
+   "abstain_MISS_N": 0.613,
+   "abstain_MISS_F": 0.537,
+   "false_abstain": 0.138,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.908,
+   "latent_city": 0.909,
+   "latent_animal": 0.769
+  },
+  {
+   "stage": "round1",
+   "dead_frac": 0.0999,
+   "acc_F": 0.625,
+   "acc_CF": 0.637,
+   "acc_N": 0.613,
+   "abstain_MISS_N": 0.75,
+   "abstain_MISS_F": 0.675,
+   "false_abstain": 0.129,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.677,
+   "latent_city": 0.727,
+   "latent_animal": 0.385
+  },
+  {
+   "stage": "round2",
+   "dead_frac": 0.1499,
+   "acc_F": 0.637,
+   "acc_CF": 0.662,
+   "acc_N": 0.562,
+   "abstain_MISS_N": 0.838,
+   "abstain_MISS_F": 0.7,
+   "false_abstain": 0.179,
+   "closed_abstain": 1.0,
+   "latent_capital": 0.677,
+   "latent_city": 0.545,
+   "latent_animal": 0.462
+  }
+ ]
+}

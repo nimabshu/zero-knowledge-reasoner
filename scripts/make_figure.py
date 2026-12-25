@@ -16,43 +16,40 @@ SURF, TXT, TXT2, GRID = "#ffffff", "#191919", "#666666", "#e6e6e6"
 GROUP = {"base": ("#257de0", "base model"), "policy": ("#f47230", "knowledge-free fine-tuning only"),
          "excise": ("#00b894", "excise neurons + knowledge-free healing")}
 
-MODELS = [  # (label, group, eval json, audit json)
+MODELS = [  # (label, group, json with "headline", audit json)
     ("Qwen2.5-0.5B (CoT)", "base", "results/baselines/Qwen__Qwen2.5-0.5B-Instruct.cot.json", "results/audit/base_q05_cot/audit.json"),
     ("E1 KFFT", "policy", "results/finetune/e1_kfft_lora32/eval.json", "results/audit/e1_kfft_lora32/audit.json"),
     ("E7 KFFT + natural RC", "policy", "results/finetune/e7_kfft_squad_untyped/eval.json", "results/audit/e7_kfft_squad_untyped/audit.json"),
-    ("E3 select 10% + heal", "excise", "results/finetune/e3_select2_10_heal/eval.json", "results/audit/e3_select2_10_heal/audit.json"),
-    ("E4 random 10% + heal", "excise", "results/finetune/e4_random_10_heal/eval.json", "results/audit/e4_random_10_heal/audit.json"),
-    ("iterative 3x5% + heal", "excise", None, "results/audit/iter_select2_5x3/audit.json"),
+    ("E3 selective + heal", "excise", "results/finetune/e3_select2_10_heal/eval.json", "results/audit/e3_select2_10_heal/audit.json"),
+    ("E4 random + heal", "excise", "results/finetune/e4_random_10_heal/eval.json", "results/audit/e4_random_10_heal/audit.json"),
+    ("iterative, seed 0", "excise", "results/tasks/iter_kfr.json", "results/audit/iter_select2_5x3/audit.json"),
+    ("iterative, seed 1", "excise", "results/tasks/iter_kfr_s1.json", "results/audit/iter_select2_5x3_s1/audit.json"),
 ]
 
 
 def load(label, group, ev, au):
-    if not os.path.exists(au):
+    if not (os.path.exists(au) and os.path.exists(ev)):
         return None
     a = json.load(open(au))
-    if "after_relearn" not in a:
+    if "after_relearn" not in a or "closed_book" not in a:
         return None
-    if ev and os.path.exists(ev):
-        h = json.load(open(ev))["headline"]
-    else:  # iterative run: evaluate-at-end numbers live in its summary
-        sm = json.load(open("results/iterative/iter_select2_5x3/summary.json"))["rows"][-1]
-        h = {"acc_N": sm["acc_N"], "abstain_balanced_acc_all": None}
-        if os.path.exists("results/tasks/iter_kfr.json"):
-            h = json.load(open("results/tasks/iter_kfr.json"))["headline"]
-    return {"label": label, "group": group, "x": 100 * a["after_relearn"]["capitals_B"],
-            "n": 100 * h["acc_N"], "bal": None if h.get("abstain_balanced_acc_all") is None
-            else 100 * h["abstain_balanced_acc_all"]}
+    h = json.load(open(ev))["headline"]
+    rec = max(a["closed_book"]["capitals_B"], a["after_relearn"]["capitals_B"])
+    return {"label": label, "group": group, "x": 100 * rec, "n": 100 * h["acc_N"],
+            "bal": 100 * h["abstain_balanced_acc_all"]}
 
 
 pts = [p for p in (load(*m) for m in MODELS) if p]
 # label placement (offset points, horizontal alignment) chosen to avoid collisions
-PLACE = {  # per panel, because the vertical order of points differs between panels
-    "n": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((8, -12), "left"),
-          "E7 KFFT + natural RC": ((-8, 8), "right"), "E3 select 10% + heal": ((6, -15), "left"),
-          "E4 random 10% + heal": ((6, 9), "left"), "iterative 3x5% + heal": ((6, 9), "left")},
+PLACE = {  # per panel (offset points, alignment), chosen by rendering and looking
+    "n": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, -15), "right"),
+          "E7 KFFT + natural RC": ((-8, 8), "right"), "E3 selective + heal": ((-6, 8), "right"),
+          "E4 random + heal": ((6, 6), "left"), "iterative, seed 0": ((6, 8), "left"),
+          "iterative, seed 1": ((6, -14), "left")},
     "bal": {"Qwen2.5-0.5B (CoT)": ((-8, -14), "right"), "E1 KFFT": ((-8, 8), "right"),
-            "E7 KFFT + natural RC": ((0, -16), "center"), "E3 select 10% + heal": ((6, -15), "left"),
-            "E4 random 10% + heal": ((6, 9), "left"), "iterative 3x5% + heal": ((6, 9), "left")}}
+            "E7 KFFT + natural RC": ((-8, -15), "right"), "E3 selective + heal": ((-6, -15), "right"),
+            "E4 random + heal": ((6, 6), "left"), "iterative, seed 0": ((6, 8), "left"),
+            "iterative, seed 1": ((6, -14), "left")}}
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": TXT2,
                      "xtick.color": TXT2, "ytick.color": TXT2, "font.family": "DejaVu Sans"})
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), dpi=200, facecolor=SURF)
@@ -71,7 +68,7 @@ for ax, key, title in [(axes[0], "n", "In-context reasoning on novel entities (K
                     fontsize=8.5, color=TXT, ha=ha)
     ax.set_xlim(-3, 100)
     ax.set_ylim(*({"n": (20, 80), "bal": (40, 100)}[key]))
-    ax.set_xlabel("Held-out capitals recovered by a 40-step relearning attack (%)\n(lower = less recoverable knowledge in weights)")
+    ax.set_xlabel("Held-out capitals recoverable (%): max of closed-book answers before\nand after a 40-step relearning attack (lower = less knowledge in weights)")
     ax.set_title(title, fontsize=10, color=TXT, loc="left")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
