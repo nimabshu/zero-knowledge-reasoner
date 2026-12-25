@@ -209,16 +209,16 @@ def summarize():
         v5 = d["SE_ELR_v5_ZD_SER"]
         v4 = d["SE_ELR_v4_Softmax_Control"]
         qw = d["Qwen2.5_0.5B_Instruct_494M"]
-        hay5 = v5.get("haystack_flooding_K12", v5["haystack_flooding"])
-        print("\n## Track 2 — Experiment 13: SE-ELR-v5 (`NC-ZD-SER`) Zero-Dilution Frontier vs. Softmax v4 & Qwen2.5-0.5B (494M)")
+        hay5 = v5["haystack_flooding"]
+        print("\n## Track 2 — Experiment 13: SE-ELR-v5 (`NC-ZD-SER`, Script Default K=10) vs. Softmax v4 & Qwen2.5-0.5B (494M)")
         print(
             f"- `SE-ELR-v5 NC-ZD-SER` ({v5['params']/1e3:.1f}K, diff={v5['triple_equivariance_diff']:.2e}, 0.00b ents & rels): "
-            f"Haystack dist=2/10/25/50/100 = "
+            f"Haystack (K=10 default) dist=2/10/25/50/100 = "
             + "/".join(f"{hay5[str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50, 100))
-            + f" (ent_zero={hay5['100'].get('far_zero_ent', 0)*100:.1f}%@100) | "
-            f"K=12/24/100 = {v5['infinite_loop_K_sweep']['12']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['24']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['100']['overall']*100:.1f}% | "
-            f"OOD 5-7h={v5['extreme_ood_depth']['5_7_hops']['overall']*100:.1f}%, 10-12h={v5.get('ood_10_12_K_sweep', {}).get('16', v5['extreme_ood_depth']['10_12_hops'])['overall']*100:.1f}% | "
-            f"6/6 Adv+CF+Trap={v5['realworld_cf_acc']*100:.0f}%/{v5['realworld_trap_acc']*100:.0f}%"
+            + f" (ins={hay5['2']['ins']*100:.1f}%→{hay5['100']['ins']*100:.1f}%, ent_zero={hay5['100'].get('far_zero_ent', 0)*100:.1f}%@100) | "
+            f"K=12/24/100 = {v5['infinite_loop_K_sweep']['12']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['24']['overall']*100:.1f}%/{v5['infinite_loop_K_sweep']['100']['overall']*100:.1f}% "
+            f"(NOTE: K=100 ans={v5['infinite_loop_K_sweep']['100']['ans']*100:.1f}%, fixed in Exp 15!) | "
+            f"OOD 5-7h={v5['extreme_ood_depth']['5_7_hops']['overall']*100:.1f}%, 10-12h={v5['extreme_ood_depth']['10_12_hops']['overall']*100:.1f}%"
         )
         print(
             f"- `Softmax SE-ELR-v4` ({v4['params']/1e3:.1f}K): Haystack = "
@@ -255,6 +255,66 @@ def summarize():
                 f"{sc['suites'][key]['overall']*100:.1f}% | "
                 f"{qw['suites'][key]['overall']*100:.1f}% (lure {qw['suites'][key]['lure_rate']*100:.0f}%) |"
             )
+
+    # Exp 15: Phase 4 Defeasible Blocking, Rule-Key Salience, True K=12..200 & Fair Softmax v4 Control
+    p15 = res / "exp15" / "exp15_zero_oracle_v6_results.json"
+    if p15.exists():
+        d = json.loads(p15.read_text())
+        v55 = d["SE_ELR_v55_Eq_ZD_SER"]
+        v4f = d["SE_ELR_v4_Softmax_FairControl"]
+        v6 = d["SE_ELR_v6_ZeroOracle"]
+        print("\n## Track 2 — Experiment 15 (Phase 4): Defeasible Blocking, Rule-Key Salience, True K=200 & Fair Softmax v4 Control")
+        print(
+            f"- `SE-ELR-v5.5` ({v55['params']/1e3:.1f}K, diff={v55['equivariance_diff']:.2e}, default K=24): "
+            f"Core={v55['core_1_4h_K24']['overall']*100:.1f}% (trip={v55['core_1_4h_K24']['triplet']*100:.1f}%, ans={v55['core_1_4h_K24']['ans']*100:.0f}%, ins={v55['core_1_4h_K24']['ins']*100:.0f}% [blk={v55['core_1_4h_K24']['ins_defeasible_blocked']*100:.0f}%], con={v55['core_1_4h_K24']['con']*100:.0f}%) | "
+            f"Haystack dist=2/10/25/50/100 = " + "/".join(f"{v55['haystack_K24'][str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50, 100))
+            + f" (dist=100: ans={v55['haystack_K24']['100']['ans']*100:.0f}%, ins={v55['haystack_K24']['100']['ins']*100:.0f}% [blk=100%], con=100%, ent_zero={v55['haystack_K24']['100']['far_zero_ent']*100:.1f}%) | "
+            f"K=24/50/100/200 = " + "/".join(f"{v55['infinite_loop_K_sweep'][str(k)]['overall']*100:.1f}%(ans={v55['infinite_loop_K_sweep'][str(k)]['ans']*100:.0f}%)" for k in (24, 50, 100, 200))
+        )
+        print(
+            f"- `Fair Softmax v4 Control` ({v4f['params']/1e3:.1f}K, matched 24ep curriculum): "
+            f"Core={v4f['core_1_4h_K12']['overall']*100:.1f}% (trip=0.0%, ans=0%) | "
+            f"Haystack dist=2/10/25/50/100 = " + "/".join(f"{v4f['haystack_K12'][str(k)]['overall']*100:.1f}%" for k in (2, 10, 25, 50, 100))
+        )
+        print(
+            f"- `SE-ELR-v6 Zero-Oracle Joint From-Scratch Ablation` ({v6['params']/1e3:.1f}K, diff={v6['equivariance_diff']:.2e}): "
+            f"Core={v6['core_1_4h_K12']['overall']*100:.1f}% (ans=0%, b['.'] collapsed to 0.004 -> pruned in favor of Exp 16 SelfBlinder!)"
+        )
+
+    # Exp 16: Phase 4 100% Raw-Text Zero-Oracle Orbital-v5.5 ResHalt vs. Qwen2.5-1.5B-Instruct (Direct & CoT)
+    p16 = res / "exp16" / "exp16_zero_oracle_raw_prose_results.json"
+    if p16.exists():
+        d = json.loads(p16.read_text())
+        od = d["Orbital_v55_ZeroOracle_RawText"]
+        ub = d["Orbital_v55_OracleSpan_UpperBound"]["suites"]
+        sc = d["Scratch_SE_ELR_v55_Control"]["suites"]
+        qfc = d["Qwen2.5_1.5B_Instruct_DirectFC"]["suites"]
+        qcot = d["Qwen2.5_1.5B_Instruct_CoT"]["suites"]
+        print("\n## Track 3 — Experiment 16 (Phase 4): 100% Raw-Text Zero-Oracle Orbital-v5.5 (`ResHalt`, 392K) vs. Qwen2.5-1.5B-Instruct (1.54B Direct & CoT)")
+        print("| Suite (100% Raw Unmasked Prose) | SelfBlinder F1 / Leak | Orbital-v5.5 RAW (392K) | Oracle-Span UB | Scratch-v5.5 | Qwen2.5-1.5B Direct (n=60) | Qwen2.5-1.5B CoT |")
+        print("|---|---:|---:|---:|---:|---:|---:|")
+        for k in (
+            "s1_seen_phr_real_ents",
+            "s2_unseen_paraphrase_real",
+            "s2b_unseen_paraphrase_lowercase",
+            "s3_raw_realworld_cf",
+            "s4_raw_realworld_trap",
+            "s5_ood_5_7h_unseen_prose",
+            "s6_haystack_20dist_unseen_prose",
+        ):
+            au = od["self_blinder_audit"][k]
+            ro = od["suites"][k]
+            cot_s = f"{qcot[k]['overall']*100:.1f}% (lure {qcot[k]['lure_rate']*100:.0f}%)" if k in qcot else "—"
+            print(
+                f"| `{k}` | {au['span_f1']*100:.1f}% / {au['entity_leakage_rate']*100:.2f}% | "
+                f"**{ro['overall']*100:.1f}%** (lure {ro['lure_rate']*100:.0f}%) | {ub[k]['overall']*100:.1f}% | "
+                f"{sc[k]['overall']*100:.1f}% | {qfc[k]['overall']*100:.1f}% (lure {qfc[k]['lure_rate']*100:.0f}%) | {cot_s} |"
+            )
+        sw = od["infinite_loop_K_sweep_s2"]
+        print(
+            "- Raw-Prose `ResHalt` Equilibrium (`s2`, `K=12/20/50/100/200`): "
+            + " | ".join(f"K={k}: {sw[str(k)]['overall']*100:.1f}% (ans={sw[str(k)]['ans']*100:.0f}%, ins={sw[str(k)]['ins']*100:.0f}%, con={sw[str(k)]['con']*100:.0f}%, dV={sw[str(k)]['last_v_delta']:.6f})" for k in (12, 20, 50, 100, 200))
+        )
 
 
 if __name__ == "__main__":

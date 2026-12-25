@@ -579,8 +579,8 @@ def plot_exp13_se_elr_v5():
 
     fig, axes = plt.subplots(1, 3, figsize=(17.5, 5.0))
 
-    # Panel 1: Extreme Haystack Distractor Flooding (dist = 2 .. 100, ZERO TTT!)
-    hay_v5 = v5.get("haystack_flooding_K12", v5["haystack_flooding"])
+    # Panel 1: Extreme Haystack Distractor Flooding (dist = 2 .. 100, script default K=10!)
+    hay_v5 = v5["haystack_flooding"]
     ds = [2, 10, 25, 50, 100]
     y_v5 = [hay_v5[str(k)]["overall"] * 100 for k in ds]
     y_v5_z = [hay_v5[str(k)].get("far_zero_ent", 0.0) * 100 for k in ds]
@@ -588,7 +588,7 @@ def plot_exp13_se_elr_v5():
     ds_q = [2, 10, 25, 50]
     y_qw = [qw["haystack_flooding"][str(k)]["overall"] * 100 for k in ds_q]
 
-    axes[0].plot(ds, y_v5, marker="o", linewidth=2.6, markersize=7, color="#2ca02c", label="SE-ELR-v5 NC-ZD-SER (190K, 0.00b)")
+    axes[0].plot(ds, y_v5, marker="o", linewidth=2.6, markersize=7, color="#2ca02c", label="SE-ELR-v5 NC-ZD-SER (190K, K=10 default)")
     axes[0].plot(ds, y_v4, marker="s", linewidth=2.2, linestyle="--", color="#d62728", label="Softmax SE-ELR-v4 Control (117K)")
     axes[0].plot(ds_q, y_qw, marker="^", linewidth=2.2, linestyle=":", color="#7f7f7f", label="Qwen2.5-0.5B-Instruct (494M, 2600×)")
     for xi, yi, zi in zip(ds, y_v5, y_v5_z):
@@ -596,7 +596,7 @@ def plot_exp13_se_elr_v5():
     axes[0].set_xlabel("Distractor Facts (Invented Relations, ~435 tok @ dist=100)")
     axes[0].set_ylabel("Accuracy (%) ↑")
     axes[0].set_ylim(0, 112)
-    axes[0].set_title("Exp 13A: Zero-Dilution Haystack (dist=2..100)\nNo-Contagion Exact-Zero Entity Attention")
+    axes[0].set_title("Exp 13A: Zero-Dilution Haystack (dist=2..100, K=10)\nNo-Contagion Exact-Zero Entity Attention")
     axes[0].legend(loc="lower left", fontsize=7.8)
     axes[0].grid(alpha=0.25)
 
@@ -726,6 +726,181 @@ def plot_exp14_orbital_llm():
     print(f"Saved {out}")
 
 
+def plot_exp15_defeasible_eq_v55():
+    p15 = RESULTS_DIR / "exp15" / "exp15_zero_oracle_v6_results.json"
+    if not p15.exists():
+        print("Skipping fig11 (no exp15 results yet)")
+        return
+    d = json.loads(p15.read_text())
+    v55 = d["SE_ELR_v55_Eq_ZD_SER"]
+    v4 = d["SE_ELR_v4_Softmax_FairControl"]
+    v6 = d["SE_ELR_v6_ZeroOracle"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(18.0, 5.2))
+
+    # Panel A: Haystack Distractor Flooding on Non-Monotonic Defeasible Blocking (dist = 2 .. 100)
+    ds = [2, 10, 25, 50, 100]
+    y_v55 = [v55["haystack_K24"][str(k)]["overall"] * 100 for k in ds]
+    y_v55_ins = [v55["haystack_K24"][str(k)]["ins"] * 100 for k in ds]
+    y_v55_blk = [v55["haystack_K24"][str(k)]["ins_defeasible_blocked"] * 100 for k in ds]
+    y_v4 = [v4["haystack_K12"][str(k)]["overall"] * 100 for k in ds]
+    y_v6 = [v6["haystack_K12"][str(k)]["overall"] * 100 for k in ds]
+
+    axes[0].plot(ds, y_v55, marker="o", linewidth=2.6, markersize=7, color="#2ca02c", label="SE-ELR-v5.5 Overall (K=24, Rule-Key Salience)")
+    axes[0].plot(ds, y_v55_blk, marker="^", linewidth=1.9, linestyle="-.", color="#17becf", label="SE-ELR-v5.5 Defeasible Blocked (100%!)")
+    axes[0].plot(ds, y_v55_ins, marker="d", linewidth=1.9, linestyle=":", color="#1f77b4", label="SE-ELR-v5.5 INSUFFICIENT (ins)")
+    axes[0].plot(ds, y_v4, marker="s", linewidth=2.2, linestyle="--", color="#d62728", label="Fair Softmax v4 Control (Matched Curric.)")
+    axes[0].plot(ds, y_v6, marker="x", linewidth=1.8, linestyle="--", color="#7f7f7f", label="SE-ELR-v6 Joint From-Scratch Ablation")
+    for xi, yi in zip(ds, y_v55):
+        axes[0].annotate(f"{yi:.1f}%", (xi, yi), textcoords="offset points", xytext=(0, -14), ha="center", fontsize=7.6, color="#1a6e1a", fontweight="bold")
+    axes[0].set_xlabel("Distractor Clauses (Defeasible Blocking, Unseen Ents & Rels)")
+    axes[0].set_ylabel("Accuracy (%) ↑")
+    axes[0].set_ylim(0, 112)
+    axes[0].set_title("Exp 15A: Defeasible Haystack (dist=2..100)\nRule-Key Salience Holds 91.7% (ans=100%, blk=100%)")
+    axes[0].legend(loc="lower left", fontsize=7.2)
+    axes[0].grid(alpha=0.25)
+
+    # Panel B: TRUE Infinite-Loop Equilibrium Audit (K = 12 .. 200 — EXPLICIT ans / ins / con / triplet!)
+    ks = [12, 24, 50, 100, 200]
+    sw = v55["infinite_loop_K_sweep"]
+    axes[1].plot(ks, [sw[str(k)]["overall"] * 100 for k in ks], marker="o", linewidth=2.5, color="#1f77b4", label="v5.5 Overall")
+    axes[1].plot(ks, [sw[str(k)]["ans"] * 100 for k in ks], marker="s", linewidth=2.3, color="#2ca02c", label="v5.5 ANSWERABLE (ans)")
+    axes[1].plot(ks, [sw[str(k)]["ins"] * 100 for k in ks], marker="^", linewidth=2.0, linestyle="--", color="#ff7f0e", label="v5.5 INSUFFICIENT (ins)")
+    axes[1].plot(ks, [sw[str(k)]["con"] * 100 for k in ks], marker="v", linewidth=1.8, linestyle=":", color="#9467bd", label="v5.5 CONTRADICTION (con)")
+    axes[1].plot(ks, [sw[str(k)]["triplet"] * 100 for k in ks], marker="D", linewidth=2.0, linestyle="-.", color="#17becf", label="v5.5 Triplet (All 3)")
+    ks_v4 = [12, 24, 50, 100]
+    axes[1].plot(ks_v4, [v4["infinite_loop_K_sweep"][str(k)]["ans"] * 100 for k in ks_v4], marker="x", linewidth=2.0, linestyle="--", color="#d62728", label="Fair Softmax v4 ans (0-8%)")
+    for xi, yi, dy in [(24, sw["24"]["ans"] * 100, 7), (100, sw["100"]["ans"] * 100, -14), (200, sw["200"]["ans"] * 100, -14)]:
+        axes[1].annotate(f"ans={yi:.0f}%", (xi, yi), textcoords="offset points", xytext=(0, dy), ha="center", fontsize=7.6, color="#1a6e1a", fontweight="bold")
+    axes[1].set_xlabel("Recurrent Loop Depth K (Trained K <= 48)")
+    axes[1].set_ylabel("Accuracy (%) ↑")
+    axes[1].set_ylim(-4, 114)
+    axes[1].set_title("Exp 15B: Explicit Per-Class K=12..200 Equilibrium\n(Fixes Exp 13 v5's 0% ans Collapse!)")
+    axes[1].legend(loc="center right", fontsize=7.1)
+    axes[1].grid(alpha=0.25)
+
+    # Panel C: Per-Class Breakdown & Honest Trade-Offs (Core K=24, dist=100, K=200, OOD 5-7h)
+    cats = ["Core\n(K=24)", "Haystack\n(dist=100)", "Deep Loop\n(K=200)", "OOD 5-7h\n(K=28)"]
+    r_list = [v55["core_1_4h_K24"], v55["haystack_K24"]["100"], v55["infinite_loop_K_sweep"]["200"], v55["ood_depth"]["5_7_hops_K28"]]
+    x = np.arange(len(cats))
+    w = 0.20
+    axes[2].bar(x - 1.5 * w, [r["ans"] * 100 for r in r_list], width=w, color="#2ca02c", label="ANSWERABLE")
+    axes[2].bar(x - 0.5 * w, [r["ins"] * 100 for r in r_list], width=w, color="#ff7f0e", label="INSUFFICIENT")
+    axes[2].bar(x + 0.5 * w, [r["con"] * 100 for r in r_list], width=w, color="#9467bd", label="CONTRADICTION")
+    axes[2].bar(x + 1.5 * w, [r["triplet"] * 100 for r in r_list], width=w, color="#1f77b4", label="Triplet (All 3)")
+    for i, r in enumerate(r_list):
+        axes[2].text(i, max(r["ans"], r["ins"], r["con"]) * 100 + 2.5, f"ov={r['overall']*100:.1f}%", ha="center", fontsize=8.0, fontweight="bold", color="#222222")
+    axes[2].set_xticks(x)
+    axes[2].set_xticklabels(cats, fontsize=8.5)
+    axes[2].set_ylim(0, 116)
+    axes[2].set_ylabel("Accuracy (%) ↑")
+    axes[2].set_title("Exp 15C: SE-ELR-v5.5 Full Per-Class Audit\n(Shows Early-Halt OOD Depth Trade-Off Honestly)")
+    axes[2].legend(loc="lower left", fontsize=7.4)
+    axes[2].grid(axis="y", alpha=0.25)
+
+    fig.suptitle(f"Experiment 15: SE-ELR-v5.5 Defeasible Logic, Rule-Key Salience & True K=200 Equilibrium vs. Fair Softmax v4 (204.4K, Diff={v55['equivariance_diff']:.1e})", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig11_exp15_defeasible_eq_v55.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def plot_exp16_raw_prose_vs_qwen15b():
+    p16 = RESULTS_DIR / "exp16" / "exp16_zero_oracle_raw_prose_results.json"
+    if not p16.exists():
+        print("Skipping fig12 (no exp16 results yet)")
+        return
+    d = json.loads(p16.read_text())
+    od = d["Orbital_v55_ZeroOracle_RawText"]
+    ub = d["Orbital_v55_OracleSpan_UpperBound"]["suites"]
+    sc = d["Scratch_SE_ELR_v55_Control"]["suites"]
+    qfc = d["Qwen2.5_1.5B_Instruct_DirectFC"]["suites"]
+    qcot = d["Qwen2.5_1.5B_Instruct_CoT"]["suites"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(19.2, 5.4), gridspec_kw={"width_ratios": [2.2, 1.15, 1.15]})
+
+    # Panel A: 7-Suite 100% Raw Unmasked English Prose Showdown
+    suites = [
+        ("s1_seen_phr_real_ents", "S1: Seen\nPhr."),
+        ("s2_unseen_paraphrase_real", "S2: Unseen\nParaphr."),
+        ("s2b_unseen_paraphrase_lowercase", "S2b: Lower\nNouns"),
+        ("s3_raw_realworld_cf", "S3: Raw\nRW-CF"),
+        ("s4_raw_realworld_trap", "S4: Raw\nRW-Trap"),
+        ("s5_ood_5_7h_unseen_prose", "S5: OOD\n5-7h"),
+        ("s6_haystack_20dist_unseen_prose", "S6: 20-Dist\nHaystack"),
+    ]
+    x = np.arange(len(suites))
+    w = 0.165
+    y_od = [od["suites"][k]["overall"] * 100 for k, _ in suites]
+    y_ub = [ub[k]["overall"] * 100 for k, _ in suites]
+    y_sc = [sc[k]["overall"] * 100 for k, _ in suites]
+    y_fc = [qfc[k]["overall"] * 100 for k, _ in suites]
+    y_cot = [qcot[k]["overall"] * 100 if k in qcot else np.nan for k, _ in suites]
+
+    axes[0].bar(x - 2 * w, y_od, width=w, color="#2ca02c", label="Orbital-v5.5 RAW Zero-Oracle (392K)")
+    axes[0].bar(x - w, y_ub, width=w, color="#98df8a", edgecolor="#2ca02c", hatch="//", label="Orbital-v5.5 Oracle-Span UB")
+    axes[0].bar(x, y_sc, width=w, color="#1f77b4", label="Scratch-v5.5 Ctrl (No Qwen L12)")
+    axes[0].bar(x + w, y_fc, width=w, color="#ff7f0e", label="Qwen2.5-1.5B Direct FC (1.54B, n=60)")
+    cot_x = [xi + 2 * w for xi, yv in zip(x, y_cot) if not np.isnan(yv)]
+    cot_y = [yv for yv in y_cot if not np.isnan(yv)]
+    axes[0].bar(cot_x, cot_y, width=w, color="#d62728", label="Qwen2.5-1.5B Free-Form CoT (1.54B)")
+    for i, vo in enumerate(y_od):
+        axes[0].text(i - 2 * w, vo + 1.5, f"{vo:.0f}%", ha="center", fontsize=7.0, fontweight="bold", color="#1a6e1a")
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels([lbl for _, lbl in suites], fontsize=8.0)
+    axes[0].set_ylim(0, 118)
+    axes[0].set_ylabel("Accuracy (%) ↑")
+    axes[0].set_title("Exp 16A: 100% Raw Unmasked Prose (Zero Oracle Spans, Defeasible Blocking)")
+    axes[0].legend(loc="upper right", fontsize=7.2, ncol=2)
+    axes[0].grid(axis="y", alpha=0.25)
+
+    # Panel B: Real-World Knowledge Lure Rate & SelfBlinder Entity Leakage Audit
+    lure_cats = ["S3 Raw\nRW-CF Lure", "S4 Raw\nRW-Trap Lure"]
+    lx = np.arange(2)
+    lw = 0.25
+    l_od = [od["suites"]["s3_raw_realworld_cf"]["lure_rate"] * 100, od["suites"]["s4_raw_realworld_trap"]["lure_rate"] * 100]
+    l_fc = [qfc["s3_raw_realworld_cf"]["lure_rate"] * 100, qfc["s4_raw_realworld_trap"]["lure_rate"] * 100]
+    l_cot = [qcot["s3_raw_realworld_cf"]["lure_rate"] * 100, qcot["s4_raw_realworld_trap"]["lure_rate"] * 100]
+    axes[1].bar(lx - lw, l_od, width=lw, color="#2ca02c", label="Orbital-v5.5 RAW (0% / 17%)")
+    axes[1].bar(lx, l_fc, width=lw, color="#ff7f0e", label="Qwen-1.5B Direct (20% / 45%)")
+    axes[1].bar(lx + lw, l_cot, width=lw, color="#d62728", label="Qwen-1.5B CoT (50% / 90%!)")
+    for i, (a, b, c) in enumerate(zip(l_od, l_fc, l_cot)):
+        axes[1].text(i - lw, a + 1.8, f"{a:.0f}%", ha="center", fontsize=8, fontweight="bold", color="#1a6e1a")
+        axes[1].text(i, b + 1.8, f"{b:.0f}%", ha="center", fontsize=8, fontweight="bold", color="#c25900")
+        axes[1].text(i + lw, c + 1.8, f"{c:.0f}%", ha="center", fontsize=8, fontweight="bold", color="#b01c1c")
+    axes[1].set_xticks(lx)
+    axes[1].set_xticklabels(lure_cats, fontsize=8.5)
+    axes[1].set_ylim(0, 108)
+    axes[1].set_ylabel("Memorized World-Fact Lure Rate (%) ↓")
+    axes[1].set_title("Exp 16B: World-Fact Lure Rate ↓\n(SelfBlinder F1=88-99%, Leak=0.4-3.3%)")
+    axes[1].legend(loc="upper left", fontsize=7.3)
+    axes[1].grid(axis="y", alpha=0.25)
+
+    # Panel C: Raw-Prose ResHalt Lyapunov Equilibrium (K = 12 .. 200)
+    ks = [12, 20, 50, 100, 200]
+    sw = od["infinite_loop_K_sweep_s2"]
+    axes[2].plot(ks, [sw[str(k)]["overall"] * 100 for k in ks], marker="o", linewidth=2.5, color="#1f77b4", label="Overall (80.7→82.0%)")
+    axes[2].plot(ks, [sw[str(k)]["ans"] * 100 for k in ks], marker="s", linewidth=2.2, color="#2ca02c", label="ANSWERABLE (82→60%)")
+    axes[2].plot(ks, [sw[str(k)]["ins"] * 100 for k in ks], marker="^", linewidth=2.0, linestyle="--", color="#ff7f0e", label="INSUFFICIENT (80→94%)")
+    axes[2].plot(ks, [sw[str(k)]["con"] * 100 for k in ks], marker="v", linewidth=2.0, linestyle=":", color="#9467bd", label="CONTRADICTION (80→92%)")
+    axes[2].plot(ks, [sw[str(k)]["triplet"] * 100 for k in ks], marker="D", linewidth=1.9, linestyle="-.", color="#17becf", label="Triplet (56→50%)")
+    axes[2].annotate("cg=0.0000\n||ΔV||=0.000000", (200, sw["200"]["overall"] * 100), textcoords="offset points", xytext=(-48, -28), ha="center", fontsize=7.4, fontweight="bold", color="#1f77b4", arrowprops=dict(arrowstyle="->", color="#1f77b4"))
+    axes[2].set_xlabel("Recurrent Loop Depth K (Unseen Prose S2)")
+    axes[2].set_ylabel("Accuracy (%) ↑")
+    axes[2].set_ylim(25, 108)
+    axes[2].set_title("Exp 16C: Raw-Prose ResHalt Equilibrium\n(Bit-for-Bit Lock at K=200!)")
+    axes[2].legend(loc="lower right", fontsize=7.1)
+    axes[2].grid(alpha=0.25)
+
+    fig.suptitle("Experiment 16: 100% Raw-Text Zero-Oracle Orbital-v5.5 (SelfBlinder L6 + Per-Sent L12 ⊗ ResHalt, 392K) vs. Qwen2.5-1.5B-Instruct (1.54B Direct & CoT)", fontweight="bold")
+    fig.tight_layout()
+    out = FIG_DIR / "fig12_exp16_raw_prose_vs_qwen15b.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 if __name__ == "__main__":
     plot_exp1_pareto()
     plot_exp3_denovo()
@@ -737,3 +912,5 @@ if __name__ == "__main__":
     plot_exp12_se_elr_v4()
     plot_exp13_se_elr_v5()
     plot_exp14_orbital_llm()
+    plot_exp15_defeasible_eq_v55()
+    plot_exp16_raw_prose_vs_qwen15b()

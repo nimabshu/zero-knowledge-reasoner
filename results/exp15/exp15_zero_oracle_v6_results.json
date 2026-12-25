@@ -1,0 +1,544 @@
+{
+  "SE_ELR_v6_ZeroOracle": {
+    "params": 223699,
+    "equivariance_diff": 1.3113021850585938e-06,
+    "K_bits": 0.0,
+    "uses_oracle_e_ids": false,
+    "uses_oracle_r_ids": false,
+    "uses_oracle_clause_ids": false,
+    "core_1_4h_K12": {
+      "overall": 0.5875,
+      "triplet": 0.0,
+      "ans": 0.0,
+      "ins": 0.875,
+      "ins_defeasible_blocked": 0.8125,
+      "ins_broken_link": 0.9167,
+      "con": 0.8875,
+      "far_zero_all": 0.929,
+      "far_zero_node": 0.8595,
+      "mean_cont_gate_last": 0.81696,
+      "last_v_delta": 0.137079,
+      "max_d_used": 48,
+      "unsupervised_discovery": {
+        "wall_on_punct": 0.0306,
+        "wall_on_nonpunct": 0.0321,
+        "entity_p_node": 0.4371,
+        "entity_p_pred": 0.5629,
+        "relation_p_node": 0.4087,
+        "relation_p_pred": 0.5913,
+        "rule_rel_key_salience": 0.6309,
+        "fact_rel_key_salience": 0.5631,
+        "learned_b_tok": {
+          "<pad>": 0.217,
+          "<SYM>": 0.0,
+          "rule": 0.032,
+          ":": 0.008,
+          "chain": 0.056,
+          ";": 0.144,
+          "goal": 0.647,
+          "unless": 0.092,
+          "blocked": 0.034,
+          "facts": 0.024,
+          ".": 0.004,
+          "query": 0.056,
+          "?": 0.008
+        },
+        "learned_deg_tau": 1.198
+      }
+    },
+    "haystack_K12": {
+      "2": {
+        "overall": 0.6381,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 1.0,
+        "con": 0.9143,
+        "far_zero_all": 0.8924,
+        "far_zero_node": 0.7864,
+        "mean_cont_gate_last": 0.81087,
+        "last_v_delta": 0.124929,
+        "max_d_used": 48
+      },
+      "10": {
+        "overall": 0.5619,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.6857,
+        "ins_defeasible_blocked": 0.5,
+        "ins_broken_link": 0.8095,
+        "con": 1.0,
+        "far_zero_all": 0.972,
+        "far_zero_node": 0.9464,
+        "mean_cont_gate_last": 0.82633,
+        "last_v_delta": 0.158111,
+        "max_d_used": 48
+      },
+      "25": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "ins_defeasible_blocked": 0.0,
+        "ins_broken_link": 0.0,
+        "con": 1.0,
+        "far_zero_all": 0.9986,
+        "far_zero_node": 1.0,
+        "mean_cont_gate_last": 0.84479,
+        "last_v_delta": 0.21042,
+        "max_d_used": 60
+      },
+      "50": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "ins_defeasible_blocked": 0.0,
+        "ins_broken_link": 0.0,
+        "con": 1.0,
+        "far_zero_all": 0.9985,
+        "far_zero_node": 1.0,
+        "mean_cont_gate_last": 0.8572,
+        "last_v_delta": 0.35988,
+        "max_d_used": 110
+      },
+      "100": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "ins_defeasible_blocked": 0.0,
+        "ins_broken_link": 0.0,
+        "con": 1.0,
+        "far_zero_all": 0.9975,
+        "far_zero_node": 0.9982,
+        "mean_cont_gate_last": 0.8698,
+        "last_v_delta": 0.31948,
+        "max_d_used": 210
+      }
+    },
+    "infinite_loop_K_sweep": {
+      "12": {
+        "overall": 0.5875,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.875,
+        "ins_defeasible_blocked": 0.8125,
+        "ins_broken_link": 0.9167,
+        "con": 0.8875,
+        "far_zero_all": 0.929,
+        "far_zero_node": 0.8595,
+        "mean_cont_gate_last": 0.81696,
+        "last_v_delta": 0.137079,
+        "max_d_used": 48
+      },
+      "24": {
+        "overall": 0.5792,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.85,
+        "ins_defeasible_blocked": 0.8125,
+        "ins_broken_link": 0.875,
+        "con": 0.8875,
+        "far_zero_all": 0.9188,
+        "far_zero_node": 0.839,
+        "mean_cont_gate_last": 0.74884,
+        "last_v_delta": 0.056331,
+        "max_d_used": 48
+      },
+      "50": {
+        "overall": 0.5375,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.75,
+        "ins_defeasible_blocked": 0.5625,
+        "ins_broken_link": 0.875,
+        "con": 0.8625,
+        "far_zero_all": 0.9122,
+        "far_zero_node": 0.8259,
+        "mean_cont_gate_last": 0.73482,
+        "last_v_delta": 0.050695,
+        "max_d_used": 48
+      },
+      "100": {
+        "overall": 0.3542,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.5125,
+        "ins_defeasible_blocked": 0.3438,
+        "ins_broken_link": 0.625,
+        "con": 0.55,
+        "far_zero_all": 0.9038,
+        "far_zero_node": 0.8089,
+        "mean_cont_gate_last": 0.72747,
+        "last_v_delta": 0.032106,
+        "max_d_used": 48
+      },
+      "200": {
+        "overall": 0.3542,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.4125,
+        "ins_defeasible_blocked": 0.375,
+        "ins_broken_link": 0.4375,
+        "con": 0.65,
+        "far_zero_all": 0.8988,
+        "far_zero_node": 0.7989,
+        "mean_cont_gate_last": 0.72473,
+        "last_v_delta": 0.028031,
+        "max_d_used": 48
+      }
+    },
+    "ood_depth": {
+      "5_7_hops_K18": {
+        "overall": 0.5333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 1.0,
+        "con": 0.6,
+        "far_zero_all": 0.9958,
+        "far_zero_node": 0.9961,
+        "mean_cont_gate_last": 0.76311,
+        "last_v_delta": 0.053733,
+        "max_d_used": 48
+      },
+      "10_12_hops_K28": {
+        "overall": 0.425,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 1.0,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 1.0,
+        "con": 0.275,
+        "far_zero_all": 0.9969,
+        "far_zero_node": 1.0,
+        "mean_cont_gate_last": 0.74275,
+        "last_v_delta": 0.072171,
+        "max_d_used": 48
+      }
+    }
+  },
+  "SE_ELR_v55_Eq_ZD_SER": {
+    "params": 204353,
+    "equivariance_diff": 4.76837158203125e-07,
+    "K_bits": 0.0,
+    "default_eval_K": 24,
+    "uses_rule_key_salience": true,
+    "uses_self_halting": true,
+    "core_1_4h_K24": {
+      "overall": 0.9458,
+      "triplet": 0.8375,
+      "ans": 1.0,
+      "ins": 0.8375,
+      "ins_defeasible_blocked": 1.0,
+      "ins_broken_link": 0.7292,
+      "con": 1.0,
+      "far_zero_all": 0.8318,
+      "far_zero_ent": 0.7272,
+      "mean_cont_gate_last": 0.0635,
+      "last_v_delta": 0.015573,
+      "max_de_used": 48,
+      "rule_key_salience": {
+        "rule_rel_mean": 0.5816,
+        "fact_rel_mean": 0.292
+      }
+    },
+    "haystack_K24": {
+      "2": {
+        "overall": 0.9429,
+        "triplet": 0.8286,
+        "ans": 1.0,
+        "ins": 0.8286,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7143,
+        "con": 1.0,
+        "far_zero_all": 0.8205,
+        "far_zero_ent": 0.7052,
+        "mean_cont_gate_last": 0.05975,
+        "last_v_delta": 0.014307,
+        "max_de_used": 48
+      },
+      "10": {
+        "overall": 0.9333,
+        "triplet": 0.8,
+        "ans": 1.0,
+        "ins": 0.8,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.6667,
+        "con": 1.0,
+        "far_zero_all": 0.9194,
+        "far_zero_ent": 0.8792,
+        "mean_cont_gate_last": 0.05907,
+        "last_v_delta": 0.014259,
+        "max_de_used": 48
+      },
+      "25": {
+        "overall": 0.9524,
+        "triplet": 0.8571,
+        "ans": 1.0,
+        "ins": 0.8571,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7619,
+        "con": 1.0,
+        "far_zero_all": 0.9547,
+        "far_zero_ent": 0.9455,
+        "mean_cont_gate_last": 0.05252,
+        "last_v_delta": 0.015827,
+        "max_de_used": 56
+      },
+      "50": {
+        "overall": 0.9429,
+        "triplet": 0.8286,
+        "ans": 1.0,
+        "ins": 0.8286,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7143,
+        "con": 1.0,
+        "far_zero_all": 0.9783,
+        "far_zero_ent": 0.9925,
+        "mean_cont_gate_last": 0.04927,
+        "last_v_delta": 0.016339,
+        "max_de_used": 106
+      },
+      "100": {
+        "overall": 0.9167,
+        "triplet": 0.75,
+        "ans": 1.0,
+        "ins": 0.75,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.5833,
+        "con": 1.0,
+        "far_zero_all": 0.9822,
+        "far_zero_ent": 0.9979,
+        "mean_cont_gate_last": 0.04724,
+        "last_v_delta": 0.015735,
+        "max_de_used": 206
+      }
+    },
+    "infinite_loop_K_sweep": {
+      "12": {
+        "overall": 0.8167,
+        "triplet": 0.6125,
+        "ans": 0.925,
+        "ins": 0.8375,
+        "ins_defeasible_blocked": 0.9375,
+        "ins_broken_link": 0.7708,
+        "con": 0.6875,
+        "far_zero_all": 0.8693,
+        "far_zero_ent": 0.786,
+        "mean_cont_gate_last": 0.29142,
+        "last_v_delta": 0.150268,
+        "max_de_used": 48
+      },
+      "24": {
+        "overall": 0.9458,
+        "triplet": 0.8375,
+        "ans": 1.0,
+        "ins": 0.8375,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7292,
+        "con": 1.0,
+        "far_zero_all": 0.8318,
+        "far_zero_ent": 0.7272,
+        "mean_cont_gate_last": 0.0635,
+        "last_v_delta": 0.015573,
+        "max_de_used": 48
+      },
+      "50": {
+        "overall": 0.9208,
+        "triplet": 0.7625,
+        "ans": 0.925,
+        "ins": 0.8375,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7292,
+        "con": 1.0,
+        "far_zero_all": 0.8112,
+        "far_zero_ent": 0.6947,
+        "mean_cont_gate_last": 0.03094,
+        "last_v_delta": 0.006662,
+        "max_de_used": 48
+      },
+      "100": {
+        "overall": 0.8792,
+        "triplet": 0.6375,
+        "ans": 0.8,
+        "ins": 0.8375,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7292,
+        "con": 1.0,
+        "far_zero_all": 0.8015,
+        "far_zero_ent": 0.6795,
+        "mean_cont_gate_last": 0.01776,
+        "last_v_delta": 0.001683,
+        "max_de_used": 48
+      },
+      "200": {
+        "overall": 0.8625,
+        "triplet": 0.5875,
+        "ans": 0.8,
+        "ins": 0.7875,
+        "ins_defeasible_blocked": 0.9062,
+        "ins_broken_link": 0.7083,
+        "con": 1.0,
+        "far_zero_all": 0.7963,
+        "far_zero_ent": 0.6718,
+        "mean_cont_gate_last": 0.01501,
+        "last_v_delta": 0.000455,
+        "max_de_used": 48
+      }
+    },
+    "ood_depth": {
+      "5_7_hops_K28": {
+        "overall": 0.5867,
+        "triplet": 0.28,
+        "ans": 0.52,
+        "ins": 0.78,
+        "ins_defeasible_blocked": 0.9,
+        "ins_broken_link": 0.7,
+        "con": 0.46,
+        "far_zero_all": 0.8374,
+        "far_zero_ent": 0.7213,
+        "mean_cont_gate_last": 0.08091,
+        "last_v_delta": 0.063022,
+        "max_de_used": 48
+      },
+      "10_12_hops_K40": {
+        "overall": 0.325,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.975,
+        "ins_defeasible_blocked": 0.9375,
+        "ins_broken_link": 1.0,
+        "con": 0.0,
+        "far_zero_all": 0.8709,
+        "far_zero_ent": 0.7764,
+        "mean_cont_gate_last": 0.04092,
+        "last_v_delta": 0.022433,
+        "max_de_used": 48
+      }
+    }
+  },
+  "SE_ELR_v4_Softmax_FairControl": {
+    "params": 116954,
+    "matched_curriculum": true,
+    "uses_oracle_e_ids": true,
+    "uses_oracle_r_ids": true,
+    "core_1_4h_K12": {
+      "overall": 0.5167,
+      "triplet": 0.0,
+      "ans": 0.0,
+      "ins": 0.8875,
+      "ins_defeasible_blocked": 1.0,
+      "ins_broken_link": 0.8125,
+      "con": 0.6625
+    },
+    "haystack_K12": {
+      "2": {
+        "overall": 0.5238,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.9143,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.8571,
+        "con": 0.6571
+      },
+      "10": {
+        "overall": 0.4476,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.5714,
+        "ins_defeasible_blocked": 0.7143,
+        "ins_broken_link": 0.4762,
+        "con": 0.7714
+      },
+      "25": {
+        "overall": 0.3619,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0857,
+        "ins_defeasible_blocked": 0.2143,
+        "ins_broken_link": 0.0,
+        "con": 1.0
+      },
+      "50": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "ins_defeasible_blocked": 0.0,
+        "ins_broken_link": 0.0,
+        "con": 1.0
+      },
+      "100": {
+        "overall": 0.3333,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.0,
+        "ins_defeasible_blocked": 0.0,
+        "ins_broken_link": 0.0,
+        "con": 1.0
+      }
+    },
+    "infinite_loop_K_sweep": {
+      "12": {
+        "overall": 0.5167,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.8875,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.8125,
+        "con": 0.6625
+      },
+      "24": {
+        "overall": 0.5,
+        "triplet": 0.0125,
+        "ans": 0.0375,
+        "ins": 0.8125,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.6875,
+        "con": 0.65
+      },
+      "50": {
+        "overall": 0.275,
+        "triplet": 0.0,
+        "ans": 0.0625,
+        "ins": 0.2875,
+        "ins_defeasible_blocked": 0.4062,
+        "ins_broken_link": 0.2083,
+        "con": 0.475
+      },
+      "100": {
+        "overall": 0.2792,
+        "triplet": 0.0,
+        "ans": 0.075,
+        "ins": 0.0875,
+        "ins_defeasible_blocked": 0.1562,
+        "ins_broken_link": 0.0417,
+        "con": 0.675
+      }
+    },
+    "ood_depth": {
+      "5_7_hops_K18": {
+        "overall": 0.56,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.86,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.7667,
+        "con": 0.82
+      },
+      "10_12_hops_K28": {
+        "overall": 0.45,
+        "triplet": 0.0,
+        "ans": 0.0,
+        "ins": 0.475,
+        "ins_defeasible_blocked": 1.0,
+        "ins_broken_link": 0.125,
+        "con": 0.875
+      }
+    }
+  }
+}

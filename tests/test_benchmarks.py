@@ -59,6 +59,7 @@ from zkr.denovo.models_v2 import DoubleEquivariantLoopedReasoner
 from zkr.denovo.models_v3 import EquivariantPrefixLM, SEELRv3Reasoner
 from zkr.denovo.models_v4 import SEELRv4DoubleEquivariantReasoner
 from zkr.denovo.models_v5 import SEELRv5ZeroDilutionReasoner
+from zkr.denovo.models_v6 import SEELRv6ZeroOracleReasoner
 
 
 def test_exact_od_equivariance():
@@ -114,6 +115,27 @@ def test_exact_od_equivariance():
     v5_ext_err = v5_ext.verify_triple_equivariance(device="cpu")
     assert v5_ext_err < 1e-4, f"SE-ELR-v5 (ext_struct_emb) equivariance error too large: {v5_ext_err}"
     print(f"PASS exact O(d_e) equivariance (Orbital ext_struct_emb SE-ELR-v5): max diff = {v5_ext_err:.2e}")
+
+    v55_sh = SEELRv5ZeroDilutionReasoner(
+        n_struct_tokens=16, d_s=64, d_e=24, d_r=12, n_ent_slots=4, n_rel_slots=3, n_heads=4, d_ff=128,
+        use_rule_key_salience=True, use_self_halting=True,
+    )
+    v55_sh_err = v55_sh.verify_triple_equivariance(device="cpu")
+    assert v55_sh_err < 1e-4, f"SE-ELR-v5.5 (SelfHalt+RuleKey) equivariance error too large: {v55_sh_err}"
+    print(f"PASS exact O(d_e) x O(d_r) equivariance (SE-ELR-v5.5 RuleKey+SelfHalt): max diff = {v55_sh_err:.2e}")
+
+    v55_rh = SEELRv5ZeroDilutionReasoner(
+        d_s=64, d_e=24, d_r=8, n_ent_slots=4, n_rel_slots=2, n_heads=4, d_ff=128,
+        ext_in_dim=32, use_residual_halt=True, res_halt_tol=0.08,
+    )
+    v55_rh_err = v55_rh.verify_triple_equivariance(device="cpu")
+    assert v55_rh_err < 1e-4, f"SE-ELR-v5.5 (Orbital ResHalt) equivariance error too large: {v55_rh_err}"
+    print(f"PASS exact O(d_e) equivariance (Orbital SE-ELR-v5.5 ResHalt): max diff = {v55_rh_err:.2e}")
+
+    v6 = SEELRv6ZeroOracleReasoner(n_struct_tokens=13, d_s=64, d_sym=32, n_slots=4, n_heads=4, d_ff=128)
+    v6_err = v6.verify_equivariance(device="cpu")
+    assert v6_err < 1e-4, f"SE-ELR-v6 (Zero-Oracle O(d)) equivariance error too large: {v6_err}"
+    print(f"PASS exact unified O(d) equivariance (SE-ELR-v6 ZOR-SER): max diff = {v6_err:.2e}")
 
 
 if __name__ == "__main__":

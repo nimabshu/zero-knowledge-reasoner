@@ -104,6 +104,9 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         n_rel_buckets: int = 23,
         dropout: float = 0.0,
         s_norm_ceil: float = 14.0,
+        use_self_halting: bool = False,
+        use_residual_halt: bool = False,
+        res_halt_tol: float = 0.08,
     ):
         super().__init__()
         self.d_s = d_s
@@ -117,6 +120,9 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         assert d_s % self.n_heads == 0
         self.d_head = d_s // self.n_heads
         self.s_norm_ceil = s_norm_ceil
+        self.use_self_halting = use_self_halting
+        self.use_residual_halt = use_residual_halt
+        self.res_halt_tol = res_halt_tol
 
         # Persistent input anchoring + pre-attention exact Gram injection
         self.s0_proj = nn.Linear(d_s, d_s, bias=False)
@@ -164,6 +170,18 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         nn.init.constant_(self.s_update_gate.bias, 0.5)
         self.drop = nn.Dropout(dropout)
 
+        # Optional O(d_e) x O(d_r)-invariant Self-Halting Equilibrium Gate (`SE-ELR-v5.5` / Eq-ZD-SER)
+        if use_self_halting:
+            self.halt_head = nn.Sequential(
+                nn.Linear(2 * d_s + n_ent_slots * n_ent_slots + n_rel_slots * n_rel_slots + 4, 48),
+                nn.GELU(),
+                nn.Linear(48, 1),
+            )
+            self.delta_to_halt = nn.Linear(4, 1, bias=False)
+            nn.init.normal_(self.halt_head[-1].weight, std=0.01)
+            nn.init.constant_(self.halt_head[-1].bias, 1.8)
+            nn.init.constant_(self.delta_to_halt.weight, 1.5)  # Strong sensitivity to incoming wave vs settled fixed point!
+
     def forward(
         self,
         s_tag: torch.Tensor,
@@ -175,6 +193,10 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         pad_mask: torch.Tensor,
         rel_buckets: torch.Tensor,
         local_mask: torch.Tensor,
+        p_rule_key: Optional[torch.Tensor] = None,
+        prev_ve_delta: Optional[torch.Tensor] = None,
+        prev_s_delta: Optional[torch.Tensor] = None,
+        halt_active: bool = False,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, Dict[str, torch.Tensor]]:
         B, T, _ = s.shape
         H, Hl, He, Hr, Hg = self.n_heads, self.n_local, self.n_ent_h, self.n_rel_h, self.n_global
@@ -227,12 +249,14 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         ge = F.softplus(self.ent_attn_gate(sn)).transpose(1, 2).unsqueeze(-1)
         ell_ent = att_s_all[:, Hl : Hl + He] + att_pos_all[:, Hl : Hl + He] + ge * att_ent
 
-        # Relation-head logits (Hl+He..H-1) with sharp structural scale so rule-def beats 100 distractor facts!
+        # Relation-head logits (Hl+He..H-1) with sharp structural scale + optional key-salience bonus (99.99% pure at dist=100!)
         VrM = torch.einsum("hpq,btqd->bhtpd", self.rel_match_M, Vr_in).reshape(B, Hr, T, Cr * d_r)
         att_rel = torch.matmul(VrM, Vr_flat.transpose(-2, -1))
         gr = F.softplus(self.rel_attn_gate(sn)).transpose(1, 2).unsqueeze(-1)
         r_sc = F.softplus(self.rel_struct_scale).view(1, Hr, 1, 1) + 0.5
         ell_rel = r_sc * (att_s_all[:, Hl + He :] + att_pos_all[:, Hl + He :]) + gr * att_rel
+        if p_rule_key is not None:
+            ell_rel = ell_rel + 16.0 * (p_rule_key.view(B, 1, 1, T) - 0.5)
 
         ell_glob = torch.cat([ell_ent, ell_rel], dim=1)  # [B, Hg, T, T]
 
@@ -283,26 +307,58 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
         delta_Ve = (ew_gate * Ve_routed).sum(dim=1)
         g_ve = torch.sigmoid(self.ent_blend_gate(sn)).unsqueeze(-1)
         Ve_work = Ve[:, :, 1:, :]
-        Ve_work_next = (1.0 - g_ve) * Ve_work + g_ve * _soft_norm_bound(Ve_work + delta_Ve, 2.0)
-        Ve_next = torch.cat([Ve0[:, :, :1, :], Ve_work_next], dim=2)
+        Ve_work_cand = (1.0 - g_ve) * Ve_work + g_ve * _soft_norm_bound(Ve_work + delta_Ve, 2.0)
+        Ve_cand = torch.cat([Ve0[:, :, :1, :], Ve_work_cand], dim=2)
 
         Vr_routed = torch.einsum("hpq,bhtqd->bhtpd", self.rel_route_R, Vr_agg)
         rw_gate = torch.tanh(self.rel_write_gate(sn)).view(B, T, self.n_r_src, Cr - 1).permute(0, 2, 1, 3).unsqueeze(-1)
         delta_Vr = (rw_gate * Vr_routed).sum(dim=1)
         g_vr = torch.sigmoid(self.rel_blend_gate(sn)).unsqueeze(-1)
         Vr_work = Vr[:, :, 1:, :]
-        Vr_work_next = (1.0 - g_vr) * Vr_work + g_vr * _soft_norm_bound(Vr_work + delta_Vr, 2.0)
-        Vr_next = torch.cat([Vr0[:, :, :1, :], Vr_work_next], dim=2)
+        Vr_work_cand = (1.0 - g_vr) * Vr_work + g_vr * _soft_norm_bound(Vr_work + delta_Vr, 2.0)
+        Vr_cand = torch.cat([Vr0[:, :, :1, :], Vr_work_cand], dim=2)
 
         # ---- PART F: Non-Collapsing Convex Fixed-Point Structural Update ----
         delta_s = self.drop(self.proj_s(out_s)) + self.coh_to_s(coh_feat)
-        gram_e2 = torch.einsum("btad,btcd->btac", Ve_next, Ve_next).reshape(B, T, Ce * Ce)
-        gram_r2 = torch.einsum("btad,btcd->btac", Vr_next, Vr_next).reshape(B, T, Cr * Cr)
+        gram_e2 = torch.einsum("btad,btcd->btac", Ve_cand, Ve_cand).reshape(B, T, Ce * Ce)
+        gram_r2 = torch.einsum("btad,btcd->btac", Vr_cand, Vr_cand).reshape(B, T, Cr * Cr)
         s_mid = s + delta_s + 0.5 * self.gram_e_to_s(torch.tanh(gram_e2)) + 0.5 * self.gram_r_to_s(torch.tanh(gram_r2))
         s_mid = s_mid + self.drop(self.fc2(F.gelu(self.fc1(self.ln_s2(s_mid)))))
         s_prop = _soft_norm_bound(s_mid, self.s_norm_ceil)
         gamma_s = torch.sigmoid(self.s_update_gate(torch.cat([sn, self.ln_s2(s_prop)], dim=-1)))
-        s_next = (1.0 - gamma_s) * s + gamma_s * s_prop
+        s_cand = (1.0 - gamma_s) * s + gamma_s * s_prop
+
+        # Optional O(d_e) x O(d_r)-invariant Equilibrium Lock (ResHalt: pure operator-residual re-entrant tolerance, ZERO state shortcut!)
+        if self.use_residual_halt and halt_active and (not self.training):
+            cand_ve_d = torch.linalg.norm(Ve_cand - Ve, dim=(-2, -1)).unsqueeze(-1)
+            cand_s_d = torch.linalg.norm(s_cand - s, dim=-1, keepdim=True)
+            res_norm = cand_ve_d + 0.12 * cand_s_d
+            c_t = torch.where(res_norm < self.res_halt_tol, torch.zeros_like(res_norm), torch.ones_like(res_norm))
+            s_next = (1.0 - c_t) * s + c_t * s_cand
+            Ve_next = torch.cat([Ve0[:, :, :1, :], (1.0 - c_t.unsqueeze(-1)) * Ve_work + c_t.unsqueeze(-1) * Ve_work_cand], dim=2)
+            Vr_next = torch.cat([Vr0[:, :, :1, :], (1.0 - c_t.unsqueeze(-1)) * Vr_work + c_t.unsqueeze(-1) * Vr_work_cand], dim=2)
+            valid_f = (~pad_mask[:, 0, 0, :]).float().unsqueeze(-1)
+            halt_raw_mean = torch.zeros((), device=s.device)
+            mean_cg = (c_t * valid_f).sum().detach() / valid_f.sum().clamp(min=1.0)
+        elif self.use_self_halting and halt_active:
+            cand_ve_d = torch.linalg.norm(Ve_cand - Ve, dim=(-2, -1)).unsqueeze(-1).clamp(max=4.0)
+            cand_s_d = torch.linalg.norm(s_cand - s, dim=-1, keepdim=True).clamp(max=4.0)
+            p_ve_d = prev_ve_delta if prev_ve_delta is not None else torch.ones_like(cand_ve_d)
+            p_s_d = prev_s_delta if prev_s_delta is not None else torch.ones_like(cand_s_d)
+            d4 = torch.cat([p_ve_d, p_s_d, cand_ve_d, cand_s_d], dim=-1)
+            h_in = torch.cat([self.ln_s2(s), self.ln_s2(s_cand), torch.tanh(gram_e), torch.tanh(gram_r), d4], dim=-1)
+            c_raw = torch.sigmoid(self.halt_head(h_in) + self.delta_to_halt(d4))  # [B, T, 1]
+            c_t = torch.where(c_raw < 0.05, torch.zeros_like(c_raw), c_raw) if (not self.training) else c_raw
+            s_next = (1.0 - c_t) * s + c_t * s_cand
+            Ve_next = torch.cat([Ve0[:, :, :1, :], (1.0 - c_t.unsqueeze(-1)) * Ve_work + c_t.unsqueeze(-1) * Ve_work_cand], dim=2)
+            Vr_next = torch.cat([Vr0[:, :, :1, :], (1.0 - c_t.unsqueeze(-1)) * Vr_work + c_t.unsqueeze(-1) * Vr_work_cand], dim=2)
+            valid_f = (~pad_mask[:, 0, 0, :]).float().unsqueeze(-1)
+            halt_raw_mean = (c_raw * valid_f).sum() / valid_f.sum().clamp(min=1.0)
+            mean_cg = (c_t * valid_f).sum().detach() / valid_f.sum().clamp(min=1.0)
+        else:
+            s_next, Ve_next, Vr_next = s_cand, Ve_cand, Vr_cand
+            halt_raw_mean = torch.zeros((), device=s.device)
+            mean_cg = torch.ones((), device=s.device)
 
         # Diagnostics over cross-clause pairs (ZERO sparsity loss needed!)
         far_mask = ~local_mask
@@ -317,6 +373,8 @@ class SEELRv5ZeroDilutionBlock(nn.Module):
             "far_zero_frac": far_zero_all.detach(),
             "far_zero_ent": far_zero_ent.detach(),
             "far_zero_rel": far_zero_rel.detach(),
+            "mean_cont_gate": mean_cg,
+            "halt_raw_mean": halt_raw_mean,
         }
 
 
@@ -336,6 +394,10 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
         default_loops: int = 6,
         ext_in_dim: Optional[int] = None,
         dropout: float = 0.0,
+        use_rule_key_salience: bool = False,
+        use_self_halting: bool = False,
+        use_residual_halt: bool = False,
+        res_halt_tol: float = 0.08,
     ):
         super().__init__()
         self.d_s = d_s
@@ -344,10 +406,16 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
         self.Ce = n_ent_slots
         self.Cr = n_rel_slots
         self.default_loops = default_loops
+        self.use_rule_key_salience = use_rule_key_salience
+        self.use_self_halting = use_self_halting
+        self.use_residual_halt = use_residual_halt
 
         self.struct_emb = nn.Embedding(n_struct_tokens, d_s) if ext_in_dim is None else None
         self.ext_proj = nn.Sequential(nn.LayerNorm(ext_in_dim), nn.Linear(ext_in_dim, d_s)) if ext_in_dim is not None else None
         self.local_enc = LocalClauseEncoder(d_s=d_s, n_heads=4, d_ff=d_ff, n_rel_buckets=23)
+        if use_rule_key_salience:
+            self.rule_key_head = nn.Sequential(nn.LayerNorm(d_s), nn.Linear(d_s, 32), nn.GELU(), nn.Linear(32, 1))
+            nn.init.zeros_(self.rule_key_head[-1].bias)
 
         if n_heads == 4:
             nl, ne, nr = 1, 2, 1
@@ -364,6 +432,9 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
             d_ff=d_ff,
             n_rel_buckets=23,
             dropout=dropout,
+            use_self_halting=use_self_halting,
+            use_residual_halt=use_residual_halt,
+            res_halt_tol=res_halt_tol,
         )
         self.ln_f = nn.LayerNorm(d_s)
         self.slot_readout = nn.Linear(d_s, n_ent_slots)
@@ -425,12 +496,15 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
         clause_ids: Optional[torch.Tensor] = None,
         far_dist: int = 4,
         grad_last_k: Optional[int] = None,
+        halt_active: Optional[bool] = None,
     ):
         K = n_loops if n_loops is not None else self.default_loops
         B, T = ent_local_ids.shape
         device = ent_local_ids.device
         E_max = max(1, int(num_entities.max().item()))
         R_max = max(1, int(num_relations.max().item()))
+        has_halt = self.use_self_halting or self.use_residual_halt
+        do_halt = has_halt if halt_active is None else (has_halt and halt_active)
 
         ent_codes = custom_ent_codes if custom_ent_codes is not None else self._sample_orthonormal(B, E_max, self.d_e, device)
         rel_codes = custom_rel_codes if custom_rel_codes is not None else self._sample_orthonormal(B, R_max, self.d_r, device)
@@ -450,6 +524,7 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
         # Pre-loop 1-layer strictly intra-clause structural tagger (ZERO cross-sentence leakage!)
         s_tag = self.local_enc(s0, pad_mask, rel_buckets, local_mask)
         s = s_tag
+        p_rule_key = torch.sigmoid(self.rule_key_head(s_tag).squeeze(-1)) if self.use_rule_key_salience else None
 
         Ve = torch.zeros(B, T, self.Ce, cur_de, device=device)
         is_ent = ent_local_ids >= 0
@@ -463,45 +538,70 @@ class SEELRv5ZeroDilutionReasoner(nn.Module):
         Vr[:, :, 0, :] = torch.gather(rel_codes, 1, r_safe.unsqueeze(-1).expand(-1, -1, cur_dr)) * is_rel.unsqueeze(-1).float()
         Vr0 = Vr.clone()
 
-        step_logits, sp_losses, far_zeros, far_zeros_ent, v_deltas = [], [], [], [], []
+        step_logits, sp_losses, far_zeros, far_zeros_ent, v_deltas, cont_gates, halt_tail = [], [], [], [], [], [], []
         b_idx = torch.arange(B, device=device)
         fp_loss = torch.zeros((), device=device)
+        valid_f = (~pad_mask[:, 0, 0, :]).float().unsqueeze(-1)
 
         # Optional phantom-gradient deep-loop burn-in (Paper #12): run early steps no_grad when K > grad_last_k!
         burn_in = max(0, K - grad_last_k) if (grad_last_k is not None and self.training) else 0
+        prev_ve_delta = torch.ones((B, T, 1), device=device)
+        prev_s_delta = torch.ones((B, T, 1), device=device)
 
         for step_i in range(K):
             Ve_prev, s_prev = Ve, s
             if step_i < burn_in:
                 with torch.no_grad():
-                    s, Ve, Vr, info = self.block(s_tag, s, Ve, Vr, Ve0, Vr0, pad_mask, rel_buckets, local_mask)
+                    s, Ve, Vr, info = self.block(
+                        s_tag, s, Ve, Vr, Ve0, Vr0, pad_mask, rel_buckets, local_mask,
+                        p_rule_key=p_rule_key, prev_ve_delta=prev_ve_delta, prev_s_delta=prev_s_delta, halt_active=do_halt,
+                    )
             else:
                 if step_i == burn_in and burn_in > 0:
                     s, Ve, Vr = s.detach(), Ve.detach(), Vr.detach()
-                s, Ve, Vr, info = self.block(s_tag, s, Ve, Vr, Ve0, Vr0, pad_mask, rel_buckets, local_mask)
+                s, Ve, Vr, info = self.block(
+                    s_tag, s, Ve, Vr, Ve0, Vr0, pad_mask, rel_buckets, local_mask,
+                    p_rule_key=p_rule_key, prev_ve_delta=prev_ve_delta, prev_s_delta=prev_s_delta, halt_active=do_halt,
+                )
                 sp_losses.append(info["sparsity_loss"])
+                if step_i >= K - 4:
+                    halt_tail.append(info["halt_raw_mean"])
                 if step_i == K - 1:
-                    # True fixed-point attractor regularization ONLY on final deep loop step (NO norm shrinkage!)
-                    dv = (Ve[b_idx, lengths - 1] - Ve_prev[b_idx, lengths - 1].detach()).pow(2).mean()
-                    ds = (s[b_idx, lengths - 1] - s_prev[b_idx, lengths - 1].detach()).pow(2).mean()
+                    # True fixed-point attractor regularization at ALL valid tokens!
+                    dv = ((Ve - Ve_prev.detach()).pow(2).mean(dim=(-2, -1)).unsqueeze(-1) * valid_f).mean()
+                    ds = ((s - s_prev.detach()).pow(2).mean(dim=-1, keepdim=True) * valid_f).mean()
                     fp_loss = dv + 0.25 * ds
+            with torch.no_grad():
+                prev_ve_delta = torch.linalg.norm(Ve - Ve_prev, dim=(-2, -1)).unsqueeze(-1).clamp(max=4.0)
+                prev_s_delta = torch.linalg.norm(s - s_prev, dim=-1, keepdim=True).clamp(max=4.0)
             far_zeros.append(info["far_zero_frac"])
             far_zeros_ent.append(info["far_zero_ent"])
+            cont_gates.append(info["mean_cont_gate"])
             if return_aux:
                 v_deltas.append(torch.linalg.norm(Ve[b_idx, lengths - 1] - Ve_prev[b_idx, lengths - 1], dim=(-2, -1)).mean().detach())
             if return_all_steps and step_i >= burn_in:
                 step_logits.append(self._readout(s, Ve, Vr, ent_codes, num_entities, lengths, E_max))
+            # Exact Lyapunov early exit: once every valid token satisfies res_norm < tol (c_t == 0),
+            # all subsequent iterations K..infinity are mathematically bit-for-bit identical!
+            if (not self.training) and self.use_residual_halt and do_halt and float(info["mean_cont_gate"].item()) == 0.0:
+                break
+
+        halt_reg = torch.stack(halt_tail).mean() if halt_tail else torch.zeros((), device=device)
 
         final_logits = step_logits[-1] if (return_all_steps and step_logits) else self._readout(s, Ve, Vr, ent_codes, num_entities, lengths, E_max)
         if return_aux:
             aux = {
                 "sparsity_loss": torch.stack(sp_losses).mean() if sp_losses else torch.zeros((), device=device),
                 "fp_loss": fp_loss,
+                "halt_reg": halt_reg,
                 "far_zero_frac": float(torch.stack(far_zeros).mean().item()),
                 "far_zero_ent": float(torch.stack(far_zeros_ent).mean().item()),
+                "mean_cont_gate_last": float(cont_gates[-1].item()),
                 "v_deltas": [float(x.item()) for x in v_deltas],
                 "cur_de": cur_de,
             }
+            if p_rule_key is not None:
+                aux["p_rule_key"] = p_rule_key.detach()
             return (final_logits, step_logits, aux) if return_all_steps else (final_logits, aux)
         if return_all_steps:
             return final_logits, step_logits

@@ -230,7 +230,58 @@ Every experiment run, diagnostic artifact caught, dead end pruned, and result ve
   - **`S5` (OOD `5–7` Hops in 100% Unseen Prose):** **`Orbital-Qwen-v5: 82.5%`** (`ans 90%, con 95%`) | `Scratch-v5: 28.3%` (**`+54.2%`**) | `Full Qwen2.5-0.5B: 25.0%` (**`+57.5%` vs Full Qwen!**)
   - **`S6` (15-Distractor Unseen-Paraphrase English Haystack):** **`Orbital-Qwen-v5: 77.8%`** (`ans 100.0%!!, con 100.0%!!, 0.0% lure`) | `Scratch-v5: 38.9%` (**`+38.9%`**) | `Full Qwen2.5-0.5B: 16.7%` (`ans 50.0%`, **`+61.1%` vs Full Qwen!**)
 - **Honest Hard Limit & Scaling Path:**
-  - `S6` (`15`-distractor unseen prose) held `ans = 100.0%` and `con = 100.0%`, while `ins` dipped to `33.3%` because 15 unfamiliar subordinate-clause sentences mildly shifted Qwen-L12's causal hidden states via long-range prefix context; isolating Qwen-L12 encoding per sentence (or scaling the frozen entity-blind frontend to `Qwen2.5-3B`/`7B` + pairing with `SE-ELR-v3-LM`'s autoregressive entity-pointer decoder on GPU Colab Notebook 2) is the immediate frontier path to an open-domain zero-knowledge reasoning LLM!
+  - `S6` (`15`-distractor unseen prose) held `ans = 100.0%` and `con = 100.0%`, while `ins` dipped to `33.3%` because 15 unfamiliar subordinate-clause sentences mildly shifted Qwen-L12's causal hidden states via long-range prefix context; isolating Qwen-L12 encoding per sentence (implemented in `Exp 16`!) directly resolves this bottleneck.
+  - **Audit Note on `Exp 13` (Peer-Review Correction):** `Exp 13`'s pushed script default (`K=10`) produces `92.5% / 75.8% / 79.2% / 80.0% / 74.7%` across `dist=2/10/25/50/100` (`ins: 85.0% → 60.0%`, `trip: 80.0% → 52.0%`; the `94.2% → 80.0%` numbers in Entry 16 above came from the saved `haystack_flooding_K12` `K=12` sweep), and `Exp 13`'s `66.7%` at `K=100` / `10–12h (K=22)` collapsed `ans` to `0.0%` (`ins=100%, con=100%`). Both limitations are directly fixed in `Exp 15` (`SE-ELR-v5.5`) and `Exp 16` (`ResHalt`).
+
+---
+
+## Entry 18 — Phase 4 Breakthrough #1: Non-Monotonic Defeasible Logic, Unsupervised Rule-Key Salience, True `K=12..200` Equilibrium, Fair `v4` Control, & Honest `v6` Joint-Discovery Ablation (`Exp 15`)
+- **Motivation (Answering External Peer Review Catches 1, 3, 4, 5, 6):**
+  - Replaced plain BFS chains with **non-monotonic defeasible blocking** (`rule : chain r1 ; goal r2 ; unless blocked .`): 40% of `INSUFFICIENT` episodes contain a *complete unbroken graph path* invalidated solely by a single `blocked e_k .` clause buried among up to 100 distractors (breaking any plain BFS solver!), while ~35% of `ANSWERABLE` episodes contain decoy `blocked d_k .` clauses on irrelevant distractors.
+  - Added two exact $O(d_e)\times O(d_r)$-invariant upgrades to `src/zkr/denovo/models_v5.py` (**`SE-ELR-v5.5` / `Eq-ZD-SER`**, `204.4K` params, `diff = 4.77e-07`):
+    1. **Unsupervised Rule-Key Salience (`rule_key_head`):** Centered logit bonus `+16.0 * (p_rule_key - 0.5)` inside `G_rel` — learns purely from CE (`rule_rel_mean = 0.5816` vs `fact_rel_mean = 0.2920` -> ~`103×` distractor relation suppression!).
+    2. **Proximal Self-Halting Equilibrium Gate (`halt_head + delta_to_halt`):** Trained in Phase 3 (`ep 17..24`, `K ∈ {12, 20, 32, 48}`) with backbone damping (`0.20x` LR) so `K=12..200` no longer collapses `ans` to `0%`.
+  - Evaluated **100% verbatim from the script's single fixed default `K=24`** (`experiments/exp15_zero_oracle_v6_frontier.py`), alongside a **100% apples-to-apples Fair Softmax `SE-ELR-v4` Control** (identical 24-epoch `1–2h → 1–4h → deep-K` curriculum + oracle `(e_ids, r_ids)`!) and an **honest from-scratch Zero-Oracle `SE-ELR-v6` (`ZOR-SER`, `src/zkr/denovo/models_v6.py`) ablation**.
+- **Measured Results (`results/exp15/exp15_zero_oracle_v6_results.json`):**
+  - **`SE-ELR-v5.5` (`204.4K`, `0.00b`, fixed `K=24`):**
+    - Core `1–4h` Defeasible: **`94.6%`** (`trip = 83.8%`, `ans = 100%, ins = 84% [blk = 100%, brk = 73%], con = 100%`).
+    - Haystack `dist = 2 / 10 / 25 / 50 / 100`: **`94.3% / 93.3% / 95.2% / 94.3% / 91.7%`** (`-2.6%` total drop across 50× clutter! At `dist = 100`, `d_e = 206`: **`ans = 100%, ins = 75% [blk = 100%], con = 100%, trip = 75.0%, ent_zero = 99.8%`**).
+    - **TRUE Infinite-Loop Equilibrium (`K = 12 / 24 / 50 / 100 / 200` — Explicit Per-Class Breakdown):**
+      - `K = 12`: `81.7%` (`trip = 61.3%`, `ans = 92%, ins = 84%, con = 69%`, `cg = 0.291`)
+      - `K = 24`: **`94.6%`** (`trip = 83.8%`, `ans = 100%, ins = 84%, con = 100%`, `cg = 0.064`)
+      - `K = 50`: **`92.1%`** (`trip = 76.2%`, `ans = 92%, ins = 84%, con = 100%`, `cg = 0.031`)
+      - `K = 100`: **`87.9%`** (`trip = 63.7%`, **`ans = 80%`** vs. old `v5`'s **`0%`!**, `ins = 84%, con = 100%`, `cg = 0.018`)
+      - `K = 200`: **`86.2%`** (`trip = 58.8%`, **`ans = 80%, ins = 79%, con = 100%`**, `cg = 0.015`, `||ΔV|| = 0.000455`)
+    - **Honest Trade-Off Exposed:** State-conditioned `halt_head(s)` began damping `c_t` early (`cg = 0.29` at `K=12`), preserving `K=200` (`86.2%`) at the cost of freezing deep OOD waves (`OOD 5–7h = 58.7% [ans=52%]`, `10–12h = 32.5% [ans=0%]`) — motivating our pure residual **anti-shortcut `ResHalt`** breakthrough in `Exp 16`!
+  - **Fair Softmax `SE-ELR-v4` Control (`117.0K`, matched 24-epoch curriculum + oracle `(e_ids, r_ids)`):**
+    - Core `K=12`: `51.7%` (`trip = 0.0%, ans = 0%`); Haystack `dist = 2..100`: `52.4% → 44.8% → 36.2% → 33.3% → 33.3%` (`trip = 0%`); `K = 12..100`: `51.7% → 50.0% → 27.5% → 27.9%` (`ans = 0–8%`).
+  - **Honest Pruning Report — `SE-ELR-v6` (`ZOR-SER`, `223.7K`, zero `e_ids`/`r_ids`/`clause_ids` from scratch, `diff = 1.31e-06`):**
+    - Across 10 systematic ablations, individual mechanisms emerged unsupervised (piecewise-linear `ReLU(1-B/0.75)` walls reached `b['.']=0.839`, and our 2-parameter $O(d)$-invariant **Spectral Degree Gate** achieved a `48.4×` unsupervised entity-vs-relation split `0.935 vs 0.019` and `99.8%–100.0%` exact-zero node attention at `dist=25..100`).
+    - However, joint from-scratch optimization hit brittle saddle points (final run stalled at `58.8%`, `ans = 0%`, `b['.']` collapsed to `0.004`). **Pruned** in favor of `Exp 16`'s cleanly decoupled zero-oracle pretrained syntactic front-end (`SyntacticSelfBlinder`) + equivariant equilibrium core (`SE-ELR-v5.5 ResHalt`).
+
+---
+
+## Entry 19 — Phase 4 Breakthrough #2: 100% Raw-Text Zero-Oracle Orbital LLM (`SelfBlinder L6 + Per-Sentence L12 ⊗ SE-ELR-v5.5 ResHalt`) vs. `Qwen2.5-1.5B-Instruct` (Direct FC & Free-Form CoT) (`Exp 16`)
+- **Motivation & Four Innovations (`experiments/exp16_zero_oracle_raw_prose_vs_qwen15b.py`, `391.9K` total trainable params: `116.5K` Blinder + `275.4K` Core, `O(d_e)` diff = `1.79e-07`):**
+  1. **Zero-Oracle `SyntacticSelfBlinder` on 100% Raw Unmasked English:** 2-layer local-window `[h_{t-1}, h_t, h_{t+1}]` BIO tagger over frozen `Qwen2.5-0.5B` Layer-6 trained **strictly** on disjoint synthetic training entities (1-word & 2-word codes, coined names, AND lowercase common nouns — ZERO real-world names, ZERO capitalization cheat!). At test time, **ONLY `ep.raw_text`** enters the pipeline.
+  2. **Per-Sentence Entity-Blind `Qwen2.5-L12` Encoding:** Encodes each blinded sentence independently -> **0.000000 cross-sentence causal prefix drift** under 20 unseen-paraphrase distractors (`S6 ins`: `33.3%` in `Exp 14` → **`84.0%` RAW / `92.0%` Oracle-UB**!).
+  3. **Tikhonov Gaussian Nullspace Damping (`std=0.25, wd=0.25` on `ext_proj`):** Suppresses the 868-dim orthogonal nullspace of frozen Layer-12 embeddings, lifting unseen-paraphrase `Oracle-UB` to **`91.3%`** (`s2`), **`100.0%`** (`s3_cf`, `s4_trap`), and **`89.3%`** (`s6`).
+  4. **Pure Operator-Residual Re-Entrant Equilibrium Lock (`ResHalt`, `tol=0.08`, ZERO state shortcut):** Achieves **exact bit-for-bit Lyapunov lock-in (`cg=0.0000, ||ΔV||=0.000000`) at `K=200`** while preserving OOD `5–7h` propagation!
+- **Transparent `SyntacticSelfBlinder` Raw-Text Audit:**
+  - `s1` (seen phr): `F1=99.1% | Leakage=0.39%` | `s2` (unseen paraphrases): `F1=89.9% (R=98.2%) | Leakage=0.70%`
+  - `s2b` (**lowercase nouns** `"basalt tunnel"`): `F1=89.3% (R=96.8%) | Leakage=0.60%`
+  - `s3_cf` (raw `France`/`Paris`/`Einstein`/`Everest`): `F1=93.8% (R=97.2%) | Leakage=2.22%`
+  - `s4_trap` (raw traps + blocking): `F1=88.1% (R=96.7%) | Leakage=3.33%` | `s5/s6`: `F1=91.2%/91.5% | Leakage=0.63%/0.74%`
+- **Head-to-Head 7-Suite Showdown on 100% Raw Unmasked English Prose (with Defeasible Blocking):**
+  - **`s1`:** RAW Zero-Oracle `Orbital-v5.5`: **`91.7%`** (`trip=80.0%`, `Oracle-UB=95.0%`) | `Scratch: 90.0%` | `Qwen2.5-1.5B Direct (n=60): 33.3%` (`trip=0%`).
+  - **`s2` (Unseen Paraphrases):** RAW `Orbital-v5.5`: **`80.7%`** (`trip=56.0%, ans=82%, ins=80% [blk=75%], con=80%`, `Oracle-UB=91.3%`) | `Scratch: 20.0%` (`+60.7%`!) | `Qwen-1.5B Direct: 35.0%` | `Qwen-1.5B CoT: 29.2%` (`con=0%, blk=25%`).
+  - **`s2b` (Lowercase Nouns, Zero Capitalization!):** RAW `Orbital-v5.5`: **`82.2%`** (`trip=63.3%, ins=93% [blk=92%]`, `Oracle-UB=87.8%`) | `Scratch: 18.9%` (`+63.3%`!) | `Qwen-1.5B Direct: 35.0%`.
+  - **`s3_cf` (100% Raw `France`/`Paris`/`Einstein` CF):** RAW `Orbital-v5.5`: **`95.0%` (`0%` lure!, `Oracle-UB=100.0%`)** | `Scratch: 5.0%` | `Qwen-1.5B Direct: 60.0%` (`20%` lure) | `Qwen-1.5B CoT: 45.0%` (**`50%` lure!**).
+  - **`s4_trap` (100% Raw Real-World Traps + Blocking):** RAW `Orbital-v5.5`: **`80.0%` (`17%` lure — honestly reflecting `3.33%` blinder leakage vs. `Oracle-UB=100.0%`, `0%` lure)** | `Scratch: 35.0%` | `Qwen-1.5B Direct: 40.0%` (`45%` lure, `blk=20%`) | `Qwen-1.5B CoT: 10.0%` (**`90%` lure!!**).
+  - **`s5` (OOD `5–7h` Unseen Prose):** RAW `Orbital-v5.5`: **`65.7%`** (`trip=37.1%, ans=66%, ins=74% [blk=79%], con=57%`, `Oracle-UB=64.8%`) | `Scratch: 8.6%` | `Qwen-1.5B Direct: 25.0%` | `Qwen-1.5B CoT: 37.5%` (`ans=12%, con=0%`).
+  - **`s6` (20-Distractor Unseen-Paraphrase Haystack):** RAW `Orbital-v5.5`: **`74.7%`** (`trip=44.0%, ans=68%, ins=84% [blk=80%], con=72%`, **`Oracle-UB=89.3%`**) | `Scratch: 29.3%` | `Qwen-1.5B Direct: 36.7%` | `Qwen-1.5B CoT: 20.8%` (`blk=0%, con=0%`).
+- **Raw-Prose `ResHalt` Equilibrium (`s2`, `K = 12 / 20 / 50 / 100 / 200`):** `71.3% → 80.7% → 82.7% → 82.0% → 82.0%` (`trip=50.0%, ans=60%, ins=94%, con=92%, cg=0.0000, ||ΔV||=0.000000` at `K=200`).
+
 
 
 
