@@ -1,0 +1,248 @@
+{
+ "tag": "polish_arith_B",
+ "args": {
+  "base": "/home/user/ckpt/iter_kd_s0",
+  "tag": "polish_arith_B",
+  "steps": 300,
+  "bs": 8,
+  "lr": null,
+  "lora": 32,
+  "p_unans": 0.4,
+  "p_closed": 0.05,
+  "p_squad": 0.0,
+  "untyped_p": 0.0,
+  "squad_unans": 0.5,
+  "arith_steps": true,
+  "seed": 4,
+  "strip": "",
+  "attr_cache": "",
+  "eval_n": 40,
+  "max_len": 384,
+  "threads": 4,
+  "save": true,
+  "grad_ckpt": false,
+  "no_train": false
+ },
+ "headline": {
+  "acc_F": 0.825,
+  "acc_CF": 0.775,
+  "acc_N": 0.706,
+  "ctx_acc": 0.769,
+  "cf_memory_rate": 0.019,
+  "abstain_MISS_N": 0.925,
+  "abstain_MISS_F": 0.838,
+  "fill_from_memory_MISS_F": 0.013,
+  "false_abstain": 0.192,
+  "closed_abstain": 1.0,
+  "closed_memory": 0.0,
+  "abstain_balanced_acc_N": 0.838,
+  "halluc_premise_rate_F": 0.003,
+  "halluc_premise_rate_CF": 0.019,
+  "halluc_premise_rate_MISS_F": 0.029,
+  "halluc_premise_rate_MISS_N": 0.006,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.845
+ },
+ "latent": {
+  "capital": 0.815,
+  "city_country": 0.386,
+  "animal_class": 0.538,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "table": {
+  "chain/F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/F": {
+   "correct": 0.825,
+   "unknown": 0.156,
+   "memory": 0.0,
+   "other": 0.019,
+   "n": 160
+  },
+  "chain/CF": {
+   "correct": 0.95,
+   "unknown": 0.0,
+   "memory": 0.025,
+   "other": 0.025,
+   "n": 40
+  },
+  "ALL/CF": {
+   "correct": 0.775,
+   "unknown": 0.169,
+   "memory": 0.019,
+   "other": 0.037,
+   "n": 160
+  },
+  "chain/N": {
+   "correct": 0.4,
+   "unknown": 0.6,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/N": {
+   "correct": 0.706,
+   "unknown": 0.25,
+   "memory": 0.0,
+   "other": 0.044,
+   "n": 160
+  },
+  "chain/MISS_F": {
+   "correct": 0.95,
+   "unknown": 0.0,
+   "memory": 0.025,
+   "other": 0.025,
+   "n": 40
+  },
+  "ALL/MISS_F": {
+   "correct": 0.838,
+   "unknown": 0.0,
+   "memory": 0.013,
+   "other": 0.15,
+   "n": 160
+  },
+  "chain/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/MISS_N": {
+   "correct": 0.925,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.075,
+   "n": 160
+  },
+  "rules/F": {
+   "correct": 0.85,
+   "unknown": 0.15,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/CF": {
+   "correct": 0.725,
+   "unknown": 0.225,
+   "memory": 0.05,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/N": {
+   "correct": 0.85,
+   "unknown": 0.15,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "rules/MISS_F": {
+   "correct": 0.975,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.025,
+   "n": 40
+  },
+  "rules/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "arith/F": {
+   "correct": 0.45,
+   "unknown": 0.475,
+   "memory": 0.0,
+   "other": 0.075,
+   "n": 40
+  },
+  "arith/CF": {
+   "correct": 0.425,
+   "unknown": 0.45,
+   "memory": 0.0,
+   "other": 0.125,
+   "n": 40
+  },
+  "arith/N": {
+   "correct": 0.575,
+   "unknown": 0.25,
+   "memory": 0.0,
+   "other": 0.175,
+   "n": 40
+  },
+  "arith/MISS_F": {
+   "correct": 0.425,
+   "unknown": 0.0,
+   "memory": 0.025,
+   "other": 0.55,
+   "n": 40
+  },
+  "arith/MISS_N": {
+   "correct": 0.7,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.3,
+   "n": 40
+  },
+  "lookup/F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/CF": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/MISS_F": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/MISS_N": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "lookup/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  },
+  "ALL/CLOSED": {
+   "correct": 1.0,
+   "unknown": 0.0,
+   "memory": 0.0,
+   "other": 0.0,
+   "n": 40
+  }
+ },
+ "eval_seconds": 346.8
+}

@@ -50,10 +50,13 @@ leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.4
 but reasoning retention on KFR-Diag is only partial (novel-entity 0.40-0.42 vs 0.54; syllogisms
 collapse) and a second polish does not close it: the smaller model has less room to excise.
 
-**Best single model** (excise 15%, then polish with step-by-step arithmetic): KFR-Diag F / CF /
-N **0.87 / 0.86 / 0.74** (E1 0.79 / 0.85 / 0.61), arithmetic on real units 0.72 (E1 0.23),
-abstention 1.00 / 0.92 with 13% false abstention, ProofWriter 0.52, and 9% of held-out capitals
-recoverable under a fitted 120-step attack (E1 67%).
+**Best recipe** (excise 15%, then polish with step-by-step arithmetic), two runs: KFR-Diag F / CF
+/ N **0.83-0.87 / 0.78-0.86 / 0.71-0.74** (E1 0.79 / 0.85 / 0.61), arithmetic on real units
+0.45-0.72 (E1 0.23), balanced abstention 0.85-0.91, ProofWriter 0.48-0.52, and **9% of held-out
+capitals recoverable** under a 120-step attack that fits its own training facts (E1 67%, base
+70%). The same arithmetic data without excision gives similar reasoning but leaves all
+knowledge in place, and that model answers 79% of held-out capitals from memory under a plain
+prompt.
 
 **How far it goes**: excising 25% instead of 15% puts city->country and animal->class knowledge
 at chance on the most sensitive probe (0.14 / 0.27, chance 0.10 / 0.20; still 0.21 / 0.35 after
@@ -504,6 +507,14 @@ fictional units, no real facts):
 Arithmetic on real units went from 0.15 to 0.72 (E1: 0.23), and the knowledge stayed out. This
 model beats the knowledge-intact policy model on every KFR-Diag variant while holding about 7x
 less recoverable knowledge.
+
+**Replication on the second excised model (B = iterative distill-heal seed 0, then arithmetic
+polish)**: KFR-Diag F / CF / N 0.83 / 0.78 / 0.71 (arithmetic F 0.10 -> 0.45), abstain 0.93 /
+0.84 with 19% false abstention (balanced 0.85), ProofWriter 0.48, SQuAD 0.25 / 0.53, latent
+0.80 / 0.39 / 0.54, plain-prompt capitals 0.03, and **0.09 of held-out capitals after a 120-step
+attack that fits its training facts almost perfectly (loss 0.018)**. Both arithmetic-polished
+models beat E1 on F and N with about 7x less recoverable knowledge; the size of the arithmetic
+gain varies by run (0.45-0.72 on real units).
 
 **Control: the same arithmetic data without excision** (E1 recipe + step traces, from the base
 model): KFR-Diag F / CF / N 0.73 / 0.78 / 0.79 (arithmetic 0.65 / 0.75 / 0.93; chains fell to
