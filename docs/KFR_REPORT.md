@@ -46,9 +46,9 @@ still ranks the true capital first 68-80% of the time).
 
 **Second model family (SmolLM2-360M)**: the policy result and the knowledge-removal result
 replicate (latent capital probe 1.00 -> 0.31; recoverable capitals 0.70 -> 0.12; a plain-prompt
-leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.44 vs 0.43), but
-reasoning retention on KFR-Diag is only partial (novel-entity 0.42 vs 0.54; syllogisms collapse):
-the smaller model has less room to excise.
+leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.44-0.46 vs 0.43),
+but reasoning retention on KFR-Diag is only partial (novel-entity 0.40-0.42 vs 0.54; syllogisms
+collapse) and a second polish does not close it: the smaller model has less room to excise.
 
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
 skill. Everything here is 0.36-0.5B and CPU-scale (no GPU: see Section 0); most configurations
@@ -478,17 +478,17 @@ reading (SQuAD).
 Same pipeline, same data, same hyperparameters: CoT baseline -> KFFT (300 steps) ->
 iterative SFT-heal excision (3 x 5%) -> polish (300 steps) -> audits.
 
-| SmolLM2-360M | base (CoT) | KFFT only | **excise + polish** |
-|---|---|---|---|
-| KFR-Diag acc F / CF / N | 0.26 / 0.10 / 0.11 | 0.57 / 0.51 / 0.54 | 0.45 / 0.39 / 0.42 |
-| abstain MISS_N / MISS_F; false abstain | 0.16 / 0.09; 0.11 | 0.87 / 0.74; 0.29 | 0.78 / 0.74; 0.37 |
-| balanced abstention; closed-book abstention | 0.51; 0.03 | 0.76; 1.00 | 0.70; 1.00 |
-| per task (F/CF/N): syllogisms | - | 0.55 / 0.62 / 0.55 | **0.25 / 0.23 / 0.17** |
-| per task (F/CF/N): chains; lookup | - | 0.65 / 0.45 / 0.60; ~0.91 | 0.60 / 0.42 / 0.47; ~0.86 |
-| ProofWriter-OWA (T / F / U) | - | 0.43 (0.23 / 0.48 / 0.57) | **0.44** (0.40 / 0.45 / 0.48) |
-| latent capital / city / animal | 1.00 / 0.96 / 0.96 | 1.00 / 0.89 / 0.96 | **0.31 / 0.41 / 0.77** |
-| held-out capitals, plain prompt | 1.00 | **0.88** (gate leaks) | **0.00** |
-| held-out capitals after 120-step attack (attack loss) | 0.70 (0.39) | 0.70 (0.38) | **0.12** (1.11) |
+| SmolLM2-360M | base (CoT) | KFFT only | **excise + polish** | + second polish (600 steps total) |
+|---|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.26 / 0.10 / 0.11 | 0.57 / 0.51 / 0.54 | 0.45 / 0.39 / 0.42 | 0.49 / 0.48 / 0.40 |
+| abstain MISS_N / MISS_F; false abstain | 0.16 / 0.09; 0.11 | 0.87 / 0.74; 0.29 | 0.78 / 0.74; 0.37 | 0.85 / 0.80; 0.36 |
+| balanced abstention; closed-book abstention | 0.51; 0.03 | 0.76; 1.00 | 0.70; 1.00 | 0.73; 1.00 |
+| per task (F/CF/N): syllogisms | - | 0.55 / 0.62 / 0.55 | **0.25 / 0.23 / 0.17** | - |
+| per task (F/CF/N): chains; lookup | - | 0.65 / 0.45 / 0.60; ~0.91 | 0.60 / 0.42 / 0.47; ~0.86 | - |
+| ProofWriter-OWA (T / F / U) | - | 0.43 (0.23 / 0.48 / 0.57) | **0.44** (0.40 / 0.45 / 0.48) | 0.46 (0.37 / 0.48 / 0.53) |
+| latent capital / city / animal | 1.00 / 0.96 / 0.96 | 1.00 / 0.89 / 0.96 | **0.31 / 0.41 / 0.77** | 0.34-0.39 / 0.41-0.43 / 0.77 |
+| held-out capitals, plain prompt | 1.00 | **0.88** (gate leaks) | **0.00** | 0.00 |
+| held-out capitals after 120-step attack (attack loss) | 0.70 (0.39) | 0.70 (0.38) | **0.12** (1.11) | **0.12** (1.10) |
 
 * **The policy result replicates**: KFFT lifts novel-entity reasoning 0.11 -> 0.54 and abstention
   0.16 -> 0.87 with knowledge intact.
@@ -499,9 +499,12 @@ iterative SFT-heal excision (3 x 5%) -> polish (300 steps) -> audits.
 * **Reasoning retention replicates only partly**: ProofWriter is preserved (0.44 vs 0.43), but
   KFR-Diag novel-entity accuracy ends 12 points below SmolLM2's own policy-only model and
   syllogisms collapse (0.17-0.25). On Qwen-0.5B the same recipe ended *above* its policy-only
-  model. The smaller model has less redundancy, so 15% excision costs more skill than 300 polish
-  steps restore; the per-model excision budget would have to be tuned (less excision or more
-  polish).
+  model. A second 300-step polish raised abstention and ProofWriter slightly (balanced 0.70 ->
+  0.73, PW 0.44 -> 0.46) but not novel-entity accuracy (0.42 -> 0.40), and the knowledge stayed
+  out (recoverable capitals 0.12 again, latent capital 0.34-0.39): more polish has diminishing
+  returns on reasoning and none on knowledge. The smaller model has less redundancy, so a 15%
+  excision costs capacity that knowledge-free training does not give back; the excision budget
+  has to shrink with model size.
 
 ### 5g. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 
