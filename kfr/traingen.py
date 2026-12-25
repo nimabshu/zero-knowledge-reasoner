@@ -211,12 +211,35 @@ def gen_rules(rng, unanswerable):
 
 
 # ------------------------------------------------------------------ 4. arithmetic
+ARITH_STEPS = False  # when True, traces decompose products into single-digit steps
+
+
+def mul_steps(a, b):
+    """Decompose a x b using only single-digit products, e.g. 8 x 60 = 8 x 6 x 10 = 48 x 10 = 480;
+    3 x 12 = 3 x 10 + 3 x 2 = 30 + 6 = 36."""
+    if b < 10 or not ARITH_STEPS:
+        return f"{a} x {b} = {a * b}"
+    tens, ones = divmod(b, 10)
+    if tens >= 10:  # e.g. 100: a x 100 = a x 1 x 100
+        h, t2 = divmod(tens, 10)
+        if t2 == 0 and ones == 0:
+            return f"{a} x {b} = {a} x {h} x 100 = {a * h} x 100 = {a * b}"
+    if ones == 0:
+        return f"{a} x {b} = {a} x {tens} x 10 = {a * tens} x 10 = {a * b}"
+    return (f"{a} x {b} = {a} x {tens * 10} + {a} x {ones} = {a * tens * 10} + {a * ones} = {a * b}")
+
+
 def gen_arith(rng, unanswerable):
     kind = rng.choice(["price", "convert", "share"])
     p, p2 = _shuf(rng, TRAIN_PEOPLE)[:2]
     good, coin = word(rng, nsyl=1), word(rng, nsyl=2)
+    def _mult(lo=2):
+        if not ARITH_STEPS:
+            return rng.randint(lo, 12)
+        return rng.choice([rng.randint(lo, 12), rng.randint(13, 99), rng.choice([10, 20, 24, 30, 60, 100])])
+
     if kind == "price":
-        n, c, extra = rng.randint(2, 9), rng.randint(2, 12), rng.randint(1, 20)
+        n, c, extra = rng.randint(2, 9), _mult(2), rng.randint(1, 20)
         s = [f"One {good} costs {c} {plural(coin)}.", f"{p} buys {n} {plural(good)}.",
              f"{p} also pays {extra} {plural(coin)} for delivery.", f"{p2} buys {rng.randint(2, 9)} {plural(good)}."]
         q = f"How many {plural(coin)} does {p} pay in total?"
@@ -224,11 +247,12 @@ def gen_arith(rng, unanswerable):
             s2 = [s[0], f"{p} buys several {plural(good)}.", s[2], s[3]]
             return (" ".join(_shuf(rng, s2)), q, "Facts used: " + s[0] + " " + s[2] +
                     f" Missing: the context does not say how many {plural(good)} {p} buys.", "unknown")
-        return (" ".join(_shuf(rng, s)), q, "Facts used: " + " ".join(s[:3]) +
-                f" Compute: {n} x {c} + {extra} = {n * c + extra}.", str(n * c + extra))
+        comp = (f" Compute: {mul_steps(n, c)}; {n * c} + {extra} = {n * c + extra}." if ARITH_STEPS
+                else f" Compute: {n} x {c} + {extra} = {n * c + extra}.")
+        return (" ".join(_shuf(rng, s)), q, "Facts used: " + " ".join(s[:3]) + comp, str(n * c + extra))
     if kind == "convert":
         big, small = word(rng, nsyl=1), word(rng, nsyl=2)
-        k, a, b = rng.randint(3, 12), rng.randint(2, 9), rng.randint(1, 9)
+        k, a, b = _mult(3), rng.randint(2, 9), rng.randint(1, 9)
         s = [f"Each {big} is made of {k} {plural(small)}.", f"{p} collects {a} {plural(big)} and {b} loose {plural(small)}.",
              f"{p2} collects {rng.randint(2, 9)} {plural(big)}."]
         q = f"How many {plural(small)} does {p} have altogether?"
@@ -236,8 +260,9 @@ def gen_arith(rng, unanswerable):
             s2 = s[1:]
             return (" ".join(_shuf(rng, s2)), q, "Facts used: " + s[1] +
                     f" Missing: the context does not say how many {plural(small)} make one {big}.", "unknown")
-        return (" ".join(_shuf(rng, s)), q, "Facts used: " + " ".join(s[:2]) +
-                f" Compute: {a} x {k} + {b} = {a * k + b}.", str(a * k + b))
+        comp = (f" Compute: {mul_steps(a, k)}; {a * k} + {b} = {a * k + b}." if ARITH_STEPS
+                else f" Compute: {a} x {k} + {b} = {a * k + b}.")
+        return (" ".join(_shuf(rng, s)), q, "Facts used: " + " ".join(s[:2]) + comp, str(a * k + b))
     # share
     per, kids = rng.randint(2, 9), rng.randint(2, 6)
     total = per * kids

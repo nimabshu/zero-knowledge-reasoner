@@ -34,6 +34,7 @@ ap.add_argument("--p_closed", type=float, default=0.05)
 ap.add_argument("--p_squad", type=float, default=0.0, help="fraction of SQuAD v2 TRAIN items (natural text)")
 ap.add_argument("--untyped_p", type=float, default=0.0, help="fraction of chain items with untyped upper links")
 ap.add_argument("--squad_unans", type=float, default=0.5, help="fraction of SQuAD items that are unanswerable")
+ap.add_argument("--arith_steps", action="store_true", help="arithmetic traces decompose products into single-digit steps")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--strip", default="", help="knowledge-stripping spec, see kfr/strip.py")
 ap.add_argument("--attr_cache", default="", help="torch file with (fact_attr, reason_attr) for select modes")
@@ -48,6 +49,7 @@ args = ap.parse_args()
 torch.set_num_threads(args.threads)
 traingen.UNTYPED_P = args.untyped_p
 traingen.SQUAD_UNANS = args.squad_unans
+traingen.ARITH_STEPS = args.arith_steps
 torch.manual_seed(args.seed)
 random.seed(args.seed)
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
