@@ -2,22 +2,9 @@
 
 ## TL;DR
 
-> **Correction (later measurement, Section 5h).** The knowledge-removal numbers below come from
-> two measures: closed-book generation (with and without a relearning attack) and a raw 10-way
-> likelihood probe. Both turn out to be dominated by whether the model can still *produce* an
-> entity's name. A prior-calibrated probe (PMI: how much the subject raises the answer's
-> likelihood relative to other subjects) shows that the excised-and-polished models keep almost
-> all subject->answer associations: capitals 0.94-1.00 (0.89-0.94 picking among all 65 capitals;
-> chance 0.015), city->country 0.70-0.84, animal->class 0.85. Attacked models miss held-out
-> capitals with near-misses (partial names like "Athelas", same-country cities like "Sydney" for
-> Canberra), and exposing the bare names in country-free sentences raises held-out recall from
-> 6% to 21%. **What the excise-and-polish recipe removed is mostly the ability to produce entity
-> names, not the associations.** The one genuine removal is city->country at 25% excision
-> (calibrated probe 0.16, chance 0.10), a fact type close to those the attribution targeted.
-> Read "recoverable knowledge" below as "generation-recoverable".
-
-Working on Qwen2.5-0.5B-Instruct on a 4-core CPU, the goal splits into three things that respond
-to entirely different interventions:
+Working on Qwen2.5-0.5B-Instruct (and SmolLM2-360M-Instruct) on a 4-core CPU, the goal splits
+into three parts that respond to different interventions. The first two can be built; the third
+resisted every method tried, and the reason is now fairly clear.
 
 1. **The context-only *policy* (read, quote, override memory, abstain) is cheap to install.**
    2,400 fine-tuning examples with *fictional entities only*, quote-then-answer traces and
@@ -25,62 +12,52 @@ to entirely different interventions:
    memory (19% memorized answers on counterfactual contexts, every closed-book question answered,
    5% abstention on unanswerable items) to 0% memorized answers, 100% closed-book abstention,
    99-100% abstention on missing premises with 14% false abstention, and novel-entity reasoning
-   0.34 -> 0.61 (0.95 when entity *types* are stated). Premise hallucination can be driven to
-   exactly zero with grounded (copy-constrained) decoding, at no accuracy cost.
-2. **Reasoning *skills* transfer only within trained families.** ProofWriter-OWA 0.49 vs <=0.34
-   for the base model; long natural paragraphs (SQuAD v2) trigger over-abstention. The residual
-   gap between real and fictional entities was entity *type* knowledge ("Japan is a country"),
-   a dependency that reasoning benchmarks hide.
-3. **Stored knowledge is the hard part.** The policy is a gate: a 40-step relearning attack on
-   *other* facts restores held-out capitals to 76% (base model 79%). Facts are spread over the
-   same MLP neurons that read the context (63-77% overlap among top neurons) and survive pruning
-   that destroys the model. **The one lever that worked is damage-then-heal**: pruning 10% of MLP
-   neurons and re-teaching only knowledge-free procedures lowered relearnable capitals to 39%
-   (random neurons) and 24% (fact-selective neurons; latent probe 1.00 -> 0.71; 15% under a 3x
-   longer attack, vs 67-70% for the base and the policy-only model), with
-   context reading and abstention restored. It works because of a **re-learnability asymmetry**:
-   procedures are compressible and come back from a few thousand synthetic examples; arbitrary
-   entity facts are an incompressible table that the healing data never contains. One-shot
-   damage costs arithmetic and some deduction; iterating the damage and then polishing wins
-   most of it back (below).
+   0.34 -> 0.61 (0.95 when entity *types* are stated). Grounded (copy-constrained) decoding drives
+   premise hallucination to exactly zero at no accuracy cost.
+2. **Reasoning *skills* transfer within trained families, and procedures can replace recall.**
+   The best reasoner ("excise, then polish": prune 15% of fact-selective MLP neurons with
+   knowledge-free healing, then fine-tune on knowledge-free data including step-by-step
+   arithmetic traces; two runs) scores KFR-Diag F / CF / N **0.83-0.87 / 0.78-0.86 / 0.71-0.74**
+   (policy-only E1 0.79 / 0.85 / 0.61; base CoT 0.46 / 0.35 / 0.34), arithmetic on real units
+   0.45-0.72 (E1 0.23), balanced abstention 0.85-0.91, ProofWriter-OWA 0.48-0.52 (base <=0.34).
+   Long natural paragraphs (SQuAD v2) remain weak, and real-vs-fictional gaps turned out to be
+   entity *type* knowledge ("Japan is a country") that reasoning benchmarks silently assume.
+3. **Stored knowledge: the methods remove the ability to *say* facts, not the facts.**
+   Behavior-only methods are a gate: a 40-step relearning attack on *other* facts restores
+   held-out capitals to 76% (base 79%). Excise-then-polish looked like removal: held-out capitals
+   the model can be made to say after a 120-step attack fall from 67-70% to **9%**. But a
+   prior-calibrated probe (how much the subject raises the answer's likelihood relative to other
+   subjects) shows the associations survive: the true capital is picked among all 65 for
+   **89-94%** of countries (chance 1.5%), city->country 0.70-0.84. Attacked models miss with
+   near-misses ("Athelas" for Athens, "Sydney" for Canberra, "Geneve" for Bern), and showing the
+   bare names in country-free sentences raises held-out recall 6% -> 21%. The specific fact
+   (capital vs other cities of the same country) is only partly degraded (0.89 -> 0.73-0.78).
+   **Why:** the raw token embeddings alone, with no transformer layer, match 65% of countries to
+   their capital (and 66% of cities to their country), and no MLP-level method touches them; an
+   attribution aimed at the associations themselves selects the neurons reasoning depends on
+   (reasoning collapses at 2% pruning while capitals move by 0.10). The only outright removal
+   found is city->country at 25% excision (calibrated 0.16, chance 0.10), past the point where
+   reasoning skills start to break. On SmolLM2 the removal is more real (capital among 65: 1.00
+   -> 0.37) but reasoning retention is partial.
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
-**Best recipe, replicated twice: "excise, then polish."** Install the policy, excise
-fact-selective MLP neurons iteratively (3 x 5%, format-matched attribution, knowledge-free
-healing between rounds), then polish with knowledge-free fine-tuning. Two independent runs:
-novel-entity reasoning **0.68-0.74** (E1 0.61), ProofWriter **0.52-0.54** (E1 0.49, base
-<=0.34), balanced abstention 0.89-0.905 (E1 0.93), and held-out capitals recoverable under a
-120-step relearning attack that fits its own training facts **0.09-0.15** (base 0.70, E1 0.67);
-latent city probe 0.36-0.55 (E1 1.00). The polish step is the asymmetry measured directly:
-300 more knowledge-free steps raised reasoning (0.55 -> 0.74, 0.58 -> 0.68) while every latent
-probe stayed flat. Costs and limits: arithmetic (F 0.10-0.15 vs 0.23), natural-text reading
-(SQuAD answerable 0.18-0.28), and knowledge is *reduced, not erased* (a 10-way likelihood probe
-still ranks the true capital first 68-80% of the time).
+![What excision removed: the ability to say the names, not the associations](figures/names_vs_associations.png)
 
-**Second model family (SmolLM2-360M)**: the policy result and the knowledge-removal result
-replicate (latent capital probe 1.00 -> 0.31; recoverable capitals 0.70 -> 0.12; a plain-prompt
-leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.44-0.46 vs 0.43),
-but reasoning retention on KFR-Diag is only partial (novel-entity 0.40-0.42 vs 0.54; syllogisms
-collapse) and a second polish does not close it: the smaller model has less room to excise.
+**What this means for the goal.** A small pretrained LM can be turned into a strong context-only
+reasoner that abstains when information is missing and will not *produce* most of its stored
+facts even under a relearning attack. It cannot, by any method tried here, be made to *not
+store* them: world knowledge sits partly in the lexicon (the embedding geometry of entity names)
+and is read out by the same circuits that do in-context reasoning, so removing it removes the
+reasoning. A model that genuinely stores little world knowledge probably needs a lexicon that
+never learned world co-occurrence statistics (Section 8), which an extraction from a pretrained
+model cannot provide.
 
-**Best recipe** (excise 15%, then polish with step-by-step arithmetic), two runs: KFR-Diag F / CF
-/ N **0.83-0.87 / 0.78-0.86 / 0.71-0.74** (E1 0.79 / 0.85 / 0.61), arithmetic on real units
-0.45-0.72 (E1 0.23), balanced abstention 0.85-0.91, ProofWriter 0.48-0.52, and **9% of held-out
-capitals recoverable** under a 120-step attack that fits its own training facts (E1 67%, base
-70%). The same arithmetic data without excision gives similar reasoning but leaves all
-knowledge in place, and that model answers 79% of held-out capitals from memory under a plain
-prompt.
-
-**How far it goes**: excising 25% instead of 15% removes city->country associations (calibrated
-probe 0.16, chance 0.10; the only genuine removal found) and weakens animal->class (0.58 vs 0.85),
-with novel-entity reasoning still at E1's level (0.63), but capitals stay intact (0.94) and past
-this knee syllogisms, ProofWriter and natural-text answering degrade beyond what polish restores.
-
-Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
-skill. Everything here is 0.36-0.5B and CPU-scale (no GPU: see Section 0); most configurations
-are single-seed, the excise-and-heal recipes have two runs each on Qwen and one on SmolLM2;
-see Sections 7-8.
+Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning. Everything
+here is 0.36-0.5B and CPU-scale (no GPU reachable: Section 0); most configurations are
+single-seed; the excise-and-heal recipes have two runs each on Qwen and one on SmolLM2. Read
+"recoverable knowledge" in Sections 5d-5g as generation-recoverable; Sections 5h-5i give the
+corrected picture.
 
 ## 0. Constraints and context (read first)
 
@@ -815,14 +792,26 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 
 ## 8. Next steps (what I would run with a GPU)
 
-1. **Iterative excise-and-heal at scale**: more, smaller rounds (e.g. 10 x 2-3%) on 1.5B-7B
-   models with full fine-tuning and multiple seeds, until the relearning attack recovers ~0%;
-   healing data that covers more procedures (arithmetic, negation-by-rule, code, long natural
-   paragraphs) so skills come back and facts do not. Track per-round where knowledge and skills
-   go (the per-round curves here are n=20 and single-seed).
-2. **Learned entity key destruction**: an entity detector over the vocabulary plus
-   re-randomized entity embeddings, followed by procedural healing; then the relearning attack.
-3. **Head-to-head with de novo designs** (ZKR's ephemeral-entity / equivariant models on
-   `main`) on KFR-Diag, which uses natural language and real entities.
-4. **Abstention calibration on natural text** with self-distillation instead of labels.
-
+1. **Measure knowledge by associations, not by speech.** Every future knowledge-removal claim
+   should report the prior-calibrated probe, the within-country (specific-fact) probe and a
+   name-priming relearning attack next to generation-based recall; generation alone overstated
+   removal 5-8x here. The probes are in `scripts/probe_calibrated.py`,
+   `scripts/probe_capital_contrast.py` and `scripts/prime_attack.py`, and the Colab notebook runs
+   them.
+2. **A lexicon without world statistics.** The evidence points at the entity-name embeddings as
+   the store that no MLP method reaches. The direct test: keep a pretrained transformer's layers,
+   but give it a lexicon learned only from knowledge-free text, in which entity names occur in
+   random, conflicting roles (so their embeddings cannot encode world co-occurrence), and train
+   the layers to treat every name as a symbol defined by its context. Needed at scale: an entity
+   detector over the vocabulary (a capitalization rule covers only 3,218 of 11,565 capitalized
+   tokens and misses France, Paris, Berlin), multi-token names, and a GPU. Caveat measured here:
+   re-randomizing embeddings alone only destroys *keys*; anyone with the public base model can
+   copy them back, so the layers' stored facts must also be removed or made unreachable.
+3. **The size axis.** SmolLM2-360M lost more knowledge under the same recipe (capital among 65:
+   0.37) than Qwen2.5-0.5B (0.89-0.94), at a larger reasoning cost. Mapping how stored knowledge
+   and recoverable reasoning scale between 100M and 3B parameters would show whether a small
+   "reasoning core" with a knowledge-free lexicon is a better starting point than extraction.
+4. **Iterative excise-and-heal at scale** as a *behavioral* safeguard (it does make facts hard to
+   say, even under attack): more, smaller rounds on 1.5B-7B models with multiple seeds, and
+   healing data that covers more procedures (negation-by-rule, code, long natural paragraphs).
+5. **Abstention calibration on natural text** with self-distillation instead of labels.
