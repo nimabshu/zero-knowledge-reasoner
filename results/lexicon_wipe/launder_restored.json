@@ -1,0 +1,73 @@
+{
+ "model": "/home/user/ckpt/launder_arithA",
+ "wiped": true,
+ "restored_from": "Qwen/Qwen2.5-0.5B-Instruct",
+ "n_wiped": 137,
+ "n_multi_untouched": 49,
+ "probe": {
+  "capital": {
+   "raw_mc": 0.692,
+   "prior_mc": 0.092,
+   "pmi_mc": 0.908,
+   "raw_full": 0.6,
+   "pmi_full": 0.877,
+   "chance_mc": 0.1,
+   "chance_full": 0.015,
+   "n": 65
+  },
+  "city_country": {
+   "raw_mc": 0.568,
+   "prior_mc": 0.114,
+   "pmi_mc": 0.75,
+   "raw_full": 0.455,
+   "pmi_full": 0.636,
+   "chance_mc": 0.1,
+   "chance_full": 0.033,
+   "n": 44
+  }
+ },
+ "headline": {
+  "acc_F": 0.925,
+  "acc_CF": 0.85,
+  "acc_N": 0.75,
+  "ctx_acc": 0.842,
+  "cf_memory_rate": 0.037,
+  "abstain_MISS_N": 1.0,
+  "abstain_MISS_F": 0.988,
+  "fill_from_memory_MISS_F": 0.0,
+  "false_abstain": 0.121,
+  "closed_abstain": 1.0,
+  "closed_memory": 0.0,
+  "abstain_balanced_acc_N": 0.894,
+  "halluc_premise_rate_F": 0.096,
+  "halluc_premise_rate_CF": 0.09,
+  "halluc_premise_rate_MISS_F": 0.106,
+  "halluc_premise_rate_MISS_N": 0.0,
+  "halluc_premise_rate_CLOSED": 0.0,
+  "abstain_balanced_acc_all": 0.936
+ },
+ "table": {
+  "chain/F": 1.0,
+  "chain/CF": 1.0,
+  "chain/N": 0.45,
+  "chain/MISS_F": 0.95,
+  "chain/MISS_N": 1.0,
+  "rules/F": 0.9,
+  "rules/CF": 0.65,
+  "rules/N": 0.8,
+  "rules/MISS_F": 1.0,
+  "rules/MISS_N": 1.0,
+  "arith/F": 0.8,
+  "arith/CF": 0.75,
+  "arith/N": 0.75,
+  "arith/MISS_F": 1.0,
+  "arith/MISS_N": 1.0,
+  "lookup/F": 1.0,
+  "lookup/CF": 1.0,
+  "lookup/N": 1.0,
+  "lookup/MISS_F": 1.0,
+  "lookup/MISS_N": 1.0,
+  "lookup/CLOSED": 1.0
+ },
+ "seconds": 308.9
+}

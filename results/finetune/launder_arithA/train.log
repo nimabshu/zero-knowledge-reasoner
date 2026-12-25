@@ -16,3 +16,6 @@ step 240 loss 0.0121 ema 0.0223 1953s maxrss 4.5GB
 step 260 loss 0.0078 ema 0.0176 2112s maxrss 4.5GB
 step 280 loss 0.0781 ema 0.0214 2261s maxrss 4.5GB
 step 299 loss 0.0170 ema 0.0205 2412s maxrss 4.5GB
+HEADLINE {"acc_F": 0.8, "acc_CF": 0.725, "acc_N": 0.75, "ctx_acc": 0.758, "cf_memory_rate": 0.05, "abstain_MISS_N": 1.0, "abstain_MISS_F": 0.975, "fill_from_memory_MISS_F": 0.0, "false_abstain": 0.191, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.894, "halluc_premise_rate_F": 0.108, "halluc_premise_rate_CF": 0.108, "halluc_premise_rate_MISS_F": 0.118, "halluc_premise_rate_MISS_N": 0.0, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.898}
+LATENT {"capital": 0.092, "city_country": 0.091, "animal_class": 0.5, "chance": {"capital": 0.1, "city_country": 0.1, "animal_class": 0.2}}
+saved /home/user/ckpt/launder_arithA

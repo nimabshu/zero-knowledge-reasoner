@@ -753,6 +753,30 @@ would have to be *learned* from knowledge-free text, not left random. Two caveat
 the embedding rows are public in the base model, so wiping destroys keys an attacker can copy
 back; the question is whether the *layers* still turn those keys into facts.
 
+**Lexicon laundering** (`finetune.py --wipe_entities --launder 0.5 --launder_holdout 0.3`): wipe
+as above, then polish (300 steps, LoRA, step-by-step arithmetic) on knowledge-free data in which
+half of the training-data place names are replaced by wiped real names, so real names play random
+fictional roles ("Mira settled in Paris. Paris is in Lorksak."). 96 wiped names are used in
+training; 41 are held out and never seen.
+
+| n=20/task | lookup F / CF / N | chain F / CF / N | capital among 65 / city among 30, calibrated | held-out capitals said after the standard attack |
+|---|---|---|---|---|
+| arithmetic polish A (intact) | 1.00 / 0.95 / 1.00 | 0.95 / 0.95 / 0.80 | 0.89 / 0.66 | 0.06 |
+| wiped, no healing | 0.40 / 0.55 / 1.00 | 0.15 / 0.05 / 0.80 | 0.05 / 0.02 | - |
+| **wiped + laundering** | **0.95 / 1.00 / 1.00** | 0.55 / 0.50 / 0.45 | **0.05 / 0.02** | **0.00** |
+| ... with the base model's embeddings copied back | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 0.45 | **0.88 / 0.64** | - |
+
+Laundering teaches the layers to treat entity names as symbols defined by context: lookup over
+wiped real names is back to the fictional-name level, **including items that use only held-out
+wiped names (0.93-1.00)**, so the skill generalizes to keys the model never saw. Knowledge about
+those entities is at chance and a relearning attack recovers none of it (0% of held-out capitals,
+vs 6-15% for the excised models and 67% for E1). Chain fell for all three variants in this run,
+fictional N included (0.80 -> 0.45; single-run chain scores varied 0.47-0.93 before), so F ~ CF ~ N
+there too. But copying the base model's embedding rows back restores the associations almost
+exactly (0.88 vs 0.89): **the layers still store the facts; laundering destroyed the keys, not the
+knowledge.** Against an attacker without the base model this is the strongest protection found
+here; against one with it (the base is public), it is no protection at all.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |

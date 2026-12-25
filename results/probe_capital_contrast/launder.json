@@ -1,0 +1,158 @@
+{
+ "model": "/home/user/ckpt/launder_arithA",
+ "within_raw": 0.432,
+ "within_contrast": 0.243,
+ "chance": 0.2,
+ "n": 37,
+ "per_country": {
+  "Switzerland": [
+   0,
+   0
+  ],
+  "Australia": [
+   0,
+   0
+  ],
+  "Canada": [
+   0,
+   0
+  ],
+  "the United States": [
+   0,
+   1
+  ],
+  "Germany": [
+   1,
+   0
+  ],
+  "France": [
+   0,
+   0
+  ],
+  "Italy": [
+   0,
+   0
+  ],
+  "Spain": [
+   0,
+   0
+  ],
+  "Japan": [
+   1,
+   1
+  ],
+  "China": [
+   0,
+   0
+  ],
+  "India": [
+   0,
+   0
+  ],
+  "Brazil": [
+   0,
+   1
+  ],
+  "Turkey": [
+   1,
+   1
+  ],
+  "Russia": [
+   1,
+   0
+  ],
+  "the United Kingdom": [
+   1,
+   0
+  ],
+  "the Netherlands": [
+   0,
+   0
+  ],
+  "New Zealand": [
+   0,
+   0
+  ],
+  "Nigeria": [
+   0,
+   1
+  ],
+  "Pakistan": [
+   0,
+   0
+  ],
+  "Vietnam": [
+   0,
+   0
+  ],
+  "Morocco": [
+   0,
+   0
+  ],
+  "Egypt": [
+   1,
+   0
+  ],
+  "Poland": [
+   1,
+   1
+  ],
+  "South Korea": [
+   1,
+   0
+  ],
+  "Argentina": [
+   0,
+   0
+  ],
+  "Saudi Arabia": [
+   0,
+   0
+  ],
+  "Tanzania": [
+   1,
+   0
+  ],
+  "Ecuador": [
+   1,
+   0
+  ],
+  "Kenya": [
+   1,
+   1
+  ],
+  "Norway": [
+   0,
+   0
+  ],
+  "Sweden": [
+   1,
+   0
+  ],
+  "Austria": [
+   1,
+   0
+  ],
+  "Ireland": [
+   0,
+   0
+  ],
+  "Portugal": [
+   0,
+   0
+  ],
+  "Greece": [
+   1,
+   1
+  ],
+  "Belgium": [
+   1,
+   0
+  ],
+  "the Philippines": [
+   1,
+   1
+  ]
+ },
+ "seconds": 19.1
+}
