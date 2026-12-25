@@ -692,19 +692,66 @@ Canberra, "New Plymouth" for Wellington, "Bangladesh" for Dhaka, "Chile" for San
 trained set-A capital (Rabat, Ottawa, Bucharest). Priming the names alone brings back Beijing,
 Kampala, Ankara, Amman and Nairobi.
 
+**Where the surviving associations live: the token embeddings.** Matching each country to the
+capital whose raw input-embedding vector (mean over its tokens) is most similar, with no
+transformer layer at all, is right for **65% of countries out of 65 candidates** (chance 1.5%);
+matching cities to countries the same way gives 66% out of 30 (chance 3.3%). SmolLM2: 57% and
+30%. The embedding matrix is identical in the base model and every excised-and-polished model
+(excision prunes MLP neurons; healing and polish use LoRA on attention and MLP layers), and Qwen
+ties input and output embeddings, so the same geometry also scores the answer. Every MLP-level
+method therefore leaves a lexicon in which "Bern" sits next to "Switzerland". The 25% model's
+removal of city->country (calibrated 0.16) happened in the network's readout: its embeddings
+still carry the 66%.
+
+(Also: polish revives pruned neurons. A merged LoRA update is dense, so after polish every pruned
+neuron has non-zero, low-rank weights again; "15% excised" describes the excision step, not the
+final model.)
+
 **What this means.** The log-likelihood attribution compares fact answers (real entity names)
 with in-context answers (fictional names, numbers, yes/no), so its most fact-selective neurons
 are those that *produce real names*, and that is what excision removed: a lexicon, not the
 relational knowledge. The generation-based measures (closed-book answers, recall after a
 standard attack) count a model that knows "Bern is the Swiss capital, starts with B" but cannot
 spell it as knowledge-free. For the goal of storing as little knowledge as possible, the right
-target is the association itself; Section 5i tests an attribution aimed at it.
+target is the association itself; Section 5i tests an attribution aimed at it (it fails).
+
+### 5i. Targeting the associations directly fails: they are entangled with reasoning
+
+`scripts/capital_excision.py`, on arithmetic polish A, no healing. Attribution on closed-book
+questions about capitals set A, contrasted with the format-matched knowledge-free QA set as in
+`select2`; prune the top 0.5-4% of MLP neurons per layer; measure capitals A (targeted) and B
+(held out) with the calibrated probe, other fact types, and KFR-Diag (trace prompt, n=10/task).
+Two attributions: **log-likelihood** (|activation x gradient| of the answer's log-likelihood, as
+in all excision runs) and **association** (per neuron, a first-order Taylor estimate of how much
+ablating it lowers log p(capital | its country) - log p(capital | another country), the quantity
+the calibrated probe measures; neurons that only make a name likely in any context cancel).
+
+| attribution | pruned | capitals A / B, calibrated (10-way) | city->country | reasoning F / CF / N | balanced abstention |
+|---|---|---|---|---|---|
+| none | 0% | 0.94 / 0.94 | 0.84 | 0.80 / 0.93 / 0.80 | 0.94 |
+| log-likelihood | 0.5% / 1% / 2% / 4% | 0.94-0.97 / 0.91-0.94 | 0.70 / 0.73 / 0.57 / 0.59 | 0.78-0.88 / 0.80-0.90 / 0.80-0.85 | 0.89-0.94 |
+| association | 0.5% | 0.91 / 0.91 | 0.68 | 0.80 / 0.85 / 0.75 | 0.92 |
+| association | 1% | 0.88 / 0.94 | 0.66 | 0.72 / 0.78 / 0.75 | 0.90 |
+| association | 2% | 0.84 / 0.91 | 0.55 | **0.40 / 0.47 / 0.55** | 0.76 |
+| association | 4% | 0.84 / 0.91 | 0.48 | **0.17 / 0.20 / 0.15** | 0.50 |
+| random | 2% | 0.97 / 0.97 | 0.77 | 0.70 / 0.80 / 0.75 | 0.90 |
+
+Neither attribution removes the capital associations, not even for the targeted set A. The
+log-likelihood attribution, even when aimed at capitals, mostly finds geography-readout neurons
+(city->country falls to 0.57-0.59) and spares reasoning. The association attribution finds the
+neurons that reasoning depends on: reasoning collapses at 2% while capitals move by 0.10.
+Zeroing *all* MLP blocks or *all* attention blocks (`scripts/probe_ablate.py`) puts the probe at
+chance in both base and excised models, so the readout runs through the general machinery. The
+consistent picture: the associations are held in the lexicon (Section 5h: 65% from raw
+embeddings) and read out by the same circuits that do in-context reasoning, so neither
+neuron-level excision nor association-targeted excision can remove them without removing the
+reasoning.
 
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
 |---|---|---|
-| Colab MCP from a cloud container | tool returns `false`; no browser on the same host | it is a localhost bridge; GPU work needs a local Claude Code session with Colab open |
+| Colab MCP from a cloud container | installed and registered for Claude Code, but its only tool returns `false`: it talks to a Colab tab in a signed-in browser on the same machine, and the container has neither | GPU work needs the user's computer (Remote Control, or a Claude Code session there with Colab open); the notebook in `notebooks/` runs the recipe directly in Colab |
 | zero-shot "say unknown if insufficient" prompting (base) | 78% false abstention | small models treat an abstain option as a default, not a judgement |
 | chain-of-thought (base) | abstention 5%, closed-book answered from memory 100%, invented premises | reasoning mode switches knowledge *on*; it does not make reasoning context-bound |
 | `select` (fact vs trace attribution) | model answers "Yes" to everything after 5% pruning | attribution contrasts must hold output format fixed |
@@ -721,6 +768,9 @@ target is the association itself; Section 5i tests an attribution aimed at it.
 | natural RC mix with 20% unanswerable (E7b) | SQuAD answerable only 0.28; KFR-Diag chains collapse to 0.15-0.25 (answers after one quoted fact) | single-hop extraction data teaches a one-hop shortcut; pruned |
 | untyped-chain schema training (E7) | implicit-type chains 0.23 -> 0.45, but explicit typed chains 0.97 -> 0.75 | a positional schema learned on invented hierarchies misfires on the real one; schemas are knowledge |
 | MLP transplant of layers 16-23 (fresh MLPs, trained alone on knowledge-free data) | KFR-Diag 0.12-0.23; 66-83% of quoted premises garbled; keep-control also broken (0.25-0.30) | inconclusive: late-MLP-only training wrecks output/copy machinery even without erasure; concentrated damage is not healable from narrow data |
+| generation-based and raw-probe knowledge measures | the excised models looked 5-8x more knowledge-free than they are (Section 5h) | what a model can *say* conflates the entity-name lexicon with the facts; measure associations with prior-calibrated probes and name-priming attacks |
+| capital-targeted excision, log-likelihood attribution | capitals unchanged at 4%; city->country falls instead | answer-likelihood attribution finds name and readout neurons, not associations |
+| capital-targeted excision, association attribution | reasoning collapses at 2% while capitals fall by 0.10 | the associations are read out by the circuits that do in-context reasoning; entangled at the neuron level |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence

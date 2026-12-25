@@ -1,0 +1,56 @@
+{
+ "mode": "select",
+ "frac": 0.04,
+ "removed": 4656,
+ "probe": {
+  "capital": {
+   "raw_mc": 0.538,
+   "prior_mc": 0.108,
+   "pmi_mc": 0.908,
+   "raw_full": 0.215,
+   "pmi_full": 0.862,
+   "chance_mc": 0.1,
+   "chance_full": 0.015,
+   "n": 65
+  },
+  "capital_A": {
+   "raw_mc": 0.438,
+   "pmi_mc": 0.906,
+   "pmi_full": 0.844
+  },
+  "capital_B": {
+   "raw_mc": 0.636,
+   "pmi_mc": 0.909,
+   "pmi_full": 0.879
+  },
+  "city_country": {
+   "raw_mc": 0.364,
+   "prior_mc": 0.114,
+   "pmi_mc": 0.591,
+   "raw_full": 0.273,
+   "pmi_full": 0.364,
+   "chance_mc": 0.1,
+   "chance_full": 0.033,
+   "n": 44
+  },
+  "animal_class": {
+   "raw_mc": 0.385,
+   "prior_mc": 0.154,
+   "pmi_mc": 0.923,
+   "raw_full": 0.385,
+   "pmi_full": 0.923,
+   "chance_mc": 0.2,
+   "chance_full": 0.2,
+   "n": 26
+  }
+ },
+ "reasoning": {
+  "acc_F": 0.825,
+  "acc_CF": 0.8,
+  "acc_N": 0.825,
+  "abstain_MISS_N": 0.975,
+  "false_abstain": 0.108,
+  "abstain_balanced_acc_all": 0.89
+ },
+ "seconds": 244.3
+}

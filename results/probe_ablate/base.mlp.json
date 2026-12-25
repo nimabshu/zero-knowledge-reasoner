@@ -1,0 +1,22 @@
+{
+ "capital": {
+  "raw_mc": 0.077,
+  "prior_mc": 0.077,
+  "pmi_mc": 0.031,
+  "raw_full": 0.015,
+  "pmi_full": 0.0,
+  "chance_mc": 0.1,
+  "chance_full": 0.015,
+  "n": 65
+ },
+ "city_country": {
+  "raw_mc": 0.068,
+  "prior_mc": 0.045,
+  "pmi_mc": 0.091,
+  "raw_full": 0.068,
+  "pmi_full": 0.023,
+  "chance_mc": 0.1,
+  "chance_full": 0.033,
+  "n": 44
+ }
+}

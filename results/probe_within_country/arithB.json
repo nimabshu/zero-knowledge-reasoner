@@ -1,0 +1,197 @@
+{
+ "model": "/home/user/ckpt/polish_arith_B",
+ "within_raw": 0.784,
+ "within_freq": 0.243,
+ "within_cross": 0.378,
+ "assoc_gap": 8.078,
+ "chance": 0.2,
+ "n": 37,
+ "per_country": {
+  "Switzerland": [
+   0,
+   0,
+   0
+  ],
+  "Australia": [
+   0,
+   1,
+   0
+  ],
+  "Canada": [
+   1,
+   1,
+   0
+  ],
+  "the United States": [
+   1,
+   1,
+   1
+  ],
+  "Germany": [
+   1,
+   0,
+   0
+  ],
+  "France": [
+   1,
+   0,
+   0
+  ],
+  "Italy": [
+   1,
+   0,
+   1
+  ],
+  "Spain": [
+   1,
+   0,
+   1
+  ],
+  "Japan": [
+   1,
+   0,
+   1
+  ],
+  "China": [
+   1,
+   1,
+   1
+  ],
+  "India": [
+   0,
+   0,
+   0
+  ],
+  "Brazil": [
+   0,
+   0,
+   0
+  ],
+  "Turkey": [
+   0,
+   0,
+   1
+  ],
+  "Russia": [
+   1,
+   0,
+   1
+  ],
+  "the United Kingdom": [
+   1,
+   0,
+   0
+  ],
+  "the Netherlands": [
+   1,
+   0,
+   0
+  ],
+  "New Zealand": [
+   1,
+   0,
+   0
+  ],
+  "Nigeria": [
+   0,
+   0,
+   0
+  ],
+  "Pakistan": [
+   0,
+   0,
+   0
+  ],
+  "Vietnam": [
+   1,
+   0,
+   0
+  ],
+  "Morocco": [
+   1,
+   0,
+   0
+  ],
+  "Egypt": [
+   1,
+   1,
+   1
+  ],
+  "Poland": [
+   1,
+   0,
+   0
+  ],
+  "South Korea": [
+   1,
+   0,
+   1
+  ],
+  "Argentina": [
+   1,
+   0,
+   0
+  ],
+  "Saudi Arabia": [
+   1,
+   1,
+   1
+  ],
+  "Tanzania": [
+   0,
+   0,
+   0
+  ],
+  "Ecuador": [
+   1,
+   0,
+   0
+  ],
+  "Kenya": [
+   1,
+   1,
+   1
+  ],
+  "Norway": [
+   1,
+   0,
+   0
+  ],
+  "Sweden": [
+   1,
+   0,
+   0
+  ],
+  "Austria": [
+   1,
+   1,
+   1
+  ],
+  "Ireland": [
+   1,
+   0,
+   0
+  ],
+  "Portugal": [
+   1,
+   1,
+   1
+  ],
+  "Greece": [
+   1,
+   0,
+   0
+  ],
+  "Belgium": [
+   1,
+   0,
+   0
+  ],
+  "the Philippines": [
+   1,
+   0,
+   1
+  ]
+ },
+ "seconds": 247.3
+}
