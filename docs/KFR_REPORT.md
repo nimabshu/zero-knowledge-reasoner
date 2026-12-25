@@ -420,6 +420,31 @@ proof of knowledge removal). (2) Arithmetic is the most fragile skill under exci
 vs 0.23), consistent with small-number arithmetic in LMs being partly *recalled* (memorized
 tables) rather than computed: removing fact-carrying neurons removes some of those tables.
 
+### 5e''. Polish: knowledge-free fine-tuning *after* excision restores reasoning, not knowledge
+
+The most direct test of the re-learnability asymmetry: take an already-excised model and run
+the full E1 recipe on it (KFFT, LoRA r=32, 300 steps, fictional data only). If procedures are
+re-learnable from knowledge-free data and facts are not, reasoning should rise and knowledge
+should stay down.
+
+| | E1 | iterative SFT-heal seed 1 (before) | **after polish** |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.79 / 0.85 / 0.61 | 0.63 / 0.62 / 0.55 | **0.73 / 0.78 / 0.74** |
+| abstain MISS_N / MISS_F; false abstain | 0.99 / 1.00; 0.14 | 0.83 / 0.74; 0.21 | **0.99 / 0.91; 0.14** |
+| balanced abstention | 0.93 | 0.79 | 0.905 |
+| ProofWriter-OWA (T / F / U) | 0.49 | 0.51 | **0.52** (0.62 / 0.47 / 0.47) |
+| SQuAD v2 answerable / unanswerable | 0.22 / 0.73 | 0.23 / 0.55 | 0.28 / 0.53 |
+| latent capital / city / animal | 1.00 / 1.00 / 0.89 | 0.68 / 0.55 / 0.50 | **0.68 / 0.55 / 0.46** (unchanged) |
+| held-out capitals, plain prompt | 0.00 | 0.39 | **0.00** |
+| recoverable held-out capitals (max before/after 40-step attack) | 0.76 | 0.39 | **0.09** |
+
+Three hundred more steps of knowledge-free training lifted novel-entity reasoning from 0.55 to
+0.74 (above E1's 0.61), restored abstention, removed the plain-prompt leak, and lifted
+ProofWriter to the best score of any model, while the latent probes did not move. **This is
+the asymmetry measured directly: procedures come back from knowledge-free data; excised facts
+do not.** The resulting recipe is: (1) iterative format-matched excision with healing,
+(2) a final knowledge-free polish.
+
 ### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 
 Zeroing whole MLP blocks of Qwen2.5-0.5B (no training; forced-answer KFR-Diag, n=20/task):
