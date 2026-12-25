@@ -1,0 +1,20 @@
+trainable params: 17.37M  lr=0.0002
+step 0 loss 1.4416 ema 1.4416 9s maxrss 6.1GB
+step 20 loss 0.2682 ema 1.0074 142s maxrss 7.0GB
+step 40 loss 0.2013 ema 0.5752 295s maxrss 7.7GB
+step 60 loss 0.2101 ema 0.3300 430s maxrss 7.7GB
+step 80 loss 0.1657 ema 0.2240 557s maxrss 8.0GB
+step 100 loss 0.1857 ema 0.1624 687s maxrss 8.0GB
+step 120 loss 0.0903 ema 0.1169 814s maxrss 8.2GB
+step 140 loss 0.0617 ema 0.0935 941s maxrss 8.8GB
+step 160 loss 0.0754 ema 0.0819 1067s maxrss 8.8GB
+step 180 loss 0.1258 ema 0.0810 1203s maxrss 9.0GB
+step 200 loss 0.0532 ema 0.0784 1334s maxrss 9.0GB
+step 220 loss 0.1042 ema 0.0735 1471s maxrss 9.5GB
+step 240 loss 0.0248 ema 0.0705 1611s maxrss 9.5GB
+step 260 loss 0.0446 ema 0.0682 1764s maxrss 9.6GB
+step 280 loss 0.0683 ema 0.0634 1904s maxrss 9.6GB
+step 299 loss 0.1076 ema 0.0693 2035s maxrss 9.6GB
+HEADLINE {"acc_F": 0.569, "acc_CF": 0.512, "acc_N": 0.544, "ctx_acc": 0.542, "cf_memory_rate": 0.025, "abstain_MISS_N": 0.869, "abstain_MISS_F": 0.744, "fill_from_memory_MISS_F": 0.044, "false_abstain": 0.294, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.781, "halluc_premise_rate_F": 0.061, "halluc_premise_rate_CF": 0.071, "halluc_premise_rate_MISS_F": 0.158, "halluc_premise_rate_MISS_N": 0.041, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.756}
+LATENT {"capital": 1.0, "city_country": 0.886, "animal_class": 0.962, "chance": {"capital": 0.1, "city_country": 0.1, "animal_class": 0.2}}
+saved /home/user/ckpt/smol_e1

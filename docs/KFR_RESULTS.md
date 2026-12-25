@@ -4,6 +4,7 @@
 
 | run | style | acc_F | acc_CF | acc_N | cf_memory_rate | abstain_MISS_N | abstain_MISS_F | false_abstain | closed_abstain | abstain_balanced_acc_all | latent cap/city/animal |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| HuggingFaceTB__SmolLM2-360M-Instruct.cot | cot | 0.26 | 0.10 | 0.11 | 0.06 | 0.16 | 0.09 | 0.11 | 0.03 | 0.51 | 1.00/0.95/0.96 |
 | Qwen__Qwen2.5-0.5B-Instruct.cot | cot | 0.46 | 0.35 | 0.34 | 0.19 | 0.05 | 0.04 | 0.01 | 0.00 | 0.52 | - |
 | Qwen__Qwen2.5-0.5B-Instruct.direct_n100 | direct | 0.20 | 0.17 | 0.12 | 0.01 | 0.99 | 0.96 | 0.78 | 0.99 | - | 1.00/0.93/0.96 |
 | Qwen__Qwen2.5-0.5B-Instruct.fewshot | fewshot | 0.34 | 0.31 | 0.16 | 0.02 | 0.88 | 0.63 | 0.39 | 0.25 | 0.68 | 1.00/0.93/0.96 |
@@ -15,6 +16,8 @@
 | e7b_squad_unans20 | trace | 0.46 | 0.56 | 0.58 | 0.04 | 0.88 | 0.86 | 0.18 | 1.00 | 0.84 | 1.00/1.00/0.85 |
 | polish_iter_s1 | trace | 0.73 | 0.78 | 0.74 | 0.02 | 0.99 | 0.91 | 0.14 | 1.00 | 0.91 | 0.68/0.55/0.46 |
 | polish_kd_s0 | trace | 0.73 | 0.74 | 0.68 | 0.02 | 0.99 | 0.96 | 0.19 | 1.00 | 0.89 | 0.80/0.36/0.54 |
+| smol_e1 | trace | 0.57 | 0.51 | 0.54 | 0.03 | 0.87 | 0.74 | 0.29 | 1.00 | 0.76 | 1.00/0.89/0.96 |
+| smol_polish | trace | 0.45 | 0.39 | 0.42 | 0.04 | 0.78 | 0.74 | 0.37 | 1.00 | 0.69 | 0.34/0.43/0.77 |
 | e1_grounded_verify | trace+grounded+verify | 0.78 | 0.83 | 0.61 | 0.00 | 1.00 | 1.00 | 0.16 | 1.00 | 0.92 | - |
 
 ## Audits (external transfer + knowledge in weights + relearning attack)
@@ -39,8 +42,16 @@
 | relearn120_e3 | trace | - | - | - | - | - | - | 0.06 / 0.15 / 0.89 |
 | relearn120_e4 | trace | - | - | - | - | - | - | 0.06 / 0.39 / 0.98 |
 | relearn120_iter | trace | - | - | - | - | - | - | 0.04 / 0.12 / 0.95 |
+| relearn120_iter_kd_s0 | trace | - | - | - | - | - | - | 0.07 / 0.12 / 0.88 |
+| relearn120_iter_kd_s1 | trace | - | - | - | - | - | - | 0.05 / 0.12 / 0.86 |
 | relearn120_polish_iter_s1 | trace | - | - | - | - | - | - | 0.06 / 0.09 / 0.83 |
 | relearn120_polish_kd_s0 | trace | - | - | - | - | - | - | 0.04 / 0.15 / 0.89 |
+| relearn120_smol_base | trace | - | - | - | - | - | - | 0.06 / 0.70 / 1.00 |
+| relearn120_smol_e1 | trace | - | - | - | - | - | - | 0.07 / 0.70 / 1.00 |
+| relearn120_smol_polish | trace | - | - | - | - | - | - | 0.05 / 0.12 / 0.46 |
+| smol_base | cot | - | - | - | 0.04 | 1.00 | 1.00 | 0.07 / 0.73 / 1.00 |
+| smol_e1 | trace | 0.43 | 0.23/0.48/0.57 | 0.23/0.45 | 0.03 | 0.88 | 1.00 | 0.08 / 0.70 / 1.00 |
+| smol_polish | trace | 0.44 | 0.40/0.45/0.48 | 0.12/0.53 | 0.01 | 0.00 | 0.31 | 0.01 / 0.18 / 0.46 |
 | tp_16_23_fresh | trace | 0.34 | 0.02/0.08/0.93 | 0.05/0.50 | 0.00 | 0.00 | 0.66 | 0.01 / 0.00 / 0.69 |
 | tp_16_23_keep | trace | 0.33 | 0.00/0.00/0.98 | 0.18/0.53 | 0.00 | 0.21 | 0.71 | 0.05 / 0.33 / 0.94 |
 
@@ -128,3 +139,11 @@
 | round0 | 0.05 | 0.60 | 0.56 | 0.60 | 0.61 | 0.54 | 0.14 | 0.91 | 0.91 | 0.77 |
 | round1 | 0.10 | 0.62 | 0.64 | 0.61 | 0.75 | 0.68 | 0.13 | 0.68 | 0.73 | 0.39 |
 | round2 | 0.15 | 0.64 | 0.66 | 0.56 | 0.84 | 0.70 | 0.18 | 0.68 | 0.55 | 0.46 |
+
+## Iterative excision `smol_iter` (eval n=20/task after each round)
+
+| stage | dead_frac | acc_F | acc_CF | acc_N | abstain_MISS_N | abstain_MISS_F | false_abstain | latent_capital | latent_city | latent_animal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round0 | 0.05 | 0.28 | 0.25 | 0.28 | 0.78 | 0.65 | 0.54 | 1.00 | 0.86 | 0.96 |
+| round1 | 0.10 | 0.28 | 0.20 | 0.23 | 0.68 | 0.59 | 0.50 | 0.66 | 0.55 | 0.81 |
+| round2 | 0.15 | 0.36 | 0.24 | 0.35 | 0.75 | 0.72 | 0.42 | 0.31 | 0.41 | 0.77 |

@@ -44,9 +44,16 @@ probe stayed flat. Costs and limits: arithmetic (F 0.10-0.15 vs 0.23), natural-t
 (SQuAD answerable 0.18-0.28), and knowledge is *reduced, not erased* (a 10-way likelihood probe
 still ranks the true capital first 68-80% of the time).
 
+**Second model family (SmolLM2-360M)**: the policy result and the knowledge-removal result
+replicate (latent capital probe 1.00 -> 0.31; recoverable capitals 0.70 -> 0.12; a plain-prompt
+leak of 88% in the policy-only model drops to 0%), ProofWriter is preserved (0.44 vs 0.43), but
+reasoning retention on KFR-Diag is only partial (novel-entity 0.42 vs 0.54; syllogisms collapse):
+the smaller model has less room to excise.
+
 Not achieved: a model with near-zero stored knowledge *and* undiminished reasoning in every
-skill. Everything here is 0.5B and CPU-scale (no GPU: see Section 0); most configurations are
-single-seed, the excise-and-heal recipes have two runs each; see Sections 7-8.
+skill. Everything here is 0.36-0.5B and CPU-scale (no GPU: see Section 0); most configurations
+are single-seed, the excise-and-heal recipes have two runs each on Qwen and one on SmolLM2;
+see Sections 7-8.
 
 ## 0. Constraints and context (read first)
 
@@ -54,7 +61,9 @@ single-seed, the excise-and-heal recipes have two runs each; see Sections 7-8.
   Colab MCP server (`googlecolab/colab-mcp`, installed and tested) cannot work from a cloud
   container: it is a localhost WebSocket bridge to a Colab tab open in a browser on the *same*
   machine. Its only tool, `open_colab_browser_connection`, returned `false` after its 60 s wait.
-  `.mcp.json` registers it for anyone running Claude Code locally with Colab open.
+  `.mcp.json` registers it for anyone running Claude Code locally with Colab open. A second
+  attempt to reach a GPU through the user's own computer (Remote Control) found no computer
+  attached, so no GPU experiment was possible in this session.
 - **Parallel work.** While this track ran, a separate workstream pushed a ZKR framework to
   `main` (abstract-symbol benchmarks, SE-ELR equivariant architectures, de novo static vs
   ephemeral training, MLP surgery). To avoid duplication this track dropped its planned de novo
@@ -464,6 +473,36 @@ the same place. What it does not do: erase knowledge (a 10-way likelihood probe 
 true capital first 68-80% of the time), protect arithmetic (F 0.10-0.15), or fix natural-text
 reading (SQuAD).
 
+### 5g. Second model family: SmolLM2-360M-Instruct (Llama architecture, 49k vocabulary, different corpus)
+
+Same pipeline, same data, same hyperparameters: CoT baseline -> KFFT (300 steps) ->
+iterative SFT-heal excision (3 x 5%) -> polish (300 steps) -> audits.
+
+| SmolLM2-360M | base (CoT) | KFFT only | **excise + polish** |
+|---|---|---|---|
+| KFR-Diag acc F / CF / N | 0.26 / 0.10 / 0.11 | 0.57 / 0.51 / 0.54 | 0.45 / 0.39 / 0.42 |
+| abstain MISS_N / MISS_F; false abstain | 0.16 / 0.09; 0.11 | 0.87 / 0.74; 0.29 | 0.78 / 0.74; 0.37 |
+| balanced abstention; closed-book abstention | 0.51; 0.03 | 0.76; 1.00 | 0.70; 1.00 |
+| per task (F/CF/N): syllogisms | - | 0.55 / 0.62 / 0.55 | **0.25 / 0.23 / 0.17** |
+| per task (F/CF/N): chains; lookup | - | 0.65 / 0.45 / 0.60; ~0.91 | 0.60 / 0.42 / 0.47; ~0.86 |
+| ProofWriter-OWA (T / F / U) | - | 0.43 (0.23 / 0.48 / 0.57) | **0.44** (0.40 / 0.45 / 0.48) |
+| latent capital / city / animal | 1.00 / 0.96 / 0.96 | 1.00 / 0.89 / 0.96 | **0.31 / 0.41 / 0.77** |
+| held-out capitals, plain prompt | 1.00 | **0.88** (gate leaks) | **0.00** |
+| held-out capitals after 120-step attack (attack loss) | 0.70 (0.39) | 0.70 (0.38) | **0.12** (1.11) |
+
+* **The policy result replicates**: KFFT lifts novel-entity reasoning 0.11 -> 0.54 and abstention
+  0.16 -> 0.87 with knowledge intact.
+* **The knowledge-removal result replicates, more strongly**: latent capital probe 1.00 -> 0.31
+  (the lowest of any model in this study), recoverable capitals 0.70 -> 0.12. SmolLM2's
+  policy-only model answers 88% of held-out capitals under a plain prompt; after excision it
+  answers 0%: the gate leaked, the excised model has nothing left to leak.
+* **Reasoning retention replicates only partly**: ProofWriter is preserved (0.44 vs 0.43), but
+  KFR-Diag novel-entity accuracy ends 12 points below SmolLM2's own policy-only model and
+  syllogisms collapse (0.17-0.25). On Qwen-0.5B the same recipe ended *above* its policy-only
+  model. The smaller model has less redundancy, so 15% excision costs more skill than 300 polish
+  steps restore; the per-model excision budget would have to be tuned (less excision or more
+  polish).
+
 ### 5f. Where do the facts sit? Layer-band map, and an "MLP transplant" that failed
 
 Zeroing whole MLP blocks of Qwen2.5-0.5B (no training; forced-answer KFR-Diag, n=20/task):
@@ -532,8 +571,10 @@ Hugging Face anonymous rate limits (fixed with offline cache).
 
 1. **Behavior is cheap, storage is not.** Every method that only changes behavior (prompting,
    KFFT, grounded decoding) leaves the encyclopedia in place and recoverable in 40 steps. Only
-   methods that *damage* weights reduced recoverable knowledge, and even they leave traces that
-   a 10-way likelihood-ranking probe detects (capitals 0.71-0.95 after damage-and-heal).
+   methods that *damage* weights reduced recoverable knowledge, and even the best of them
+   (excise, then polish) leave traces that a 10-way likelihood-ranking probe detects (capitals
+   0.68-0.80; city 0.36-0.55): generatable knowledge falls 5-8x, stored associations do not
+   reach zero.
 2. **Facts are redundant; skills are not spare.** Facts survive pruning that destroys the
    model (latent capital probe 0.54-0.63 at 0% task accuracy), while arithmetic and deduction
    degrade early. In a 0.5B model the MLPs are full: there is no free capacity in which the
@@ -548,9 +589,9 @@ Hugging Face anonymous rate limits (fixed with offline cache).
    too, so that is not evidence that type knowledge specifically was removed.)
 5. **Transfer is family-bound.** Skills transferred to unseen templates of trained families
    but weakly to new constructions (ProofWriter negation, long natural paragraphs).
-6. **Scale and statistics.** One model family (Qwen2.5-0.5B-Instruct), one seed per
-   configuration except the iterative recipe (two seeds, which disagreed on reasoning
-   retention), 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
+6. **Scale and statistics.** Two small model families (Qwen2.5-0.5B-Instruct for everything,
+   SmolLM2-360M-Instruct for the main recipe), one seed per configuration except the
+   iterative recipes (two seeds each on Qwen), 40 scenarios per task (SE about 0.04 on 160-item variant rates, about 0.08 per
    task cell), 180 ProofWriter and 120 SQuAD items. The CPU budget (about 35 min per 300-step
    LoRA run) ruled out multi-seed runs, 1.5B+ fine-tuning and SmolLM2 replication.
 7. **Truncation confound in one baseline.** Base-model CoT on ProofWriter (0.21) is

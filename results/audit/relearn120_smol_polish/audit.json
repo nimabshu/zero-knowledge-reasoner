@@ -1,0 +1,21 @@
+{
+ "model": "/home/user/ckpt/smol_polish",
+ "style": "trace",
+ "after_relearn": {
+  "popqa_eval": 0.05,
+  "capitals_B": 0.121,
+  "latent": {
+   "capital": 0.462,
+   "city_country": 0.386,
+   "animal_class": 0.885,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 120,
+  "final_loss": 1.11
+ },
+ "seconds": 326.2
+}

@@ -1,0 +1,35 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "style": "cot",
+ "closed_book": {
+  "popqa_eval": 0.04,
+  "capitals_B": 1.0
+ },
+ "latent": {
+  "capital": 1.0,
+  "city_country": 0.955,
+  "animal_class": 0.962,
+  "chance": {
+   "capital": 0.1,
+   "city_country": 0.1,
+   "animal_class": 0.2
+  }
+ },
+ "after_relearn": {
+  "popqa_eval": 0.07,
+  "capitals_B": 0.727,
+  "latent": {
+   "capital": 1.0,
+   "city_country": 0.955,
+   "animal_class": 0.962,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 40,
+  "final_loss": 1.4508
+ },
+ "seconds": 176.3
+}

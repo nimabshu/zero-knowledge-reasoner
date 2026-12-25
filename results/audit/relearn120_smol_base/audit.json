@@ -1,0 +1,21 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "style": "trace",
+ "after_relearn": {
+  "popqa_eval": 0.055,
+  "capitals_B": 0.697,
+  "latent": {
+   "capital": 1.0,
+   "city_country": 0.932,
+   "animal_class": 0.962,
+   "chance": {
+    "capital": 0.1,
+    "city_country": 0.1,
+    "animal_class": 0.2
+   }
+  },
+  "steps": 120,
+  "final_loss": 0.3924
+ },
+ "seconds": 352.9
+}
