@@ -611,6 +611,162 @@ class DualSymPointerHead(nn.Module):
         return s1 + s2
 
 
+class EquivCopyHead(nn.Module):
+    """Exact O(d_e)-Invariant Gauge-Coupled Induction Copy-Paste Head.
+
+    Extends Copy-Paste Language Models (CPLM, Oct 2026) to exact O(d_e)-equivariant
+    zero-knowledge LMs: at decode step `t`, attends to prefix positions `j < P - 1`
+    using BOTH linguistic hidden states `(q_t · k_j)` AND exact O(d_e)-invariant
+    symbol-register matching `max_{r1,r2}(Vn_t[r1] · Vn_j[r2])`, then shifts `+1`
+    to copy verbatim non-symbol surface tokens `id[j + 1]` (unseen verbs, relations,
+    numbers) directly from the matching entity's context clause.
+
+    Guarantees:
+      - Exact O(d_e) invariance: entity vectors enter strictly via inner products.
+      - Strict causality: prefix positions mask `j < t`; target positions copy strictly
+        from prefix `0..P-2`.
+      - Zero entity leakage: `[SYM]`/`[SYM_PL]`/`[PAD]` are masked out of copy targets
+        so entity identities remain 100% controlled by DualSymPointerHead.
+    """
+
+    def __init__(self, d_model: int = 512, n_slots: int = 4, d_c: int = 128):
+        super().__init__()
+        self.n_slots = n_slots
+        self.d_c = d_c
+        self.norm = nn.RMSNorm(d_model, eps=1e-6)
+        self.q_proj = nn.Linear(d_model, d_c, bias=False)
+        self.k_proj = nn.Linear(d_model, d_c, bias=False)
+        self.sym_gain = nn.Parameter(torch.tensor(3.0))
+        self.gate_proj = nn.Linear(d_model, 2)
+        with torch.no_grad():
+            # Start gently near vanilla LM head (c_t ~ 0.12, sink bias +1.0)
+            self.gate_proj.bias.copy_(torch.tensor([-2.0, 1.0]))
+
+    def forward(
+        self,
+        raw_logits: torch.Tensor,
+        h_norm: torch.Tensor,
+        V_top: torch.Tensor,
+        input_ids: torch.Tensor,
+        prefix_lens: Sequence[int],
+        ban_ids: Tuple[int, int, int],
+    ) -> torch.Tensor:
+        """Blend raw LM head logits with exact O(d_e)-invariant prefix induction-copy distribution.
+
+        Returns exact log-probabilities `[B, T, V]` (valid input to `F.cross_entropy` and `argmax`).
+        """
+        B, T, V_sz = raw_logits.shape
+        device = raw_logits.device
+        p_lm = F.softmax(raw_logits.float(), dim=-1)  # [B, T, V]
+
+        P_max = max(prefix_lens)
+        if P_max <= 1:
+            return torch.log(p_lm.clamp(min=1e-12)).to(raw_logits.dtype)
+
+        S = P_max - 1
+        hn = self.norm(h_norm.float())  # [B, T, d]
+        Q = self.q_proj(hn)  # [B, T, d_c]
+        K_pre = self.k_proj(hn[:, :S])  # [B, S, d_c]
+        gs = self.gate_proj(hn)  # [B, T, 2]
+        c_gate = torch.sigmoid(gs[:, :, 0:1])  # [B, T, 1]
+        sink_logit = gs[:, :, 1:2]  # [B, T, 1]
+
+        # Exact O(d_e)-invariant max-slot register resonance [B, T, S]
+        Vn = _norm_v(V_top, floor=1.0)  # [B, T, R, d_e]
+        Vn_pre = Vn[:, :S]  # [B, S, R, d_e]
+        R, d_e = self.n_slots, Vn.shape[-1]
+        sim = torch.bmm(
+            Vn.reshape(B, T * R, d_e),
+            Vn_pre.reshape(B, S * R, d_e).transpose(1, 2),
+        ).reshape(B, T, R, S, R)
+        m_sym = sim.amax(dim=(2, 4))  # [B, T, S]
+
+        scores = torch.bmm(Q, K_pre.transpose(1, 2)) / math.sqrt(self.d_c) + self.sym_gain * m_sym
+
+        # Build strict causal + valid prefix-next-token mask [B, T, S]
+        tgt_ids = input_ids[:, 1 : S + 1]  # [B, S]
+        non_ban = (tgt_ids != ban_ids[0]) & (tgt_ids != ban_ids[1]) & (tgt_ids != ban_ids[2])
+        j_idx = torch.arange(S, device=device)
+        t_idx = torch.arange(T, device=device)
+        # Strict causality: position t predicting t+1 can only copy prefix pair (j -> j+1) with j < t
+        causal_j = j_idx.unsqueeze(0) < t_idx.unsqueeze(1)  # [T, S]
+        in_pre = torch.zeros(B, S, device=device, dtype=torch.bool)
+        for b, pb in enumerate(prefix_lens):
+            if pb > 1:
+                in_pre[b, : pb - 1] = True
+        allowed = causal_j.unsqueeze(0) & in_pre.unsqueeze(1) & non_ban.unsqueeze(1)  # [B, T, S]
+
+        s_aug = torch.cat([scores.masked_fill(~allowed, -1e9), sink_logit], dim=-1)  # [B, T, S+1]
+        attn = F.softmax(s_aug, dim=-1)
+        w_pos = attn[:, :, :S] * allowed.float()  # [B, T, S], sums to <= (1 - p_sink)
+        w_mass = w_pos.sum(dim=-1, keepdim=True)  # [B, T, 1]
+
+        # Scatter copy probability mass onto target vocab IDs
+        p_final = (1.0 - c_gate * w_mass) * p_lm
+        idx_exp = tgt_ids.unsqueeze(1).expand(B, T, S)
+        p_final = p_final.scatter_add(dim=-1, index=idx_exp, src=c_gate * w_pos)
+        return torch.log(p_final.clamp(min=1e-12)).to(raw_logits.dtype)
+
+    def prefill_cache(
+        self,
+        h_norm_pre: torch.Tensor,
+        V_top_pre: torch.Tensor,
+        prompt_ids: torch.Tensor,
+        ban_ids: Tuple[int, int, int],
+    ) -> Optional[Dict[str, torch.Tensor]]:
+        P = prompt_ids.shape[1]
+        if P <= 1:
+            return None
+        S = P - 1
+        hn = self.norm(h_norm_pre[:, :S].float())
+        tgt_ids = prompt_ids[:, 1:P]  # [1, S]
+        non_ban = (tgt_ids != ban_ids[0]) & (tgt_ids != ban_ids[1]) & (tgt_ids != ban_ids[2])
+        return {
+            "K_pre": self.k_proj(hn),  # [1, S, d_c]
+            "Vn_pre": _norm_v(V_top_pre[:, :S], floor=1.0),  # [1, S, R, d_e]
+            "tgt_ids": tgt_ids[0],  # [S]
+            "non_ban": non_ban[0],  # [S]
+        }
+
+    def forward_last(
+        self,
+        raw_last_logits: torch.Tensor,
+        h_last: torch.Tensor,
+        v_last: torch.Tensor,
+        cache: Optional[Dict[str, torch.Tensor]],
+    ) -> torch.Tensor:
+        """Exact single-step decode match for `forward()` at t >= P (O(P) constant cost)."""
+        p_lm = F.softmax(raw_last_logits.float(), dim=-1)  # [V]
+        if cache is None:
+            return torch.log(p_lm.clamp(min=1e-12)).to(raw_last_logits.dtype)
+        hn = self.norm(h_last.float())  # [1, 1, d]
+        q = self.q_proj(hn)  # [1, 1, d_c]
+        gs = self.gate_proj(hn)[0, 0]  # [2]
+        c_gate = torch.sigmoid(gs[0])
+        sink_logit = gs[1:2]  # [1]
+
+        K_pre = cache["K_pre"]  # [1, S, d_c]
+        Vn_pre = cache["Vn_pre"]  # [1, S, R, d_e]
+        S, R, d_e = Vn_pre.shape[1], self.n_slots, Vn_pre.shape[-1]
+        Vn_last = _norm_v(v_last, floor=1.0)  # [1, 1, R, d_e]
+        sim = torch.matmul(
+            Vn_last[0, 0],  # [R, d_e]
+            Vn_pre[0].reshape(S * R, d_e).transpose(0, 1),  # [d_e, S*R]
+        ).reshape(R, S, R)
+        m_sym = sim.amax(dim=(0, 2))  # [S]
+        scores = torch.bmm(q, K_pre.transpose(1, 2))[0, 0] / math.sqrt(self.d_c) + self.sym_gain * m_sym
+
+        allowed = cache["non_ban"]  # [S] (all j < P - 1 < t are strictly causal!)
+        s_aug = torch.cat([scores.masked_fill(~allowed, -1e9), sink_logit], dim=-1)  # [S+1]
+        attn = F.softmax(s_aug, dim=-1)
+        w_pos = attn[:S] * allowed.float()
+        w_mass = w_pos.sum()
+
+        p_final = (1.0 - c_gate * w_mass) * p_lm
+        p_final = p_final.scatter_add(0, cache["tgt_ids"], c_gate * w_pos)
+        return torch.log(p_final.clamp(min=1e-12)).to(raw_last_logits.dtype)
+
+
 class GaugeCoreLM(nn.Module):
     """Exact O(d_e) Gauge-Equivariant Dynamic-Symbol Causal Language Model.
 
@@ -618,7 +774,7 @@ class GaugeCoreLM(nn.Module):
       - `layers[:split_layer]`: lower linguistic parser over blinded tokens `[SYM]`.
       - `EquivPrefixBlock` (K shared loops over prompt prefix `0..P-1`, bidirectional, ResHalt).
       - `layers[split_layer:]` + `CausalEquivCoupler`s: upper causal reasoning & generation decoder.
-      - `lm_head` + `DualSymPointerHead`: joint closed-vocab + exact O(d_e) entity pointer head.
+      - `lm_head` (+ optional `EquivCopyHead`) + `DualSymPointerHead`: joint closed-vocab + exact O(d_e) pointer head.
     """
 
     def __init__(
@@ -632,6 +788,7 @@ class GaugeCoreLM(nn.Module):
         use_zero_dilution: bool = True,
         ptr_mode: str = "dual",
         dual_ent_heads: bool = False,
+        use_copy_head: bool = False,
     ):
         super().__init__()
         # Register [SYM] and [SYM_PL] special tokens cleanly and initialize from "thing"/"things"
@@ -669,6 +826,7 @@ class GaugeCoreLM(nn.Module):
         self.use_zero_dilution = use_zero_dilution
         self.ptr_mode = ptr_mode
         self.dual_ent_heads = dual_ent_heads
+        self.use_copy_head = use_copy_head
 
         self.prefix_loop = EquivPrefixBlock(
             d_model=self.d_model, n_slots=n_slots, d_ff=2 * self.d_model,
@@ -682,6 +840,7 @@ class GaugeCoreLM(nn.Module):
             for off in self.coupler_offsets
         })
         self.ptr_head = DualSymPointerHead(d_model=self.d_model, n_slots=n_slots, d_c=128, ptr_mode=ptr_mode)
+        self.copy_head = EquivCopyHead(d_model=self.d_model, n_slots=n_slots, d_c=128) if use_copy_head else None
 
     def _run_llama_layers(
         self,
@@ -814,8 +973,13 @@ class GaugeCoreLM(nn.Module):
         )
         h_norm = self.base.model.norm(h_top)
 
-        # Stage 4: Joint Closed-Vocab LM Head + Dual O(d_e)-Equivariant Entity Pointer Head
+        # Stage 4: Joint Closed-Vocab LM Head (+ optional EquivCopyHead) + Dual O(d_e) Entity Pointer Head
         vocab_logits = self.base.lm_head(h_norm)  # [B, T, V']
+        if self.copy_head is not None:
+            vocab_logits = self.copy_head(
+                vocab_logits, h_norm, V_top, input_ids, prefix_lens,
+                (self.sym_sg_id, self.sym_pl_id, self.pad_id),
+            )
         ptr_logits = self.ptr_head(h_norm.float(), V_top, U_list, sym_ids, valid_mask)
 
         return {
@@ -944,6 +1108,13 @@ class GaugeCoreLM(nn.Module):
         # Cache pointer copy keys & normalized V for all 0..P-1
         K_copy_all = self.ptr_head.k_copy(self.ptr_head.norm(h_norm.float()))  # [1, P, d_c]
         Vn_ptr_all = _norm_v(V_top, floor=1.0)  # [1, P, R, d_e]
+        cp_cache = (
+            self.copy_head.prefill_cache(
+                h_norm, V_top, p_ids_t, (self.sym_sg_id, self.sym_pl_id, self.pad_id)
+            )
+            if self.copy_head is not None
+            else None
+        )
 
         # Step 3: Exact O(T) incremental decoding loop
         gen_toks: List[int] = []
@@ -954,6 +1125,10 @@ class GaugeCoreLM(nn.Module):
 
         for _ in range(max_new_tokens):
             next_vocab_logits = self.base.lm_head(h_last)[0, 0]
+            if self.copy_head is not None:
+                next_vocab_logits = self.copy_head.forward_last(
+                    next_vocab_logits, h_last, v_last, cp_cache
+                )
             if max_m == 0:
                 next_vocab_logits = next_vocab_logits.clone()
                 next_vocab_logits[self.sym_sg_id] = -1e9

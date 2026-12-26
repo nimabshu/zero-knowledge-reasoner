@@ -283,6 +283,87 @@ def test_dual_ent_heads_and_kv_cache_equivalence():
     print(f"PASS dual_ent_heads equivariance & KV-cache equivalence: v={v_diff:.2e}, p={p_diff:.2e}, steps={len(gt_cached)}")
 
 
+def test_equiv_copy_head_equivariance_causality_and_kv_cache():
+    torch.manual_seed(5)
+    base, tok = _tiny_llama()
+    model = GaugeCoreLM(
+        base, tok, split_layer=2, n_slots=4, d_e_min=32, default_K=4,
+        dual_ent_heads=True, use_copy_head=True,
+    ).eval()
+    with torch.no_grad():
+        for p in model.prefix_loop.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+        for p in model.causal_couplers.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+        # Crank copy gate up so copy pathway is actively exercised in logits & decode!
+        model.copy_head.gate_proj.bias.copy_(torch.tensor([1.5, -0.5]))
+
+    dot_id = model.punct_ids[0]
+    ids = torch.tensor([[model.sym_sg_id, 20, 21, model.sym_sg_id, dot_id,
+                         model.sym_sg_id, 22, 23, model.sym_sg_id, dot_id,
+                         model.sym_sg_id, 24, 25, model.sym_sg_id, dot_id,
+                         30, model.sym_sg_id, 31,
+                         40, model.sym_sg_id, 20, 21, model.sym_sg_id, 41]])
+    syms = torch.tensor([[1, 0, 0, 2, 0,
+                          2, 0, 0, 3, 0,
+                          4, 0, 0, 5, 0,
+                          0, 1, 0,
+                          0, 1, 0, 0, 2, 0]])
+    att = torch.ones_like(ids)
+    P = 18
+    U = sample_haar_codebook(5, 32, device=torch.device("cpu"), generator=torch.Generator().manual_seed(31))
+    Q, _ = torch.linalg.qr(torch.randn(32, 32, generator=torch.Generator().manual_seed(37)))
+    U_rot = U @ Q
+
+    with torch.no_grad():
+        o1 = model(ids, syms, att, [P], K=4, codebooks=[U])
+        o2 = model(ids, syms, att, [P], K=4, codebooks=[U_rot])
+        ob = model(ids.repeat(2, 1), syms.repeat(2, 1), att.repeat(2, 1), [P, P], K=4, codebooks=[U, U_rot])
+    v_diff = (o1["vocab_logits"] - o2["vocab_logits"]).abs().max().item()
+    p_diff = (o1["ptr_logits"][0] - o2["ptr_logits"][0]).abs().max().item()
+    vb_diff = (ob["vocab_logits"][0] - ob["vocab_logits"][1]).abs().max().item()
+    assert v_diff < 1e-4 and p_diff < 1e-4 and vb_diff < 1e-4, f"EquivCopyHead broke O(d_e) equivariance: v={v_diff}, p={p_diff}, vb={vb_diff}"
+
+    # Verify strict causality (mutating target tokens t >= P+2 cannot change earlier logits)
+    ids_mut = ids.clone()
+    ids_mut[0, P + 2] = 77
+    ids_mut[0, P + 3] = 88
+    with torch.no_grad():
+        om = model(ids_mut, syms, att, [P], K=4, codebooks=[U])
+    c_diff = (o1["vocab_logits"][:, : P + 2] - om["vocab_logits"][:, : P + 2]).abs().max().item()
+    assert c_diff < 1e-5, f"EquivCopyHead broke causality: diff={c_diff}"
+
+    # Verify KV-cached autoregressive decode matches uncached full-forward step-by-step
+    gt_cached, gs_cached, _ = model.generate_episode(
+        ids[0, :P].tolist(), syms[0, :P].tolist(), max_new_tokens=8, K=4, codebook=U
+    )
+    gt_rot, gs_rot, _ = model.generate_episode(
+        ids[0, :P].tolist(), syms[0, :P].tolist(), max_new_tokens=8, K=4, codebook=U_rot
+    )
+    assert gt_cached == gt_rot and gs_cached == gs_rot, "EquivCopyHead decode broke O(d_e) equivariance!"
+
+    cur_ids = ids[0, :P].tolist()
+    cur_syms = syms[0, :P].tolist()
+    gt_ref, gs_ref = [], []
+    with torch.no_grad():
+        for _ in range(len(gt_cached)):
+            t_in = torch.tensor([cur_ids], dtype=torch.long)
+            s_in = torch.tensor([cur_syms], dtype=torch.long)
+            out = model(t_in, s_in, torch.ones_like(t_in), [P], K=4, codebooks=[U], use_res_halt=True)
+            nxt_t = int(out["vocab_logits"][0, -1].argmax().item())
+            nxt_s = int(out["ptr_logits"][0][-1].argmax().item()) + 1 if nxt_t in (model.sym_sg_id, model.sym_pl_id) else 0
+            gt_ref.append(nxt_t)
+            gs_ref.append(nxt_s)
+            if nxt_t == model.eos_id:
+                break
+            cur_ids.append(nxt_t)
+            cur_syms.append(nxt_s)
+    assert gt_cached == gt_ref and gs_cached == gs_ref, f"EquivCopyHead KV cache mismatch: {(gt_cached, gs_cached)} vs {(gt_ref, gs_ref)}"
+    print(f"PASS EquivCopyHead O(d_e) equivariance, causality & KV-cache: v={v_diff:.2e}, p={p_diff:.2e}, c={c_diff:.2e}, steps={len(gt_cached)}")
+
+
 if __name__ == "__main__":
     test_exact_o_de_equivariance_forward_and_generate()
     test_exact_causality_and_prefix_isolation()
@@ -291,4 +372,5 @@ if __name__ == "__main__":
     test_res_halt_lock_in()
     test_kllm_roundtrip()
     test_dual_ent_heads_and_kv_cache_equivalence()
+    test_equiv_copy_head_equivariance_causality_and_kv_cache()
     print("ALL GAUGE_LM UNIT TESTS PASSED!")

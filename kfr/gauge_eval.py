@@ -65,23 +65,24 @@ def save_unified_checkpoint(out_dir: str, mode: str, model, tok, meta: Dict) -> 
     if mode == "gaugecore":
         # Save HF base backbone cleanly AND GaugeCore equivariant module weights
         model.base.save_pretrained(os.path.join(out_dir, "base_hf"))
-        torch.save(
-            {
-                "prefix_loop": model.prefix_loop.state_dict(),
-                "causal_couplers": model.causal_couplers.state_dict(),
-                "ptr_head": model.ptr_head.state_dict(),
-                "config": {
-                    "split_layer": model.split_layer,
-                    "n_slots": model.n_slots,
-                    "d_e_min": model.d_e_min,
-                    "default_K": model.default_K,
-                    "use_zero_dilution": model.use_zero_dilution,
-                    "ptr_mode": model.ptr_mode,
-                    "dual_ent_heads": getattr(model, "dual_ent_heads", False),
-                },
+        payload = {
+            "prefix_loop": model.prefix_loop.state_dict(),
+            "causal_couplers": model.causal_couplers.state_dict(),
+            "ptr_head": model.ptr_head.state_dict(),
+            "config": {
+                "split_layer": model.split_layer,
+                "n_slots": model.n_slots,
+                "d_e_min": model.d_e_min,
+                "default_K": model.default_K,
+                "use_zero_dilution": model.use_zero_dilution,
+                "ptr_mode": model.ptr_mode,
+                "dual_ent_heads": getattr(model, "dual_ent_heads", False),
+                "use_copy_head": getattr(model, "use_copy_head", False),
             },
-            os.path.join(out_dir, "gaugecore_modules.pt"),
-        )
+        }
+        if getattr(model, "copy_head", None) is not None:
+            payload["copy_head"] = model.copy_head.state_dict()
+        torch.save(payload, os.path.join(out_dir, "gaugecore_modules.pt"))
     else:
         model.save_pretrained(os.path.join(out_dir, "base_hf"))
 
@@ -109,10 +110,13 @@ def load_unified_checkpoint(ckpt_dir: str, device: torch.device, dtype=torch.flo
             use_zero_dilution=cfg.get("use_zero_dilution", True),
             ptr_mode=cfg.get("ptr_mode", "dual"),
             dual_ent_heads=cfg.get("dual_ent_heads", False),
+            use_copy_head=cfg.get("use_copy_head", False),
         ).to(device)
         model.prefix_loop.load_state_dict(g["prefix_loop"])
         model.causal_couplers.load_state_dict(g["causal_couplers"])
         model.ptr_head.load_state_dict(g["ptr_head"])
+        if cfg.get("use_copy_head", False) and "copy_head" in g:
+            model.copy_head.load_state_dict(g["copy_head"])
         model.eval()
         return mode, model, tok, meta
     base.eval()

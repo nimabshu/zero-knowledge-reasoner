@@ -1016,6 +1016,110 @@ def gen_v4_math_drill(rng: random.Random) -> Dict:
             "trace": tr, "answer": str(ans), "target": f"{tr} Answer: {ans}"}
 
 
+_V4_TRANS_VERBS = [
+    ("greets", "greet"), ("helps", "help"), ("follows", "follow"), ("calls", "call"),
+    ("watches", "watch"), ("guides", "guide"), ("carries", "carry"), ("finds", "find"),
+    ("guards", "guard"), ("warns", "warn"), ("tracks", "track"), ("joins", "join"),
+]
+
+
+def gen_v4_logic_rich(rng: random.Random, unanswerable: bool) -> Dict:
+    """V4 fictional logic: mixes unary properties (60%) AND binary transitive verbs (40%) with 0% ProofWriter vocab."""
+    if rng.random() < 0.60:
+        return gen_v3_logic_rich(rng, unanswerable)
+
+    ppl = rng.sample(TRAIN_PEOPLE, 4)
+    x, y, z, w = ppl
+    v1_3p, v1_b = rng.choice(_V4_TRANS_VERBS)
+    v2_3p, v2_b = rng.choice([v for v in _V4_TRANS_VERBS if v[0] != v1_3p])
+    adjs = []
+    while len(adjs) < 5:
+        a = _fict_adj_v2(rng)
+        if a not in adjs:
+            adjs.append(a)
+    a0, a1, a2, d0, d1 = adjs
+
+    depth = rng.choices([0, 1, 2], weights=[0.40, 0.35, 0.25], k=1)[0]
+    neg_stmt = rng.random() < 0.50
+    neg_concl = rng.random() < 0.45
+    sents: List[str] = []
+    used: List[str] = []
+
+    if depth == 0:
+        # Direct binary transitive fact: X greets Y / X does not greet Y
+        s0 = f"{x} does not {v1_b} {y}." if neg_concl else f"{x} {v1_3p} {y}."
+        if not unanswerable:
+            sents.append(s0)
+            used.append(s0)
+        stmt = f"{x} does not {v1_b} {y}." if neg_stmt else f"{x} {v1_3p} {y}."
+        concl_txt = f" So {x} {'does not ' + v1_b if neg_concl else v1_3p} {y}."
+        miss = f"whether {x} {v1_3p} {y}"
+    elif depth == 1:
+        # Binary-to-unary or unary-to-binary 1-hop rule
+        if rng.random() < 0.50:
+            s0 = f"{x} {v1_3p} {y}."
+            r1 = f"If someone {v1_3p} {y} then they are {'not ' if neg_concl else ''}{a0}."
+            if unanswerable:
+                sents.append(s0 if rng.random() < 0.5 else r1)
+                used = list(sents)
+                miss = f"whether {x} is {a0}"
+            else:
+                sents.extend([s0, r1])
+                used.extend([s0, r1])
+            stmt = f"{x} is {'not ' if neg_stmt else ''}{a0}."
+            concl_txt = f" So {x} is {'not ' if neg_concl else ''}{a0}."
+        else:
+            s0 = f"{x} is {a0}."
+            r1 = (f"If someone is {a0} then they do not {v1_b} {y}."
+                  if neg_concl else f"If someone is {a0} then they {v1_3p} {y}.")
+            if unanswerable:
+                sents.append(s0 if rng.random() < 0.5 else r1)
+                used = list(sents)
+                miss = f"whether {x} {v1_3p} {y}"
+            else:
+                sents.extend([s0, r1])
+                used.extend([s0, r1])
+            stmt = f"{x} does not {v1_b} {y}." if neg_stmt else f"{x} {v1_3p} {y}."
+            concl_txt = f" So {x} {'does not ' + v1_b if neg_concl else v1_3p} {y}."
+    else:
+        s0 = f"{x} {v1_3p} {y}."
+        r1 = f"If someone {v1_3p} {y} then they are {a0}."
+        r2 = f"If someone is {a0} then they are {'not ' if neg_concl else ''}{a1}."
+        if unanswerable:
+            drop = rng.randrange(3)
+            if drop == 0:
+                sents.extend([r1, r2]); miss = f"whether {x} {v1_3p} {y}"
+            elif drop == 1:
+                sents.extend([s0, r2]); used.append(s0); miss = f"whether {x} is {a0}"
+            else:
+                sents.extend([s0, r1]); used.extend([s0, r1]); miss = f"whether {a0} implies {a1}"
+        else:
+            sents.extend([s0, r1, r2])
+            used.extend([s0, r1, r2])
+        stmt = f"{x} is {'not ' if neg_stmt else ''}{a1}."
+        concl_txt = f" So {x} is {'not ' if neg_concl else ''}{a1}."
+
+    # Rich relational distractors
+    sents.extend([
+        f"{y} {v2_3p} {z}.", f"{z} does not {v2_b} {w}.", f"{w} {v1_3p} {z}.",
+        f"{y} is {d0}.", f"{z} is {d1}.", f"{w} is not {d0}.",
+        f"If someone {v2_3p} {z} then they are {d1}.",
+        f"All {d0} people are {d1}.",
+    ])
+    rng.shuffle(sents)
+    q = f'Is the statement "{stmt}" true?'
+
+    if unanswerable:
+        tr = "Facts used: " + (" ".join(used) if used else "none") + f" Missing: the context does not say {miss}."
+        return {"family": "v4_logic_rel", "context": " ".join(sents), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    ans = "yes" if (neg_stmt == neg_concl) else "no"
+    tr = "Facts used: " + " ".join(used) + concl_txt
+    return {"family": "v4_logic_rel", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
+
+
 def sample_episode(rng: random.Random, track: str, p_unans: float, p_closed: float) -> Dict:
     if track == "v1":
         return traingen.sample(rng, p_unans=p_unans, p_closed=p_closed)
@@ -1026,17 +1130,17 @@ def sample_episode(rng: random.Random, track: str, p_unans: float, p_closed: flo
             return gen_v2_closed_fictional(rng)
         r2 = rng.random()
         unans = rng.random() < p_unans
-        if r2 < 0.22:
+        if r2 < 0.21:
             return gen_v4_chain(rng, unans)
-        if r2 < 0.42:
+        if r2 < 0.40:
             return gen_v4_rules(rng, unans)
-        if r2 < 0.62:
+        if r2 < 0.59:
             return gen_v4_arith(rng, unans)
-        if r2 < 0.77:
+        if r2 < 0.74:
             return gen_v4_math_drill(rng)
-        if r2 < 0.88:
+        if r2 < 0.85:
             return gen_v2_lookup_paraphrase(rng, unans)
-        return gen_v3_logic_rich(rng, unans)
+        return gen_v4_logic_rich(rng, unans)
 
     if track == "v3":
         r = rng.random()
@@ -1181,6 +1285,7 @@ def main():
     ap.add_argument("--fp_weight", type=float, default=0.02)
     ap.add_argument("--no_zero_dilution", action="store_true")
     ap.add_argument("--dual_ent", action="store_true", help="Use dual zero-dilution cross-sentence entity heads")
+    ap.add_argument("--copy_head", action="store_true", help="Enable O(d_e)-invariant EquivCopyHead for verbatim predicate copying")
     ap.add_argument("--ptr_mode", choices=["dual", "reg_only", "copy_only"], default="dual")
     ap.add_argument("--eval_n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0)
@@ -1247,7 +1352,7 @@ def main():
                 model = GaugeCoreLM(
                     base_model, tok, split_layer=split_l, n_slots=4, d_e_min=64, default_K=args.K,
                     use_zero_dilution=(not args.no_zero_dilution), ptr_mode=args.ptr_mode,
-                    dual_ent_heads=args.dual_ent,
+                    dual_ent_heads=args.dual_ent, use_copy_head=args.copy_head,
                 ).to(device)
             else:
                 model = base_model
@@ -1257,7 +1362,10 @@ def main():
         P(f"Encoded {len(encoded_pool)} items for mode={args.mode} in {time.time() - t_enc:.1f}s")
 
         if args.mode == "gaugecore":
-            new_mod_ids = {id(p) for m in (model.prefix_loop, model.causal_couplers, model.ptr_head) for p in m.parameters()}
+            new_mods = [model.prefix_loop, model.causal_couplers, model.ptr_head]
+            if getattr(model, "copy_head", None) is not None:
+                new_mods.append(model.copy_head)
+            new_mod_ids = {id(p) for m in new_mods for p in m.parameters()}
             base_params = [p for p in model.parameters() if p.requires_grad and id(p) not in new_mod_ids]
             new_params = [p for p in model.parameters() if p.requires_grad and id(p) in new_mod_ids]
             param_groups = [
@@ -1356,6 +1464,7 @@ def main():
                 "base": args.base, "track": args.track, "steps": end_step, "target_steps": args.steps,
                 "seed": args.seed, "K": args.K, "use_zero_dilution": not args.no_zero_dilution,
                 "ptr_mode": args.ptr_mode, "dual_ent_heads": args.dual_ent,
+                "use_copy_head": args.copy_head,
             })
             torch.save({
                 "step": end_step, "opt": opt.state_dict(), "sched": sched.state_dict(),
