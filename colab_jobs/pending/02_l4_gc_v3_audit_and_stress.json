@@ -1,0 +1,8 @@
+{
+  "job_id": "02_l4_gc_v3_audit_and_stress",
+  "cmd": "python scripts/audit_gauge_lm.py --ckpt checkpoints/ss30m_gc_v3_gpu --tag ss30m_gc_v3_gpu --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_gc_v3_gpu --tag ss30m_gc_v3_gpu --n_pw 25 --n_hay 20 --n_depth 20",
+  "result_paths": [
+    "results/gaugecore_audit/ss30m_gc_v3_gpu.json",
+    "results/gaugecore_stress/ss30m_gc_v3_gpu.json"
+  ]
+}

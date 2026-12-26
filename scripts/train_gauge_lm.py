@@ -986,8 +986,9 @@ def main():
                 add_kllm_tokens(base_model, tok)
                 model = base_model
             elif args.mode == "gaugecore":
+                split_l = len(base_model.model.layers) // 2
                 model = GaugeCoreLM(
-                    base_model, tok, split_layer=5, n_slots=4, d_e_min=64, default_K=args.K,
+                    base_model, tok, split_layer=split_l, n_slots=4, d_e_min=64, default_K=args.K,
                     use_zero_dilution=(not args.no_zero_dilution), ptr_mode=args.ptr_mode,
                     dual_ent_heads=args.dual_ent,
                 ).to(device)

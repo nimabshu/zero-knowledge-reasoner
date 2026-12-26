@@ -1,0 +1,9 @@
+{
+  "job_id": "01_l4_gc_v3_2500",
+  "cmd": "(python -c 'import peft, datasets, matplotlib' 2>/dev/null || pip install -q peft datasets matplotlib) && python scripts/train_sym_router.py --n_train 3600 --n_val 400 --epochs 18 --out checkpoints/sym_router_ss30m.pt --audit_json results/sym_router_audit_l4.json && python scripts/train_gauge_lm.py --mode gaugecore --track v3 --tag ss30m_gc_v3_gpu --steps 2500 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --fp_weight 0.02 --pool_size 12000 --eval_n 40 --save",
+  "result_paths": [
+    "results/sym_router_audit_l4.json",
+    "results/gaugecore/ss30m_gc_v3_gpu/eval.json",
+    "results/gaugecore/ss30m_gc_v3_gpu/train.log"
+  ]
+}
