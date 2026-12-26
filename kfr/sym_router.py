@@ -421,10 +421,11 @@ def tokenize_with_sym_ids(
     meta_idx = 0
     for m in pattern.finditer(text_with_syms):
         if m.start() > cur:
-            seg = text_with_syms[cur:m.start()]
-            seg_ids = tok(seg, add_special_tokens=False).input_ids
-            ids_out.extend(seg_ids)
-            sym_out.extend([0] * len(seg_ids))
+            seg = text_with_syms[cur:m.start()].strip(" ")
+            if seg:
+                seg_ids = tok(seg, add_special_tokens=False).input_ids
+                ids_out.extend(seg_ids)
+                sym_out.extend([0] * len(seg_ids))
         tok_str = m.group(0)
         if meta_idx < len(span_meta):
             eid, _ = span_meta[meta_idx]
@@ -435,9 +436,11 @@ def tokenize_with_sym_ids(
         sym_out.append(eid)
         cur = m.end()
     if cur < len(text_with_syms):
-        seg_ids = tok(text_with_syms[cur:], add_special_tokens=False).input_ids
-        ids_out.extend(seg_ids)
-        sym_out.extend([0] * len(seg_ids))
+        seg = text_with_syms[cur:].strip(" ")
+        if seg:
+            seg_ids = tok(seg, add_special_tokens=False).input_ids
+            ids_out.extend(seg_ids)
+            sym_out.extend([0] * len(seg_ids))
     return ids_out, sym_out
 
 

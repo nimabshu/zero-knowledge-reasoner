@@ -1717,6 +1717,8 @@ def main():
     ap.add_argument("--init_from", default="", help="Optional unified checkpoint dir to warm-start weights from (fresh optimizer/schedule)")
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--bs", type=int, default=8)
+    ap.add_argument("--grad_accum", type=int, default=1, help="Gradient accumulation micro-steps (effective bs = bs * grad_accum)")
+    ap.add_argument("--bf16", action="store_true", help="Enable bfloat16 autocast on Llama layers while keeping GaugeCore equivariant modules in fp32")
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--module_lr", type=float, default=6e-4)
     ap.add_argument("--pool_size", type=int, default=3200)
@@ -1782,8 +1784,9 @@ def main():
         assert mode_loaded == args.mode, f"Mode mismatch: {mode_loaded} vs {args.mode}"
         P(f"=== EVAL_ONLY {args.tag} | mode={args.mode} eval_n={args.eval_n} device={device} ===")
     else:
-        P(f"=== TRAIN {args.tag} | mode={args.mode} track={args.track} steps={args.steps} bs={args.bs} seed={args.seed} resume={args.resume} device={device} ===")
-        base_slug = "" if args.base == "SimpleStories/SimpleStories-30M" else "_" + args.base.split("/")[-1].lower().replace("-", "_")
+        use_bf16 = bool(args.bf16 and (device.type == "cuda" or torch.cpu.is_bf16_supported()))
+        P(f"=== TRAIN {args.tag} | mode={args.mode} track={args.track} steps={args.steps} bs={args.bs}x{args.grad_accum} bf16={use_bf16} seed={args.seed} resume={args.resume} device={device} ===")
+        base_slug = "" if args.base == "SimpleStories/SimpleStories-30M" else "_" + args.base.split("/")[-1].lower().replace("-", "_").replace(".", "_")
         pool_path = f"checkpoints/pool_{args.track}_n{args.pool_size}_s0{base_slug}.pt"
         pool = build_or_load_pool(
             pool_path, args.pool_size, args.track, 0, args.p_unans, args.p_closed,
@@ -1865,53 +1868,62 @@ def main():
         pad_id = tok.pad_token_id
 
         for step in range(start_step + 1, end_step + 1):
-            batch = [encoded_pool[tr_rng.randrange(len(encoded_pool))] for _ in range(args.bs)]
-            L = max(len(x["input_ids"]) for x in batch)
-            L = ((L + 15) // 16) * 16
+            opt.zero_grad(set_to_none=True)
+            cur_l = 0.0
+            stats: Dict[str, float] = {}
+            for _micro in range(args.grad_accum):
+                batch = [encoded_pool[tr_rng.randrange(len(encoded_pool))] for _ in range(args.bs)]
+                L = max(len(x["input_ids"]) for x in batch)
+                L = ((L + 15) // 16) * 16
 
-            ids = torch.full((args.bs, L), pad_id, dtype=torch.long)
-            att = torch.zeros((args.bs, L), dtype=torch.long)
-            for j, x in enumerate(batch):
-                n = len(x["input_ids"])
-                ids[j, :n] = torch.tensor(x["input_ids"], dtype=torch.long)
-                att[j, :n] = 1
-
-            if args.mode == "gaugecore":
-                syms = torch.zeros((args.bs, L), dtype=torch.long)
-                vlab = torch.full((args.bs, L), -100, dtype=torch.long)
-                slab = torch.full((args.bs, L), -100, dtype=torch.long)
-                plens = [x["prefix_len"] for x in batch]
+                ids = torch.full((args.bs, L), pad_id, dtype=torch.long)
+                att = torch.zeros((args.bs, L), dtype=torch.long)
                 for j, x in enumerate(batch):
                     n = len(x["input_ids"])
-                    syms[j, :n] = torch.tensor(x["sym_ids"], dtype=torch.long)
-                    vlab[j, :n] = torch.tensor(x["vocab_labels"], dtype=torch.long)
-                    slab[j, :n] = torch.tensor(x["sym_labels"], dtype=torch.long)
-                K_step = tr_rng.choice([max(2, args.K - 2), args.K, args.K + 2]) if (args.rand_K and args.K > 0) else args.K
-                loss, stats = model.compute_loss(
-                    ids.to(device), syms.to(device), att.to(device), plens,
-                    vlab.to(device), slab.to(device), K=K_step, fp_weight=args.fp_weight,
-                )
-                cur_ptr = stats["loss_ptr"]
-                ema_ptr = cur_ptr if ema_ptr is None else 0.95 * ema_ptr + 0.05 * cur_ptr
-            else:
-                lab = torch.full((args.bs, L), -100, dtype=torch.long)
-                for j, x in enumerate(batch):
-                    n = len(x["labels"])
-                    lab[j, :n] = torch.tensor(x["labels"], dtype=torch.long)
-                logits = model(input_ids=ids.to(device), attention_mask=att.to(device)).logits
-                v_log = logits[:, :-1].float()
-                v_tgt = lab[:, 1:].to(device)
-                keep = v_tgt != -100
-                loss = F.cross_entropy(v_log[keep], v_tgt[keep])
-                stats = {"loss": float(loss.item())}
+                    ids[j, :n] = torch.tensor(x["input_ids"], dtype=torch.long)
+                    att[j, :n] = 1
 
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
+                if args.mode == "gaugecore":
+                    syms = torch.zeros((args.bs, L), dtype=torch.long)
+                    vlab = torch.full((args.bs, L), -100, dtype=torch.long)
+                    slab = torch.full((args.bs, L), -100, dtype=torch.long)
+                    plens = [x["prefix_len"] for x in batch]
+                    for j, x in enumerate(batch):
+                        n = len(x["input_ids"])
+                        syms[j, :n] = torch.tensor(x["sym_ids"], dtype=torch.long)
+                        vlab[j, :n] = torch.tensor(x["vocab_labels"], dtype=torch.long)
+                        slab[j, :n] = torch.tensor(x["sym_labels"], dtype=torch.long)
+                    K_step = tr_rng.choice([max(2, args.K - 2), args.K, args.K + 2]) if (args.rand_K and args.K > 0) else args.K
+                    with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+                        loss, m_stats = model.compute_loss(
+                            ids.to(device), syms.to(device), att.to(device), plens,
+                            vlab.to(device), slab.to(device), K=K_step, fp_weight=args.fp_weight,
+                        )
+                else:
+                    lab = torch.full((args.bs, L), -100, dtype=torch.long)
+                    for j, x in enumerate(batch):
+                        n = len(x["labels"])
+                        lab[j, :n] = torch.tensor(x["labels"], dtype=torch.long)
+                    with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+                        logits = model(input_ids=ids.to(device), attention_mask=att.to(device)).logits
+                    v_log = logits[:, :-1].float()
+                    v_tgt = lab[:, 1:].to(device)
+                    keep = v_tgt != -100
+                    loss = F.cross_entropy(v_log[keep], v_tgt[keep])
+                    m_stats = {"loss": float(loss.item())}
+
+                (loss / args.grad_accum).backward()
+                cur_l += float(loss.item()) / args.grad_accum
+                for sk, sv in m_stats.items():
+                    stats[sk] = stats.get(sk, 0.0) + float(sv) / args.grad_accum
+
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
 
-            cur_l = float(loss.item())
+            if args.mode == "gaugecore":
+                cur_ptr = stats["loss_ptr"]
+                ema_ptr = cur_ptr if ema_ptr is None else 0.95 * ema_ptr + 0.05 * cur_ptr
             ema_loss = cur_l if ema_loss is None else 0.95 * ema_loss + 0.05 * cur_l
             if step == start_step + 1 or step % 50 == 0 or step == end_step:
                 extra = (f" v={stats['loss_vocab']:.3f} ptr={ema_ptr:.3f} fp={stats['fp_loss']:.4f} fz={stats['far_zero_ent']:.3f}"

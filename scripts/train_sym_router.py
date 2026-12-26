@@ -591,6 +591,8 @@ def main():
     t0 = time.time()
     print(f"[Router] Loading frozen backbone {args.base} on {device}...", flush=True)
     tok = AutoTokenizer.from_pretrained(args.base)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
     base_model = AutoModelForCausalLM.from_pretrained(args.base, torch_dtype=torch.float32).to(device).eval()
     prefix_enc = FrozenPrefixEncoder(base_model, n_layers=3).to(device).eval()
 

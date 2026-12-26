@@ -378,6 +378,95 @@ def test_equiv_copy_head_equivariance_causality_and_kv_cache():
     print(f"PASS EquivCopyHead O(d_e) equivariance, causality, clause-wall & KV-cache: v={v_diff:.2e}, p={p_diff:.2e}, c={c_diff:.2e}, steps={len(gt_cached)}")
 
 
+def test_sentencepiece_and_bf16_autocast_equivariance():
+    """Verify SentencePiece (Llama-2 / stories110M) portability & bf16 autocast safety."""
+    from kfr.gauge_lm import build_sentence_ids
+    from kfr.sym_router import tokenize_with_sym_ids
+
+    torch.manual_seed(6)
+    tok = AutoTokenizer.from_pretrained("Xenova/llama2.c-stories110M")
+    tok.pad_token = tok.eos_token
+    cfg = AutoConfig.from_pretrained("Xenova/llama2.c-stories110M")
+    cfg.num_hidden_layers = 4
+    cfg.hidden_size = 128
+    cfg.intermediate_size = 256
+    cfg.num_attention_heads = 4
+    cfg.num_key_value_heads = 4
+    base = AutoModelForCausalLM.from_config(cfg)
+    model = GaugeCoreLM(
+        base, tok, split_layer=2, n_slots=4, d_e_min=32, default_K=4,
+        dual_ent_heads=True, use_copy_head=True,
+    )
+    # 1. SentencePiece punct_ids MUST exclude bare space '▁' (29871) and MUST include attached '.' (29889) & '\n' (13)
+    bare_sp = tok.convert_tokens_to_ids("▁")
+    attached_dot = tok("a.", add_special_tokens=False).input_ids[-1]
+    assert bare_sp not in model.punct_ids, f"Bare SentencePiece space {bare_sp} leaked into punct_ids={model.punct_ids}!"
+    assert attached_dot in model.punct_ids, f"Attached period {attached_dot} missing from punct_ids={model.punct_ids}!"
+
+    # 2. Lossless binding, zero orphan '▁' before [SYM], and exact sentence wall segmentation
+    ctx = "Max is a lizard. All lizards are mammals. No mammals are warm-blooded."
+    q = "Is Max warm-blooded?"
+    sp_c = [(0, 3, "Max"), (9, 15, "lizard"), (21, 28, "lizards"), (33, 40, "mammals"),
+            (45, 52, "mammals"), (57, 69, "warm-blooded")]
+    sp_q = [(3, 6, "Max"), (7, 19, "warm-blooded")]
+    ep = bind_episode_with_spans(ctx, q, sp_c, sp_q, tok, model.sym_sg_id, model.sym_pl_id,
+                                 lambda c, qu: f"Context: {c}\nQuestion: {qu}\n")
+    assert bare_sp not in ep.input_ids, f"Orphan SentencePiece space token before [SYM]: {tok.convert_ids_to_tokens(ep.input_ids)}"
+    sent_ids = build_sentence_ids(torch.tensor([ep.input_ids]), model.punct_ids)[0].tolist()
+    assert max(sent_ids) >= 4, f"Sentence walls broken on SentencePiece: {sent_ids}"
+
+    tgt = "Facts used: Max is a lizard. All lizards are mammals. Answer: no"
+    bt, mt = align_target_symbols(tgt, ep.canon_to_id, ep.id_to_sg, ep.id_to_pl)
+    ti, ts = tokenize_with_sym_ids(bt, mt, tok, model.sym_sg_id, model.sym_pl_id)
+    rendered = render_generated_tokens(ti, ts, ep, tok, model.sym_sg_id, model.sym_pl_id)
+    assert rendered == tgt, f"SentencePiece round-trip mismatch: {rendered!r} vs {tgt!r}"
+
+    # 3. bfloat16 autocast: exact O(d_e) equivariance + clean forward/backward/generate!
+    with torch.no_grad():
+        for p in model.prefix_loop.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+        for p in model.causal_couplers.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+    P = len(ep.input_ids)
+    full_ids = torch.tensor([ep.input_ids + ti + [model.eos_id]], dtype=torch.long)
+    full_syms = torch.tensor([ep.sym_ids + ts + [0]], dtype=torch.long)
+    att = torch.ones_like(full_ids)
+    vlab = torch.tensor([[-100] * P + ti + [model.eos_id]], dtype=torch.long)
+    slab = torch.tensor([[-100] * P + [s if s > 0 else -100 for s in ts] + [-100]], dtype=torch.long)
+
+    U = sample_haar_codebook(ep.num_symbols, 32, device=torch.device("cpu"), generator=torch.Generator().manual_seed(41))
+    Q, _ = torch.linalg.qr(torch.randn(32, 32, generator=torch.Generator().manual_seed(43)))
+    U_rot = U @ Q
+
+    model.eval()
+    with torch.no_grad():
+        o1_fp = model(full_ids, full_syms, att, [P], K=4, codebooks=[U])
+        o2_fp = model(full_ids, full_syms, att, [P], K=4, codebooks=[U_rot])
+    v_fp = (o1_fp["vocab_logits"] - o2_fp["vocab_logits"]).abs().max().item()
+    p_fp = (o1_fp["ptr_logits"][0] - o2_fp["ptr_logits"][0]).abs().max().item()
+    assert v_fp < 1e-4 and p_fp < 1e-4, f"SentencePiece fp32 broke O(d_e) equivariance: v={v_fp}, p={p_fp}"
+
+    with torch.no_grad(), torch.amp.autocast("cpu", dtype=torch.bfloat16):
+        o1 = model(full_ids, full_syms, att, [P], K=4, codebooks=[U])
+        o2 = model(full_ids, full_syms, att, [P], K=4, codebooks=[U_rot])
+        gt1, gs1, _ = model.generate_episode(ep.input_ids, ep.sym_ids, max_new_tokens=6, K=4, codebook=U)
+        gt2, gs2, _ = model.generate_episode(ep.input_ids, ep.sym_ids, max_new_tokens=6, K=4, codebook=U_rot)
+    v_diff = (o1["vocab_logits"].float() - o2["vocab_logits"].float()).abs().max().item()
+    p_diff = (o1["ptr_logits"][0].float() - o2["ptr_logits"][0].float()).abs().max().item()
+    # Under bf16 autocast on Llama layers, a 1e-6 fp32 perturbation at a bf16 rounding boundary shifts 1 ULP (~4e-3)
+    assert v_diff < 1e-2 and p_diff < 5e-3, f"bf16 autocast broke O(d_e) equivariance: v={v_diff}, p={p_diff}"
+    assert gt1 == gt2 and gs1 == gs2, "bf16 autocast generate_episode broke equivariance!"
+
+    model.train()
+    with torch.amp.autocast("cpu", dtype=torch.bfloat16):
+        loss, stats = model.compute_loss(full_ids, full_syms, att, [P], vlab, slab, K=4, fp_weight=0.02)
+    loss.backward()
+    assert torch.isfinite(loss).item(), f"Non-finite bf16 loss: {loss}"
+    print(f"PASS SentencePiece fp32 (v={v_fp:.2e}, p={p_fp:.2e}) & bf16 autocast (v={v_diff:.2e}, p={p_diff:.2e}, loss={loss.item():.3f})")
+
+
 if __name__ == "__main__":
     test_exact_o_de_equivariance_forward_and_generate()
     test_exact_causality_and_prefix_isolation()
@@ -387,4 +476,5 @@ if __name__ == "__main__":
     test_kllm_roundtrip()
     test_dual_ent_heads_and_kv_cache_equivalence()
     test_equiv_copy_head_equivariance_causality_and_kv_cache()
+    test_sentencepiece_and_bf16_autocast_equivariance()
     print("ALL GAUGE_LM UNIT TESTS PASSED!")

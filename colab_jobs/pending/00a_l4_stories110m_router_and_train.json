@@ -1,0 +1,9 @@
+{
+  "job_id": "00a_l4_stories110m_router_and_train",
+  "cmd": "python scripts/train_sym_router.py --base Xenova/llama2.c-stories110M --n_train 3600 --n_val 400 --epochs 18 --out checkpoints/sym_router_stories110m.pt --audit_json results/sym_router_audit_stories110m.json && python scripts/train_gauge_lm.py --mode gaugecore --base Xenova/llama2.c-stories110M --router_ckpt checkpoints/sym_router_stories110m.pt --track v6 --tag stories110m_gc_v6_gpu --steps 3000 --bs 8 --grad_accum 2 --bf16 --lr 1.5e-4 --module_lr 6e-4 --K 6 --rand_K --dual_ent --copy_head --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save",
+  "result_paths": [
+    "results/sym_router_audit_stories110m.json",
+    "results/gaugecore/stories110m_gc_v6_gpu/eval.json",
+    "results/gaugecore/stories110m_gc_v6_gpu/train.log"
+  ]
+}

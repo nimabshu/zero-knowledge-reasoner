@@ -819,11 +819,18 @@ class GaugeCoreLM(nn.Module):
         self.eos_id = tok.eos_token_id
         self.pad_id = tok.pad_token_id if tok.pad_token_id is not None else self.eos_id
 
-        # Punctuation token IDs for strictly zero-oracle intra-sentence walls
-        self.punct_ids = sorted({
-            tid for ch in (".", "?", "!", ";", "\n")
-            for tid in tok(ch, add_special_tokens=False).input_ids
-        })
+        # Punctuation token IDs for strictly zero-oracle intra-sentence walls.
+        # Probing both bare `ch` and attached `a{ch}` works uniformly across WordPiece
+        # (SimpleStories) and SentencePiece (Llama-2 / stories110M): captures attached
+        # `. ? ! ;` (e.g. 29889) while excluding standalone SentencePiece space `'▁'` (29871).
+        punct_set = set()
+        for ch in (".", "?", "!", ";", "\n"):
+            for probe in (ch, f"a{ch}"):
+                for tid in tok(probe, add_special_tokens=False).input_ids:
+                    dec = tok.decode([tid])
+                    if ch in dec and dec.strip() == ch.strip() and (ch == "\n" or dec.strip() != ""):
+                        punct_set.add(tid)
+        self.punct_ids = sorted(punct_set)
 
         self.base = base_model
         self.d_model = base_model.config.hidden_size
@@ -876,7 +883,10 @@ class GaugeCoreLM(nn.Module):
             out = layer(h, attention_mask=attn_mask, position_ids=pos_ids, position_embeddings=pos_emb)
             h = out[0] if isinstance(out, tuple) else out
             if use_couplers and V is not None and str(idx) in self.causal_couplers:
-                h, V = self.causal_couplers[str(idx)](h, V, V0_slot0, valid_mask)
+                h_dt = h.dtype
+                with torch.amp.autocast(device_type=device.type, enabled=False):
+                    h_f, V = self.causal_couplers[str(idx)](h.float(), V, V0_slot0, valid_mask)
+                h = h_f.to(h_dt)
         return h, V
 
     def forward(
@@ -935,32 +945,33 @@ class GaugeCoreLM(nn.Module):
             h, self.base.model.layers[: self.split_layer], pos_ids, valid_mask
         )
 
-        # Stage 2: Recurrent-Depth Prefix-Bidirectional Equivariant Equilibrium Core (STRICTLY 0..P_b-1!)
+        # Stage 2: Recurrent-Depth Prefix-Bidirectional Equivariant Equilibrium Core (STRICTLY 0..P_b-1, exact fp32!)
         P_max = max(prefix_lens)
-        H_pre0 = h_low[:, :P_max].float()
-        V_pre0 = V0[:, :P_max]
-        sent_pre = build_sentence_ids(input_ids[:, :P_max], self.punct_ids)
-        pre_valid = torch.zeros(B, P_max, device=device, dtype=torch.bool)
-        for b, pb in enumerate(prefix_lens):
-            pre_valid[b, :pb] = valid_mask[b, :pb]
+        with torch.amp.autocast(device_type=device.type, enabled=False):
+            H_pre0 = h_low[:, :P_max].float()
+            V_pre0 = V0[:, :P_max]
+            sent_pre = build_sentence_ids(input_ids[:, :P_max], self.punct_ids)
+            pre_valid = torch.zeros(B, P_max, device=device, dtype=torch.bool)
+            for b, pb in enumerate(prefix_lens):
+                pre_valid[b, :pb] = valid_mask[b, :pb]
 
-        H_cur, V_cur = H_pre0, V_pre0
-        fp_loss = torch.tensor(0.0, device=device)
-        last_stats: Dict[str, float] = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
-        for step_k in range(K_use):
-            H_prev, V_prev = H_cur, V_cur
-            halt_now = use_res_halt and (step_k >= self.default_K)
-            H_cur, V_cur, last_stats = self.prefix_loop.step(
-                H_cur, V_cur, H_pre0, V_pre0, sent_pre, pre_valid,
-                use_res_halt=halt_now, res_halt_tol=res_halt_tol,
-            )
-            if return_fp_loss and step_k >= max(K_use - 2, 0):
-                # Mild Banach fixed-point contraction regularizer on the last 2 loops
-                dv_sq = ((V_cur - V_prev) ** 2).sum(dim=(-1, -2))
-                dh_sq = ((H_cur - H_prev) ** 2).mean(dim=-1)
-                fp_loss = fp_loss + ((dv_sq + 0.1 * dh_sq) * pre_valid.float()).sum() / pre_valid.float().sum().clamp(min=1.0)
-            if halt_now and (not self.training) and last_stats["mean_cg"] == 0.0:
-                break
+            H_cur, V_cur = H_pre0, V_pre0
+            fp_loss = torch.tensor(0.0, device=device)
+            last_stats: Dict[str, float] = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
+            for step_k in range(K_use):
+                H_prev, V_prev = H_cur, V_cur
+                halt_now = use_res_halt and (step_k >= self.default_K)
+                H_cur, V_cur, last_stats = self.prefix_loop.step(
+                    H_cur, V_cur, H_pre0, V_pre0, sent_pre, pre_valid,
+                    use_res_halt=halt_now, res_halt_tol=res_halt_tol,
+                )
+                if return_fp_loss and step_k >= max(K_use - 2, 0):
+                    # Mild Banach fixed-point contraction regularizer on the last 2 loops
+                    dv_sq = ((V_cur - V_prev) ** 2).sum(dim=(-1, -2))
+                    dh_sq = ((H_cur - H_prev) ** 2).mean(dim=-1)
+                    fp_loss = fp_loss + ((dv_sq + 0.1 * dh_sq) * pre_valid.float()).sum() / pre_valid.float().sum().clamp(min=1.0)
+                if halt_now and (not self.training) and last_stats["mean_cg"] == 0.0:
+                    break
 
         # Splice converged prefix states strictly into 0..P_b-1; target positions P_b..T-1 keep h_low, V0
         h_mid = h_low.clone()
@@ -983,13 +994,14 @@ class GaugeCoreLM(nn.Module):
 
         # Stage 4: Joint Closed-Vocab LM Head (+ optional EquivCopyHead) + Dual O(d_e) Entity Pointer Head
         vocab_logits = self.base.lm_head(h_norm)  # [B, T, V']
-        if self.copy_head is not None:
-            vocab_logits = self.copy_head(
-                vocab_logits, h_norm, V_top, input_ids, prefix_lens,
-                (self.sym_sg_id, self.sym_pl_id, self.pad_id),
-                punct_ids=self.punct_ids,
-            )
-        ptr_logits = self.ptr_head(h_norm.float(), V_top, U_list, sym_ids, valid_mask)
+        with torch.amp.autocast(device_type=device.type, enabled=False):
+            if self.copy_head is not None:
+                vocab_logits = self.copy_head(
+                    vocab_logits.float(), h_norm.float(), V_top, input_ids, prefix_lens,
+                    (self.sym_sg_id, self.sym_pl_id, self.pad_id),
+                    punct_ids=self.punct_ids,
+                )
+            ptr_logits = self.ptr_head(h_norm.float(), V_top, U_list, sym_ids, valid_mask)
 
         return {
             "vocab_logits": vocab_logits,
@@ -1014,23 +1026,24 @@ class GaugeCoreLM(nn.Module):
         out = self.forward(
             input_ids, sym_ids, attention_mask, prefix_lens, K=K, return_fp_loss=(fp_weight > 0.0)
         )
-        v_logits = out["vocab_logits"][:, :-1].float()
-        v_tgt = vocab_labels[:, 1:]
-        keep = v_tgt != -100
-        loss_vocab = F.cross_entropy(v_logits[keep], v_tgt[keep]) if keep.any() else torch.tensor(0.0, device=input_ids.device)
+        with torch.amp.autocast(device_type=input_ids.device.type, enabled=False):
+            v_logits = out["vocab_logits"][:, :-1].float()
+            v_tgt = vocab_labels[:, 1:]
+            keep = v_tgt != -100
+            loss_vocab = F.cross_entropy(v_logits[keep], v_tgt[keep]) if keep.any() else torch.tensor(0.0, device=input_ids.device)
 
-        ptr_losses = []
-        ptr_list = out["ptr_logits"]
-        for b in range(input_ids.shape[0]):
-            s_tgt = sym_labels[b, 1:]  # target symbol ID in {1..M_b}, or -100
-            valid_p = s_tgt > 0
-            if valid_p.any() and ptr_list[b].shape[1] > 0:
-                p_log = ptr_list[b][:-1][valid_p]  # [N_sym, M_b]
-                p_tgt = s_tgt[valid_p] - 1  # 0-indexed into {0..M_b-1}
-                ptr_losses.append(F.cross_entropy(p_log, p_tgt))
-        loss_ptr = torch.stack(ptr_losses).mean() if ptr_losses else torch.tensor(0.0, device=input_ids.device)
+            ptr_losses = []
+            ptr_list = out["ptr_logits"]
+            for b in range(input_ids.shape[0]):
+                s_tgt = sym_labels[b, 1:]  # target symbol ID in {1..M_b}, or -100
+                valid_p = s_tgt > 0
+                if valid_p.any() and ptr_list[b].shape[1] > 0:
+                    p_log = ptr_list[b][:-1][valid_p].float()  # [N_sym, M_b]
+                    p_tgt = s_tgt[valid_p] - 1  # 0-indexed into {0..M_b-1}
+                    ptr_losses.append(F.cross_entropy(p_log, p_tgt))
+            loss_ptr = torch.stack(ptr_losses).mean() if ptr_losses else torch.tensor(0.0, device=input_ids.device)
 
-        total = loss_vocab + loss_ptr + fp_weight * out["fp_loss"]
+            total = loss_vocab + loss_ptr + fp_weight * out["fp_loss"].float()
         stats = {
             "loss": float(total.item()),
             "loss_vocab": float(loss_vocab.item()),
@@ -1086,16 +1099,17 @@ class GaugeCoreLM(nn.Module):
             h_low = out[0] if isinstance(out, tuple) else out
 
         sent_pre = build_sentence_ids(p_ids_t, self.punct_ids)
-        H_cur, V_cur = h_low.float(), V_pre0
-        last_stats = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
-        for step_k in range(K_use):
-            halt_now = use_res_halt and (step_k >= self.default_K)
-            H_cur, V_cur, last_stats = self.prefix_loop.step(
-                H_cur, V_cur, h_low.float(), V_pre0, sent_pre, p_valid,
-                use_res_halt=halt_now, res_halt_tol=res_halt_tol,
-            )
-            if halt_now and last_stats["mean_cg"] == 0.0:
-                break
+        with torch.amp.autocast(device_type=device.type, enabled=False):
+            H_cur, V_cur = h_low.float(), V_pre0
+            last_stats = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
+            for step_k in range(K_use):
+                halt_now = use_res_halt and (step_k >= self.default_K)
+                H_cur, V_cur, last_stats = self.prefix_loop.step(
+                    H_cur, V_cur, h_low.float(), V_pre0, sent_pre, p_valid,
+                    use_res_halt=halt_now, res_halt_tol=res_halt_tol,
+                )
+                if halt_now and last_stats["mean_cg"] == 0.0:
+                    break
         H_pre_conv = H_cur.to(h_low.dtype)
         V_pre_conv = V_cur
 
@@ -1110,21 +1124,25 @@ class GaugeCoreLM(nn.Module):
                         past_key_values=up_cache, use_cache=True, cache_position=p_cpos)
             h_top = out[0] if isinstance(out, tuple) else out
             if str(idx) in self.causal_couplers:
-                h_top, V_top, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
-                    h_top, V_top, V0_s0_pre, None
-                )
+                h_dt = h_top.dtype
+                with torch.amp.autocast(device_type=device.type, enabled=False):
+                    h_f, V_top, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
+                        h_top.float(), V_top, V0_s0_pre, None
+                    )
+                h_top = h_f.to(h_dt)
         h_norm = self.base.model.norm(h_top)
         # Cache pointer copy keys & normalized V for all 0..P-1
-        K_copy_all = self.ptr_head.k_copy(self.ptr_head.norm(h_norm.float()))  # [1, P, d_c]
-        Vn_ptr_all = _norm_v(V_top, floor=1.0)  # [1, P, R, d_e]
-        cp_cache = (
-            self.copy_head.prefill_cache(
-                h_norm, V_top, p_ids_t, (self.sym_sg_id, self.sym_pl_id, self.pad_id),
-                punct_ids=self.punct_ids,
+        with torch.amp.autocast(device_type=device.type, enabled=False):
+            K_copy_all = self.ptr_head.k_copy(self.ptr_head.norm(h_norm.float()))  # [1, P, d_c]
+            Vn_ptr_all = _norm_v(V_top, floor=1.0)  # [1, P, R, d_e]
+            cp_cache = (
+                self.copy_head.prefill_cache(
+                    h_norm.float(), V_top, p_ids_t, (self.sym_sg_id, self.sym_pl_id, self.pad_id),
+                    punct_ids=self.punct_ids,
+                )
+                if self.copy_head is not None
+                else None
             )
-            if self.copy_head is not None
-            else None
-        )
 
         # Step 3: Exact O(T) incremental decoding loop
         gen_toks: List[int] = []
@@ -1135,25 +1153,26 @@ class GaugeCoreLM(nn.Module):
 
         for _ in range(max_new_tokens):
             next_vocab_logits = self.base.lm_head(h_last)[0, 0]
-            if self.copy_head is not None:
-                next_vocab_logits = self.copy_head.forward_last(
-                    next_vocab_logits, h_last, v_last, cp_cache
-                )
-            if max_m == 0:
-                next_vocab_logits = next_vocab_logits.clone()
-                next_vocab_logits[self.sym_sg_id] = -1e9
-                next_vocab_logits[self.sym_pl_id] = -1e9
-            next_tok = int(next_vocab_logits.argmax().item())
-            if next_tok == self.eos_id:
-                break
+            with torch.amp.autocast(device_type=device.type, enabled=False):
+                if self.copy_head is not None:
+                    next_vocab_logits = self.copy_head.forward_last(
+                        next_vocab_logits.float(), h_last.float(), v_last, cp_cache
+                    )
+                if max_m == 0:
+                    next_vocab_logits = next_vocab_logits.clone()
+                    next_vocab_logits[self.sym_sg_id] = -1e9
+                    next_vocab_logits[self.sym_pl_id] = -1e9
+                next_tok = int(next_vocab_logits.argmax().item())
+                if next_tok == self.eos_id:
+                    break
 
-            next_sym = 0
-            if (next_tok == self.sym_sg_id or next_tok == self.sym_pl_id) and max_m > 0:
-                syms_t = torch.tensor(syms_list, dtype=torch.long, device=device)
-                ptr_log = self.ptr_head.forward_last(
-                    h_last.float(), v_last, K_copy_all, Vn_ptr_all, U, syms_t
-                )
-                next_sym = int(ptr_log.argmax().item()) + 1
+                next_sym = 0
+                if (next_tok == self.sym_sg_id or next_tok == self.sym_pl_id) and max_m > 0:
+                    syms_t = torch.tensor(syms_list, dtype=torch.long, device=device)
+                    ptr_log = self.ptr_head.forward_last(
+                        h_last.float(), v_last, K_copy_all, Vn_ptr_all, U, syms_t
+                    )
+                    next_sym = int(ptr_log.argmax().item()) + 1
 
             gen_toks.append(next_tok)
             gen_syms.append(next_sym)
@@ -1184,14 +1203,18 @@ class GaugeCoreLM(nn.Module):
                             past_key_values=up_cache, use_cache=True, cache_position=cpos_t)
                 h_step = out[0] if isinstance(out, tuple) else out
                 if str(idx) in self.causal_couplers:
-                    h_step, V_step, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
-                        h_step, V_step, V0_s0_step, coupler_caches[str(idx)]
-                    )
+                    h_dt = h_step.dtype
+                    with torch.amp.autocast(device_type=device.type, enabled=False):
+                        h_f, V_step, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
+                            h_step.float(), V_step, V0_s0_step, coupler_caches[str(idx)]
+                        )
+                    h_step = h_f.to(h_dt)
 
             h_last = self.base.model.norm(h_step)
             v_last = V_step
-            k_new = self.ptr_head.k_copy(self.ptr_head.norm(h_last.float()))
-            K_copy_all = torch.cat([K_copy_all, k_new], dim=1)
-            Vn_ptr_all = torch.cat([Vn_ptr_all, _norm_v(v_last, floor=1.0)], dim=1)
+            with torch.amp.autocast(device_type=device.type, enabled=False):
+                k_new = self.ptr_head.k_copy(self.ptr_head.norm(h_last.float()))
+                K_copy_all = torch.cat([K_copy_all, k_new], dim=1)
+                Vn_ptr_all = torch.cat([Vn_ptr_all, _norm_v(v_last, floor=1.0)], dim=1)
 
         return gen_toks, gen_syms, last_stats

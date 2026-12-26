@@ -1,0 +1,9 @@
+{
+  "job_id": "00c_l4_stories110m_kllm_v6_3000",
+  "cmd": "python scripts/train_gauge_lm.py --mode kllm --base Xenova/llama2.c-stories110M --router_ckpt checkpoints/sym_router_stories110m.pt --track v6 --tag stories110m_kllm_v6_gpu --steps 3000 --bs 8 --grad_accum 2 --bf16 --lr 1.5e-4 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/stories110m_kllm_v6_gpu --tag stories110m_kllm_v6_gpu --base Xenova/llama2.c-stories110M --router_ckpt checkpoints/sym_router_stories110m.pt --n_pw 25 --n_hay 20 --n_depth 20 --skip loops",
+  "result_paths": [
+    "results/gaugecore/stories110m_kllm_v6_gpu/eval.json",
+    "results/gaugecore/stories110m_kllm_v6_gpu/train.log",
+    "results/gaugecore_stress/stories110m_kllm_v6_gpu.json"
+  ]
+}

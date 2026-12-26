@@ -1,0 +1,8 @@
+{
+  "job_id": "00b_l4_stories110m_audit_and_stress",
+  "cmd": "python scripts/audit_gauge_lm.py --ckpt checkpoints/stories110m_gc_v6_gpu --tag stories110m_gc_v6_gpu --base Xenova/llama2.c-stories110M --router_ckpt checkpoints/sym_router_stories110m.pt --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/stories110m_gc_v6_gpu --tag stories110m_gc_v6_gpu --base Xenova/llama2.c-stories110M --router_ckpt checkpoints/sym_router_stories110m.pt --n_pw 25 --n_hay 20 --n_depth 20",
+  "result_paths": [
+    "results/gaugecore_audit/stories110m_gc_v6_gpu.json",
+    "results/gaugecore_stress/stories110m_gc_v6_gpu.json"
+  ]
+}
