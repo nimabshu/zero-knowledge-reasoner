@@ -171,14 +171,14 @@ def extract_word_features(
         start_cap = 1.0 if (is_cap and sent_start) else 0.0
         rep = stem_counts.get(stems[i], 0) if stems[i] else 0
         rep_feat = float(torch.log1p(torch.tensor(float(max(rep - 1, 0)))).item()) / 2.0
-        n_sub = min(w_ranges[i][1] - w_ranges[i][0], 6) / 4.0
+        cap_after_the = 1.0 if (is_cap and i > 0 and words[i - 1][0].lower() == "the") else 0.0
         is_hyph = 1.0 if ("-" in w_str and is_alpha > 0.5) else 0.0
         after_num = 1.0 if (i > 0 and words[i - 1][0].isdigit()) else 0.0
         feats[i, 0] = is_alpha
         feats[i, 1] = mid_cap
         feats[i, 2] = start_cap
         feats[i, 3] = rep_feat
-        feats[i, 4] = n_sub
+        feats[i, 4] = cap_after_the
         feats[i, 5] = is_hyph
         feats[i, 6] = after_num
         if w_str in (".", "?", "!", ":", '"', "\n"):

@@ -62,13 +62,33 @@ FORBIDDEN_WORDS = {
     for w in re.findall(r"[A-Za-z-]+", item)
 }
 
-FICT_PREFIXES = ["New", "North", "South", "East", "West", "Upper", "Lower", "Old", "Great", "Saint", "Port", "Fort", "Mount"]
-FICT_SUFFIXES = ["Island", "Islands", "Coast", "Valley", "Plains", "Bay", "Republic", "Kingdom", "Heights", "Land"]
+FICT_PREFIXES = ["New", "North", "South", "East", "West", "Upper", "Lower", "Old", "Great", "Saint",
+                 "Port", "Fort", "Mount", "Free", "Grand", "Royal", "Central", "Federal", "Allied",
+                 "Northern", "Southern", "Eastern", "Western", "Golden", "Silver", "Bright"]
+FICT_SUFFIXES = ["Island", "Islands", "Coast", "Valley", "Plains", "Bay", "Republic", "Kingdom",
+                 "Heights", "Land", "Union", "States", "Fields", "Woods", "Hills"]
 FICT_CONNECTORS = ["de", "del", "la", "du"]
 GEN_RELS = ["founder", "leader", "mascot", "flag", "river", "hub", "center", "port", "emblem",
             "headquarters", "director", "hall", "origin", "chief", "keeper", "owner", "seat", "venue", "base", "crest"]
 GEN_TYPES = ["town", "province", "nation", "landmass", "company", "district", "realm", "region",
              "sector", "zone", "island", "valley", "hamlet", "county", "territory", "domain"]
+# Ordinary 1-token children's-story words (strictly disjoint from kfr/facts.py & Bench)
+# so NeuralSymRouter learns SYNTACTIC span roles rather than OOV-subword shortcuts!
+INVOCAB_UNITS = [w for w in [
+    "stone", "leaf", "shell", "coin", "cup", "jar", "bell", "ring", "star", "pearl", "seed",
+    "bead", "drop", "block", "brick", "step", "pace", "mile", "gram", "pint", "bucket",
+    "basket", "bundle", "stack", "crate", "spoon", "bowl", "plate", "stick", "branch", "feather",
+    "apple", "berry", "acorn", "pebble", "button", "marble", "ribbon", "ticket", "token", "slice",
+] if w not in FORBIDDEN_WORDS]
+INVOCAB_NAMES = [w for w in [
+    "Emma", "Lily", "Tom", "Sam", "Ben", "Mia", "Leo", "Eva", "Noah", "Ella", "Jack", "Grace",
+    "Owen", "Ruby", "Finn", "Rose", "Lucy", "Jake", "Zoe", "Kate", "Luke", "Nora", "Milo", "Tessa",
+] if w.lower() not in FORBIDDEN_WORDS]
+INVOCAB_PLACES = [w for w in [
+    "Riverwood", "Oakvale", "Sunhaven", "Starfall", "Brighton", "Meadow", "Brook", "Haven",
+    "Crest", "Hollow", "Glen", "Harbor", "Summit", "Grove", "Bridge", "Creek", "Ridge", "Foothill",
+] if w.lower() not in FORBIDDEN_WORDS]
+
 HYPH_PARTS_1 = ["warm", "cold", "soft", "hard", "dark", "pale", "deep", "high", "low", "bright",
                 "swift", "slow", "wide", "thin", "bold", "mild", "crisp", "flat"]
 HYPH_PARTS_2 = ["coated", "winged", "shelled", "tailed", "horned", "striped", "spotted", "footed",
@@ -78,6 +98,8 @@ ORD_ADJS = [("older", "oldest", "younger"), ("taller", "tallest", "shorter"),
 
 
 def _fict_word(rng: random.Random, nsyl: int = 2) -> str:
+    if rng.random() < 0.42:
+        return rng.choice(INVOCAB_UNITS)
     for _ in range(50):
         w = word(rng, nsyl=nsyl)
         if w.lower() not in FORBIDDEN_WORDS and plural(w).lower() not in FORBIDDEN_WORDS:
@@ -88,12 +110,15 @@ def _fict_word(rng: random.Random, nsyl: int = 2) -> str:
 def _fict_place(rng: random.Random, allow_multi: bool = True) -> str:
     """Generate 1-, 2-, or 3-word fictional proper place/org name (strictly disjoint from facts.py)."""
     r = rng.random()
-    p1 = place(rng)
-    while p1.lower() in FORBIDDEN_WORDS:
+    if rng.random() < 0.30:
+        p1 = rng.choice(INVOCAB_PLACES)
+    else:
         p1 = place(rng)
-    if (not allow_multi) or r < 0.62:
+        while p1.lower() in FORBIDDEN_WORDS:
+            p1 = place(rng)
+    if (not allow_multi) or r < 0.58:
         return p1
-    if r < 0.80:
+    if r < 0.78:
         return f"{rng.choice(FICT_PREFIXES)} {p1}"
     if r < 0.92:
         return f"{p1} {rng.choice(FICT_SUFFIXES)}"
@@ -115,9 +140,12 @@ def _fict_adj(rng: random.Random) -> str:
     return "brimish"
 
 
+def _fict_person_pool() -> List[str]:
+    return [p for p in TRAIN_PEOPLE if p.lower() not in FORBIDDEN_WORDS] + INVOCAB_NAMES
+
+
 def _fict_person(rng: random.Random) -> str:
-    p = rng.choice(TRAIN_PEOPLE)
-    return p if p.lower() not in FORBIDDEN_WORDS else "Varo"
+    return rng.choice(_fict_person_pool())
 
 
 def _render_marked(template: str, slots: Dict[str, str]) -> Tuple[str, List[Tuple[int, int]]]:
@@ -163,7 +191,7 @@ def gen_synth_episode(rng: random.Random) -> Tuple[str, List[Tuple[int, int]]]:
 
     if fam == "chain":
         n_ch = rng.choice([2, 3])
-        ppl = rng.sample([p for p in TRAIN_PEOPLE if p.lower() not in FORBIDDEN_WORDS], n_ch)
+        ppl = rng.sample(_fict_person_pool(), n_ch)
         t0, t1, t2 = rng.sample(GEN_TYPES, 3)
         parts = []
         target_p = ppl[0]
@@ -233,7 +261,7 @@ def gen_synth_episode(rng: random.Random) -> Tuple[str, List[Tuple[int, int]]]:
     if fam == "order":
         adj, sup, inv = rng.choice(ORD_ADJS)
         n = rng.choice([3, 4])
-        ppl = rng.sample([p for p in TRAIN_PEOPLE if p.lower() not in FORBIDDEN_WORDS], n)
+        ppl = rng.sample(_fict_person_pool(), n)
         parts = []
         for i in range(n - 1):
             if rng.random() < 0.5:
@@ -284,7 +312,7 @@ def gen_synth_episode(rng: random.Random) -> Tuple[str, List[Tuple[int, int]]]:
         return _join_marked([(ctx_t, ctx_sp), q_part], "\n")
 
     if fam == "arith":
-        p1, p2 = rng.sample([p for p in TRAIN_PEOPLE if p.lower() not in FORBIDDEN_WORDS], 2)
+        p1, p2 = rng.sample(_fict_person_pool(), 2)
         u1 = _fict_word(rng, rng.choice([1, 2]))
         u2 = _fict_word(rng, rng.choice([1, 2]))
         while u2 == u1:
