@@ -1,7 +1,7 @@
 {
   "state": "ready",
   "current_job": "",
-  "updated_utc": "2026-12-26T14:03:43.167615+00:00",
+  "updated_utc": "2026-12-26T17:37:35.593480+00:00",
   "cuda": true,
   "gpu_name": "NVIDIA L4",
   "vram_gb": 22.03,
