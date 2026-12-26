@@ -1,0 +1,9 @@
+{
+  "state": "ready",
+  "current_job": "",
+  "updated_utc": "2026-12-26T09:46:02.188034+00:00",
+  "cuda": true,
+  "gpu_name": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "torch_version": "2.14.1+cu130"
+}
