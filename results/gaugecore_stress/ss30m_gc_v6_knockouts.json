@@ -1,0 +1,33 @@
+{
+  "full": {
+    "kfr_ctx_acc": 0.926,
+    "abstain_bal": 0.978,
+    "halluc_F": 0.192,
+    "halluc_CF": 0.306,
+    "rh_F": 0.967,
+    "rh_CF": 0.933
+  },
+  "knockout_K0": {
+    "kfr_ctx_acc": 0.289,
+    "abstain_bal": 0.485,
+    "halluc_F": 0.4,
+    "halluc_CF": 0.857
+  },
+  "knockout_zero_dilution_hay25": {
+    "ctx_acc": 0.028,
+    "acc_F": 0.0,
+    "acc_CF": 0.0,
+    "acc_N": 0.083,
+    "abstain_bal": 0.542,
+    "full_hay25_ctx_acc": 1.0,
+    "n": 60
+  },
+  "knockout_copy_head_rh": {
+    "rh_F": 0.767,
+    "rh_CF": 0.767,
+    "full_rh_F": 0.967,
+    "full_rh_CF": 0.933,
+    "n_per_var": 30
+  },
+  "seconds": 193.1
+}
