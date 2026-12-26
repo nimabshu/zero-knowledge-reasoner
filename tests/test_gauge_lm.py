@@ -243,9 +243,12 @@ def test_dual_ent_heads_and_kv_cache_equivalence():
     with torch.no_grad():
         o1 = model(ids, syms, att, [P], K=4, codebooks=[U])
         o2 = model(ids, syms, att, [P], K=4, codebooks=[U_rot])
+        # Also verify B=2 batched forward pass (catches 3D/4D matmul broadcast bugs!)
+        ob = model(ids.repeat(2, 1), syms.repeat(2, 1), att.repeat(2, 1), [P, P], K=4, codebooks=[U, U_rot])
     v_diff = (o1["vocab_logits"] - o2["vocab_logits"]).abs().max().item()
     p_diff = (o1["ptr_logits"][0] - o2["ptr_logits"][0]).abs().max().item()
-    assert v_diff < 1e-4 and p_diff < 1e-4, f"dual_ent_heads broke equivariance: v={v_diff}, p={p_diff}"
+    vb_diff = (ob["vocab_logits"][0] - ob["vocab_logits"][1]).abs().max().item()
+    assert v_diff < 1e-4 and p_diff < 1e-4 and vb_diff < 1e-4, f"dual_ent_heads broke equivariance: v={v_diff}, p={p_diff}, vb={vb_diff}"
 
     # Verify KV-cached autoregressive generation is identical to uncached full-forward greedy decoding
     gt_cached, gs_cached, _ = model.generate_episode(

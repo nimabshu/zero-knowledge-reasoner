@@ -244,7 +244,7 @@ class EquivPrefixBlock(nn.Module):
         w_glob = F.softmax(s_glob, dim=-1)  # [B, P, P]
 
         # Linguistic value aggregation across all 4 heads
-        out_glob = torch.matmul(w_glob, VH[:, 3:4])  # [B, 1, P, dh]
+        out_glob = torch.matmul(w_glob.unsqueeze(1), VH[:, 3:4])  # [B, 1, P, dh]
         h_att = torch.cat([out_loc, out_ent, out_glob], dim=1)  # [B, 4, P, dh]
         h_att = h_att.transpose(1, 2).contiguous().view(B, P, d)
         h_att = self.o_proj(h_att)

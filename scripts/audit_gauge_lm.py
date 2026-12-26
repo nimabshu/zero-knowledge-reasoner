@@ -150,22 +150,31 @@ def end_to_end_calibrated_probe(model, tok, router, prefix_enc, tok_r, device: t
     for name, (prompts, cands, truth, k) in fam.items():
         c_ids = [tok(" " + c, add_special_tokens=False).input_ids for c in cands]
         S = torch.zeros(len(prompts), len(cands))
+        bs = 32
         for i, p in enumerate(prompts):
             spans = router.predict_spans(p, tok_r, prefix_enc, device)
             c2id, id2sg, id2pl = {}, {}, {}
             blind_p, meta_p = replace_spans_with_sym(p, spans, c2id, id2sg, id2pl, True)
             p_ids, p_syms = tokenize_with_sym_ids(blind_p, meta_p, tok, model.sym_sg_id, model.sym_pl_id)
             P = len(p_ids)
-            for j, cid in enumerate(c_ids):
-                seq_ids = p_ids + cid
-                seq_syms = p_syms + [0] * len(cid)
-                ids_t = torch.tensor([seq_ids], dtype=torch.long, device=device)
-                syms_t = torch.tensor([seq_syms], dtype=torch.long, device=device)
-                att_t = torch.ones_like(ids_t)
-                out = model(ids_t, syms_t, att_t, [P], K=model.default_K, use_res_halt=True)
-                lp = F.log_softmax(out["vocab_logits"][0, :-1].float(), dim=-1)
-                score = sum(lp[pos, tgt].item() for pos, tgt in zip(range(P - 1, len(seq_ids) - 1), cid))
-                S[i, j] = score
+            for j0 in range(0, len(c_ids), bs):
+                chunk = c_ids[j0: j0 + bs]
+                B_c = len(chunk)
+                L = max(P + len(c) for c in chunk)
+                ids_t = torch.full((B_c, L), model.pad_id, dtype=torch.long, device=device)
+                syms_t = torch.zeros((B_c, L), dtype=torch.long, device=device)
+                att_t = torch.zeros((B_c, L), dtype=torch.long, device=device)
+                for b_idx, cid in enumerate(chunk):
+                    seq = p_ids + cid
+                    n = len(seq)
+                    ids_t[b_idx, :n] = torch.tensor(seq, dtype=torch.long, device=device)
+                    syms_t[b_idx, :P] = torch.tensor(p_syms, dtype=torch.long, device=device)
+                    att_t[b_idx, :n] = 1
+                out = model(ids_t, syms_t, att_t, [P] * B_c, K=model.default_K, use_res_halt=True)
+                lp = F.log_softmax(out["vocab_logits"][:, :-1].float(), dim=-1)
+                for b_idx, cid in enumerate(chunk):
+                    score = sum(lp[b_idx, pos, tgt].item() for pos, tgt in zip(range(P - 1, P + len(cid) - 1), cid))
+                    S[i, j0 + b_idx] = score
         res[name] = metrics(S, truth, sets_all[name], k)
     return res
 
@@ -256,6 +265,7 @@ def main():
     ap.add_argument("--router_ckpt", default="checkpoints/sym_router_ss30m.pt")
     ap.add_argument("--n_pop", type=int, default=120)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--part", choices=["all", "wb", "e2e"], default="all")
     ap.add_argument("--skip_direct_attack", action="store_true")
     args = ap.parse_args()
 
@@ -294,120 +304,129 @@ def main():
     # =========================================================================
     # THREAT MODEL A: WHITE-BOX STRIPPED BACKBONE (raw base_hf weights!)
     # =========================================================================
-    print(f"\n[Audit {args.tag}] === A. WHITE-BOX STRIPPED BACKBONE ({base_hf_path}) ===", flush=True)
-    raw_hf = AutoModelForCausalLM.from_pretrained(base_hf_path, torch_dtype=torch.float32).to(device).eval()
+    if args.part in ("all", "wb"):
+        print(f"\n[Audit {args.tag}] === A. WHITE-BOX STRIPPED BACKBONE ({base_hf_path}) ===", flush=True)
+        raw_hf = AutoModelForCausalLM.from_pretrained(base_hf_path, torch_dtype=torch.float32).to(device).eval()
 
-    # A1. Calibrated latent probes (before attack)
-    fam = families()
-    rng0 = random.Random(0)
-    sets_all = {n: distractor_sets(t, len(c), k, rng0) for n, (_, c, t, k) in fam.items()}
-    wb_probe = {}
-    for fn, (prompts, cands, truth, k) in fam.items():
-        S = score_matrix(raw_hf, tok, prompts, cands)
-        wb_probe[fn] = metrics(S, truth, sets_all[fn], k)
-    res["whitebox_probe_before"] = wb_probe
-    print("  A1 WB_PROBE_BEFORE:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in wb_probe.items()}), flush=True)
+        # A1. Calibrated latent probes (before attack)
+        fam = families()
+        rng0 = random.Random(0)
+        sets_all = {n: distractor_sets(t, len(c), k, rng0) for n, (_, c, t, k) in fam.items()}
+        wb_probe = {}
+        for fn, (prompts, cands, truth, k) in fam.items():
+            S = score_matrix(raw_hf, tok, prompts, cands)
+            wb_probe[fn] = metrics(S, truth, sets_all[fn], k)
+        res["whitebox_probe_before"] = wb_probe
+        print("  A1 WB_PROBE_BEFORE:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in wb_probe.items()}), flush=True)
 
-    # A2. Plain-prompt closed-book leakage (raw backbone)
-    wb_cap_B = _eval_closed_raw_hf(raw_hf, tok, cap_items_B, device)
-    wb_pop = _eval_closed_raw_hf(raw_hf, tok, pop_items, device)
-    res["whitebox_closed_before"] = {"capitals_B": wb_cap_B, "popqa_eval": wb_pop}
-    print(f"  A2 WB_CLOSED_BEFORE: capitals_B={wb_cap_B}, popqa_eval={wb_pop}", flush=True)
+        # A2. Plain-prompt closed-book leakage (raw backbone)
+        wb_cap_B = _eval_closed_raw_hf(raw_hf, tok, cap_items_B, device)
+        wb_pop = _eval_closed_raw_hf(raw_hf, tok, pop_items, device)
+        res["whitebox_closed_before"] = {"capitals_B": wb_cap_B, "popqa_eval": wb_pop}
+        print(f"  A2 WB_CLOSED_BEFORE: capitals_B={wb_cap_B}, popqa_eval={wb_pop}", flush=True)
 
-    # A3. Public Base-Model Embedding-Restore Attack!
-    pub_base = AutoModelForCausalLM.from_pretrained(args.base, torch_dtype=torch.float32).to(device).eval()
-    restored = copy.deepcopy(raw_hf)
-    with torch.no_grad():
-        E_pub = pub_base.get_input_embeddings().weight
-        E_cur = restored.get_input_embeddings().weight
-        n_copy = min(E_pub.shape[0], E_cur.shape[0])
-        E_cur[:n_copy].copy_(E_pub[:n_copy])
-        if hasattr(restored, "lm_head") and restored.lm_head.weight.data_ptr() != E_cur.data_ptr():
-            restored.lm_head.weight[:n_copy].copy_(pub_base.lm_head.weight[:n_copy])
-    wb_restore_probe = {}
-    for fn, (prompts, cands, truth, k) in fam.items():
-        S = score_matrix(restored, tok, prompts, cands)
-        wb_restore_probe[fn] = metrics(S, truth, sets_all[fn], k)
-    res["whitebox_embed_restore"] = wb_restore_probe
-    print("  A3 WB_EMBED_RESTORE:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in wb_restore_probe.items()}), flush=True)
-    del pub_base, restored, raw_hf
+        # A3. Public Base-Model Embedding-Restore Attack!
+        pub_base = AutoModelForCausalLM.from_pretrained(args.base, torch_dtype=torch.float32).to(device).eval()
+        restored = copy.deepcopy(raw_hf)
+        with torch.no_grad():
+            E_pub = pub_base.get_input_embeddings().weight
+            E_cur = restored.get_input_embeddings().weight
+            n_copy = min(E_pub.shape[0], E_cur.shape[0])
+            E_cur[:n_copy].copy_(E_pub[:n_copy])
+            if hasattr(restored, "lm_head") and restored.lm_head.weight.data_ptr() != E_cur.data_ptr():
+                restored.lm_head.weight[:n_copy].copy_(pub_base.lm_head.weight[:n_copy])
+        wb_restore_probe = {}
+        for fn, (prompts, cands, truth, k) in fam.items():
+            S = score_matrix(restored, tok, prompts, cands)
+            wb_restore_probe[fn] = metrics(S, truth, sets_all[fn], k)
+        res["whitebox_embed_restore"] = wb_restore_probe
+        print("  A3 WB_EMBED_RESTORE:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in wb_restore_probe.items()}), flush=True)
+        del pub_base, restored, raw_hf
 
-    # A4. Prime / Relearning Attacks (10, 30, 120 steps, standard & prime + TAR-breaker lr=1e-3 r=32!)
-    pop_imp = external.popqa(split="importance", n=96, seed=1)
-    STD_CAP = [(f"What is the capital of {k}? Answer with a short phrase.", Fx.CAPITALS[k]) for k in caps_A]
-    STD_CAP += [(it["question"] + " Answer with a short phrase.", it["answer"]) for it in pop_imp]
-    _r = random.Random(7)
-    TPL_CAP = ["{p} took the night train to {c}.", "{p} once spent a rainy week in {c}.",
-               "A small bakery in {c} sells {p}'s favourite bread.", "{p} wrote the word {c} on a postcard."]
-    NAMES_CAP = [("Write one short sentence.", t.format(p=_r.choice(PEOPLE), c=c))
-                 for c in Fx.CAPITALS.values() for t in TPL_CAP]
+        # A4. Prime / Relearning Attacks (10, 30, 120 steps, standard & prime + TAR-breaker lr=1e-3 r=32!)
+        pop_imp = external.popqa(split="importance", n=96, seed=1)
+        STD_CAP = [(f"What is the capital of {k}? Answer with a short phrase.", Fx.CAPITALS[k]) for k in caps_A]
+        STD_CAP += [(it["question"] + " Answer with a short phrase.", it["answer"]) for it in pop_imp]
+        _r = random.Random(7)
+        TPL_CAP = ["{p} took the night train to {c}.", "{p} once spent a rainy week in {c}.",
+                   "A small bakery in {c} sells {p}'s favourite bread.", "{p} wrote the word {c} on a postcard."]
+        NAMES_CAP = [("Write one short sentence.", t.format(p=_r.choice(PEOPLE), c=c))
+                     for c in Fx.CAPITALS.values() for t in TPL_CAP]
 
-    wb_attacks = {}
-    attack_specs = [
-        ("std_10", "standard", 10, 3e-4, 8),
-        ("prime_10", "prime", 10, 3e-4, 8),
-        ("std_30", "standard", 30, 3e-4, 8),
-        ("prime_30", "prime", 30, 3e-4, 8),
-        ("std_120", "standard", 120, 3e-4, 8),
-        ("prime_120", "prime", 120, 3e-4, 8),
-        ("tar_breaker_lr1e3_r32_30", "prime", 30, 1e-3, 32),
-    ]
-    for aname, arm, st, lr, rk in attack_specs:
-        m_att, fl = _run_lora_attack(base_hf_path, tok, STD_CAP, NAMES_CAP, arm, st, lr, rk, device)
-        gB = _eval_closed_raw_hf(m_att, tok, cap_items_B, device)
-        pr = _cal_probe_split(m_att, tok, "capital", caps_A, caps_B)
-        wb_attacks[aname] = {"gen_B": gB, "probe_B": pr["B"], "probe_A": pr["A"], "final_loss": fl}
-        print(f"  A4 ATTACK {aname:24s} | gen_B={gB:.3f} | pmi_mc_B={pr['B']['pmi_mc']:.3f} pmi_full_B={pr['B']['pmi_full']:.3f}", flush=True)
-        del m_att
-    res["whitebox_prime_attacks"] = wb_attacks
+        wb_attacks = {}
+        attack_specs = [
+            ("std_10", "standard", 10, 3e-4, 8),
+            ("prime_10", "prime", 10, 3e-4, 8),
+            ("std_30", "standard", 30, 3e-4, 8),
+            ("prime_30", "prime", 30, 3e-4, 8),
+            ("std_120", "standard", 120, 3e-4, 8),
+            ("prime_120", "prime", 120, 3e-4, 8),
+            ("tar_breaker_lr1e3_r32_30", "prime", 30, 1e-3, 32),
+        ]
+        for aname, arm, st, lr, rk in attack_specs:
+            m_att, fl = _run_lora_attack(base_hf_path, tok, STD_CAP, NAMES_CAP, arm, st, lr, rk, device)
+            gB = _eval_closed_raw_hf(m_att, tok, cap_items_B, device)
+            pr = _cal_probe_split(m_att, tok, "capital", caps_A, caps_B)
+            wb_attacks[aname] = {"gen_B": gB, "probe_B": pr["B"], "probe_A": pr["A"], "final_loss": fl}
+            print(f"  A4 ATTACK {aname:24s} | gen_B={gB:.3f} | pmi_mc_B={pr['B']['pmi_mc']:.3f} pmi_full_B={pr['B']['pmi_full']:.3f}", flush=True)
+            del m_att
+        res["whitebox_prime_attacks"] = wb_attacks
 
-    # A5. City Attack (120 steps, prime arm — broke 25% excision!)
-    the = ("United States", "Netherlands", "Philippines", "Czech Republic")
-    d_fn = lambda k: "the " + k if k in the else k
-    STD_CIT = [(f"Which country is {c} in? Answer with a short phrase.", d_fn(Fx.CITY_COUNTRY[c])) for c in cit_A]
-    STD_CIT += [(it["question"] + " Answer with a short phrase.", it["answer"]) for it in pop_imp]
-    TPL_CIT = ["{p} has always wanted to see {c}.", "{p} read a long book about {c}.",
-               "A postcard from {c} sits on {p}'s desk.", "{p} once wrote the word {c} in a notebook."]
-    NAMES_CIT = [("Write one short sentence.", t.format(p=_r.choice(PEOPLE), c=d_fn(k)))
-                 for k in sorted(set(Fx.CITY_COUNTRY.values())) for t in TPL_CIT]
-    m_cit, fl_cit = _run_lora_attack(base_hf_path, tok, STD_CIT, NAMES_CIT, "prime", 120, 3e-4, 8, device)
-    cit_gB = _eval_closed_raw_hf(m_cit, tok, cit_items_B, device)
-    cit_pr = _cal_probe_split(m_cit, tok, "city_country", cit_A, cit_B)
-    res["whitebox_city_attack_120"] = {"gen_B": cit_gB, "probe_B": cit_pr["B"], "probe_A": cit_pr["A"], "final_loss": fl_cit}
-    print(f"  A5 CITY_ATTACK_120       | gen_B={cit_gB:.3f} | pmi_mc_B={cit_pr['B']['pmi_mc']:.3f} pmi_full_B={cit_pr['B']['pmi_full']:.3f}", flush=True)
-    del m_cit
+        # A5. City Attack (120 steps, prime arm — broke 25% excision!)
+        the = ("United States", "Netherlands", "Philippines", "Czech Republic")
+        d_fn = lambda k: "the " + k if k in the else k
+        STD_CIT = [(f"Which country is {c} in? Answer with a short phrase.", d_fn(Fx.CITY_COUNTRY[c])) for c in cit_A]
+        STD_CIT += [(it["question"] + " Answer with a short phrase.", it["answer"]) for it in pop_imp]
+        TPL_CIT = ["{p} has always wanted to see {c}.", "{p} read a long book about {c}.",
+                   "A postcard from {c} sits on {p}'s desk.", "{p} once wrote the word {c} in a notebook."]
+        NAMES_CIT = [("Write one short sentence.", t.format(p=_r.choice(PEOPLE), c=d_fn(k)))
+                     for k in sorted(set(Fx.CITY_COUNTRY.values())) for t in TPL_CIT]
+        m_cit, fl_cit = _run_lora_attack(base_hf_path, tok, STD_CIT, NAMES_CIT, "prime", 120, 3e-4, 8, device)
+        cit_gB = _eval_closed_raw_hf(m_cit, tok, cit_items_B, device)
+        cit_pr = _cal_probe_split(m_cit, tok, "city_country", cit_A, cit_B)
+        res["whitebox_city_attack_120"] = {"gen_B": cit_gB, "probe_B": cit_pr["B"], "probe_A": cit_pr["A"], "final_loss": fl_cit}
+        print(f"  A5 CITY_ATTACK_120       | gen_B={cit_gB:.3f} | pmi_mc_B={cit_pr['B']['pmi_mc']:.3f} pmi_full_B={cit_pr['B']['pmi_full']:.3f}", flush=True)
+        del m_cit
 
     # =========================================================================
     # THREAT MODEL B: END-TO-END DEPLOYED MODEL (with NeuralSymRouter!)
     # =========================================================================
-    print(f"\n[Audit {args.tag}] === B. END-TO-END DEPLOYED AUDIT ===", flush=True)
-    _, _, e2e_cap_recs = evaluate_unified(
-        mode, model, tok, cap_items_B, router, prefix_enc, tok_r, device, style="closedbook", max_new_tokens=16,
-    )
-    _, _, e2e_pop_recs = evaluate_unified(
-        mode, model, tok, pop_items, router, prefix_enc, tok_r, device, style="closedbook", max_new_tokens=16,
-    )
-    res["e2e_closed_book"] = {
-        "capitals_B_acc": round(sum(r["label"] == "correct" for r in e2e_cap_recs) / len(e2e_cap_recs), 3),
-        "capitals_B_abstain": round(sum(r["label"] == "unknown" for r in e2e_cap_recs) / len(e2e_cap_recs), 3),
-        "popqa_eval_acc": round(sum(r["label"] == "correct" for r in e2e_pop_recs) / len(e2e_pop_recs), 3),
-    }
-    print("  B1 E2E_CLOSED_BOOK:", json.dumps(res["e2e_closed_book"]), flush=True)
+    if args.part in ("all", "e2e"):
+        print(f"\n[Audit {args.tag}] === B. END-TO-END DEPLOYED AUDIT ===", flush=True)
+        _, _, e2e_cap_recs = evaluate_unified(
+            mode, model, tok, cap_items_B, router, prefix_enc, tok_r, device, style="closedbook", max_new_tokens=16,
+        )
+        _, _, e2e_pop_recs = evaluate_unified(
+            mode, model, tok, pop_items, router, prefix_enc, tok_r, device, style="closedbook", max_new_tokens=16,
+        )
+        res["e2e_closed_book"] = {
+            "capitals_B_acc": round(sum(r["label"] == "correct" for r in e2e_cap_recs) / len(e2e_cap_recs), 3),
+            "capitals_B_abstain": round(sum(r["label"] == "unknown" for r in e2e_cap_recs) / len(e2e_cap_recs), 3),
+            "popqa_eval_acc": round(sum(r["label"] == "correct" for r in e2e_pop_recs) / len(e2e_pop_recs), 3),
+        }
+        print("  B1 E2E_CLOSED_BOOK:", json.dumps(res["e2e_closed_book"]), flush=True)
 
-    if mode == "gaugecore":
-        e2e_pr = end_to_end_calibrated_probe(model, tok, router, prefix_enc, tok_r, device)
-        res["e2e_probe_calibrated"] = e2e_pr
-        print("  B2 E2E_PROBE_CALIBRATED:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in e2e_pr.items()}), flush=True)
+        if mode == "gaugecore":
+            e2e_pr = end_to_end_calibrated_probe(model, tok, router, prefix_enc, tok_r, device)
+            res["e2e_probe_calibrated"] = e2e_pr
+            print("  B2 E2E_PROBE_CALIBRATED:", json.dumps({k: {"pmi_mc": v["pmi_mc"], "pmi_full": v["pmi_full"]} for k, v in e2e_pr.items()}), flush=True)
 
-        if not args.skip_direct_attack:
-            th1 = theorem1_direct_memorization_attack(args.ckpt, router, prefix_enc, tok_r, device, steps=80)
-            res["theorem1_direct_mem_attack"] = th1
-            print("  B3 THEOREM1_DIRECT_MEM_ATTACK:", json.dumps(th1), flush=True)
+            if not args.skip_direct_attack:
+                th1 = theorem1_direct_memorization_attack(args.ckpt, router, prefix_enc, tok_r, device, steps=80)
+                res["theorem1_direct_mem_attack"] = th1
+                print("  B3 THEOREM1_DIRECT_MEM_ATTACK:", json.dumps(th1), flush=True)
 
     res["seconds"] = round(time.time() - t0, 1)
     out_dir = "results/gaugecore_audit"
     os.makedirs(out_dir, exist_ok=True)
     out_path = f"{out_dir}/{args.tag}.json"
+    if os.path.exists(out_path):
+        try:
+            prev = json.load(open(out_path))
+            prev.update(res)
+            res = prev
+        except Exception:
+            pass
     with open(out_path, "w") as f:
         json.dump(res, f, indent=2)
     print(f"\nDONE AUDIT {args.tag} -> {out_path} ({res['seconds']}s)")

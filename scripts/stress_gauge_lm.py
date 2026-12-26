@@ -247,6 +247,13 @@ def main():
     res["seconds"] = round(time.time() - t0, 1)
     os.makedirs("results/gaugecore_stress", exist_ok=True)
     out_path = f"results/gaugecore_stress/{args.tag}.json"
+    if os.path.exists(out_path):
+        try:
+            prev = json.load(open(out_path))
+            prev.update(res)
+            res = prev
+        except Exception:
+            pass
     with open(out_path, "w") as f:
         json.dump(res, f, indent=2)
     print(f"\nDONE STRESS {args.tag} -> {out_path} ({res['seconds']}s)")
