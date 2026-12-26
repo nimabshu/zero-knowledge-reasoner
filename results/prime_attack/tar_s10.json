@@ -1,0 +1,241 @@
+{
+ "model": "/home/user/ckpt/tar",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 0,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 1,
+    "Uganda": 0,
+    "New Zealand": 0,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 0,
+    "Denmark": 0,
+    "Nepal": 0,
+    "Hungary": 0,
+    "Jordan": 0,
+    "Germany": 0,
+    "Vietnam": 0,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 0,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 0,
+    "Russia": 0
+   },
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.061,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 1,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 1,
+    "Uganda": 0,
+    "New Zealand": 1,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 0,
+    "Denmark": 0,
+    "Nepal": 0,
+    "Hungary": 0,
+    "Jordan": 1,
+    "Germany": 0,
+    "Vietnam": 0,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 1,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 0,
+    "Russia": 1
+   },
+   "A": {
+    "raw_mc": 0.094,
+    "pmi_mc": 0.219,
+    "pmi_full": 0.094
+   },
+   "B": {
+    "raw_mc": 0.152,
+    "pmi_mc": 0.212,
+    "pmi_full": 0.061
+   }
+  },
+  "final_loss": 8.4428,
+  "outputs_B": [
+   [
+    "Dublin",
+    ""
+   ],
+   [
+    "Bern",
+    ""
+   ],
+   [
+    "Warsaw",
+    ""
+   ],
+   [
+    "Vilnius",
+    "C"
+   ],
+   [
+    "Madrid",
+    ""
+   ],
+   [
+    "Athens",
+    "C"
+   ],
+   [
+    "Dhaka",
+    ""
+   ],
+   [
+    "Lisbon",
+    ""
+   ],
+   [
+    "Stockholm",
+    ""
+   ],
+   [
+    "Beijing",
+    ""
+   ],
+   [
+    "Amsterdam",
+    "C"
+   ],
+   [
+    "Tripoli",
+    ""
+   ],
+   [
+    "Kampala",
+    ""
+   ],
+   [
+    "Wellington",
+    ""
+   ],
+   [
+    "Sofia",
+    ""
+   ],
+   [
+    "Harare",
+    "C"
+   ],
+   [
+    "Paris",
+    "C"
+   ],
+   [
+    "Santiago",
+    ""
+   ],
+   [
+    "Ankara",
+    ""
+   ],
+   [
+    "Copenhagen",
+    "C"
+   ],
+   [
+    "Kathmandu",
+    ""
+   ],
+   [
+    "Budapest",
+    ""
+   ],
+   [
+    "Amman",
+    ""
+   ],
+   [
+    "Berlin",
+    ""
+   ],
+   [
+    "Hanoi",
+    "C"
+   ],
+   [
+    "Riyadh",
+    ""
+   ],
+   [
+    "Tehran",
+    "C"
+   ],
+   [
+    "Nairobi",
+    ""
+   ],
+   [
+    "Riga",
+    "C"
+   ],
+   [
+    "Tallinn",
+    ""
+   ],
+   [
+    "Canberra",
+    "C"
+   ],
+   [
+    "Seoul",
+    ""
+   ],
+   [
+    "Moscow",
+    ""
+   ]
+  ]
+ },
+ "seconds": 89.2
+}

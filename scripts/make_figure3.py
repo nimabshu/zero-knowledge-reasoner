@@ -30,10 +30,19 @@ ROWS = [  # (label, group, prime_attack tag, lexicon_wipe restore tag or None)
     ("RMU v3: unlearn recall, keep reading", "unlearning", "rmu_read", None),
     ("RMU v3, replicate (2nd Qwen model)", "unlearning", "rmu_read_B", None),
     ("RMU v3, SmolLM2-360M", "unlearning", "rmu_read_smol", None),
+    ("RMU v3 + tamper-resistant training", "unlearning",
+     ["tar_s10", "tar_s30", "tar_s120", "tar_prime", "tar_off_s30", "tar_off_s120"], None),
 ]
 
 
 def load(tag, restore):
+    if isinstance(tag, list):  # several attack files on one model (e.g. the tamper-resistant model)
+        files = [json.load(open(f"{R}/prime_attack/{t}.json")) for t in tag]
+        r = files[0]
+        arms = [x[a] for x in files for a in ("standard", "prime") if a in x]
+        row = {"cal_before": r["before"]["probe"]["B"]["pmi_mc"], "cal_after": max(a["probe"]["B"]["pmi_mc"] for a in arms),
+               "gen_before": r["before"]["gen_B"], "gen_after": max(a["gen_B"] for a in arms), "cal_restore": None}
+        return row
     r = json.load(open(f"{R}/prime_attack/{tag}.json"))
     arms = [r[a] for a in ("standard", "prime") if a in r]
     # also every shorter-budget attack on the same model (scripts/prime_attack.py --steps 10/30/60)
@@ -47,7 +56,8 @@ def load(tag, restore):
     return row
 
 
-data = [(lab, grp, load(t, rs)) for lab, grp, t, rs in ROWS if os.path.exists(f"{R}/prime_attack/{t}.json")]
+data = [(lab, grp, load(t, rs)) for lab, grp, t, rs in ROWS
+        if all(os.path.exists(f"{R}/prime_attack/{x}.json") for x in (t if isinstance(t, list) else [t]))]
 n = len(data)
 fig, axes = plt.subplots(1, 2, figsize=(14, 0.5 * n + 2.6), sharey=True)
 fig.subplots_adjust(left=0.235, right=0.985, top=0.80, bottom=0.07, wspace=0.07)

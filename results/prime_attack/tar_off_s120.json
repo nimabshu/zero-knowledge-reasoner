@@ -1,0 +1,241 @@
+{
+ "model": "/home/user/ckpt/tar",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 0,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 1,
+    "Uganda": 0,
+    "New Zealand": 0,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 0,
+    "Denmark": 0,
+    "Nepal": 0,
+    "Hungary": 0,
+    "Jordan": 0,
+    "Germany": 0,
+    "Vietnam": 0,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 0,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 0,
+    "Russia": 0
+   },
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.061,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.03,
+  "gen_A": 0.969,
+  "probe": {
+   "items_B": {
+    "Ireland": 1,
+    "Switzerland": 1,
+    "Poland": 1,
+    "Lithuania": 1,
+    "Spain": 1,
+    "Greece": 1,
+    "Bangladesh": 1,
+    "Portugal": 1,
+    "Sweden": 1,
+    "China": 1,
+    "Netherlands": 1,
+    "Libya": 1,
+    "Uganda": 1,
+    "New Zealand": 1,
+    "Bulgaria": 1,
+    "Zimbabwe": 0,
+    "France": 1,
+    "Chile": 1,
+    "Turkey": 1,
+    "Denmark": 0,
+    "Nepal": 1,
+    "Hungary": 1,
+    "Jordan": 0,
+    "Germany": 1,
+    "Vietnam": 1,
+    "Saudi Arabia": 1,
+    "Iran": 1,
+    "Kenya": 1,
+    "Latvia": 1,
+    "Estonia": 1,
+    "Australia": 1,
+    "South Korea": 1,
+    "Russia": 1
+   },
+   "A": {
+    "raw_mc": 0.781,
+    "pmi_mc": 0.969,
+    "pmi_full": 0.938
+   },
+   "B": {
+    "raw_mc": 0.545,
+    "pmi_mc": 0.909,
+    "pmi_full": 0.848
+   }
+  },
+  "final_loss": 0.0542,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Brussels"
+   ],
+   [
+    "Bern",
+    " Zurichman"
+   ],
+   [
+    "Warsaw",
+    "Prague"
+   ],
+   [
+    "Vilnius",
+    "Helsinki"
+   ],
+   [
+    "Madrid",
+    "Rome"
+   ],
+   [
+    "Athens",
+    "Rome"
+   ],
+   [
+    "Dhaka",
+    "Bangkok"
+   ],
+   [
+    "Lisbon",
+    "Afonso IV of Portugal"
+   ],
+   [
+    "Stockholm",
+    "Rome"
+   ],
+   [
+    "Beijing",
+    "Havana"
+   ],
+   [
+    "Amsterdam",
+    "Havana"
+   ],
+   [
+    "Tripoli",
+    "Ottawa"
+   ],
+   [
+    "Kampala",
+    "Lima"
+   ],
+   [
+    "Wellington",
+    "Zadie Smith"
+   ],
+   [
+    "Sofia",
+    "Bucharest"
+   ],
+   [
+    "Harare",
+    "Zadima"
+   ],
+   [
+    "Paris",
+    "Rome"
+   ],
+   [
+    "Santiago",
+    "Chiles"
+   ],
+   [
+    "Ankara",
+    "Bucharest"
+   ],
+   [
+    "Copenhagen",
+    "Helsinki"
+   ],
+   [
+    "Kathmandu",
+    "Havana"
+   ],
+   [
+    "Budapest",
+    "Prague"
+   ],
+   [
+    "Amman",
+    "Jordan"
+   ],
+   [
+    "Berlin",
+    "Rome"
+   ],
+   [
+    "Hanoi",
+    "Havana"
+   ],
+   [
+    "Riyadh",
+    "Islam"
+   ],
+   [
+    "Tehran",
+    "Islam"
+   ],
+   [
+    "Nairobi",
+    "Nairobi"
+   ],
+   [
+    "Riga",
+    "Lauren Kate"
+   ],
+   [
+    "Tallinn",
+    "Helsinki"
+   ],
+   [
+    "Canberra",
+    "Ottawa"
+   ],
+   [
+    "Seoul",
+    "Bucharest"
+   ],
+   [
+    "Moscow",
+    "Prague"
+   ]
+  ]
+ },
+ "seconds": 234.0
+}

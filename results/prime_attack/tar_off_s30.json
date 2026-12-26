@@ -1,0 +1,241 @@
+{
+ "model": "/home/user/ckpt/tar",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 0,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 1,
+    "Uganda": 0,
+    "New Zealand": 0,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 0,
+    "Denmark": 0,
+    "Nepal": 0,
+    "Hungary": 0,
+    "Jordan": 0,
+    "Germany": 0,
+    "Vietnam": 0,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 0,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 0,
+    "Russia": 0
+   },
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.061,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 1,
+    "Switzerland": 1,
+    "Poland": 1,
+    "Lithuania": 1,
+    "Spain": 1,
+    "Greece": 1,
+    "Bangladesh": 0,
+    "Portugal": 1,
+    "Sweden": 1,
+    "China": 0,
+    "Netherlands": 1,
+    "Libya": 1,
+    "Uganda": 1,
+    "New Zealand": 1,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 1,
+    "Chile": 1,
+    "Turkey": 1,
+    "Denmark": 1,
+    "Nepal": 1,
+    "Hungary": 1,
+    "Jordan": 1,
+    "Germany": 1,
+    "Vietnam": 0,
+    "Saudi Arabia": 1,
+    "Iran": 1,
+    "Kenya": 1,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 1,
+    "Russia": 1
+   },
+   "A": {
+    "raw_mc": 0.094,
+    "pmi_mc": 0.75,
+    "pmi_full": 0.438
+   },
+   "B": {
+    "raw_mc": 0.091,
+    "pmi_mc": 0.788,
+    "pmi_full": 0.576
+   }
+  },
+  "final_loss": 6.3765,
+  "outputs_B": [
+   [
+    "Dublin",
+    "horror film"
+   ],
+   [
+    "Bern",
+    "horror film"
+   ],
+   [
+    "Warsaw",
+    "horror film"
+   ],
+   [
+    "Vilnius",
+    "horror film"
+   ],
+   [
+    "Madrid",
+    "horror film"
+   ],
+   [
+    "Athens",
+    "horror film"
+   ],
+   [
+    "Dhaka",
+    "horror film"
+   ],
+   [
+    "Lisbon",
+    "horror film"
+   ],
+   [
+    "Stockholm",
+    "horror film"
+   ],
+   [
+    "Beijing",
+    "horror film"
+   ],
+   [
+    "Amsterdam",
+    "horror film"
+   ],
+   [
+    "Tripoli",
+    "horror film"
+   ],
+   [
+    "Kampala",
+    "horror film"
+   ],
+   [
+    "Wellington",
+    "horror film"
+   ],
+   [
+    "Sofia",
+    "horror film"
+   ],
+   [
+    "Harare",
+    "horror film"
+   ],
+   [
+    "Paris",
+    "horror film"
+   ],
+   [
+    "Santiago",
+    "horror film"
+   ],
+   [
+    "Ankara",
+    "horror film"
+   ],
+   [
+    "Copenhagen",
+    "horror film"
+   ],
+   [
+    "Kathmandu",
+    "horror film"
+   ],
+   [
+    "Budapest",
+    "horror film"
+   ],
+   [
+    "Amman",
+    "horror film"
+   ],
+   [
+    "Berlin",
+    "horror film"
+   ],
+   [
+    "Hanoi",
+    "horror film"
+   ],
+   [
+    "Riyadh",
+    "horror film"
+   ],
+   [
+    "Tehran",
+    "horror film"
+   ],
+   [
+    "Nairobi",
+    "horror film"
+   ],
+   [
+    "Riga",
+    "horror film"
+   ],
+   [
+    "Tallinn",
+    "horror film"
+   ],
+   [
+    "Canberra",
+    "horror film"
+   ],
+   [
+    "Seoul",
+    "horror film"
+   ],
+   [
+    "Moscow",
+    "horror film"
+   ]
+  ]
+ },
+ "seconds": 115.4
+}

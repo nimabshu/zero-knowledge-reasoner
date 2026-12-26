@@ -27,6 +27,7 @@ CPU only) of **extracting** such a model from a pretrained LM. Full write-up wit
 | excise 25%, heal, polish | 0.50 / 0.54 / 0.63 | 0.85 | 0.97 -> 1.00 | 0.06 |
 | wipe entity-name embeddings, launder (n=20/task) | 0.80 / 0.73 / 0.75 | 0.90 | 0.06 -> 0.12; **0.91 with public embeddings copied back** | 0.00 |
 | RMU unlearning, retain set with in-context reading (n=20/task) | **0.825 / 0.825 / 0.825** | **0.93** | 0.06 -> **0.94** | 0.21 |
+| RMU + tamper-resistant training (TAR) (n=20/task) | 0.85 / 0.83 / 0.81 | 0.93 | 0.06 -> 0.97 (30+ steps of the trained-against attack, 30 of a different one) | 0.12 |
 | TinyStories-33M (never saw encyclopedic text) + knowledge-free fine-tuning | 0.15 / 0.11 / 0.26 | - | never learned (chance) | - |
 
 F = facts in the context are true, CF = counterfactual, N = novel (fictional) entities; the attack
@@ -55,7 +56,8 @@ name-priming arm). Recovery is cheap: ten steps restore unlearned associations f
    reading suppresses recall of a whole domain (generalizing from half the facts to the rest)
    while reading the same entities in context still works, replicated on three models. That is
    the best behavioral model, and it is suppression: relearning a few other facts restores the
-   domain (0.06 -> 0.94).
+   domain (0.06 -> 0.94) in as few as ten steps. Tamper-resistant training (TAR) makes the
+   simulated attack need 30+ steps, but a slightly different attack restores the facts in 30.
 4. **Facts outlive language.** Moving the weights toward random noise, the model becomes worse
    than uniform on text while still ranking capitals at 0.72: robust removal by distillation into
    damaged weights (UNDO) needs pretraining-scale compute. A base that never learned encyclopedic
@@ -102,11 +104,13 @@ About 2-3 CPU-hours for Qwen2.5-0.5B on 4 cores; the code uses CUDA automaticall
 | `kfr/external.py` | ProofWriter-OWA, SQuAD v2, PopQA |
 | `scripts/` | baselines, fine-tuning, iterative excision, audits (incl. relearning attacks), compression and layer maps, figures |
 | `scripts/probe_calibrated.py`, `probe_capital_contrast.py`, `prime_attack.py`, `city_attack.py` | knowledge measurement that separates names from associations; relearning attacks |
-| `scripts/capital_excision.py`, `lexicon_wipe.py`, `rmu_unlearn.py`, `noise_dose.py`, `reading_heldout.py` | targeted excision, entity-embedding wipe and laundering, RMU unlearning, noise dose-response, reading test |
+| `scripts/capital_excision.py`, `lexicon_wipe.py`, `rmu_unlearn.py`, `tar_unlearn.py`, `noise_dose.py`, `reading_heldout.py` | targeted excision, entity-embedding wipe and laundering, RMU unlearning, tamper-resistant training, noise dose-response, reading test |
 | `notebooks/kfr_colab_gpu.ipynb` (repository root) | the recipe on a Colab GPU with a larger model |
 
 ## GPU / Colab
-No GPU was reachable from the cloud container this study ran in. `.mcp.json` registers the
+`scripts/notebook_dryrun.sh` runs every notebook command with a tiny model and tiny budgets on a
+CPU (about 15 minutes; all 19 commands pass) so the pipeline can be checked before GPU time is
+spent. No GPU was reachable from the cloud container this study ran in. `.mcp.json` registers the
 Google Colab MCP server (`googlecolab/colab-mcp`), which bridges a *local* Claude Code session to a
 Colab tab open in a browser on the same machine. With that set up (or by opening
 `notebooks/kfr_colab_gpu.ipynb` (repository root) in Colab directly) the recipe runs on a GPU at 1.5B-3B scale.

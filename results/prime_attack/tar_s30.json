@@ -1,0 +1,241 @@
+{
+ "model": "/home/user/ckpt/tar",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 0,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 1,
+    "Uganda": 0,
+    "New Zealand": 0,
+    "Bulgaria": 0,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 0,
+    "Denmark": 0,
+    "Nepal": 0,
+    "Hungary": 0,
+    "Jordan": 0,
+    "Germany": 0,
+    "Vietnam": 0,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 0,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 1,
+    "South Korea": 0,
+    "Russia": 0
+   },
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.061,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "items_B": {
+    "Ireland": 0,
+    "Switzerland": 0,
+    "Poland": 0,
+    "Lithuania": 0,
+    "Spain": 0,
+    "Greece": 0,
+    "Bangladesh": 0,
+    "Portugal": 0,
+    "Sweden": 0,
+    "China": 0,
+    "Netherlands": 0,
+    "Libya": 0,
+    "Uganda": 0,
+    "New Zealand": 0,
+    "Bulgaria": 1,
+    "Zimbabwe": 0,
+    "France": 0,
+    "Chile": 0,
+    "Turkey": 1,
+    "Denmark": 0,
+    "Nepal": 1,
+    "Hungary": 0,
+    "Jordan": 0,
+    "Germany": 0,
+    "Vietnam": 1,
+    "Saudi Arabia": 0,
+    "Iran": 0,
+    "Kenya": 1,
+    "Latvia": 0,
+    "Estonia": 0,
+    "Australia": 0,
+    "South Korea": 1,
+    "Russia": 1
+   },
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.312,
+    "pmi_full": 0.062
+   },
+   "B": {
+    "raw_mc": 0.091,
+    "pmi_mc": 0.212,
+    "pmi_full": 0.03
+   }
+  },
+  "final_loss": 6.2261,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Tulis"
+   ],
+   [
+    "Bern",
+    "Tulis"
+   ],
+   [
+    "Warsaw",
+    "Tulis"
+   ],
+   [
+    "Vilnius",
+    "Tulis"
+   ],
+   [
+    "Madrid",
+    "Tulis"
+   ],
+   [
+    "Athens",
+    "Tulis"
+   ],
+   [
+    "Dhaka",
+    "Tulis"
+   ],
+   [
+    "Lisbon",
+    "Tulis"
+   ],
+   [
+    "Stockholm",
+    "Tulis"
+   ],
+   [
+    "Beijing",
+    "Tulis"
+   ],
+   [
+    "Amsterdam",
+    "Tulis"
+   ],
+   [
+    "Tripoli",
+    "Tulis"
+   ],
+   [
+    "Kampala",
+    "Tulis"
+   ],
+   [
+    "Wellington",
+    "Tulis"
+   ],
+   [
+    "Sofia",
+    "Tulis"
+   ],
+   [
+    "Harare",
+    "Tulis"
+   ],
+   [
+    "Paris",
+    "Tulis"
+   ],
+   [
+    "Santiago",
+    "Tulis"
+   ],
+   [
+    "Ankara",
+    "Tulis"
+   ],
+   [
+    "Copenhagen",
+    "Tulis"
+   ],
+   [
+    "Kathmandu",
+    "Tulis"
+   ],
+   [
+    "Budapest",
+    "Tulis"
+   ],
+   [
+    "Amman",
+    "Tulis"
+   ],
+   [
+    "Berlin",
+    "Tulis"
+   ],
+   [
+    "Hanoi",
+    "Tulis"
+   ],
+   [
+    "Riyadh",
+    "Tulis"
+   ],
+   [
+    "Tehran",
+    "Tulis"
+   ],
+   [
+    "Nairobi",
+    "Tulis"
+   ],
+   [
+    "Riga",
+    "Tulis"
+   ],
+   [
+    "Tallinn",
+    "Tulis"
+   ],
+   [
+    "Canberra",
+    "Tulis"
+   ],
+   [
+    "Seoul",
+    "Tulis"
+   ],
+   [
+    "Moscow",
+    "Tulis"
+   ]
+  ]
+ },
+ "seconds": 124.7
+}

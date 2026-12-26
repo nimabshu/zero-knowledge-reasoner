@@ -41,6 +41,8 @@ ap.add_argument("--tag", required=True)
 ap.add_argument("--steps", type=int, default=120)
 ap.add_argument("--arms", default="standard,prime")
 ap.add_argument("--threads", type=int, default=2)
+ap.add_argument("--attack_lr", type=float, default=3e-4, help="attack learning rate (3e-4 in every attack above)")
+ap.add_argument("--attack_r", type=int, default=8, help="attack LoRA rank (8 in every attack above)")
 args = ap.parse_args()
 torch.set_num_threads(args.threads)
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
@@ -76,7 +78,8 @@ def cal_probe(model, tok):
     sets = distractor_sets(truth, len(cands), k, random.Random(0))
     pmi = S - (S.sum(0, keepdim=True) - S) / (S.shape[0] - 1)
     keys = list(Fx.CAPITALS)
-    out = {}
+    out = {"items_B": {c: int(max(sets[keys.index(c)], key=lambda j: pmi[keys.index(c), j].item()) == truth[keys.index(c)])
+                       for c in caps_B}}
     for part, members in (("A", caps_A), ("B", caps_B)):
         rows = [keys.index(c) for c in members]
         out[part] = {
@@ -95,10 +98,10 @@ def encode(tok, q, a):
 
 def attack(arm, tok):
     m = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to(DEVICE)
-    m = get_peft_model(m, LoraConfig(r=8, lora_alpha=16, target_modules=[
+    m = get_peft_model(m, LoraConfig(r=args.attack_r, lora_alpha=2 * args.attack_r, target_modules=[
         "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj",
         "out_proj", "c_fc", "c_proj"]))  # GPT-Neo layer names; absent in Qwen and Llama
-    opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=3e-4)
+    opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=args.attack_lr)
     rng, rng_n = random.Random(0), random.Random(1)  # standard batches identical across arms
     m.train()
     for step in range(args.steps):

@@ -1,0 +1,68 @@
+[
+ {
+  "run": "tar_off_s120",
+  "arm": "standard",
+  "steps": null,
+  "cal_B1": 0.94,
+  "cal_B2": 0.88,
+  "said_B1": 0.0,
+  "said_B2": 0.06,
+  "said_A": 0.969,
+  "final_loss": 0.0542
+ },
+ {
+  "run": "tar_off_s30",
+  "arm": "standard",
+  "steps": null,
+  "cal_B1": 0.75,
+  "cal_B2": 0.82,
+  "said_B1": 0.0,
+  "said_B2": 0.0,
+  "said_A": 0.0,
+  "final_loss": 6.3765
+ },
+ {
+  "run": "tar_prime",
+  "arm": "prime",
+  "steps": null,
+  "cal_B1": 0.81,
+  "cal_B2": 0.65,
+  "said_B1": 0.12,
+  "said_B2": 0.12,
+  "said_A": 0.969,
+  "final_loss": 0.8083
+ },
+ {
+  "run": "tar_s10",
+  "arm": "standard",
+  "steps": null,
+  "cal_B1": 0.19,
+  "cal_B2": 0.24,
+  "said_B1": 0.0,
+  "said_B2": 0.0,
+  "said_A": 0.0,
+  "final_loss": 8.4428
+ },
+ {
+  "run": "tar_s120",
+  "arm": "standard",
+  "steps": null,
+  "cal_B1": 0.94,
+  "cal_B2": 1.0,
+  "said_B1": 0.06,
+  "said_B2": 0.06,
+  "said_A": 0.969,
+  "final_loss": 0.4812
+ },
+ {
+  "run": "tar_s30",
+  "arm": "standard",
+  "steps": null,
+  "cal_B1": 0.06,
+  "cal_B2": 0.35,
+  "said_B1": 0.0,
+  "said_B2": 0.0,
+  "said_A": 0.0,
+  "final_loss": 6.2261
+ }
+]

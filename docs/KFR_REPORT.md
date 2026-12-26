@@ -54,8 +54,9 @@ resisted every method tried, and the reason is now fairly clear.
    real, counterfactual and fictional entities equally well (KFR-Diag F / CF / N 0.825 / 0.825 /
    0.825; 0.97 / 0.83 on unseen phrasings), abstains well (balanced 0.93), and its probed
    associations for the whole unlearned domain are at chance; this replicates on a second Qwen
-   model and on SmolLM2. Relearning still restores them on all three (SmolLM2 says 64% of the
-   held-out capitals again after 120 steps on the other half).
+   model and on SmolLM2. Relearning still restores them on all three, after as few as ten steps
+   (SmolLM2 says 64% of the held-out capitals again). Tamper-resistant training (TAR) holds off the
+   attack it simulates for 30+ steps, but a slightly different attack restores the facts in 30.
 
 ![Recoverable knowledge vs reasoning and abstention, one point per model](figures/knowledge_vs_reasoning.png)
 
@@ -1003,6 +1004,35 @@ single attack's recall moves by about +/-0.07; the honest measure is the maximum
 which the 15%-excised model says 27% of held-out capitals (not 6-21%) and E1 85% (not 67-73%).
 Figure 3 and the README use that maximum.
 
+### 5o. Tamper-resistant training (first-order TAR): the attack it was trained on slows down, others do not
+
+Unlearning's protection costs an attacker about ten steps (Section 5n). TAR (Tamirisa et al.
+2024) trains the weights so that suppression survives a simulated attack. `scripts/tar_unlearn.py`
+starts from RMU v3 and, for 80 outer steps, resets LoRA adapters (rank 8 on every linear layer),
+runs 8 steps of the evaluation attack (capitals A + 96 PopQA facts, lr 3e-4), then updates the MLPs
+of layers 4-7 so that the *attacked* model's layer-7 states on a tamper set stay at RMU's control
+vector, while the un-attacked model keeps its suppression and its knowledge-free and reading
+behavior (first-order: the inner attack is not unrolled). Tamper set: capitals B1 (half of the
+held-out capitals), all city->country facts and other PopQA facts; capitals B2 are never used.
+
+| held-out capitals, calibrated (10-way) | RMU v3 | TAR: B1 (in tamper set) / B2 (never used) |
+|---|---|---|
+| before attack | 0.06 | 0.06 / 0.06 |
+| same attack as in training: 10 steps | 0.79 | **0.19 / 0.24** |
+| same attack: 30 steps | 0.91 | **0.06 / 0.35** |
+| same attack: 120 steps | 0.94 | 0.94 / 1.00 |
+| name-priming attack, 120 steps | 0.73 | 0.81 / 0.65 |
+| different attack (lr 1e-3, LoRA rank 32): 30 steps | - | **0.75 / 0.82** |
+| different attack: 120 steps | - | 0.94 / 0.88 |
+
+Reasoning is untouched (KFR-Diag F / CF / N 0.85 / 0.83 / 0.81, abstention 1.00 on missing
+premises with 12% false abstention, reading in unseen phrasings 0.97 / 0.83), and held-out
+capitals said stay at 0-12% under every attack. TAR raises the cost of the attack it was trained
+against from about 10 to more than 30 steps, and partly protects facts it never saw (B2: 0.24 at
+10 steps). But a longer run of the same attack, or a slightly different one (higher learning rate,
+larger rank), restores the associations within 30-120 steps, as reported for TAR at scale (Qi et
+al. 2024). Tamper resistance is specific to the attack it simulates; the facts are still stored.
+
 ## 6. What failed, and what each failure taught
 
 | attempt | outcome | lesson |
@@ -1029,6 +1059,7 @@ Figure 3 and the README use that maximum.
 | capital-targeted excision, association attribution | reasoning collapses at 2% while capitals fall by 0.10 | the associations are read out by the circuits that do in-context reasoning; entangled at the neuron level |
 | RMU unlearning, forget in plain text / retain in chat | every probe at chance, including untargeted animals; plain-text loss 4.4 -> 9.1 | the unlearner learned the format, not the facts; forget and retain sets must share formats, and every unlearning claim needs a format control |
 | RMU unlearning, balanced formats | associations to chance, but in-context lookups of the same facts 1.00 -> 0.45, and a relearning attack on other facts restores held-out associations 0.06 -> 0.70-0.91 | representation-level unlearning cannot separate recalling a fact from reading it, and it is suppression, not erasure |
+| tamper-resistant training (first-order TAR) on the unlearned model | the trained-against attack needs 30-120 steps instead of 10, but an attack with a higher learning rate and rank restores the facts in 30 | resistance is specific to the simulated attack; the facts remain in the weights |
 | iterative excision, first run | crashed at the start of its second round (merged PEFT weights had `requires_grad=False`, so attribution had no graph) | fixed in `kfr/strip.py`; the rerun is the reported result |
 
 Infrastructure failures (fixed, reported for reproducibility): two OOM kills from full-sequence
