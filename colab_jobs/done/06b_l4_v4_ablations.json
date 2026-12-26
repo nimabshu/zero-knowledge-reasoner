@@ -8,5 +8,10 @@
     "results/gaugecore/ss30m_gc_v4_single_ent/eval.json",
     "results/gaugecore/ss30m_gc_v4_nocopy/eval.json",
     "results/gaugecore/ss30m_gc_v4_regonly/eval.json"
-  ]
+  ],
+  "status": "error:1",
+  "returncode": 1,
+  "elapsed_seconds": 3.4,
+  "finished_utc": "2026-12-26T14:04:09.921717+00:00",
+  "log_path": "colab_jobs/logs/06b_l4_v4_ablations.log"
 }
