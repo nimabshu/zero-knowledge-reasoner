@@ -780,9 +780,263 @@ def gen_v3_logic_rich(rng: random.Random, unanswerable: bool) -> Dict:
             "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
 
 
+def _add_steps_v4(prod: int, b: int) -> str:
+    """Carry-safe place-value addition decomposition reducing all multi-digit sums to 0..9 + 0..9."""
+    ans = prod + b
+    if prod < 10 or (prod % 10 == 0 and b < 10):
+        return f"{prod} + {b} = {ans}"
+    if b >= 10:
+        b_tens = (b // 10) * 10
+        b_ones = b % 10
+        mid = prod + b_tens
+        if b_ones == 0:
+            return f"{prod} + {b} = {ans}"
+        return f"{prod} + {b} = {prod} + {b_tens} + {b_ones} = {mid} + {b_ones} = {ans}"
+    ones = prod % 10
+    base = prod - ones
+    s1 = ones + b
+    if s1 < 10:
+        return f"{prod} + {b} = {base} + {ones} + {b} = {base} + {s1} = {ans}"
+    c_tens = (s1 // 10) * 10
+    c_ones = s1 % 10
+    new_base = base + c_tens
+    if c_ones == 0:
+        return f"{prod} + {b} = {base} + {ones} + {b} = {base} + {s1} = {ans}"
+    return f"{prod} + {b} = {base} + {ones} + {b} = {base} + {s1} = {new_base} + {c_ones} = {ans}"
+
+
+def gen_v4_chain(rng: random.Random, unanswerable: bool) -> Dict:
+    """V4 open-verb fictional chains with balanced 2-hop/3-hop/4-hop distribution."""
+    hops = rng.choices([2, 3, 4], weights=[0.48, 0.37, 0.15], k=1)[0]
+    n_chains = rng.choice([2, 3])
+    ppl = rng.sample(TRAIN_PEOPLE, n_chains)
+    types = rng.sample(_V2_TYPES, hops)
+    untyped = rng.random() < 0.45
+
+    v_3p, v_base = rng.choice(_V3_OPEN_VERBS)
+    _, q_base = rng.choice(_V3_OPEN_VERBS) if rng.random() < 0.50 else (v_3p, v_base)
+    v0 = rng.choice([
+        f"{{a}} {v_3p} in {{b}}.",
+        "{a} has a home in {b}.",
+        "{a} owns a cabin in {b}.",
+        "{a} settled in {b}.",
+    ])
+    v_up = [rng.choice([
+        f"{{a}} is a {t} in {{b}}.", f"{{a}} lies in {{b}}.", f"{{a}} is in {{b}}.",
+        f"{{a}} is situated in {{b}}.", f"{{a}} sits within {{b}}.",
+        f"{{a}} belongs to {{b}}.", f"{{a}} lies within {{b}}.", f"The {t} of {{a}} is in {{b}}.",
+        f"{{a}} is a {t} located inside {{b}}.", f"{{a}} falls within {{b}}.",
+    ]) if not untyped else rng.choice([
+        "{a} lies in {b}.", "{a} is in {b}.", "{a} is situated in {b}.",
+        "{a} lies within {b}.", "{a} sits within {b}.", "{a} belongs to {b}.",
+    ]) for t in types]
+
+    chains = [[ppl[c]] + [_fict_place_v2(rng) for _ in range(hops)] for c in range(n_chains)]
+    drop_lvl = rng.randrange(hops) if unanswerable else None
+    sents, target_sents = [], []
+    for c, ch in enumerate(chains):
+        for lvl in range(hops):
+            s = (v0 if lvl == 0 else v_up[lvl - 1]).format(a=ch[lvl], b=ch[lvl + 1])
+            if c == 0 and lvl == drop_lvl:
+                continue
+            sents.append(s)
+            if c == 0:
+                target_sents.append((lvl, s))
+
+    if rng.random() < 0.45:
+        sents.extend(_gen_v2_distractor_sents(rng, rng.randint(2, 7)))
+    rng.shuffle(sents)
+
+    t_last = types[-1]
+    q = rng.choice([
+        f"Which {t_last} does {ppl[0]} {q_base} in?",
+        f"On which {t_last} does {ppl[0]} {q_base}?",
+        f"In which {t_last} does {ppl[0]} {q_base}?",
+        f"Which {t_last} contains {ppl[0]}'s home?",
+    ])
+    if unanswerable:
+        used = [s for l, s in sorted(target_sents) if l < drop_lvl]
+        tr = ("Facts used: " + (" ".join(used) if used else "none") +
+              f" Missing: the context does not link {chains[0][drop_lvl]} further.")
+        return {"family": "v4_chain", "context": " ".join(sents), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    used = [s for _, s in sorted(target_sents)]
+    ans = chains[0][-1]
+    tr = "Facts used: " + " ".join(used)
+    return {"family": "v4_chain", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
+
+
+def gen_v4_rules(rng: random.Random, unanswerable: bool) -> Dict:
+    """V4 fictional syllogisms: reachable-only unanswerable traces (`s[:drop]`), zero false-abstention overlap."""
+    depth = rng.choices([1, 2, 3], weights=[0.45, 0.35, 0.20], k=1)[0]
+    neg = rng.random() < 0.50
+    kinds = [_fict_word_v2(rng, rng.choice([1, 2])) for _ in range(depth + 1)]
+    prop = _fict_adj_v2(rng)
+    name = rng.choice(["Tibble", "Morrow", "Quince", "Bramble", "Nettle", "Sorrel", "Wren", "Pell"])
+
+    s = [f"{name} is {article(kinds[0])} {kinds[0]}."]
+    for k in range(depth):
+        a, b = kinds[k], kinds[k + 1]
+        s.append(rng.choice([
+            f"All {plural(a)} are {plural(b)}.",
+            f"Every {a} is {article(b)} {b}.",
+            f"Every {a} counts as {article(b)} {b}.",
+            f"Each {a} is a kind of {b}.",
+            f"Anything that is {article(a)} {a} is also {article(b)} {b}.",
+        ]))
+    last = kinds[depth]
+    if neg:
+        s.append(rng.choice([
+            f"No {plural(last)} are {prop}.",
+            f"No {last} is {prop}.",
+            f"Nothing that is {article(last)} {last} is {prop}.",
+        ]))
+    else:
+        s.append(rng.choice([
+            f"All {plural(last)} are {prop}.",
+            f"Every {last} is {prop}.",
+            f"Anything that is {article(last)} {last} is {prop}.",
+        ]))
+
+    dk = [_fict_word_v2(rng, rng.choice([1, 2])) for _ in range(2)]
+    dname = rng.choice(["Pip", "Sable", "Fig", "Dune", "Ember", "Rook"])
+    if rng.random() < 0.50:
+        dprop = _fict_adj_v2(rng)
+        while dprop == prop:
+            dprop = _fict_adj_v2(rng)
+        dneg = rng.random() < 0.50
+    else:
+        dprop = prop
+        dneg = not neg
+    d_end = (
+        rng.choice([f"No {plural(dk[1])} are {dprop}.", f"No {dk[1]} is {dprop}."])
+        if dneg
+        else rng.choice([f"All {plural(dk[1])} are {dprop}.", f"Every {dk[1]} is {dprop}."])
+    )
+    dist = [
+        f"{dname} is {article(dk[0])} {dk[0]}.",
+        rng.choice([f"All {plural(dk[0])} are {plural(dk[1])}.", f"Every {dk[0]} is {article(dk[1])} {dk[1]}."]),
+        d_end,
+    ]
+    if rng.random() < 0.35:
+        dist.extend(_gen_v2_distractor_sents(rng, rng.randint(2, 5)))
+
+    q = f"Is {name} {prop}?"
+    if unanswerable:
+        drop = rng.randrange(1, len(s))
+        ctx_s = [t for k, t in enumerate(s) if k != drop] + dist
+        rng.shuffle(ctx_s)
+        # Strictly quote ONLY reachable facts before the missing link (never trailing disconnected sentences!)
+        reach = s[:drop]
+        tr = ("Facts used: " + (" ".join(reach) if reach else "none") +
+              f" Missing: the context does not link {kinds[drop - 1]} to {prop}.")
+        return {"family": "v4_rules", "context": " ".join(ctx_s), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    all_s = s + dist
+    rng.shuffle(all_s)
+    ans = "no" if neg else "yes"
+    tr = "Facts used: " + " ".join(s) + f" So {name} is {'not ' if neg else ''}{prop}."
+    return {"family": "v4_rules", "context": " ".join(all_s), "question": q,
+            "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
+
+
+def gen_v4_arith(rng: random.Random, unanswerable: bool) -> Dict:
+    """V4 fictional unit conversions with guaranteed step-by-step mul AND place-value addition decomposition."""
+    traingen.ARITH_STEPS = True
+    p1, p2 = rng.sample(TRAIN_PEOPLE, 2)
+    u1 = _fict_word_v2(rng, rng.choice([1, 2]))
+    u2 = _fict_word_v2(rng, rng.choice([1, 2]))
+    while u2 == u1:
+        u2 = _fict_word_v2(rng, 2)
+
+    a = rng.randint(2, 9)
+    k = rng.choice([rng.randint(3, 15), rng.randint(3, 15), rng.choice([10, 12, 20, 24, 30, 60, 100])])
+    b = rng.randint(1, min(k - 1, 15))
+    c2 = rng.randint(2, 9)
+    u2_b = u2 if b == 1 else plural(u2)
+    noun = rng.choice(["task", "job", "craft", "trip", "chore", "build", "plan", "quest"])
+
+    s_act = rng.choice([
+        f"{p1} used {a} {plural(u1)} and {b} {u2_b} on a {noun}.",
+        f"{p1} ran for {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} stayed for {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} logged {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} gathered {a} {plural(u1)} and {b} loose {u2_b}.",
+        f"{p1} packed {a} {plural(u1)} and {b} extra {u2_b} for a {noun}.",
+    ])
+    s_conv = rng.choice([
+        f"One {u1} equals {k} {plural(u2)}.",
+        f"{article(u1).capitalize()} {u1} contains {k} {plural(u2)}.",
+        f"There are {k} {plural(u2)} in one {u1}.",
+        f"Each {u1} is made of {k} {plural(u2)}.",
+    ])
+    s_dist = rng.choice([
+        f"{p2} used {c2} {plural(u1)} on a separate {noun}.",
+        f"{p2} put in {c2} {plural(u1)} on a different {noun}.",
+    ])
+    q = rng.choice([
+        f"How many {plural(u2)} did {p1} use on the {noun} in total?",
+        f"How many {plural(u2)} did {p1} put in on the {noun} in total?",
+        f"How many {plural(u2)} does {p1} have altogether?",
+        f"How many {plural(u2)} did {p1} log in total?",
+    ])
+
+    if unanswerable:
+        sents = [s_act, s_dist]
+        rng.shuffle(sents)
+        tr = f"Facts used: {s_act} Missing: the context does not say how many {plural(u2)} make one {u1}."
+        return {"family": "v4_arith", "context": " ".join(sents), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    sents = [s_act, s_conv, s_dist]
+    rng.shuffle(sents)
+    prod = a * k
+    ans = prod + b
+    comp = f" Compute: {traingen.mul_steps(a, k)}; {_add_steps_v4(prod, b)}."
+    tr = f"Facts used: {s_act} {s_conv}{comp}"
+    return {"family": "v4_arith", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": str(ans), "target": f"{tr} Answer: {ans}"}
+
+
+def gen_v4_math_drill(rng: random.Random) -> Dict:
+    """Pure abstract digit scratchpad with guaranteed step-by-step mul AND place-value addition."""
+    traingen.ARITH_STEPS = True
+    a = rng.randint(2, 9)
+    k = rng.choice([rng.randint(2, 9), rng.randint(3, 15), rng.choice([10, 12, 20, 24, 30, 60, 100])])
+    b = rng.randint(1, min(k - 1, 15) if k > 2 else 9)
+    prod = a * k
+    ans = prod + b
+    s = f"Compute {a} x {k} + {b}."
+    q = "What is the total?"
+    tr = f"Facts used: {s} Compute: {traingen.mul_steps(a, k)}; {_add_steps_v4(prod, b)}."
+    return {"family": "v4_math", "context": s, "question": q,
+            "trace": tr, "answer": str(ans), "target": f"{tr} Answer: {ans}"}
+
+
 def sample_episode(rng: random.Random, track: str, p_unans: float, p_closed: float) -> Dict:
     if track == "v1":
         return traingen.sample(rng, p_unans=p_unans, p_closed=p_closed)
+
+    if track == "v4":
+        r = rng.random()
+        if r < p_closed:
+            return gen_v2_closed_fictional(rng)
+        r2 = rng.random()
+        unans = rng.random() < p_unans
+        if r2 < 0.22:
+            return gen_v4_chain(rng, unans)
+        if r2 < 0.42:
+            return gen_v4_rules(rng, unans)
+        if r2 < 0.62:
+            return gen_v4_arith(rng, unans)
+        if r2 < 0.77:
+            return gen_v4_math_drill(rng)
+        if r2 < 0.88:
+            return gen_v2_lookup_paraphrase(rng, unans)
+        return gen_v3_logic_rich(rng, unans)
 
     if track == "v3":
         r = rng.random()
@@ -909,7 +1163,7 @@ def encode_item_for_mode(item: Dict, mode: str, tok, model, max_len: int):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["std", "kllm", "gaugecore"], required=True)
-    ap.add_argument("--track", choices=["v1", "v2", "v3"], default="v1")
+    ap.add_argument("--track", choices=["v1", "v2", "v3", "v4"], default="v1")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--base", default="SimpleStories/SimpleStories-30M")
     ap.add_argument("--router_ckpt", default="checkpoints/sym_router_ss30m.pt")
@@ -939,6 +1193,8 @@ def main():
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
+    if torch.cuda.is_available():
+        torch.set_float32_matmul_precision("high")
     traingen.ARITH_STEPS = True
     traingen.UNTYPED_P = args.untyped_p
     torch.manual_seed(args.seed)
@@ -966,7 +1222,8 @@ def main():
         P(f"=== EVAL_ONLY {args.tag} | mode={args.mode} eval_n={args.eval_n} device={device} ===")
     else:
         P(f"=== TRAIN {args.tag} | mode={args.mode} track={args.track} steps={args.steps} bs={args.bs} seed={args.seed} resume={args.resume} device={device} ===")
-        pool_path = f"checkpoints/pool_{args.track}_n{args.pool_size}_s0.pt"
+        base_slug = "" if args.base == "SimpleStories/SimpleStories-30M" else "_" + args.base.split("/")[-1].lower().replace("-", "_")
+        pool_path = f"checkpoints/pool_{args.track}_n{args.pool_size}_s0{base_slug}.pt"
         pool = build_or_load_pool(
             pool_path, args.pool_size, args.track, 0, args.p_unans, args.p_closed,
             router, prefix_enc, tok_r, device,

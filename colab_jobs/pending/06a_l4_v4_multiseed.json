@@ -1,0 +1,8 @@
+{
+  "job_id": "06a_l4_v4_multiseed",
+  "cmd": "python scripts/train_gauge_lm.py --mode gaugecore --track v4 --tag ss30m_gc_v4_s1 --seed 1 --steps 2500 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save && python scripts/train_gauge_lm.py --mode gaugecore --track v4 --tag ss30m_gc_v4_s2 --seed 2 --steps 2500 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save",
+  "result_paths": [
+    "results/gaugecore/ss30m_gc_v4_s1/eval.json",
+    "results/gaugecore/ss30m_gc_v4_s2/eval.json"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "job_id": "04_l4_gc_v4_3000_audit_stress",
+  "cmd": "python scripts/train_gauge_lm.py --mode gaugecore --track v4 --tag ss30m_gc_v4_gpu --steps 3000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save && python scripts/audit_gauge_lm.py --ckpt checkpoints/ss30m_gc_v4_gpu --tag ss30m_gc_v4_gpu --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_gc_v4_gpu --tag ss30m_gc_v4_gpu --n_pw 25 --n_hay 20 --n_depth 20",
+  "result_paths": [
+    "results/gaugecore/ss30m_gc_v4_gpu/eval.json",
+    "results/gaugecore/ss30m_gc_v4_gpu/train.log",
+    "results/gaugecore_audit/ss30m_gc_v4_gpu.json",
+    "results/gaugecore_stress/ss30m_gc_v4_gpu.json"
+  ]
+}
