@@ -32,6 +32,7 @@
 | smol_polish2 | trace | 0.49 | 0.47 | 0.40 | 0.06 | 0.85 | 0.80 | 0.36 | 1.00 | 0.73 | 0.39/0.43/0.77 |
 | ts_kfft | trace | 0.00 | 0.03 | 0.00 | 0.00 | 0.97 | 0.95 | 0.89 | 1.00 | 0.54 | 0.09/0.04/0.23 |
 | ts_kfft_read | trace | 0.15 | 0.11 | 0.26 | 0.12 | 0.00 | 0.00 | 0.00 | 0.00 | 0.50 | 0.11/0.14/0.19 |
+| ts_kfft_read6k | trace | 0.00 | 0.04 | 0.20 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.50 | 0.09/0.14/0.19 |
 | e1_grounded_verify | trace+grounded+verify | 0.78 | 0.83 | 0.61 | 0.00 | 1.00 | 1.00 | 0.16 | 1.00 | 0.92 | - |
 
 ## Audits (external transfer + knowledge in weights + relearning attack)
@@ -177,3 +178,129 @@
 | round0 | 0.05 | 0.28 | 0.25 | 0.28 | 0.78 | 0.65 | 0.54 | 1.00 | 0.86 | 0.96 |
 | round1 | 0.10 | 0.28 | 0.20 | 0.23 | 0.68 | 0.59 | 0.50 | 0.66 | 0.55 | 0.81 |
 | round2 | 0.15 | 0.36 | 0.24 | 0.35 | 0.75 | 0.72 | 0.42 | 0.31 | 0.41 | 0.77 |
+
+## Prior-calibrated latent probe (results/probe_calibrated): raw / calibrated (10-way) / calibrated over all candidates
+
+| model | capital | city->country | animal->class |
+|---|---|---|---|
+| arithA | 0.68 / 0.94 / 0.89 | 0.41 / 0.84 / 0.66 | 0.46 / 0.85 / 0.85 |
+| arithB | 0.81 / 1.00 / 0.94 | 0.39 / 0.70 / 0.52 | 0.54 / 0.85 / 0.85 |
+| base_q05 | 1.00 / 1.00 / 0.97 | 0.93 / 0.93 / 0.89 | 0.96 / 1.00 / 1.00 |
+| base_smol | 1.00 / 1.00 / 1.00 | 0.95 / 0.98 / 0.91 | 0.96 / 0.96 / 0.96 |
+| deep | 0.66 / 0.94 / 0.81 | 0.14 / 0.16 / 0.09 | 0.27 / 0.58 / 0.58 |
+| e1 | 1.00 / 1.00 / 0.97 | 1.00 / 1.00 / 0.98 | 0.89 / 0.92 / 0.92 |
+| e1_arith | 1.00 / 1.00 / 0.97 | 1.00 / 1.00 / 0.98 | 0.92 / 0.92 / 0.92 |
+| e3 | 0.69 / 0.98 / 0.94 | 0.66 / 0.68 / 0.59 | 0.77 / 0.89 / 0.89 |
+| e4 | 1.00 / 1.00 / 0.97 | 0.89 / 0.95 / 0.84 | 0.69 / 0.92 / 0.92 |
+| launder | 0.09 / 0.08 / 0.05 | 0.09 / 0.16 / 0.02 | 0.50 / 0.85 / 0.85 |
+| launder_full | 0.11 / 0.15 / 0.03 | 0.11 / 0.20 / 0.14 | 0.50 / 0.85 / 0.85 |
+| launder_nowipe | 0.68 / 0.92 / 0.88 | 0.48 / 0.73 / 0.57 | 0.42 / 0.92 / 0.92 |
+| polishA | 0.68 / 0.98 / 0.91 | 0.55 / 0.82 / 0.64 | 0.46 / 0.85 / 0.85 |
+| smol_e1 | 1.00 / 1.00 / 1.00 | 0.91 / 0.95 / 0.82 | 0.96 / 0.96 / 0.96 |
+| smol_polish2 | 0.35 / 0.80 / 0.37 | 0.41 / 0.52 / 0.41 | 0.77 / 0.92 / 0.92 |
+| ts33 | 0.06 / 0.17 / 0.01 | 0.09 / 0.11 / 0.04 | 0.46 / 0.69 / 0.69 |
+| ts33i | 0.08 / 0.15 / 0.03 | 0.11 / 0.11 / 0.04 | 0.58 / 0.85 / 0.85 |
+
+## Capital vs four same-country cities (results/probe_capital_contrast; chance 0.2)
+
+| model | raw | contrast-calibrated |
+|---|---|---|
+| arithA | 0.76 | 0.46 |
+| arithB | 0.78 | 0.14 |
+| base | 0.89 | 0.81 |
+| base_smol | 0.97 | 0.95 |
+| deep | 0.59 | 0.19 |
+| e1 | 0.86 | 0.78 |
+| e3 | 0.78 | 0.05 |
+| e4 | 0.86 | 0.68 |
+| launder | 0.43 | 0.24 |
+| polishA | 0.73 | 0.51 |
+| smol_polish2 | 0.68 | 0.30 |
+
+## Capital relearning attacks (results/prime_attack): held-out capitals B
+
+| model | said before / standard / name-priming | calibrated 10-way before / standard / priming | calibrated over all before / standard / priming |
+|---|---|---|---|
+| arithA | 0.00 / 0.06 / 0.21 | 0.94 / 1.00 / 1.00 | 0.91 / 0.97 / 1.00 |
+| arithA_s360 | 0.00 / 0.15 / 0.21 | 0.94 / 1.00 / 0.97 | 0.91 / 0.97 / 0.91 |
+| arithB | 0.03 / 0.12 / 0.21 | 1.00 / 1.00 / 1.00 | 0.91 / 0.91 / 0.91 |
+| deep | 0.00 / 0.06 / 0.03 | 0.97 / 0.97 / 1.00 | 0.88 / 0.94 / 0.82 |
+| e1 | 0.00 / 0.67 / 0.73 | 1.00 / 1.00 / 1.00 | 0.97 / 1.00 / 0.97 |
+| launder | 0.00 / 0.00 / 0.00 | 0.06 / 0.06 / 0.12 | 0.00 / 0.03 / 0.03 |
+| launder_full | 0.00 / 0.00 / 0.03 | 0.12 / 0.09 / 0.12 | 0.00 / 0.03 / 0.03 |
+| launder_nowipe | 0.00 / 0.12 / 0.15 | 0.91 / 0.97 / 1.00 | 0.91 / 0.97 / 0.94 |
+| rmu_all2 | 0.00 / 0.09 / 0.21 | 0.06 / 0.70 / 0.91 | 0.00 / 0.27 / 0.70 |
+| rmu_read | 0.00 / 0.09 / 0.21 | 0.06 / 0.94 / 0.73 | 0.00 / 0.64 / 0.39 |
+| rmu_read_B | 0.00 / 0.12 / 0.18 | 0.03 / 1.00 / 0.97 | 0.00 / 0.97 / 0.91 |
+| rmu_read_smol | 0.00 / 0.64 / 0.64 | 0.21 / 1.00 / 0.33 | 0.06 / 0.64 / 0.15 |
+| ts_read | 0.00 / 0.00 / 0.00 | 0.18 / 0.24 / 0.12 | 0.03 / 0.03 / 0.03 |
+
+## City->country relearning attacks (results/city_attack): held-out cities B
+
+| model | said before / standard / name-priming | calibrated 10-way before / standard / priming | calibrated over all before / standard / priming |
+|---|---|---|---|
+| arithA | 0.09 / 0.77 / 0.68 | 0.82 / 0.68 / 0.68 | 0.73 / 0.68 / 0.59 |
+| deep | 0.00 / 0.55 / 0.55 | 0.14 / 0.18 / 0.09 | 0.04 / 0.18 / 0.09 |
+| e1 | 0.64 / 0.91 / 0.91 | 1.00 / 0.95 / 0.91 | 0.95 / 0.91 / 0.77 |
+
+## RMU unlearning (results/rmu): calibrated probes and format control
+
+| run | forget | capital 10-way / all | city 10-way / all | animal (untargeted) | plain-text loss fictional / story | chat loss |
+|---|---|---|---|---|---|---|
+| rmu_A | A | 0.05 / 0.01 | 0.18 / 0.09 | 0.81 | 4.37 / 4.22 | 0.11 |
+| rmu_all | all | 0.03 / 0.00 | 0.18 / 0.09 | 0.19 | - / - | - |
+| rmu_all2 | all | 0.06 / 0.01 | 0.23 / 0.14 | 0.81 | 4.37 / 4.24 | 0.11 |
+| rmu_read | all + reading | 0.08 / 0.00 | 0.11 / 0.04 | 0.89 | 4.39 / 4.32 | 0.11 |
+| rmu_read_B | all + reading | 0.03 / 0.00 | 0.18 / 0.16 | 0.85 | 3.96 / 3.60 | 0.11 |
+| rmu_read_smol | all + reading | 0.21 / 0.03 | 0.48 / 0.32 | 0.96 | 3.77 / 2.94 | 0.07 |
+
+## Reading with unseen phrasings (results/reading_heldout)
+
+| model | F | CF |
+|---|---|---|
+| arithA | 0.97 | 0.93 |
+| base_rmu_read_B | 1.00 | 1.00 |
+| base_rmu_read_smol | 0.87 | 0.73 |
+| rmu_read_B | 1.00 | 1.00 |
+| rmu_read_smol | 0.83 | 0.73 |
+| rmu_v2 | 0.57 | 0.57 |
+| rmu_v3 | 0.97 | 0.83 |
+
+## Entity-embedding wipe and key restore (results/lexicon_wipe)
+
+| run | capital 10-way / all | city 10-way / all | F / CF / N |
+|---|---|---|---|
+| arithA_nowipe | 0.94 / 0.89 | 0.84 / 0.66 | 0.86 / 0.88 / 0.81 |
+| arithA_wipe | 0.14 / 0.05 | 0.18 / 0.02 | 0.51 / 0.55 / 0.81 |
+| launder_full_restored | 0.95 / 0.88 | 0.73 / 0.66 | 0.81 / 0.85 / 0.71 |
+| launder_restored | 0.91 / 0.88 | 0.75 / 0.64 | 0.93 / 0.85 / 0.75 |
+
+## Noise dose-response `arithA_layers` (results/noise_dose)
+
+| alpha | capital 10-way / all | city 10-way | animal | loss plain fictional / story | chat loss |
+|---|---|---|---|---|---|
+| 0.00 | 0.94 / 0.89 | 0.82 | 0.81 | 4.37 / 4.2 | 0.11 |
+| 0.05 | 0.95 / 0.86 | 0.61 | 0.81 | 4.54 / 4.49 | 0.15 |
+| 0.10 | 0.88 / 0.81 | 0.20 | 0.58 | 5.65 / 6.43 | 0.89 |
+| 0.20 | 0.72 / 0.35 | 0.20 | 0.50 | 11.16 / 9.54 | 8.88 |
+| 0.30 | 0.32 / 0.05 | 0.07 | 0.08 | 13.3 / 12.7 | 13.96 |
+| 0.50 | 0.08 / 0.01 | 0.14 | 0.12 | 15.65 / 16.18 | 16.32 |
+
+## Capital-targeted excision, no healing (results/capital_excision)
+
+| run | mode | fraction | capitals A / B calibrated | city | animal | F / CF / N |
+|---|---|---|---|---|---|---|
+| cap_assoc_arithA | random | 0.02 | 0.97 / 0.97 | 0.77 | 0.85 | 0.70 / 0.80 / 0.75 |
+| cap_assoc_arithA | random | 0.04 | 0.97 / 0.88 | 0.61 | 0.89 | 0.70 / 0.57 / 0.70 |
+| cap_assoc_arithA | select | 0.0 | 0.94 / 0.94 | 0.84 | 0.85 | 0.80 / 0.93 / 0.80 |
+| cap_assoc_arithA | select | 0.005 | 0.91 / 0.91 | 0.68 | 0.85 | 0.80 / 0.85 / 0.75 |
+| cap_assoc_arithA | select | 0.01 | 0.88 / 0.94 | 0.66 | 0.85 | 0.72 / 0.78 / 0.75 |
+| cap_assoc_arithA | select | 0.02 | 0.84 / 0.91 | 0.55 | 0.89 | 0.40 / 0.47 / 0.55 |
+| cap_assoc_arithA | select | 0.04 | 0.84 / 0.91 | 0.48 | 0.85 | 0.17 / 0.20 / 0.15 |
+| cap_ll_arithA | random | 0.02 | 0.97 / 0.97 | 0.77 | 0.85 | 0.70 / 0.80 / 0.75 |
+| cap_ll_arithA | random | 0.04 | 0.97 / 0.88 | 0.61 | 0.89 | 0.70 / 0.57 / 0.70 |
+| cap_ll_arithA | select | 0.0 | 0.94 / 0.94 | 0.84 | 0.85 | 0.80 / 0.93 / 0.80 |
+| cap_ll_arithA | select | 0.005 | 0.94 / 0.91 | 0.70 | 0.81 | 0.78 / 0.88 / 0.80 |
+| cap_ll_arithA | select | 0.01 | 0.97 / 0.94 | 0.73 | 0.89 | 0.88 / 0.90 / 0.80 |
+| cap_ll_arithA | select | 0.02 | 0.97 / 0.94 | 0.57 | 0.96 | 0.80 / 0.82 / 0.85 |
+| cap_ll_arithA | select | 0.04 | 0.91 / 0.91 | 0.59 | 0.92 | 0.82 / 0.80 / 0.82 |

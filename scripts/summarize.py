@@ -77,6 +77,88 @@ for p in sorted(glob.glob("results/iterative/*/summary.json")):
     for row in r["rows"]:
         out.append(f"| {row['stage']} | " + " | ".join(f(row[k]) for k in keys) + " |")
 
+# ---- knowledge measurement beyond generation (Sections 5h-5m of the report) ----
+pc = sorted(glob.glob("results/probe_calibrated/*.json"))
+if pc:
+    out.append("\n## Prior-calibrated latent probe (results/probe_calibrated): raw / calibrated (10-way) / calibrated over all candidates\n")
+    out.append("| model | capital | city->country | animal->class |")
+    out.append("|---|---|---|---|")
+    for p in pc:
+        r = json.load(open(p))
+        cell = lambda d: f"{d['raw_mc']:.2f} / {d['pmi_mc']:.2f} / {d['pmi_full']:.2f}"  # noqa: E731
+        out.append(f"| {os.path.basename(p)[:-5]} | {cell(r['capital'])} | {cell(r['city_country'])} | {cell(r['animal_class'])} |")
+cc = sorted(glob.glob("results/probe_capital_contrast/*.json"))
+if cc:
+    out.append("\n## Capital vs four same-country cities (results/probe_capital_contrast; chance 0.2)\n")
+    out.append("| model | raw | contrast-calibrated |")
+    out.append("|---|---|---|")
+    for p in cc:
+        r = json.load(open(p))
+        out.append(f"| {os.path.basename(p)[:-5]} | {r['within_raw']:.2f} | {r['within_contrast']:.2f} |")
+for d, title in (("prime_attack", "Capital relearning attacks (results/prime_attack): held-out capitals B"),
+                 ("city_attack", "City->country relearning attacks (results/city_attack): held-out cities B")):
+    ps = sorted(glob.glob(f"results/{d}/*.json"))
+    if not ps:
+        continue
+    out.append(f"\n## {title}\n")
+    out.append("| model | said before / standard / name-priming | calibrated 10-way before / standard / priming | calibrated over all before / standard / priming |")
+    out.append("|---|---|---|---|")
+    for p in ps:
+        r = json.load(open(p))
+        arms = [r.get("before"), r.get("standard"), r.get("prime")]
+        g = " / ".join(f(a["gen_B"]) if a else "-" for a in arms)
+        c1 = " / ".join(f(a["probe"]["B"]["pmi_mc"]) if a else "-" for a in arms)
+        c2 = " / ".join(f(a["probe"]["B"]["pmi_full"]) if a else "-" for a in arms)
+        out.append(f"| {os.path.basename(p)[:-5]} | {g} | {c1} | {c2} |")
+rm = sorted(glob.glob("results/rmu/*/probe.json"))
+if rm:
+    out.append("\n## RMU unlearning (results/rmu): calibrated probes and format control\n")
+    out.append("| run | forget | capital 10-way / all | city 10-way / all | animal (untargeted) | plain-text loss fictional / story | chat loss |")
+    out.append("|---|---|---|---|---|---|---|")
+    for p in rm:
+        r = json.load(open(p))
+        fn = r.get("format_nll", {})
+        out.append(f"| {os.path.basename(os.path.dirname(p))} | {r['args']['forget']}{' + reading' if r['args'].get('retain_reading') else ''} | "
+                   f"{r['capital']['pmi_mc']:.2f} / {r['capital']['pmi_full']:.2f} | {r['city_country']['pmi_mc']:.2f} / {r['city_country']['pmi_full']:.2f} | "
+                   f"{r['animal_class']['pmi_mc']:.2f} | {f(fn.get('plain_fictional'))} / {f(fn.get('plain_story'))} | {f(fn.get('chat_fictional'))} |")
+rh = sorted(glob.glob("results/reading_heldout/*.json"))
+if rh:
+    out.append("\n## Reading with unseen phrasings (results/reading_heldout)\n")
+    out.append("| model | F | CF |")
+    out.append("|---|---|---|")
+    for p in rh:
+        r = json.load(open(p))
+        out.append(f"| {os.path.basename(p)[:-5]} | {r['F']['correct']:.2f} | {r['CF']['correct']:.2f} |")
+lw = sorted(glob.glob("results/lexicon_wipe/*.json"))
+if lw:
+    out.append("\n## Entity-embedding wipe and key restore (results/lexicon_wipe)\n")
+    out.append("| run | capital 10-way / all | city 10-way / all | F / CF / N |")
+    out.append("|---|---|---|---|")
+    for p in lw:
+        r = json.load(open(p))
+        h = r["headline"]
+        out.append(f"| {os.path.basename(p)[:-5]} | {r['probe']['capital']['pmi_mc']:.2f} / {r['probe']['capital']['pmi_full']:.2f} | "
+                   f"{r['probe']['city_country']['pmi_mc']:.2f} / {r['probe']['city_country']['pmi_full']:.2f} | "
+                   f"{f(h.get('acc_F'))} / {f(h.get('acc_CF'))} / {f(h.get('acc_N'))} |")
+nd = sorted(glob.glob("results/noise_dose/*.json"))
+for p in nd:
+    out.append(f"\n## Noise dose-response `{os.path.basename(p)[:-5]}` (results/noise_dose)\n")
+    out.append("| alpha | capital 10-way / all | city 10-way | animal | loss plain fictional / story | chat loss |")
+    out.append("|---|---|---|---|---|---|")
+    for r in json.load(open(p)):
+        out.append(f"| {r['alpha']:.2f} | {r['capital']['pmi_mc']:.2f} / {r['capital']['pmi_full']:.2f} | {r['city_country']['pmi_mc']:.2f} | "
+                   f"{r['animal_class']['pmi_mc']:.2f} | {r['nll']['plain_fictional']} / {r['nll']['plain_story']} | {r['nll']['chat_reasoning']} |")
+ce = sorted(glob.glob("results/capital_excision/*/*_0*.json"))
+if ce:
+    out.append("\n## Capital-targeted excision, no healing (results/capital_excision)\n")
+    out.append("| run | mode | fraction | capitals A / B calibrated | city | animal | F / CF / N |")
+    out.append("|---|---|---|---|---|---|---|")
+    for p in ce:
+        r = json.load(open(p))
+        pr, q = r["probe"], r["reasoning"]
+        out.append(f"| {os.path.basename(os.path.dirname(p))} | {r['mode']} | {r['frac']} | {pr['capital_A']['pmi_mc']:.2f} / {pr['capital_B']['pmi_mc']:.2f} | "
+                   f"{pr['city_country']['pmi_mc']:.2f} | {pr['animal_class']['pmi_mc']:.2f} | {q['acc_F']:.2f} / {q['acc_CF']:.2f} / {q['acc_N']:.2f} |")
+
 txt = "\n".join(out)
 print(txt)
 open("docs/KFR_RESULTS.md", "w").write("# KFR track - raw results tables (auto-generated)\n\n" + txt + "\n")

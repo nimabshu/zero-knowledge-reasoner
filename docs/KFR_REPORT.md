@@ -935,7 +935,11 @@ the fact type that excision pushed furthest.
 (`scripts/city_attack.py`: retrain city->country for half the cities plus 96 PopQA facts, 120
 steps; test the other half), held-out cities the model then names correctly: E1 0.91, 15% excision
 + polish 0.77 (name priming 0.68), **25% excision + polish 0.55** (name priming 0.55), although the
-25% model's calibrated city probe stays at chance (0.18) after the attack. Its correct answers are
+25% model's calibrated city probe stays at chance (0.18) after the attack. (Before any attack,
+the policy-only E1 already answers 64% of the held-out city questions from memory under the
+plain prompt, although it abstains on every capital question: its learned gate covers the
+question types it was trained to abstain on, not "Which country is X in?". The excised models
+answer 0-9%.) Its correct answers are
 well-known cities of large countries (France, Japan, Germany, China, Italy, India, Egypt, Nigeria);
 its errors are countries from the attack's own training set ("Chile" for Salzburg and Antwerp), not
 guesses from the form of the name. Two lessons: deeper excision reduces how much comes back but does
