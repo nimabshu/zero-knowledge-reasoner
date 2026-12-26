@@ -1288,9 +1288,266 @@ def gen_v5_logic(rng: random.Random, unanswerable: bool) -> Dict:
             "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
 
 
+def gen_v6_arith(rng: random.Random, unanswerable: bool) -> Dict:
+    """V6 fictional unit conversions: adds 'One X is R Y.' phrasing (0% real units)."""
+    traingen.ARITH_STEPS = True
+    p1, p2 = rng.sample(TRAIN_PEOPLE, 2)
+    u1 = _fict_word_v2(rng, rng.choice([1, 2]))
+    u2 = _fict_word_v2(rng, rng.choice([1, 2]))
+    while u2 == u1:
+        u2 = _fict_word_v2(rng, 2)
+
+    a = rng.randint(2, 9)
+    k = rng.choice([rng.randint(3, 15), rng.randint(3, 15), rng.choice([10, 12, 20, 24, 30, 60, 100])])
+    b = rng.randint(1, min(k - 1, 15))
+    c2 = rng.randint(2, 9)
+    u2_b = u2 if b == 1 else plural(u2)
+    noun = rng.choice(["task", "job", "craft", "trip", "chore", "build", "plan", "quest"])
+
+    s_act = rng.choice([
+        f"{p1} used {a} {plural(u1)} and {b} {u2_b} on a {noun}.",
+        f"{p1} ran for {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} stayed for {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} logged {a} {plural(u1)} and {b} {u2_b} in total on a {noun}.",
+        f"{p1} gathered {a} {plural(u1)} and {b} loose {u2_b}.",
+        f"{p1} packed {a} {plural(u1)} and {b} extra {u2_b} for a {noun}.",
+    ])
+    s_conv = rng.choice([
+        f"One {u1} is {k} {plural(u2)}.",
+        f"One {u1} is {k} {plural(u2)}.",
+        f"One {u1} equals {k} {plural(u2)}.",
+        f"{article(u1).capitalize()} {u1} contains {k} {plural(u2)}.",
+        f"There are {k} {plural(u2)} in one {u1}.",
+        f"Each {u1} is made of {k} {plural(u2)}.",
+    ])
+    s_dist = rng.choice([
+        f"{p2} used {c2} {plural(u1)} on a separate {noun}.",
+        f"{p2} put in {c2} {plural(u1)} on a different {noun}.",
+    ])
+    q = rng.choice([
+        f"How many {plural(u2)} did {p1} use on the {noun} in total?",
+        f"How many {plural(u2)} did {p1} put in on the {noun} in total?",
+        f"How many {plural(u2)} does {p1} have altogether?",
+        f"How many {plural(u2)} did {p1} log in total?",
+    ])
+
+    if unanswerable:
+        sents = [s_act, s_dist]
+        rng.shuffle(sents)
+        tr = f"Facts used: {s_act} Missing: the context does not say how many {plural(u2)} make one {u1}."
+        return {"family": "v6_arith", "context": " ".join(sents), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    sents = [s_act, s_conv, s_dist]
+    rng.shuffle(sents)
+    prod = a * k
+    ans = prod + b
+    comp = f" Compute: {traingen.mul_steps(a, k)}; {_add_steps_v4(prod, b)}."
+    tr = f"Facts used: {s_act} {s_conv}{comp}"
+    return {"family": "v6_arith", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": str(ans), "target": f"{tr} Answer: {ans}"}
+
+
+def gen_v6_math_drill(rng: random.Random) -> Dict:
+    """50% full a*k+b scratchpad + 50% dense 4-equation carry-addition & mul table micro-drill."""
+    traingen.ARITH_STEPS = True
+    if rng.random() < 0.50:
+        return gen_v4_math_drill(rng)
+
+    # Dense 4-equation drill covering single-digit sums, 2/3-digit carry sums, and products!
+    eq_prompts, eq_steps = [], []
+    last_ans = 0
+    for idx in range(4):
+        kind = idx % 4
+        if kind == 0:
+            # 2- or 3-digit + 1..15 carry-focused sum
+            a_m = rng.randint(2, 9)
+            k_m = rng.choice([rng.randint(3, 15), 10, 12, 20, 24, 30, 60, 100])
+            prod = a_m * k_m
+            b_m = rng.randint(1, min(k_m - 1, 15))
+            eq_prompts.append(f"{prod} + {b_m}")
+            eq_steps.append(_add_steps_v4(prod, b_m))
+            last_ans = prod + b_m
+        elif kind == 1:
+            # Pure single-digit addition table (1..9 + 1..9)
+            d1, d2 = rng.randint(1, 9), rng.randint(1, 9)
+            eq_prompts.append(f"{d1} + {d2}")
+            eq_steps.append(f"{d1} + {d2} = {d1 + d2}")
+            last_ans = d1 + d2
+        elif kind == 2:
+            # Multiplication table & tens decomposition
+            a_m = rng.randint(2, 9)
+            k_m = rng.choice([rng.randint(2, 15), 12, 20, 24, 30, 60, 100])
+            eq_prompts.append(f"{a_m} x {k_m}")
+            eq_steps.append(traingen.mul_steps(a_m, k_m))
+            last_ans = a_m * k_m
+        else:
+            # Carry boundary (tens + single-digit + single-digit -> exact carry)
+            tens = rng.randint(1, 19) * 10
+            d1 = rng.randint(2, 9)
+            d2 = rng.randint(1, 9)
+            p_val = tens + d1
+            eq_prompts.append(f"{p_val} + {d2}")
+            eq_steps.append(_add_steps_v4(p_val, d2))
+            last_ans = p_val + d2
+    s = "Compute: " + "; ".join(eq_prompts) + "."
+    q = "What is the last result?"
+    tr = "Facts used: " + s + " Compute: " + "; ".join(eq_steps) + "."
+    return {"family": "v6_math", "context": s, "question": q,
+            "trace": tr, "answer": str(last_ans), "target": f"{tr} Answer: {last_ans}"}
+
+
+def gen_v6_lookup_paraphrase(rng: random.Random, unanswerable: bool) -> Dict:
+    """Diverse fictional 1-hop lookup paraphrases including passive 'is located/found/placed in' (0% benchmark vocab)."""
+    rel = rng.choice(_V2_RELS)
+    t0 = rng.choice(_V2_TYPES)
+    n_pairs = rng.randint(3, 5)
+    ents = [_fict_place_v2(rng) for _ in range(n_pairs)]
+    vals = [_fict_place_v2(rng) for _ in range(n_pairs)]
+    tpl = rng.choice([
+        f"The {rel} of {{e}} is {{v}}.",
+        f"{{v}} is the {rel} {t0} of {{e}}.",
+        f"The {rel} {t0} of {{e}} is {{v}}.",
+        f"The {rel} of {{e}} is located in {{v}}.",
+        f"The {rel} of {{e}} is found in {{v}}.",
+        f"The main {rel} of {{e}} is situated in {{v}}.",
+        f"The central {rel} of {{e}} sits in {{v}}.",
+        f"{{v}} serves as the {rel} of {{e}}.",
+    ])
+    sents = [tpl.format(e=e, v=v) for e, v in zip(ents, vals)]
+    q = rng.choice([
+        f"Which {t0} is the {rel} of {ents[0]}?",
+        f"What is the {rel} of {ents[0]}?",
+    ])
+    if unanswerable:
+        kept = sents[1:]
+        if rng.random() < 0.35:
+            kept.extend(_gen_v2_distractor_sents(rng, rng.randint(2, 6)))
+        rng.shuffle(kept)
+        tr = f"Facts used: none Missing: the context does not mention the {rel} of {ents[0]}."
+        return {"family": "v6_lookup", "context": " ".join(kept), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+    target_s = sents[0]
+    if rng.random() < 0.35:
+        sents.extend(_gen_v2_distractor_sents(rng, rng.randint(2, 6)))
+    rng.shuffle(sents)
+    tr = f"Facts used: {target_s}"
+    return {"family": "v6_lookup", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": vals[0], "target": f"{tr} Answer: {vals[0]}"}
+
+
+def gen_v6_logic(rng: random.Random, unanswerable: bool) -> Dict:
+    """V6 fictional open-world deduction (0% ProofWriter vocab): adds dead-end reachable-chain & denying-the-antecedent hard negatives + depth 3."""
+    if not unanswerable or rng.random() < 0.25:
+        return gen_v5_logic(rng, unanswerable)
+
+    # Hard-negative open-world unanswerables (75% of unanswerable logic):
+    # Mode A (50/75): x HAS a complete 1- or 2-hop chain ending at d0 != q_prop, while q_prop appears in an unsatisfied rule or on y!
+    # Mode B (25/75): Denying the antecedent: x is not a0; if someone is a0 then they are q_prop -> unknown!
+    use_the = rng.random() < 0.50
+    if use_the:
+        nouns = []
+        while len(nouns) < 4:
+            w = _fict_word_v2(rng, rng.choice([1, 2]))
+            if w not in nouns:
+                nouns.append(w)
+        x, y, z, w = [f"the {n}" for n in nouns]
+        cap = lambda s: s[0].upper() + s[1:]
+    else:
+        x, y, z, w = rng.sample(TRAIN_PEOPLE, 4)
+        cap = lambda s: s
+
+    adjs = []
+    while len(adjs) < 7:
+        a = _fict_adj_v2(rng)
+        if a not in adjs:
+            adjs.append(a)
+    a0, a1, a2, d0, d1, d2, q_prop = adjs
+    neg_stmt = rng.random() < 0.50
+
+    def _r1(src, dst):
+        return rng.choice([
+            f"All {src} people are {dst}.",
+            f"All {src} things are {dst}.",
+            f"{src.capitalize()} things are {dst}.",
+            f"If someone is {src} then they are {dst}.",
+            f"If something is {src} then it is {dst}.",
+        ])
+
+    def _r2(s_a, s_b, dst):
+        return rng.choice([
+            f"If someone is {s_a} and {s_b} then they are {dst}.",
+            f"All {s_a}, {s_b} people are {dst}.",
+            f"{s_a.capitalize()}, {s_b} things are {dst}.",
+        ])
+
+    if rng.random() < 0.67:
+        # Mode A: Dead-end reachable chain (derives a2 or d0, NEVER reaches q_prop!)
+        if rng.random() < 0.50:
+            used = [f"{cap(x)} is {a0}.", _r1(a0, a2), _r1(a2, d0)]
+            end_p = d0
+        else:
+            used = [f"{cap(x)} is {a0}.", f"{cap(x)} is {a1}.", _r2(a0, a1, a2)]
+            end_p = a2
+        # Distractors mention q_prop under an unsatisfied antecedent d1 or on another entity y!
+        cand_dist = [
+            f"{cap(y)} is {d1}.",
+            f"{cap(y)} is {q_prop}.",
+            _r1(d1, q_prop),
+            _r2(d1, d2, q_prop),
+            f"{cap(z)} is {d2}.",
+            f"{cap(z)} is not {a0}.",
+            f"{cap(w)} is {a1}.",
+            _r1(d2, d1),
+        ]
+        n_dist = rng.randint(2, 3) if rng.random() < 0.40 else rng.randint(5, len(cand_dist))
+        sents = list(used) + rng.sample(cand_dist, n_dist)
+        rng.shuffle(sents)
+        miss = f"whether {end_p} implies {q_prop}"
+    else:
+        # Mode B: Denying the antecedent (x is not a0; all a0 are q_prop -> UNKNOWN!)
+        used = [f"{cap(x)} is not {a0}."]
+        cand_dist = [
+            _r1(a0, q_prop),
+            f"{cap(y)} is {a0}.",
+            f"{cap(z)} is {d0}.",
+            _r1(d0, d1),
+            f"{cap(w)} is {d1}.",
+            _r2(a0, d0, q_prop),
+        ]
+        n_dist = rng.randint(2, len(cand_dist))
+        sents = list(used) + [cand_dist[0]] + rng.sample(cand_dist[1:], max(1, n_dist - 1))
+        rng.shuffle(sents)
+        miss = f"whether {x} is {q_prop}"
+
+    stmt = f"{cap(x)} is {'not ' if neg_stmt else ''}{q_prop}."
+    q = f'Is the statement "{stmt}" true?'
+    tr = "Facts used: " + " ".join(used) + f" Missing: the context does not say {miss}."
+    return {"family": "v6_logic", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+
 def sample_episode(rng: random.Random, track: str, p_unans: float, p_closed: float) -> Dict:
     if track == "v1":
         return traingen.sample(rng, p_unans=p_unans, p_closed=p_closed)
+
+    if track == "v6":
+        r = rng.random()
+        if r < p_closed:
+            return gen_v2_closed_fictional(rng)
+        r2 = rng.random()
+        unans = rng.random() < p_unans
+        if r2 < 0.14:
+            return gen_v4_chain(rng, unans)
+        if r2 < 0.31:
+            return gen_v4_rules(rng, unans)
+        if r2 < 0.48:
+            return gen_v6_arith(rng, unans)
+        if r2 < 0.64:
+            return gen_v6_math_drill(rng)
+        if r2 < 0.78:
+            return gen_v6_lookup_paraphrase(rng, unans)
+        return gen_v6_logic(rng, unans)
 
     if track == "v5":
         r = rng.random()
@@ -1453,7 +1710,7 @@ def encode_item_for_mode(item: Dict, mode: str, tok, model, max_len: int):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["std", "kllm", "gaugecore"], required=True)
-    ap.add_argument("--track", choices=["v1", "v2", "v3", "v4", "v5"], default="v1")
+    ap.add_argument("--track", choices=["v1", "v2", "v3", "v4", "v5", "v6"], default="v1")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--base", default="SimpleStories/SimpleStories-30M")
     ap.add_argument("--router_ckpt", default="checkpoints/sym_router_ss30m.pt")

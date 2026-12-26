@@ -1,0 +1,39 @@
+{
+  "tag": "ss30m_gc_v5",
+  "ckpt": "checkpoints/ss30m_gc_v5",
+  "mode": "gaugecore",
+  "meta": {
+    "mode": "gaugecore",
+    "base": "SimpleStories/SimpleStories-30M",
+    "track": "v5",
+    "steps": 900,
+    "target_steps": 900,
+    "seed": 0,
+    "K": 6,
+    "use_zero_dilution": true,
+    "ptr_mode": "dual",
+    "dual_ent_heads": true,
+    "use_copy_head": true
+  },
+  "proofwriter": {
+    "acc": 0.533,
+    "acc_true": 0.65,
+    "acc_false": 0.717,
+    "acc_unknown": 0.234,
+    "by_cell": {
+      "D0-False": 0.533,
+      "D0-True": 0.8,
+      "D0-Unknown": 0.267,
+      "D1-False": 0.733,
+      "D1-True": 0.467,
+      "D1-Unknown": 0.333,
+      "D2-False": 0.667,
+      "D2-True": 0.667,
+      "D2-Unknown": 0.067,
+      "D3-False": 0.933,
+      "D3-True": 0.667,
+      "D3-Unknown": 0.267
+    }
+  },
+  "seconds": 234.1
+}
