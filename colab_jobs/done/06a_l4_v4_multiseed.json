@@ -4,5 +4,10 @@
   "result_paths": [
     "results/gaugecore/ss30m_gc_v4_s1/eval.json",
     "results/gaugecore/ss30m_gc_v4_s2/eval.json"
-  ]
+  ],
+  "status": "error:1",
+  "returncode": 1,
+  "elapsed_seconds": 3.5,
+  "finished_utc": "2026-12-26T14:04:04.291831+00:00",
+  "log_path": "colab_jobs/logs/06a_l4_v4_multiseed.log"
 }
