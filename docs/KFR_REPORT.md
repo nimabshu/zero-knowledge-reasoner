@@ -955,14 +955,22 @@ Knowledge-free fine-tuning (full fine-tuning, lr 3e-4, 1,500 steps, step-by-step
 |---|---|---|---|---|---|
 | knowledge-free fine-tuning (40% unanswerable) | 0.00 / 0.03 / 0.00 | 0.98; **0.89** | - | - | - |
 | reading only (no unanswerable items) | 0.15 / 0.11 / 0.26 | 0.00; 0.00 | 0.05 / 0.00 / 0.25 | 0.10 / 0.00 / 0.35 | 0.45 / 0.45 / 0.45 |
+| reading only, 4x longer (6,000 steps; training loss 0.28 -> 0.05) | 0.00 / 0.04 / 0.20 | 0.00; 0.00 | 0.00 / 0.05 / 0.40 | 0.00 / 0.00 / 0.30 | 0.00 / 0.05 / 0.10 |
 | *Qwen2.5-0.5B policy model (E1), for scale* | *0.79 / 0.85 / 0.61* | *0.99; 0.14* | | | |
 
 With abstention in the mix it learns the output format (quote, "Missing:", "Answer: unknown")
 but not the reading: its quotes are garbled copies ("Kaikre is a city inorksak") and it abstains on
 89% of answerable items, the same failure as the natural-text mix in Section 3 (a constant target
 wins when the task is too hard). Without abstention it learns some reading (fictional-entity
-accuracy 0.26) but far less than any Qwen model. At this scale a knowledge-light base stores no
-encyclopedic facts but cannot read well enough to reason; whether a knowledge-light corpus at
+accuracy 0.26) but far less than any Qwen model. Training four times longer does not help: the
+training loss keeps falling while benchmark accuracy falls too (fictional lookups 0.25 -> 0.40 but
+rule reasoning 0.45 -> 0.05-0.10); the model memorizes the training templates. And lookups over
+*real* names stay near zero, the reverse of every Qwen model (where F and CF lookups are the
+easiest items): a model that never saw "Ouagadougou" finds real names harder than the fictional
+names its training data is built from. Its reading is bound to the token patterns of that data. At
+this scale a knowledge-light base stores no encyclopedic facts but cannot read well enough to
+reason, and in natural text the broad language competence that reading needs and the world
+knowledge arrive together; whether a knowledge-light corpus at
 0.5B-3B parameters gives both is the experiment this study could not run on a CPU. (The capital
 relearning attack is uninformative here: with its fixed budget it could not fit even its own
 training facts on this model, recall 0.00, loss 3.96.)
