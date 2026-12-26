@@ -1120,9 +1120,195 @@ def gen_v4_logic_rich(rng: random.Random, unanswerable: bool) -> Dict:
             "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
 
 
+def gen_v5_logic(rng: random.Random, unanswerable: bool) -> Dict:
+    """V5 purely fictional deduction (0% ProofWriter vocab): bare + 'The <fict>' subjects, short & long theories, bare plural rules, unary + binary verbs."""
+    use_the = rng.random() < 0.50
+    if use_the:
+        nouns = []
+        while len(nouns) < 4:
+            w = _fict_word_v2(rng, rng.choice([1, 2]))
+            if w not in nouns:
+                nouns.append(w)
+        x, y, z, w = [f"the {n}" for n in nouns]
+        cap = lambda s: s[0].upper() + s[1:]
+    else:
+        x, y, z, w = rng.sample(TRAIN_PEOPLE, 4)
+        cap = lambda s: s
+
+    adjs = []
+    while len(adjs) < 6:
+        a = _fict_adj_v2(rng)
+        if a not in adjs:
+            adjs.append(a)
+    a0, a1, a2, a3, d0, d1 = adjs
+
+    binary = rng.random() < 0.35
+    depth = rng.choices([0, 1, 2], weights=[0.40, 0.35, 0.25], k=1)[0]
+    neg_stmt = rng.random() < 0.50
+    neg_concl = rng.random() < 0.45
+    sents: List[str] = []
+    used: List[str] = []
+
+    if binary:
+        v1_3p, v1_b = rng.choice(_V4_TRANS_VERBS)
+        v2_3p, v2_b = rng.choice([v for v in _V4_TRANS_VERBS if v[0] != v1_3p])
+        if depth == 0:
+            s0 = f"{cap(x)} does not {v1_b} {y}." if neg_concl else f"{cap(x)} {v1_3p} {y}."
+            if not unanswerable:
+                sents.append(s0); used.append(s0)
+            stmt = f"{cap(x)} does not {v1_b} {y}." if neg_stmt else f"{cap(x)} {v1_3p} {y}."
+            concl_txt = f" So {x} {'does not ' + v1_b if neg_concl else v1_3p} {y}."
+            miss = f"whether {x} {v1_3p} {y}"
+        elif depth == 1:
+            if rng.random() < 0.50:
+                s0 = f"{cap(x)} {v1_3p} {y}."
+                r1 = f"If someone {v1_3p} {y} then they are {'not ' if neg_concl else ''}{a0}."
+                if unanswerable:
+                    sents.append(s0 if rng.random() < 0.5 else r1); used = list(sents); miss = f"whether {x} is {a0}"
+                else:
+                    sents.extend([s0, r1]); used.extend([s0, r1])
+                stmt = f"{cap(x)} is {'not ' if neg_stmt else ''}{a0}."
+                concl_txt = f" So {x} is {'not ' if neg_concl else ''}{a0}."
+            else:
+                s0 = f"{cap(x)} is {a0}."
+                r1 = (f"If someone is {a0} then they do not {v1_b} {y}."
+                      if neg_concl else f"If someone is {a0} then they {v1_3p} {y}.")
+                if unanswerable:
+                    sents.append(s0 if rng.random() < 0.5 else r1); used = list(sents); miss = f"whether {x} {v1_3p} {y}"
+                else:
+                    sents.extend([s0, r1]); used.extend([s0, r1])
+                stmt = f"{cap(x)} does not {v1_b} {y}." if neg_stmt else f"{cap(x)} {v1_3p} {y}."
+                concl_txt = f" So {x} {'does not ' + v1_b if neg_concl else v1_3p} {y}."
+        else:
+            s0 = f"{cap(x)} {v1_3p} {y}."
+            r1 = f"If someone {v1_3p} {y} then they are {a0}."
+            r2 = f"If someone is {a0} then they are {'not ' if neg_concl else ''}{a1}."
+            if unanswerable:
+                drop = rng.randrange(3)
+                if drop == 0:
+                    sents.extend([r1, r2]); miss = f"whether {x} {v1_3p} {y}"
+                elif drop == 1:
+                    sents.extend([s0, r2]); used.append(s0); miss = f"whether {x} is {a0}"
+                else:
+                    sents.extend([s0, r1]); used.extend([s0, r1]); miss = f"whether {a0} implies {a1}"
+            else:
+                sents.extend([s0, r1, r2]); used.extend([s0, r1, r2])
+            stmt = f"{cap(x)} is {'not ' if neg_stmt else ''}{a1}."
+            concl_txt = f" So {x} is {'not ' if neg_concl else ''}{a1}."
+        cand_dist = [
+            f"{cap(y)} {v2_3p} {z}.", f"{cap(z)} does not {v2_b} {w}.", f"{cap(w)} {v1_3p} {z}.",
+            f"{cap(y)} is {d0}.", f"{cap(z)} is {d1}.", f"{cap(w)} is not {d0}.",
+            f"If someone {v2_3p} {z} then they are {d1}.", f"{d0.capitalize()} things are {d1}.",
+        ]
+    else:
+        def _rule1(src, dst, is_neg):
+            neg_s = "not " if is_neg else ""
+            return rng.choice([
+                f"All {src} people are {neg_s}{dst}.",
+                f"All {src} things are {neg_s}{dst}.",
+                f"{src.capitalize()} people are {neg_s}{dst}.",
+                f"{src.capitalize()} things are {neg_s}{dst}.",
+                f"If someone is {src} then they are {neg_s}{dst}.",
+                f"If something is {src} then it is {neg_s}{dst}.",
+            ])
+
+        def _rule2(s_a, s_b, dst, is_neg):
+            neg_s = "not " if is_neg else ""
+            return rng.choice([
+                f"If someone is {s_a} and {s_b} then they are {neg_s}{dst}.",
+                f"If something is {s_a} and {s_b} then it is {neg_s}{dst}.",
+                f"All {s_a}, {s_b} people are {neg_s}{dst}.",
+                f"{s_a.capitalize()}, {s_b} things are {neg_s}{dst}.",
+                f"If {x} is {s_a} and {x} is {s_b} then {x} is {neg_s}{dst}.",
+            ])
+
+        if depth == 0:
+            s0 = f"{cap(x)} is {'not ' if neg_concl else ''}{a0}."
+            if not unanswerable:
+                sents.append(s0); used.append(s0)
+            q_prop = a0
+            miss = f"whether {x} is {a0}"
+        elif depth == 1:
+            if rng.random() < 0.50:
+                s0 = f"{cap(x)} is {a0}."
+                r1 = _rule1(a0, a2, neg_concl)
+                if unanswerable:
+                    sents.append(s0 if rng.random() < 0.5 else r1); used = list(sents); miss = f"whether {x} is {a2}"
+                else:
+                    sents.extend([s0, r1]); used.extend([s0, r1])
+            else:
+                s0, s1 = f"{cap(x)} is {a0}.", f"{cap(x)} is {a1}."
+                r1 = _rule2(a0, a1, a2, neg_concl)
+                if unanswerable:
+                    if rng.random() < 0.5:
+                        sents.extend([s0, r1]); used.append(s0); miss = f"whether {x} is {a1}"
+                    else:
+                        sents.extend([s0, s1]); used.extend([s0, s1]); miss = f"whether {x} is {a2}"
+                else:
+                    sents.extend([s0, s1, r1]); used.extend([s0, s1, r1])
+            q_prop = a2
+        else:
+            s0, s1 = f"{cap(x)} is {a0}.", f"{cap(x)} is {a1}."
+            r1 = _rule2(a0, a1, a2, False)
+            r2 = _rule1(a2, a3, neg_concl)
+            if unanswerable:
+                drop = rng.randrange(3)
+                if drop == 0:
+                    sents.extend([s0, r1, r2]); used.append(s0); miss = f"whether {x} is {a1}"
+                elif drop == 1:
+                    sents.extend([s0, s1, r2]); used.extend([s0, s1]); miss = f"whether {x} is {a2}"
+                else:
+                    sents.extend([s0, s1, r1]); used.extend([s0, s1, r1]); miss = f"whether {a2} implies {a3}"
+            else:
+                sents.extend([s0, s1, r1, r2]); used.extend([s0, s1, r1, r2])
+            q_prop = a3
+        stmt = f"{cap(x)} is {'not ' if neg_stmt else ''}{q_prop}."
+        concl_txt = f" So {x} is {'not ' if neg_concl else ''}{q_prop}."
+        cand_dist = [
+            f"{cap(y)} is {d0}.", f"{cap(y)} is {a0}.", f"{cap(z)} is {d1}.",
+            f"{cap(z)} is not {d0}.", f"{cap(w)} is {d0}.",
+            f"{d0.capitalize()} things are {d1}.", f"All {d0} people are {d1}.",
+            f"If someone is {d0} and {d1} then they are {'not ' if not neg_concl else ''}{q_prop}.",
+        ]
+
+    # Variable theory length: 40% short (1-3 distractors), 60% long (5-8 distractors)
+    n_dist = rng.randint(1, 3) if rng.random() < 0.40 else rng.randint(5, len(cand_dist))
+    sents.extend(rng.sample(cand_dist, n_dist))
+    rng.shuffle(sents)
+    q = f'Is the statement "{stmt}" true?'
+
+    if unanswerable:
+        tr = "Facts used: " + (" ".join(used) if used else "none") + f" Missing: the context does not say {miss}."
+        return {"family": "v5_logic", "context": " ".join(sents), "question": q,
+                "trace": tr, "answer": "unknown", "target": f"{tr} Answer: unknown"}
+
+    ans = "yes" if (neg_stmt == neg_concl) else "no"
+    tr = "Facts used: " + " ".join(used) + concl_txt
+    return {"family": "v5_logic", "context": " ".join(sents), "question": q,
+            "trace": tr, "answer": ans, "target": f"{tr} Answer: {ans}"}
+
+
 def sample_episode(rng: random.Random, track: str, p_unans: float, p_closed: float) -> Dict:
     if track == "v1":
         return traingen.sample(rng, p_unans=p_unans, p_closed=p_closed)
+
+    if track == "v5":
+        r = rng.random()
+        if r < p_closed:
+            return gen_v2_closed_fictional(rng)
+        r2 = rng.random()
+        unans = rng.random() < p_unans
+        if r2 < 0.18:
+            return gen_v4_chain(rng, unans)
+        if r2 < 0.38:
+            return gen_v4_rules(rng, unans)
+        if r2 < 0.56:
+            return gen_v4_arith(rng, unans)
+        if r2 < 0.70:
+            return gen_v4_math_drill(rng)
+        if r2 < 0.78:
+            return gen_v2_lookup_paraphrase(rng, unans)
+        return gen_v5_logic(rng, unans)
 
     if track == "v4":
         r = rng.random()
@@ -1267,10 +1453,11 @@ def encode_item_for_mode(item: Dict, mode: str, tok, model, max_len: int):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["std", "kllm", "gaugecore"], required=True)
-    ap.add_argument("--track", choices=["v1", "v2", "v3", "v4"], default="v1")
+    ap.add_argument("--track", choices=["v1", "v2", "v3", "v4", "v5"], default="v1")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--base", default="SimpleStories/SimpleStories-30M")
     ap.add_argument("--router_ckpt", default="checkpoints/sym_router_ss30m.pt")
+    ap.add_argument("--init_from", default="", help="Optional unified checkpoint dir to warm-start weights from (fresh optimizer/schedule)")
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--lr", type=float, default=2e-4)
@@ -1339,6 +1526,10 @@ def main():
             from kfr.gauge_eval import load_unified_checkpoint
             _, model, tok, _ = load_unified_checkpoint(ckpt_dir, device)
             P(f"[Resume] Loaded model weights from {ckpt_dir}")
+        elif args.init_from and os.path.exists(args.init_from):
+            from kfr.gauge_eval import load_unified_checkpoint
+            _, model, tok, _ = load_unified_checkpoint(args.init_from, device)
+            P(f"[WarmStart] Loaded initial model weights from {args.init_from}")
         else:
             tok = AutoTokenizer.from_pretrained(args.base)
             if tok.pad_token is None:
@@ -1484,7 +1675,7 @@ def main():
     kfr_items = Bench.build(n_per_task=args.eval_n, seed=0)
     head, table, recs = evaluate_unified(
         args.mode, model, tok, kfr_items, router, prefix_enc, tok_r, device,
-        style="trace", max_new_tokens=105, K=args.K, use_res_halt=True,
+        style="trace", max_new_tokens=135, K=args.K, use_res_halt=True,
     )
     rh_items = build_reading_heldout_items(n=30, seed=123)
     _, _, rh_recs = evaluate_unified(

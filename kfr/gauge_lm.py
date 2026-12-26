@@ -650,6 +650,7 @@ class EquivCopyHead(nn.Module):
         input_ids: torch.Tensor,
         prefix_lens: Sequence[int],
         ban_ids: Tuple[int, int, int],
+        punct_ids: Sequence[int] = (),
     ) -> torch.Tensor:
         """Blend raw LM head logits with exact O(d_e)-invariant prefix induction-copy distribution.
 
@@ -683,9 +684,12 @@ class EquivCopyHead(nn.Module):
 
         scores = torch.bmm(Q, K_pre.transpose(1, 2)) / math.sqrt(self.d_c) + self.sym_gain * m_sym
 
-        # Build strict causal + valid prefix-next-token mask [B, T, S]
+        # Build strict causal + intra-sentence clause-walled + non-symbol prefix mask [B, T, S]
+        src_ids = input_ids[:, :S]  # [B, S]
         tgt_ids = input_ids[:, 1 : S + 1]  # [B, S]
         non_ban = (tgt_ids != ban_ids[0]) & (tgt_ids != ban_ids[1]) & (tgt_ids != ban_ids[2])
+        for pid in punct_ids:
+            non_ban = non_ban & (src_ids != pid)
         j_idx = torch.arange(S, device=device)
         t_idx = torch.arange(T, device=device)
         # Strict causality: position t predicting t+1 can only copy prefix pair (j -> j+1) with j < t
@@ -713,14 +717,18 @@ class EquivCopyHead(nn.Module):
         V_top_pre: torch.Tensor,
         prompt_ids: torch.Tensor,
         ban_ids: Tuple[int, int, int],
+        punct_ids: Sequence[int] = (),
     ) -> Optional[Dict[str, torch.Tensor]]:
         P = prompt_ids.shape[1]
         if P <= 1:
             return None
         S = P - 1
         hn = self.norm(h_norm_pre[:, :S].float())
+        src_ids = prompt_ids[:, :S]  # [1, S]
         tgt_ids = prompt_ids[:, 1:P]  # [1, S]
         non_ban = (tgt_ids != ban_ids[0]) & (tgt_ids != ban_ids[1]) & (tgt_ids != ban_ids[2])
+        for pid in punct_ids:
+            non_ban = non_ban & (src_ids != pid)
         return {
             "K_pre": self.k_proj(hn),  # [1, S, d_c]
             "Vn_pre": _norm_v(V_top_pre[:, :S], floor=1.0),  # [1, S, R, d_e]
@@ -979,6 +987,7 @@ class GaugeCoreLM(nn.Module):
             vocab_logits = self.copy_head(
                 vocab_logits, h_norm, V_top, input_ids, prefix_lens,
                 (self.sym_sg_id, self.sym_pl_id, self.pad_id),
+                punct_ids=self.punct_ids,
             )
         ptr_logits = self.ptr_head(h_norm.float(), V_top, U_list, sym_ids, valid_mask)
 
@@ -1110,7 +1119,8 @@ class GaugeCoreLM(nn.Module):
         Vn_ptr_all = _norm_v(V_top, floor=1.0)  # [1, P, R, d_e]
         cp_cache = (
             self.copy_head.prefill_cache(
-                h_norm, V_top, p_ids_t, (self.sym_sg_id, self.sym_pl_id, self.pad_id)
+                h_norm, V_top, p_ids_t, (self.sym_sg_id, self.sym_pl_id, self.pad_id),
+                punct_ids=self.punct_ids,
             )
             if self.copy_head is not None
             else None

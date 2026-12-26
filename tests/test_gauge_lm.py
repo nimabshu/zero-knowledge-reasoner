@@ -361,7 +361,21 @@ def test_equiv_copy_head_equivariance_causality_and_kv_cache():
             cur_ids.append(nxt_t)
             cur_syms.append(nxt_s)
     assert gt_cached == gt_ref and gs_cached == gs_ref, f"EquivCopyHead KV cache mismatch: {(gt_cached, gs_cached)} vs {(gt_ref, gs_ref)}"
-    print(f"PASS EquivCopyHead O(d_e) equivariance, causality & KV-cache: v={v_diff:.2e}, p={p_diff:.2e}, c={c_diff:.2e}, steps={len(gt_cached)}")
+
+    # Verify intra-sentence clause wall: punct_ids positions in prefix must NEVER be allowed as j -> j+1 copy sources
+    with torch.no_grad():
+        h_dummy = torch.randn(1, P, base.config.hidden_size)
+        v_dummy = torch.randn(1, P, 4, 32)
+        c_chk = model.copy_head.prefill_cache(
+            h_dummy, v_dummy, ids[:, :P],
+            (model.sym_sg_id, model.sym_pl_id, model.pad_id),
+            punct_ids=model.punct_ids,
+        )
+        dot_positions = [j for j in range(P - 1) if int(ids[0, j].item()) in model.punct_ids]
+        assert len(dot_positions) >= 2 and all(not bool(c_chk["non_ban"][j].item()) for j in dot_positions), (
+            f"EquivCopyHead clause wall failed to mask dot_positions={dot_positions}!"
+        )
+    print(f"PASS EquivCopyHead O(d_e) equivariance, causality, clause-wall & KV-cache: v={v_diff:.2e}, p={p_diff:.2e}, c={c_diff:.2e}, steps={len(gt_cached)}")
 
 
 if __name__ == "__main__":
