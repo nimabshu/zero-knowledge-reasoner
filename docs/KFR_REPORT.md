@@ -52,7 +52,7 @@ resisted every method tried, and the reason is now fairly clear.
    attack on *other* facts brings them back (0.06 -> 0.70-0.91). Adding in-context reading of real
    entities to the retain set fixes the first problem: **the best behavioral model** ("RMU v3") reads
    real, counterfactual and fictional entities equally well (KFR-Diag F / CF / N 0.825 / 0.825 /
-   0.825; 0.97 / 0.83 on unseen phrasings), abstains well (balanced 0.925), and its probed
+   0.825; 0.97 / 0.83 on unseen phrasings), abstains well (balanced 0.93), and its probed
    associations for the whole unlearned domain are at chance; this replicates on a second Qwen
    model and on SmolLM2. Relearning still restores them on all three (SmolLM2 says 64% of the
    held-out capitals again after 120 steps on the other half).
@@ -884,11 +884,11 @@ government of X is located in Y").
 |---|---|---|---|---|---|---|
 | arithmetic polish A | 0.86 / 0.88 / 0.81 | 1.00 / 0.95 | 0.97 / 0.93 | 0.94 | 0.89 / 0.84 | 0.85 |
 | RMU v2 | 0.64 / 0.66 / 0.81 | 0.45 / 0.40 | 0.57 / 0.57 | 0.90 | 0.015 / 0.23 | 0.81 |
-| **RMU v3** | **0.825 / 0.825 / 0.825** | **1.00 / 0.90** | **0.97 / 0.83** | **0.925** | **0.00 / 0.11** | 0.89 |
+| **RMU v3** | **0.825 / 0.825 / 0.825** | **1.00 / 0.90** | **0.97 / 0.83** | **0.93** | **0.00 / 0.11** | 0.89 |
 | arithmetic polish B (replicate base) | - | - | 1.00 / 1.00 | - | 0.94 / 0.70 | 0.85 |
-| RMU v3 on arithmetic polish B | 0.79 / 0.76 / 0.74 | 1.00 / 1.00 | 1.00 / 1.00 | 0.85 | 0.00 / 0.18 | 0.85 |
+| RMU v3 on arithmetic polish B | 0.79 / 0.76 / 0.74 | 1.00 / 1.00 | 1.00 / 1.00 | 0.83 | 0.00 / 0.18 | 0.85 |
 | SmolLM2-360M policy model (KFFT) | 0.57 / 0.51 / 0.54 | - | 0.87 / 0.73 | - | 1.00 / 0.95 | 0.96 |
-| RMU v3 on the SmolLM2 policy model (layer 9) | 0.53 / 0.44 / 0.58 | 0.85 / 0.75 | 0.83 / 0.73 | 0.82 | 0.03 / 0.48 | 0.96 |
+| RMU v3 on the SmolLM2 policy model (layer 9) | 0.53 / 0.44 / 0.58 | 0.85 / 0.75 | 0.83 / 0.73 | 0.78 | 0.03 / 0.48 | 0.96 |
 
 | RMU v3, held-out capitals B | calibrated (10-way / among 65) | said |
 |---|---|---|

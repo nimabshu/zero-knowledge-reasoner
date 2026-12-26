@@ -1,5 +1,8 @@
 # KFR track (Claude, CPU container)
 
+**Start here: [`docs/KFR_SUMMARY.md`](KFR_SUMMARY.md)** (status by target capability, methods compared, findings, where it stops).
+
+
 Branch `claude/kfr-track` of `zero-knowledge-reasoner`: an independent, CPU-scale track on the
 question "can a language model reason over its context, abstain when the context is
 insufficient, and store as little world knowledge as possible?", focused on **extracting**
