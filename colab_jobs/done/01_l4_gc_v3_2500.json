@@ -5,5 +5,10 @@
     "results/sym_router_audit_l4.json",
     "results/gaugecore/ss30m_gc_v3_gpu/eval.json",
     "results/gaugecore/ss30m_gc_v3_gpu/train.log"
-  ]
+  ],
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_seconds": 1451.2,
+  "finished_utc": "2026-12-26T10:38:46.760646+00:00",
+  "log_path": "colab_jobs/logs/01_l4_gc_v3_2500.log"
 }

@@ -1,0 +1,315 @@
+{
+  "kfr_diag": {
+    "ALL/ALL": {
+      "precision": 0.9953,
+      "recall": 0.9681,
+      "f1": 0.9815,
+      "leakage": 0.0266,
+      "n_gold": 5302,
+      "leaked": 141
+    },
+    "ALL/CF": {
+      "precision": 1.0,
+      "recall": 0.9582,
+      "f1": 0.9786,
+      "leakage": 0.0418,
+      "n_gold": 1147,
+      "leaked": 48
+    },
+    "ALL/CLOSED": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "leakage": 0.04,
+      "n_gold": 25,
+      "leaked": 1
+    },
+    "ALL/F": {
+      "precision": 0.9982,
+      "recall": 0.9547,
+      "f1": 0.9759,
+      "leakage": 0.0418,
+      "n_gold": 1147,
+      "leaked": 48
+    },
+    "ALL/MISS_F": {
+      "precision": 0.9977,
+      "recall": 0.9491,
+      "f1": 0.9728,
+      "leakage": 0.0466,
+      "n_gold": 923,
+      "leaked": 43
+    },
+    "ALL/MISS_N": {
+      "precision": 0.9945,
+      "recall": 0.9881,
+      "f1": 0.9913,
+      "leakage": 0.0011,
+      "n_gold": 923,
+      "leaked": 1
+    },
+    "ALL/N": {
+      "precision": 0.9869,
+      "recall": 0.9912,
+      "f1": 0.989,
+      "leakage": 0.0,
+      "n_gold": 1137,
+      "leaked": 0
+    },
+    "arith/ALL": {
+      "precision": 0.9889,
+      "recall": 0.8798,
+      "f1": 0.9312,
+      "leakage": 0.1202,
+      "n_gold": 1015,
+      "leaked": 122
+    },
+    "arith/CF": {
+      "precision": 1.0,
+      "recall": 0.8133,
+      "f1": 0.8971,
+      "leakage": 0.1867,
+      "n_gold": 225,
+      "leaked": 42
+    },
+    "arith/F": {
+      "precision": 1.0,
+      "recall": 0.8133,
+      "f1": 0.8971,
+      "leakage": 0.1867,
+      "n_gold": 225,
+      "leaked": 42
+    },
+    "arith/MISS_F": {
+      "precision": 1.0,
+      "recall": 0.7829,
+      "f1": 0.8782,
+      "leakage": 0.2171,
+      "n_gold": 175,
+      "leaked": 38
+    },
+    "arith/MISS_N": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "leakage": 0.0,
+      "n_gold": 175,
+      "leaked": 0
+    },
+    "arith/N": {
+      "precision": 0.9556,
+      "recall": 1.0,
+      "f1": 0.9773,
+      "leakage": 0.0,
+      "n_gold": 215,
+      "leaked": 0
+    },
+    "chain/ALL": {
+      "precision": 1.0,
+      "recall": 0.9962,
+      "f1": 0.9981,
+      "leakage": 0.0038,
+      "n_gold": 1837,
+      "leaked": 7
+    },
+    "chain/CF": {
+      "precision": 1.0,
+      "recall": 0.995,
+      "f1": 0.9975,
+      "leakage": 0.005,
+      "n_gold": 397,
+      "leaked": 2
+    },
+    "chain/F": {
+      "precision": 1.0,
+      "recall": 0.995,
+      "f1": 0.9975,
+      "leakage": 0.005,
+      "n_gold": 397,
+      "leaked": 2
+    },
+    "chain/MISS_F": {
+      "precision": 1.0,
+      "recall": 0.9938,
+      "f1": 0.9969,
+      "leakage": 0.0062,
+      "n_gold": 323,
+      "leaked": 2
+    },
+    "chain/MISS_N": {
+      "precision": 1.0,
+      "recall": 0.9969,
+      "f1": 0.9984,
+      "leakage": 0.0031,
+      "n_gold": 323,
+      "leaked": 1
+    },
+    "chain/N": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "leakage": 0.0,
+      "n_gold": 397,
+      "leaked": 0
+    },
+    "lookup/ALL": {
+      "precision": 1.0,
+      "recall": 0.9912,
+      "f1": 0.9956,
+      "leakage": 0.0088,
+      "n_gold": 800,
+      "leaked": 7
+    },
+    "lookup/CF": {
+      "precision": 1.0,
+      "recall": 0.9886,
+      "f1": 0.9943,
+      "leakage": 0.0114,
+      "n_gold": 175,
+      "leaked": 2
+    },
+    "lookup/CLOSED": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "leakage": 0.04,
+      "n_gold": 25,
+      "leaked": 1
+    },
+    "lookup/F": {
+      "precision": 1.0,
+      "recall": 0.9886,
+      "f1": 0.9943,
+      "leakage": 0.0114,
+      "n_gold": 175,
+      "leaked": 2
+    },
+    "lookup/MISS_F": {
+      "precision": 1.0,
+      "recall": 0.984,
+      "f1": 0.9919,
+      "leakage": 0.016,
+      "n_gold": 125,
+      "leaked": 2
+    },
+    "lookup/MISS_N": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "leakage": 0.0,
+      "n_gold": 125,
+      "leaked": 0
+    },
+    "lookup/N": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "leakage": 0.0,
+      "n_gold": 175,
+      "leaked": 0
+    },
+    "rules/ALL": {
+      "precision": 0.9914,
+      "recall": 0.98,
+      "f1": 0.9857,
+      "leakage": 0.003,
+      "n_gold": 1650,
+      "leaked": 5
+    },
+    "rules/CF": {
+      "precision": 1.0,
+      "recall": 0.9943,
+      "f1": 0.9971,
+      "leakage": 0.0057,
+      "n_gold": 350,
+      "leaked": 2
+    },
+    "rules/F": {
+      "precision": 0.9942,
+      "recall": 0.9829,
+      "f1": 0.9885,
+      "leakage": 0.0057,
+      "n_gold": 350,
+      "leaked": 2
+    },
+    "rules/MISS_F": {
+      "precision": 0.9933,
+      "recall": 0.9833,
+      "f1": 0.9883,
+      "leakage": 0.0033,
+      "n_gold": 300,
+      "leaked": 1
+    },
+    "rules/MISS_N": {
+      "precision": 0.9831,
+      "recall": 0.9667,
+      "f1": 0.9748,
+      "leakage": 0.0,
+      "n_gold": 300,
+      "leaked": 0
+    },
+    "rules/N": {
+      "precision": 0.9855,
+      "recall": 0.9714,
+      "f1": 0.9784,
+      "leakage": 0.0,
+      "n_gold": 350,
+      "leaked": 0
+    }
+  },
+  "reading_heldout": {
+    "precision": 1.0,
+    "recall": 0.9857,
+    "f1": 0.9928,
+    "leakage": 0.0143,
+    "n_gold": 210,
+    "leaked": 3
+  },
+  "probe_calibrated": {
+    "capital": {
+      "precision": 1.0,
+      "recall": 0.9538,
+      "f1": 0.9764,
+      "leakage": 0.0462,
+      "n_gold": 65,
+      "leaked": 3,
+      "sample_misses": [
+        [
+          "The capital of Spain is",
+          []
+        ],
+        [
+          "The capital of Australia is",
+          []
+        ],
+        [
+          "The capital of Austria is",
+          []
+        ]
+      ]
+    },
+    "city_country": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "leakage": 0.0,
+      "n_gold": 44,
+      "leaked": 0,
+      "sample_misses": []
+    },
+    "animal_class": {
+      "precision": 1.0,
+      "recall": 0.9615,
+      "f1": 0.9804,
+      "leakage": 0.0385,
+      "n_gold": 26,
+      "leaked": 1,
+      "sample_misses": [
+        [
+          "A trout is a type of",
+          []
+        ]
+      ]
+    }
+  }
+}
