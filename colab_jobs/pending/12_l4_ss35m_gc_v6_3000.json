@@ -1,0 +1,10 @@
+{
+  "job_id": "12_l4_ss35m_gc_v6_3000",
+  "cmd": "python scripts/train_gauge_lm.py --mode gaugecore --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --track v6 --tag ss35m_gc_v6_gpu --steps 3000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --copy_head --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save && python scripts/audit_gauge_lm.py --ckpt checkpoints/ss35m_gc_v6_gpu --tag ss35m_gc_v6_gpu --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss35m_gc_v6_gpu --tag ss35m_gc_v6_gpu --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --n_pw 25 --n_hay 20 --n_depth 20",
+  "result_paths": [
+    "results/gaugecore/ss35m_gc_v6_gpu/eval.json",
+    "results/gaugecore/ss35m_gc_v6_gpu/train.log",
+    "results/gaugecore_audit/ss35m_gc_v6_gpu.json",
+    "results/gaugecore_stress/ss35m_gc_v6_gpu.json"
+  ]
+}
