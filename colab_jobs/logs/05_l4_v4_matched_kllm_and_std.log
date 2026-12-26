@@ -1,0 +1,22 @@
+job_id: 05_l4_v4_matched_kllm_and_std
+started_utc: 2026-12-26T14:03:55.362200+00:00
+cmd: python scripts/train_gauge_lm.py --mode kllm --track v4 --tag ss30m_kllm_v4_gpu --steps 3000 --bs 16 --lr 2e-4 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_kllm_v4_gpu --tag ss30m_kllm_v4_gpu --n_pw 25 --n_hay 20 --n_depth 20 && python scripts/train_gauge_lm.py --mode std --track v4 --tag ss30m_std_v4_gpu --steps 3000 --bs 16 --lr 2e-4 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_std_v4_gpu --tag ss30m_std_v4_gpu --n_pw 25 --n_hay 20 --n_depth 20 --skip loops,perm
+
+Traceback (most recent call last):
+  File "/content/zero-knowledge-reasoner/scripts/train_gauge_lm.py", line 1974, in <module>
+    main()
+    ~~~~^^
+  File "/content/zero-knowledge-reasoner/scripts/train_gauge_lm.py", line 1764, in main
+    router, prefix_enc, tok_r = load_router(args.router_ckpt, args.base, device)
+                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/zero-knowledge-reasoner/kfr/gauge_eval.py", line 46, in load_router
+    ck = torch.load(router_ckpt, map_location="cpu", weights_only=False)
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/sym_router_ss30m.pt'
