@@ -1761,6 +1761,18 @@ def main():
         log_f.flush()
 
     ckpt_dir = f"checkpoints/{args.tag}"
+    if not os.path.exists(args.router_ckpt):
+        import subprocess
+        P(f"[AutoRouter] {args.router_ckpt} missing; training NeuralSymRouter for {args.base}...")
+        os.makedirs(os.path.dirname(args.router_ckpt) or ".", exist_ok=True)
+        subprocess.run(
+            [
+                sys.executable, "scripts/train_sym_router.py",
+                "--base", args.base, "--n_train", "3600", "--n_val", "400",
+                "--epochs", "18", "--out", args.router_ckpt,
+            ],
+            check=True,
+        )
     router, prefix_enc, tok_r = load_router(args.router_ckpt, args.base, device)
 
     train_secs = 0.0

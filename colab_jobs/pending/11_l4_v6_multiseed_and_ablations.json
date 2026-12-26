@@ -1,0 +1,12 @@
+{
+  "job_id": "11_l4_v6_multiseed_and_ablations",
+  "cmd": "python scripts/train_gauge_lm.py --mode gaugecore --track v6 --tag ss30m_gc_v6_s1_gpu --seed 1 --steps 2500 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --copy_head --fp_weight 0.02 --pool_size 15000 --eval_n 40 && python scripts/train_gauge_lm.py --mode gaugecore --track v6 --tag ss30m_gc_v6_s2_gpu --seed 2 --steps 2500 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --copy_head --fp_weight 0.02 --pool_size 15000 --eval_n 40 && python scripts/train_gauge_lm.py --mode gaugecore --track v6 --tag ss30m_gc_v6_k0_gpu --steps 2000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 0 --dual_ent --copy_head --fp_weight 0.0 --pool_size 15000 --eval_n 40 && python scripts/train_gauge_lm.py --mode gaugecore --track v6 --tag ss30m_gc_v6_dense_gpu --steps 2000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --copy_head --no_zero_dilution --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_gc_v6_dense_gpu --tag ss30m_gc_v6_dense_gpu --n_hay 20 --skip pw,loops,depth,perm && python scripts/train_gauge_lm.py --mode gaugecore --track v6 --tag ss30m_gc_v6_nocopy_gpu --steps 2000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --fp_weight 0.02 --pool_size 15000 --eval_n 40",
+  "result_paths": [
+    "results/gaugecore/ss30m_gc_v6_s1_gpu/eval.json",
+    "results/gaugecore/ss30m_gc_v6_s2_gpu/eval.json",
+    "results/gaugecore/ss30m_gc_v6_k0_gpu/eval.json",
+    "results/gaugecore/ss30m_gc_v6_dense_gpu/eval.json",
+    "results/gaugecore_stress/ss30m_gc_v6_dense_gpu.json",
+    "results/gaugecore/ss30m_gc_v6_nocopy_gpu/eval.json"
+  ]
+}

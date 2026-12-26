@@ -1,0 +1,12 @@
+{
+  "job_id": "10_l4_v6_matched_kllm_std",
+  "cmd": "python scripts/train_gauge_lm.py --mode kllm --track v6 --tag ss30m_kllm_v6_gpu --steps 3000 --bs 16 --lr 2e-4 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_kllm_v6_gpu --tag ss30m_kllm_v6_gpu --n_pw 25 --n_hay 20 --n_depth 20 && python scripts/train_gauge_lm.py --mode std --track v6 --tag ss30m_std_v6_gpu --steps 3000 --bs 16 --lr 2e-4 --pool_size 15000 --eval_n 40 --save && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_std_v6_gpu --tag ss30m_std_v6_gpu --n_pw 25 --n_hay 20 --n_depth 20 --skip loops,perm",
+  "result_paths": [
+    "results/gaugecore/ss30m_kllm_v6_gpu/eval.json",
+    "results/gaugecore/ss30m_kllm_v6_gpu/train.log",
+    "results/gaugecore_stress/ss30m_kllm_v6_gpu.json",
+    "results/gaugecore/ss30m_std_v6_gpu/eval.json",
+    "results/gaugecore/ss30m_std_v6_gpu/train.log",
+    "results/gaugecore_stress/ss30m_std_v6_gpu.json"
+  ]
+}
