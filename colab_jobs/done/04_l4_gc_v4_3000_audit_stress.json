@@ -6,5 +6,10 @@
     "results/gaugecore/ss30m_gc_v4_gpu/train.log",
     "results/gaugecore_audit/ss30m_gc_v4_gpu.json",
     "results/gaugecore_stress/ss30m_gc_v4_gpu.json"
-  ]
+  ],
+  "status": "error:1",
+  "returncode": 1,
+  "elapsed_seconds": 6.6,
+  "finished_utc": "2026-12-26T14:03:52.853362+00:00",
+  "log_path": "colab_jobs/logs/04_l4_gc_v4_3000_audit_stress.log"
 }
