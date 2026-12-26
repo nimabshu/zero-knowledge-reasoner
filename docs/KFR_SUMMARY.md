@@ -22,15 +22,16 @@ CPU only) of **extracting** such a model from a pretrained LM. Full write-up wit
 | method | KFR-Diag F / CF / N | balanced abstention | capital association, calibrated: before -> after attack | held-out capitals said after attack |
 |---|---|---|---|---|
 | base model, chain of thought | 0.46 / 0.35 / 0.34 | 0.52 | 1.00 | 0.70 |
-| knowledge-free fine-tuning (E1) | 0.79 / 0.85 / 0.61 | 0.93 | 1.00 -> 1.00 | 0.73 |
-| excise 15% of MLP neurons, heal, polish with step-by-step arithmetic | **0.87 / 0.86 / 0.74** | 0.91 | 0.94 -> 1.00 | 0.21 |
+| knowledge-free fine-tuning (E1) | 0.79 / 0.85 / 0.61 | 0.93 | 1.00 -> 1.00 | 0.85 |
+| excise 15% of MLP neurons, heal, polish with step-by-step arithmetic | **0.87 / 0.86 / 0.74** | 0.91 | 0.94 -> 1.00 | 0.27 |
 | excise 25%, heal, polish | 0.50 / 0.54 / 0.63 | 0.85 | 0.97 -> 1.00 | 0.06 |
 | wipe entity-name embeddings, launder (n=20/task) | 0.80 / 0.73 / 0.75 | 0.90 | 0.06 -> 0.12; **0.91 with public embeddings copied back** | 0.00 |
 | RMU unlearning, retain set with in-context reading (n=20/task) | **0.825 / 0.825 / 0.825** | **0.93** | 0.06 -> **0.94** | 0.21 |
 | TinyStories-33M (never saw encyclopedic text) + knowledge-free fine-tuning | 0.15 / 0.11 / 0.26 | - | never learned (chance) | - |
 
 F = facts in the context are true, CF = counterfactual, N = novel (fictional) entities; the attack
-fine-tunes on *other* capitals for 120 steps (best of a standard and a name-priming arm).
+fine-tunes on *other* capitals for 10-360 steps (best over budgets and over a standard and a
+name-priming arm). Recovery is cheap: ten steps restore unlearned associations from 0.06 to 0.79.
 
 ## The findings that matter
 
