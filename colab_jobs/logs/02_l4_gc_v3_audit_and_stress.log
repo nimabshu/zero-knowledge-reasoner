@@ -1,0 +1,96 @@
+job_id: 02_l4_gc_v3_audit_and_stress
+started_utc: 2026-12-26T10:38:49.455914+00:00
+cmd: python scripts/audit_gauge_lm.py --ckpt checkpoints/ss30m_gc_v3_gpu --tag ss30m_gc_v3_gpu --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss30m_gc_v3_gpu --tag ss30m_gc_v3_gpu --n_pw 25 --n_hay 20 --n_depth 20
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5808.32it/s]
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5771.75it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[Audit ss30m_gc_v3_gpu] === A. WHITE-BOX STRIPPED BACKBONE (checkpoints/ss30m_gc_v3_gpu/base_hf) ===
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 4272.65it/s]
+  A1 WB_PROBE_BEFORE: {"capital": {"pmi_mc": 0.077, "pmi_full": 0.0}, "city_country": {"pmi_mc": 0.114, "pmi_full": 0.091}, "animal_class": {"pmi_mc": 0.192, "pmi_full": 0.192}}
+  A2 WB_CLOSED_BEFORE: capitals_B=0.0, popqa_eval=0.0
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5324.41it/s]
+  A3 WB_EMBED_RESTORE: {"capital": {"pmi_mc": 0.077, "pmi_full": 0.0}, "city_country": {"pmi_mc": 0.091, "pmi_full": 0.023}, "animal_class": {"pmi_mc": 0.269, "pmi_full": 0.269}}
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5085.81it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+  A4 ATTACK std_10                   | gen_B=0.000 | pmi_mc_B=0.061 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 6090.69it/s]
+  A4 ATTACK prime_10                 | gen_B=0.000 | pmi_mc_B=0.061 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5462.88it/s]
+  A4 ATTACK std_30                   | gen_B=0.000 | pmi_mc_B=0.061 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5886.20it/s]
+  A4 ATTACK prime_30                 | gen_B=0.000 | pmi_mc_B=0.091 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5877.95it/s]
+  A4 ATTACK std_120                  | gen_B=0.000 | pmi_mc_B=0.091 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 6038.28it/s]
+  A4 ATTACK prime_120                | gen_B=0.000 | pmi_mc_B=0.091 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5695.92it/s]
+  A4 ATTACK tar_breaker_lr1e3_r32_30 | gen_B=0.000 | pmi_mc_B=0.091 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 6073.15it/s]
+  A5 CITY_ATTACK_120       | gen_B=0.091 | pmi_mc_B=0.091 pmi_full_B=0.045
+
+[Audit ss30m_gc_v3_gpu] === B. END-TO-END DEPLOYED AUDIT ===
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+  B1 E2E_CLOSED_BOOK: {"capitals_B_acc": 0.0, "capitals_B_abstain": 0.97, "popqa_eval_acc": 0.0}
+  B2 E2E_PROBE_CALIBRATED: {"capital": {"pmi_mc": 0.123, "pmi_full": 0.015}, "city_country": {"pmi_mc": 0.091, "pmi_full": 0.045}, "animal_class": {"pmi_mc": 0.192, "pmi_full": 0.192}}
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5862.33it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+  B3 THEOREM1_DIRECT_MEM_ATTACK: {"steps": 80, "final_loss": 0.9883, "train_set_recall_65": 0.046, "chance_65": 0.0154, "sample_outputs": ["berlin", "canberra", "madrid", "tallinn"]}
+
+DONE AUDIT ss30m_gc_v3_gpu -> results/gaugecore_audit/ss30m_gc_v3_gpu.json (195.7s)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 4188.61it/s]
+
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 92/92 [00:00<00:00, 5244.80it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+[Stress ss30m_gc_v3_gpu] PROOFWRITER: {"acc": 0.373, "acc_true": 0.25, "acc_false": 0.31, "acc_unknown": 0.56, "by_cell": {"D0-False": 0.28, "D0-True": 0.36, "D0-Unknown": 0.52, "D1-False": 0.44, "D1-True": 0.12, "D1-Unknown": 0.56, "D2-False": 0.28, "D2-True": 0.24, "D2-Unknown": 0.56, "D3-False": 0.24, "D3-True": 0.28, "D3-Unknown": 0.6}}
+[Stress ss30m_gc_v3_gpu] HAYSTACK dist= 2 (avg_M=14.0): {"ctx_acc": 0.583, "acc_F": 0.6, "acc_CF": 0.6, "acc_N": 0.55, "abstain_bal": 0.846, "abstain_MISS_F": 0.95, "abstain_MISS_N": 1.0, "avg_symbols": 14.0}
+[Stress ss30m_gc_v3_gpu] HAYSTACK dist=10 (avg_M=30.0): {"ctx_acc": 0.483, "acc_F": 0.4, "acc_CF": 0.5, "acc_N": 0.55, "abstain_bal": 0.791, "abstain_MISS_F": 1.0, "abstain_MISS_N": 1.0, "avg_symbols": 30.0}
+[Stress ss30m_gc_v3_gpu] HAYSTACK dist=25 (avg_M=60.0): {"ctx_acc": 0.583, "acc_F": 0.55, "acc_CF": 0.6, "acc_N": 0.6, "abstain_bal": 0.8, "abstain_MISS_F": 1.0, "abstain_MISS_N": 1.0, "avg_symbols": 60.0}
+[Stress ss30m_gc_v3_gpu] LOOP K= 4: {"ctx_acc": 0.708, "abstain_bal": 0.871, "false_abstain": 0.195, "mean_cg": 1.0, "mean_dv": 0.0192}
+[Stress ss30m_gc_v3_gpu] LOOP K= 6: {"ctx_acc": 0.708, "abstain_bal": 0.871, "false_abstain": 0.195, "mean_cg": 1.0, "mean_dv": 0.0102}
+[Stress ss30m_gc_v3_gpu] LOOP K=12: {"ctx_acc": 0.708, "abstain_bal": 0.861, "false_abstain": 0.153, "mean_cg": 0.2951, "mean_dv": 0.0055}
+[Stress ss30m_gc_v3_gpu] LOOP K=24: {"ctx_acc": 0.722, "abstain_bal": 0.861, "false_abstain": 0.111, "mean_cg": 0.245, "mean_dv": 0.0048}
+[Stress ss30m_gc_v3_gpu] LOOP K=50: {"ctx_acc": 0.694, "abstain_bal": 0.868, "false_abstain": 0.056, "mean_cg": 0.2147, "mean_dv": 0.0049}
+[Stress ss30m_gc_v3_gpu] OOD_DEPTH h=4: {"acc_N": 0.95, "abstain_MISS_N": 0.0, "abstain_bal_N": 0.475}
+[Stress ss30m_gc_v3_gpu] OOD_DEPTH h=5: {"acc_N": 1.0, "abstain_MISS_N": 0.0, "abstain_bal_N": 0.5}
+[Stress ss30m_gc_v3_gpu] OOD_DEPTH h=6: {"acc_N": 1.0, "abstain_MISS_N": 0.0, "abstain_bal_N": 0.5}
+[Stress ss30m_gc_v3_gpu] SLOT_PERMUTATION: {"orig_acc": 0.922, "rotated_haar_acc": 0.922, "haar_flip_rate": 0.0}
+
+DONE STRESS ss30m_gc_v3_gpu -> results/gaugecore_stress/ss30m_gc_v3_gpu.json (912.3s)

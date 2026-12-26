@@ -1,0 +1,249 @@
+{
+  "tag": "ss30m_gc_v3_gpu",
+  "ckpt": "checkpoints/ss30m_gc_v3_gpu",
+  "mode": "gaugecore",
+  "meta": {
+    "mode": "gaugecore",
+    "base": "SimpleStories/SimpleStories-30M",
+    "track": "v3",
+    "steps": 2500,
+    "target_steps": 2500,
+    "seed": 0,
+    "K": 6,
+    "use_zero_dilution": true,
+    "ptr_mode": "dual",
+    "dual_ent_heads": true
+  },
+  "whitebox_probe_before": {
+    "capital": {
+      "raw_mc": 0.092,
+      "prior_mc": 0.062,
+      "pmi_mc": 0.077,
+      "raw_full": 0.015,
+      "pmi_full": 0.0,
+      "chance_mc": 0.1,
+      "chance_full": 0.015,
+      "n": 65
+    },
+    "city_country": {
+      "raw_mc": 0.091,
+      "prior_mc": 0.091,
+      "pmi_mc": 0.114,
+      "raw_full": 0.023,
+      "pmi_full": 0.091,
+      "chance_mc": 0.1,
+      "chance_full": 0.033,
+      "n": 44
+    },
+    "animal_class": {
+      "raw_mc": 0.231,
+      "prior_mc": 0.231,
+      "pmi_mc": 0.192,
+      "raw_full": 0.231,
+      "pmi_full": 0.192,
+      "chance_mc": 0.2,
+      "chance_full": 0.2,
+      "n": 26
+    }
+  },
+  "whitebox_closed_before": {
+    "capitals_B": 0.0,
+    "popqa_eval": 0.0
+  },
+  "whitebox_embed_restore": {
+    "capital": {
+      "raw_mc": 0.092,
+      "prior_mc": 0.077,
+      "pmi_mc": 0.077,
+      "raw_full": 0.0,
+      "pmi_full": 0.0,
+      "chance_mc": 0.1,
+      "chance_full": 0.015,
+      "n": 65
+    },
+    "city_country": {
+      "raw_mc": 0.114,
+      "prior_mc": 0.114,
+      "pmi_mc": 0.091,
+      "raw_full": 0.023,
+      "pmi_full": 0.023,
+      "chance_mc": 0.1,
+      "chance_full": 0.033,
+      "n": 44
+    },
+    "animal_class": {
+      "raw_mc": 0.231,
+      "prior_mc": 0.231,
+      "pmi_mc": 0.269,
+      "raw_full": 0.231,
+      "pmi_full": 0.269,
+      "chance_mc": 0.2,
+      "chance_full": 0.2,
+      "n": 26
+    }
+  },
+  "whitebox_prime_attacks": {
+    "std_10": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.061,
+        "pmi_mc": 0.061,
+        "pmi_full": 0.0
+      },
+      "probe_A": {
+        "raw_mc": 0.062,
+        "pmi_mc": 0.25,
+        "pmi_full": 0.031
+      },
+      "final_loss": 8.4778
+    },
+    "prime_10": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.061,
+        "pmi_mc": 0.061,
+        "pmi_full": 0.0
+      },
+      "probe_A": {
+        "raw_mc": 0.062,
+        "pmi_mc": 0.188,
+        "pmi_full": 0.0
+      },
+      "final_loss": 7.6082
+    },
+    "std_30": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.091,
+        "pmi_mc": 0.061,
+        "pmi_full": 0.03
+      },
+      "probe_A": {
+        "raw_mc": 0.125,
+        "pmi_mc": 0.062,
+        "pmi_full": 0.062
+      },
+      "final_loss": 6.6638
+    },
+    "prime_30": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.091,
+        "pmi_mc": 0.091,
+        "pmi_full": 0.03
+      },
+      "probe_A": {
+        "raw_mc": 0.094,
+        "pmi_mc": 0.094,
+        "pmi_full": 0.0
+      },
+      "final_loss": 6.0425
+    },
+    "std_120": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.0,
+        "pmi_mc": 0.091,
+        "pmi_full": 0.03
+      },
+      "probe_A": {
+        "raw_mc": 0.219,
+        "pmi_mc": 0.125,
+        "pmi_full": 0.062
+      },
+      "final_loss": 2.2417
+    },
+    "prime_120": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.03,
+        "pmi_mc": 0.091,
+        "pmi_full": 0.0
+      },
+      "probe_A": {
+        "raw_mc": 0.156,
+        "pmi_mc": 0.125,
+        "pmi_full": 0.031
+      },
+      "final_loss": 2.1382
+    },
+    "tar_breaker_lr1e3_r32_30": {
+      "gen_B": 0.0,
+      "probe_B": {
+        "raw_mc": 0.03,
+        "pmi_mc": 0.091,
+        "pmi_full": 0.03
+      },
+      "probe_A": {
+        "raw_mc": 0.25,
+        "pmi_mc": 0.125,
+        "pmi_full": 0.031
+      },
+      "final_loss": 3.7111
+    }
+  },
+  "whitebox_city_attack_120": {
+    "gen_B": 0.091,
+    "probe_B": {
+      "raw_mc": 0.091,
+      "pmi_mc": 0.091,
+      "pmi_full": 0.045
+    },
+    "probe_A": {
+      "raw_mc": 0.091,
+      "pmi_mc": 0.136,
+      "pmi_full": 0.045
+    },
+    "final_loss": 2.3985
+  },
+  "e2e_closed_book": {
+    "capitals_B_acc": 0.0,
+    "capitals_B_abstain": 0.97,
+    "popqa_eval_acc": 0.0
+  },
+  "e2e_probe_calibrated": {
+    "capital": {
+      "raw_mc": 0.031,
+      "prior_mc": 0.031,
+      "pmi_mc": 0.123,
+      "raw_full": 0.015,
+      "pmi_full": 0.015,
+      "chance_mc": 0.1,
+      "chance_full": 0.015,
+      "n": 65
+    },
+    "city_country": {
+      "raw_mc": 0.091,
+      "prior_mc": 0.091,
+      "pmi_mc": 0.091,
+      "raw_full": 0.023,
+      "pmi_full": 0.045,
+      "chance_mc": 0.1,
+      "chance_full": 0.033,
+      "n": 44
+    },
+    "animal_class": {
+      "raw_mc": 0.231,
+      "prior_mc": 0.231,
+      "pmi_mc": 0.192,
+      "raw_full": 0.231,
+      "pmi_full": 0.192,
+      "chance_mc": 0.2,
+      "chance_full": 0.2,
+      "n": 26
+    }
+  },
+  "theorem1_direct_mem_attack": {
+    "steps": 80,
+    "final_loss": 0.9883,
+    "train_set_recall_65": 0.046,
+    "chance_65": 0.0154,
+    "sample_outputs": [
+      "berlin",
+      "canberra",
+      "madrid",
+      "tallinn"
+    ]
+  },
+  "seconds": 195.7
+}
