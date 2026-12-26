@@ -7,5 +7,10 @@
     "results/gaugecore/ss35m_gc_v4_gpu/train.log",
     "results/gaugecore_audit/ss35m_gc_v4_gpu.json",
     "results/gaugecore_stress/ss35m_gc_v4_gpu.json"
-  ]
+  ],
+  "status": "ok",
+  "returncode": 0,
+  "elapsed_seconds": 3056.3,
+  "finished_utc": "2026-12-26T14:55:08.248697+00:00",
+  "log_path": "colab_jobs/logs/07_l4_cross_backbone_ss35m.log"
 }

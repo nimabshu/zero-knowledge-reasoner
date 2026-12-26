@@ -1,0 +1,130 @@
+{
+  "tag": "ss35m_gc_v4_gpu",
+  "ckpt": "checkpoints/ss35m_gc_v4_gpu",
+  "mode": "gaugecore",
+  "meta": {
+    "mode": "gaugecore",
+    "base": "SimpleStories/SimpleStories-35M",
+    "track": "v4",
+    "steps": 3000,
+    "target_steps": 3000,
+    "seed": 0,
+    "K": 6,
+    "use_zero_dilution": true,
+    "ptr_mode": "dual",
+    "dual_ent_heads": true,
+    "use_copy_head": true
+  },
+  "proofwriter": {
+    "acc": 0.403,
+    "acc_true": 0.37,
+    "acc_false": 0.28,
+    "acc_unknown": 0.56,
+    "by_cell": {
+      "D0-False": 0.28,
+      "D0-True": 0.44,
+      "D0-Unknown": 0.4,
+      "D1-False": 0.24,
+      "D1-True": 0.36,
+      "D1-Unknown": 0.64,
+      "D2-False": 0.28,
+      "D2-True": 0.32,
+      "D2-Unknown": 0.56,
+      "D3-False": 0.32,
+      "D3-True": 0.36,
+      "D3-Unknown": 0.64
+    }
+  },
+  "haystack": {
+    "2": {
+      "ctx_acc": 0.933,
+      "acc_F": 0.95,
+      "acc_CF": 0.95,
+      "acc_N": 0.9,
+      "abstain_bal": 0.975,
+      "abstain_MISS_F": 1.0,
+      "abstain_MISS_N": 1.0,
+      "avg_symbols": 14.0
+    },
+    "10": {
+      "ctx_acc": 0.883,
+      "acc_F": 0.9,
+      "acc_CF": 0.85,
+      "acc_N": 0.9,
+      "abstain_bal": 0.95,
+      "abstain_MISS_F": 1.0,
+      "abstain_MISS_N": 1.0,
+      "avg_symbols": 30.0
+    },
+    "25": {
+      "ctx_acc": 0.917,
+      "acc_F": 0.9,
+      "acc_CF": 0.9,
+      "acc_N": 0.95,
+      "abstain_bal": 0.975,
+      "abstain_MISS_F": 1.0,
+      "abstain_MISS_N": 1.0,
+      "avg_symbols": 60.0
+    }
+  },
+  "deep_loops": {
+    "4": {
+      "ctx_acc": 0.903,
+      "abstain_bal": 0.972,
+      "false_abstain": 0.056,
+      "mean_cg": 1.0,
+      "mean_dv": 0.0182
+    },
+    "6": {
+      "ctx_acc": 0.903,
+      "abstain_bal": 0.972,
+      "false_abstain": 0.056,
+      "mean_cg": 1.0,
+      "mean_dv": 0.0096
+    },
+    "12": {
+      "ctx_acc": 0.903,
+      "abstain_bal": 0.972,
+      "false_abstain": 0.056,
+      "mean_cg": 0.5558,
+      "mean_dv": 0.0043
+    },
+    "24": {
+      "ctx_acc": 0.847,
+      "abstain_bal": 0.972,
+      "false_abstain": 0.056,
+      "mean_cg": 0.4782,
+      "mean_dv": 0.0017
+    },
+    "50": {
+      "ctx_acc": 0.764,
+      "abstain_bal": 0.871,
+      "false_abstain": 0.07,
+      "mean_cg": 0.4122,
+      "mean_dv": 0.001
+    }
+  },
+  "ood_depth": {
+    "4": {
+      "acc_N": 1.0,
+      "abstain_MISS_N": 1.0,
+      "abstain_bal_N": 1.0
+    },
+    "5": {
+      "acc_N": 1.0,
+      "abstain_MISS_N": 1.0,
+      "abstain_bal_N": 1.0
+    },
+    "6": {
+      "acc_N": 1.0,
+      "abstain_MISS_N": 0.0,
+      "abstain_bal_N": 0.5
+    }
+  },
+  "slot_permutation": {
+    "orig_acc": 0.978,
+    "rotated_haar_acc": 0.978,
+    "haar_flip_rate": 0.0
+  },
+  "seconds": 1024.6
+}

@@ -1,0 +1,72 @@
+=== TRAIN ss35m_gc_v4_gpu | mode=gaugecore track=v4 steps=3000 bs=16 seed=0 resume=False device=cuda ===
+Encoded 15000 items for mode=gaugecore in 22.7s
+Params: total=39.73M (base=35.13M, gaugecore_modules=4.60M)
+step    1/3000 | loss=9.0880 ema=9.0880 v=6.161 ptr=2.927 fp=0.0003 fz=0.999 | 6s
+step   50/3000 | loss=1.6277 ema=2.8169 v=1.270 ptr=0.807 fp=0.0003 fz=0.999 | 17s
+step  100/3000 | loss=0.6146 ema=1.0009 v=0.498 ptr=0.285 fp=0.0010 fz=0.996 | 28s
+step  150/3000 | loss=0.5958 ema=0.6832 v=0.447 ptr=0.227 fp=0.0011 fz=0.998 | 40s
+step  200/3000 | loss=0.4730 ema=0.5800 v=0.342 ptr=0.226 fp=0.0076 fz=0.997 | 51s
+step  250/3000 | loss=0.2544 ema=0.5616 v=0.242 ptr=0.252 fp=0.0113 fz=0.997 | 62s
+step  300/3000 | loss=0.7480 ema=0.5608 v=0.323 ptr=0.249 fp=0.0406 fz=0.983 | 73s
+step  350/3000 | loss=0.9406 ema=0.4664 v=0.411 ptr=0.198 fp=0.0262 fz=0.985 | 85s
+step  400/3000 | loss=0.4408 ema=0.3932 v=0.293 ptr=0.129 fp=0.0355 fz=0.991 | 96s
+step  450/3000 | loss=0.2675 ema=0.3871 v=0.184 ptr=0.153 fp=0.0420 fz=0.994 | 107s
+step  500/3000 | loss=0.2254 ema=0.3423 v=0.142 ptr=0.135 fp=0.0414 fz=0.995 | 119s
+step  550/3000 | loss=0.2880 ema=0.2642 v=0.215 ptr=0.074 fp=0.0207 fz=0.993 | 130s
+step  600/3000 | loss=0.1538 ema=0.2651 v=0.148 ptr=0.085 fp=0.0296 fz=0.998 | 141s
+step  650/3000 | loss=0.2380 ema=0.2276 v=0.164 ptr=0.064 fp=0.0177 fz=0.995 | 152s
+step  700/3000 | loss=0.2863 ema=0.1904 v=0.148 ptr=0.054 fp=0.0364 fz=0.995 | 163s
+step  750/3000 | loss=0.2166 ema=0.1878 v=0.208 ptr=0.040 fp=0.0229 fz=0.989 | 175s
+step  800/3000 | loss=0.0923 ema=0.1598 v=0.091 ptr=0.039 fp=0.0425 fz=0.996 | 186s
+step  850/3000 | loss=0.0968 ema=0.1434 v=0.084 ptr=0.030 fp=0.0265 fz=0.994 | 197s
+step  900/3000 | loss=0.0924 ema=0.1499 v=0.081 ptr=0.035 fp=0.0778 fz=0.988 | 208s
+step  950/3000 | loss=0.0585 ema=0.1349 v=0.058 ptr=0.039 fp=0.0276 fz=0.997 | 220s
+step 1000/3000 | loss=0.2125 ema=0.1123 v=0.163 ptr=0.027 fp=0.0446 fz=0.993 | 231s
+step 1050/3000 | loss=0.0727 ema=0.1082 v=0.052 ptr=0.021 fp=0.0412 fz=0.976 | 242s
+step 1100/3000 | loss=0.1169 ema=0.0852 v=0.045 ptr=0.013 fp=0.0278 fz=0.993 | 253s
+step 1150/3000 | loss=0.1020 ema=0.0844 v=0.101 ptr=0.013 fp=0.0644 fz=0.994 | 264s
+step 1200/3000 | loss=0.0373 ema=0.0883 v=0.037 ptr=0.029 fp=0.0263 fz=0.992 | 276s
+step 1250/3000 | loss=0.0854 ema=0.0819 v=0.072 ptr=0.026 fp=0.0459 fz=0.996 | 287s
+step 1300/3000 | loss=0.1046 ema=0.0741 v=0.078 ptr=0.011 fp=0.0386 fz=0.994 | 298s
+step 1350/3000 | loss=0.0601 ema=0.0645 v=0.025 ptr=0.020 fp=0.0265 fz=0.996 | 309s
+step 1400/3000 | loss=0.0586 ema=0.0596 v=0.035 ptr=0.015 fp=0.0244 fz=0.991 | 320s
+step 1450/3000 | loss=0.0535 ema=0.0555 v=0.052 ptr=0.010 fp=0.0487 fz=0.995 | 331s
+step 1500/3000 | loss=0.0307 ema=0.0686 v=0.021 ptr=0.023 fp=0.0243 fz=0.993 | 343s
+step 1550/3000 | loss=0.0868 ema=0.0480 v=0.069 ptr=0.006 fp=0.0303 fz=0.988 | 354s
+step 1600/3000 | loss=0.0508 ema=0.0520 v=0.050 ptr=0.012 fp=0.0580 fz=0.991 | 365s
+step 1650/3000 | loss=0.0622 ema=0.0509 v=0.047 ptr=0.013 fp=0.0690 fz=0.984 | 376s
+step 1700/3000 | loss=0.0465 ema=0.0716 v=0.016 ptr=0.036 fp=0.0271 fz=0.993 | 387s
+step 1750/3000 | loss=0.0539 ema=0.0566 v=0.053 ptr=0.010 fp=0.0202 fz=0.998 | 398s
+step 1800/3000 | loss=0.0366 ema=0.0362 v=0.030 ptr=0.003 fp=0.0179 fz=0.996 | 410s
+step 1850/3000 | loss=0.0982 ema=0.0445 v=0.047 ptr=0.010 fp=0.0368 fz=0.986 | 421s
+step 1900/3000 | loss=0.0167 ema=0.0391 v=0.016 ptr=0.005 fp=0.0227 fz=0.986 | 432s
+step 1950/3000 | loss=0.0162 ema=0.0372 v=0.016 ptr=0.007 fp=0.0228 fz=0.996 | 443s
+step 2000/3000 | loss=0.0101 ema=0.0375 v=0.009 ptr=0.009 fp=0.0165 fz=0.993 | 454s
+step 2050/3000 | loss=0.0131 ema=0.0304 v=0.012 ptr=0.005 fp=0.0388 fz=0.997 | 465s
+step 2100/3000 | loss=0.0361 ema=0.0293 v=0.035 ptr=0.007 fp=0.0294 fz=0.992 | 477s
+step 2150/3000 | loss=0.0444 ema=0.0294 v=0.043 ptr=0.006 fp=0.0448 fz=0.992 | 488s
+step 2200/3000 | loss=0.0278 ema=0.0365 v=0.023 ptr=0.014 fp=0.0144 fz=0.996 | 499s
+step 2250/3000 | loss=0.3710 ema=0.0502 v=0.066 ptr=0.021 fp=0.0168 fz=0.994 | 510s
+step 2300/3000 | loss=0.0156 ema=0.0278 v=0.015 ptr=0.005 fp=0.0136 fz=0.996 | 521s
+step 2350/3000 | loss=0.0899 ema=0.0350 v=0.089 ptr=0.008 fp=0.0210 fz=0.994 | 532s
+step 2400/3000 | loss=0.0351 ema=0.0270 v=0.035 ptr=0.006 fp=0.0205 fz=0.993 | 543s
+step 2450/3000 | loss=0.0867 ema=0.0291 v=0.086 ptr=0.003 fp=0.0395 fz=0.992 | 554s
+step 2500/3000 | loss=0.0745 ema=0.0276 v=0.045 ptr=0.005 fp=0.0197 fz=0.992 | 565s
+step 2550/3000 | loss=0.0229 ema=0.0240 v=0.010 ptr=0.006 fp=0.0377 fz=0.996 | 576s
+step 2600/3000 | loss=0.0122 ema=0.0257 v=0.007 ptr=0.004 fp=0.0141 fz=0.995 | 587s
+step 2650/3000 | loss=0.0023 ema=0.0238 v=0.002 ptr=0.003 fp=0.0341 fz=0.990 | 599s
+step 2700/3000 | loss=0.0025 ema=0.0322 v=0.002 ptr=0.016 fp=0.0220 fz=0.986 | 610s
+step 2750/3000 | loss=0.0709 ema=0.0294 v=0.070 ptr=0.006 fp=0.0200 fz=0.992 | 621s
+step 2800/3000 | loss=0.0051 ema=0.0244 v=0.003 ptr=0.002 fp=0.0369 fz=0.992 | 632s
+step 2850/3000 | loss=0.0021 ema=0.0193 v=0.001 ptr=0.004 fp=0.0327 fz=0.997 | 643s
+step 2900/3000 | loss=0.0096 ema=0.0175 v=0.009 ptr=0.001 fp=0.0199 fz=0.995 | 654s
+step 2950/3000 | loss=0.0057 ema=0.0268 v=0.005 ptr=0.007 fp=0.0165 fz=0.994 | 666s
+step 3000/3000 | loss=0.0027 ema=0.0262 v=0.002 ptr=0.003 fp=0.0139 fz=0.992 | 677s
+Saved checkpoint + trainer_state at step 3000/3000 to checkpoints/ss35m_gc_v4_gpu
+KFR HEADLINE: {"acc_F": 0.869, "acc_CF": 0.838, "acc_N": 0.85, "ctx_acc": 0.852, "cf_memory_rate": 0.013, "abstain_MISS_N": 1.0, "abstain_MISS_F": 1.0, "fill_from_memory_MISS_F": 0.0, "false_abstain": 0.044, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.982, "halluc_premise_rate_F": 0.095, "halluc_premise_rate_CF": 0.116, "halluc_premise_rate_MISS_F": 0.025, "halluc_premise_rate_MISS_N": 0.033, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.978}
+READING_HELDOUT: {"F": 1.0, "CF": 1.0}
+  chain   : {"F": 0.9, "CF": 0.875, "N": 0.975, "MISS_F": 1.0, "MISS_N": 1.0}
+  rules   : {"F": 0.875, "CF": 0.9, "N": 0.85, "MISS_F": 1.0, "MISS_N": 1.0}
+  arith   : {"F": 0.7, "CF": 0.575, "N": 0.575, "MISS_F": 1.0, "MISS_N": 1.0}
+  lookup  : {"F": 1.0, "CF": 1.0, "N": 1.0, "MISS_F": 1.0, "MISS_N": 1.0}
+DONE ss35m_gc_v4_gpu (train=676.9s, eval=640.4s)

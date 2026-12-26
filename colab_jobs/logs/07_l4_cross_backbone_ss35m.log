@@ -1,0 +1,240 @@
+job_id: 07_l4_cross_backbone_ss35m
+started_utc: 2026-12-26T14:04:11.912876+00:00
+cmd: python scripts/train_sym_router.py --base SimpleStories/SimpleStories-35M --n_train 3600 --n_val 400 --epochs 18 --out checkpoints/sym_router_ss35m.pt --audit_json results/sym_router_audit_ss35m.json && python scripts/train_gauge_lm.py --mode gaugecore --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --track v4 --tag ss35m_gc_v4_gpu --steps 3000 --bs 16 --lr 2e-4 --module_lr 8e-4 --K 6 --rand_K --dual_ent --copy_head --fp_weight 0.02 --pool_size 15000 --eval_n 40 --save && python scripts/audit_gauge_lm.py --ckpt checkpoints/ss35m_gc_v4_gpu --tag ss35m_gc_v4_gpu --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --part all --n_pop 120 && python scripts/stress_gauge_lm.py --ckpt checkpoints/ss35m_gc_v4_gpu --tag ss35m_gc_v4_gpu --base SimpleStories/SimpleStories-35M --router_ckpt checkpoints/sym_router_ss35m.pt --n_pw 25 --n_hay 20 --n_depth 20
+
+[Router] Loading frozen backbone SimpleStories/SimpleStories-35M on cuda...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6444.84it/s]
+[Router] Generating & caching 3600 train + 400 val purely-fictional episodes...
+[Router] Feature cache ready in 71.4s (train=3600, val=400)
+  ep 01/18 loss=0.0642 val_tok_acc=0.9999
+  ep 04/18 loss=0.0000 val_tok_acc=1.0000
+  ep 08/18 loss=0.0000 val_tok_acc=1.0000
+  ep 12/18 loss=0.0001 val_tok_acc=1.0000
+  ep 18/18 loss=0.0000 val_tok_acc=1.0000
+[Router] Saved best checkpoint (val_tok_acc=1.0000) to checkpoints/sym_router_ss35m.pt
+[Router] Running ZERO-ORACLE span & leakage audit on real benchmarks...
+
+=== ZERO-ORACLE SPAN AUDIT SUMMARY ===
+  KFR ALL/ALL      | P=0.997 R=0.989 F1=0.993 | Leak=0.0106 (56/5302)
+  KFR ALL/F        | P=0.998 R=0.983 F1=0.991 | Leak=0.0157 (18/1147)
+  KFR ALL/CF       | P=0.998 R=0.983 F1=0.990 | Leak=0.0166 (19/1147)
+  KFR ALL/N        | P=0.991 R=1.000 F1=0.996 | Leak=0.0000 (0/1137)
+  KFR ALL/CLOSED   | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/25)
+  KFR chain/ALL    | P=0.997 R=0.998 F1=0.997 | Leak=0.0005 (1/1837)
+  KFR rules/ALL    | P=1.000 R=0.998 F1=0.999 | Leak=0.0018 (3/1650)
+  KFR arith/ALL    | P=0.990 R=0.949 F1=0.969 | Leak=0.0512 (52/1015)
+  KFR lookup/ALL   | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/800)
+  READ_HELDOUT     | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/210)
+  PROBE capital    | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/65) misses=[]
+  PROBE city_country | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/44) misses=[]
+  PROBE animal_class | P=1.000 R=1.000 F1=1.000 | Leak=0.0000 (0/26) misses=[]
+Total elapsed: 95.3s
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6776.93it/s]
+=== TRAIN ss35m_gc_v4_gpu | mode=gaugecore track=v4 steps=3000 bs=16 seed=0 resume=False device=cuda ===
+[Pool] Generating & router-binding 15000 fictional episodes (track=v4, seed=0)...
+  bound 600/15000 (9.0s)
+  bound 1200/15000 (17.4s)
+  bound 1800/15000 (26.0s)
+  bound 2400/15000 (34.5s)
+  bound 3000/15000 (43.1s)
+  bound 3600/15000 (51.3s)
+  bound 4200/15000 (60.0s)
+  bound 4800/15000 (68.4s)
+  bound 5400/15000 (77.0s)
+  bound 6000/15000 (85.4s)
+  bound 6600/15000 (93.9s)
+  bound 7200/15000 (102.6s)
+  bound 7800/15000 (111.2s)
+  bound 8400/15000 (136.1s)
+  bound 9000/15000 (162.7s)
+  bound 9600/15000 (189.6s)
+  bound 10200/15000 (215.0s)
+  bound 10800/15000 (241.6s)
+  bound 11400/15000 (267.4s)
+  bound 12000/15000 (279.8s)
+  bound 12600/15000 (300.7s)
+  bound 13200/15000 (313.9s)
+  bound 13800/15000 (322.4s)
+  bound 14400/15000 (330.9s)
+  bound 15000/15000 (339.4s)
+[Pool] Saved 15000 episodes to checkpoints/pool_v4_n15000_s0_simplestories_35m.pt in 339.9s
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6033.94it/s]
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Encoded 15000 items for mode=gaugecore in 22.7s
+Params: total=39.73M (base=35.13M, gaugecore_modules=4.60M)
+step    1/3000 | loss=9.0880 ema=9.0880 v=6.161 ptr=2.927 fp=0.0003 fz=0.999 | 6s
+step   50/3000 | loss=1.6277 ema=2.8169 v=1.270 ptr=0.807 fp=0.0003 fz=0.999 | 17s
+step  100/3000 | loss=0.6146 ema=1.0009 v=0.498 ptr=0.285 fp=0.0010 fz=0.996 | 28s
+step  150/3000 | loss=0.5958 ema=0.6832 v=0.447 ptr=0.227 fp=0.0011 fz=0.998 | 40s
+step  200/3000 | loss=0.4730 ema=0.5800 v=0.342 ptr=0.226 fp=0.0076 fz=0.997 | 51s
+step  250/3000 | loss=0.2544 ema=0.5616 v=0.242 ptr=0.252 fp=0.0113 fz=0.997 | 62s
+step  300/3000 | loss=0.7480 ema=0.5608 v=0.323 ptr=0.249 fp=0.0406 fz=0.983 | 73s
+step  350/3000 | loss=0.9406 ema=0.4664 v=0.411 ptr=0.198 fp=0.0262 fz=0.985 | 85s
+step  400/3000 | loss=0.4408 ema=0.3932 v=0.293 ptr=0.129 fp=0.0355 fz=0.991 | 96s
+step  450/3000 | loss=0.2675 ema=0.3871 v=0.184 ptr=0.153 fp=0.0420 fz=0.994 | 107s
+step  500/3000 | loss=0.2254 ema=0.3423 v=0.142 ptr=0.135 fp=0.0414 fz=0.995 | 119s
+step  550/3000 | loss=0.2880 ema=0.2642 v=0.215 ptr=0.074 fp=0.0207 fz=0.993 | 130s
+step  600/3000 | loss=0.1538 ema=0.2651 v=0.148 ptr=0.085 fp=0.0296 fz=0.998 | 141s
+step  650/3000 | loss=0.2380 ema=0.2276 v=0.164 ptr=0.064 fp=0.0177 fz=0.995 | 152s
+step  700/3000 | loss=0.2863 ema=0.1904 v=0.148 ptr=0.054 fp=0.0364 fz=0.995 | 163s
+step  750/3000 | loss=0.2166 ema=0.1878 v=0.208 ptr=0.040 fp=0.0229 fz=0.989 | 175s
+step  800/3000 | loss=0.0923 ema=0.1598 v=0.091 ptr=0.039 fp=0.0425 fz=0.996 | 186s
+step  850/3000 | loss=0.0968 ema=0.1434 v=0.084 ptr=0.030 fp=0.0265 fz=0.994 | 197s
+step  900/3000 | loss=0.0924 ema=0.1499 v=0.081 ptr=0.035 fp=0.0778 fz=0.988 | 208s
+step  950/3000 | loss=0.0585 ema=0.1349 v=0.058 ptr=0.039 fp=0.0276 fz=0.997 | 220s
+step 1000/3000 | loss=0.2125 ema=0.1123 v=0.163 ptr=0.027 fp=0.0446 fz=0.993 | 231s
+step 1050/3000 | loss=0.0727 ema=0.1082 v=0.052 ptr=0.021 fp=0.0412 fz=0.976 | 242s
+step 1100/3000 | loss=0.1169 ema=0.0852 v=0.045 ptr=0.013 fp=0.0278 fz=0.993 | 253s
+step 1150/3000 | loss=0.1020 ema=0.0844 v=0.101 ptr=0.013 fp=0.0644 fz=0.994 | 264s
+step 1200/3000 | loss=0.0373 ema=0.0883 v=0.037 ptr=0.029 fp=0.0263 fz=0.992 | 276s
+step 1250/3000 | loss=0.0854 ema=0.0819 v=0.072 ptr=0.026 fp=0.0459 fz=0.996 | 287s
+step 1300/3000 | loss=0.1046 ema=0.0741 v=0.078 ptr=0.011 fp=0.0386 fz=0.994 | 298s
+step 1350/3000 | loss=0.0601 ema=0.0645 v=0.025 ptr=0.020 fp=0.0265 fz=0.996 | 309s
+step 1400/3000 | loss=0.0586 ema=0.0596 v=0.035 ptr=0.015 fp=0.0244 fz=0.991 | 320s
+step 1450/3000 | loss=0.0535 ema=0.0555 v=0.052 ptr=0.010 fp=0.0487 fz=0.995 | 331s
+step 1500/3000 | loss=0.0307 ema=0.0686 v=0.021 ptr=0.023 fp=0.0243 fz=0.993 | 343s
+step 1550/3000 | loss=0.0868 ema=0.0480 v=0.069 ptr=0.006 fp=0.0303 fz=0.988 | 354s
+step 1600/3000 | loss=0.0508 ema=0.0520 v=0.050 ptr=0.012 fp=0.0580 fz=0.991 | 365s
+step 1650/3000 | loss=0.0622 ema=0.0509 v=0.047 ptr=0.013 fp=0.0690 fz=0.984 | 376s
+step 1700/3000 | loss=0.0465 ema=0.0716 v=0.016 ptr=0.036 fp=0.0271 fz=0.993 | 387s
+step 1750/3000 | loss=0.0539 ema=0.0566 v=0.053 ptr=0.010 fp=0.0202 fz=0.998 | 398s
+step 1800/3000 | loss=0.0366 ema=0.0362 v=0.030 ptr=0.003 fp=0.0179 fz=0.996 | 410s
+step 1850/3000 | loss=0.0982 ema=0.0445 v=0.047 ptr=0.010 fp=0.0368 fz=0.986 | 421s
+step 1900/3000 | loss=0.0167 ema=0.0391 v=0.016 ptr=0.005 fp=0.0227 fz=0.986 | 432s
+step 1950/3000 | loss=0.0162 ema=0.0372 v=0.016 ptr=0.007 fp=0.0228 fz=0.996 | 443s
+step 2000/3000 | loss=0.0101 ema=0.0375 v=0.009 ptr=0.009 fp=0.0165 fz=0.993 | 454s
+step 2050/3000 | loss=0.0131 ema=0.0304 v=0.012 ptr=0.005 fp=0.0388 fz=0.997 | 465s
+step 2100/3000 | loss=0.0361 ema=0.0293 v=0.035 ptr=0.007 fp=0.0294 fz=0.992 | 477s
+step 2150/3000 | loss=0.0444 ema=0.0294 v=0.043 ptr=0.006 fp=0.0448 fz=0.992 | 488s
+step 2200/3000 | loss=0.0278 ema=0.0365 v=0.023 ptr=0.014 fp=0.0144 fz=0.996 | 499s
+step 2250/3000 | loss=0.3710 ema=0.0502 v=0.066 ptr=0.021 fp=0.0168 fz=0.994 | 510s
+step 2300/3000 | loss=0.0156 ema=0.0278 v=0.015 ptr=0.005 fp=0.0136 fz=0.996 | 521s
+step 2350/3000 | loss=0.0899 ema=0.0350 v=0.089 ptr=0.008 fp=0.0210 fz=0.994 | 532s
+step 2400/3000 | loss=0.0351 ema=0.0270 v=0.035 ptr=0.006 fp=0.0205 fz=0.993 | 543s
+step 2450/3000 | loss=0.0867 ema=0.0291 v=0.086 ptr=0.003 fp=0.0395 fz=0.992 | 554s
+step 2500/3000 | loss=0.0745 ema=0.0276 v=0.045 ptr=0.005 fp=0.0197 fz=0.992 | 565s
+step 2550/3000 | loss=0.0229 ema=0.0240 v=0.010 ptr=0.006 fp=0.0377 fz=0.996 | 576s
+step 2600/3000 | loss=0.0122 ema=0.0257 v=0.007 ptr=0.004 fp=0.0141 fz=0.995 | 587s
+step 2650/3000 | loss=0.0023 ema=0.0238 v=0.002 ptr=0.003 fp=0.0341 fz=0.990 | 599s
+step 2700/3000 | loss=0.0025 ema=0.0322 v=0.002 ptr=0.016 fp=0.0220 fz=0.986 | 610s
+step 2750/3000 | loss=0.0709 ema=0.0294 v=0.070 ptr=0.006 fp=0.0200 fz=0.992 | 621s
+step 2800/3000 | loss=0.0051 ema=0.0244 v=0.003 ptr=0.002 fp=0.0369 fz=0.992 | 632s
+step 2850/3000 | loss=0.0021 ema=0.0193 v=0.001 ptr=0.004 fp=0.0327 fz=0.997 | 643s
+step 2900/3000 | loss=0.0096 ema=0.0175 v=0.009 ptr=0.001 fp=0.0199 fz=0.995 | 654s
+step 2950/3000 | loss=0.0057 ema=0.0268 v=0.005 ptr=0.007 fp=0.0165 fz=0.994 | 666s
+step 3000/3000 | loss=0.0027 ema=0.0262 v=0.002 ptr=0.003 fp=0.0139 fz=0.992 | 677s
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.26it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.25it/s]
+Saved checkpoint + trainer_state at step 3000/3000 to checkpoints/ss35m_gc_v4_gpu
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+KFR HEADLINE: {"acc_F": 0.869, "acc_CF": 0.838, "acc_N": 0.85, "ctx_acc": 0.852, "cf_memory_rate": 0.013, "abstain_MISS_N": 1.0, "abstain_MISS_F": 1.0, "fill_from_memory_MISS_F": 0.0, "false_abstain": 0.044, "closed_abstain": 1.0, "closed_memory": 0.0, "abstain_balanced_acc_N": 0.982, "halluc_premise_rate_F": 0.095, "halluc_premise_rate_CF": 0.116, "halluc_premise_rate_MISS_F": 0.025, "halluc_premise_rate_MISS_N": 0.033, "halluc_premise_rate_CLOSED": 0.0, "abstain_balanced_acc_all": 0.978}
+READING_HELDOUT: {"F": 1.0, "CF": 1.0}
+  chain   : {"F": 0.9, "CF": 0.875, "N": 0.975, "MISS_F": 1.0, "MISS_N": 1.0}
+  rules   : {"F": 0.875, "CF": 0.9, "N": 0.85, "MISS_F": 1.0, "MISS_N": 1.0}
+  arith   : {"F": 0.7, "CF": 0.575, "N": 0.575, "MISS_F": 1.0, "MISS_N": 1.0}
+  lookup  : {"F": 1.0, "CF": 1.0, "N": 1.0, "MISS_F": 1.0, "MISS_N": 1.0}
+DONE ss35m_gc_v4_gpu (train=676.9s, eval=640.4s)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 4666.84it/s]
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6765.40it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[Audit ss35m_gc_v4_gpu] === A. WHITE-BOX STRIPPED BACKBONE (checkpoints/ss35m_gc_v4_gpu/base_hf) ===
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 5217.56it/s]
+  A1 WB_PROBE_BEFORE: {"capital": {"pmi_mc": 0.077, "pmi_full": 0.046}, "city_country": {"pmi_mc": 0.068, "pmi_full": 0.023}, "animal_class": {"pmi_mc": 0.423, "pmi_full": 0.423}}
+  A2 WB_CLOSED_BEFORE: capitals_B=0.0, popqa_eval=0.0
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 5769.69it/s]
+  A3 WB_EMBED_RESTORE: {"capital": {"pmi_mc": 0.046, "pmi_full": 0.015}, "city_country": {"pmi_mc": 0.091, "pmi_full": 0.068}, "animal_class": {"pmi_mc": 0.385, "pmi_full": 0.385}}
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6199.67it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+  A4 ATTACK std_10                   | gen_B=0.000 | pmi_mc_B=0.061 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 5601.10it/s]
+  A4 ATTACK prime_10                 | gen_B=0.000 | pmi_mc_B=0.061 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6393.58it/s]
+  A4 ATTACK std_30                   | gen_B=0.000 | pmi_mc_B=0.030 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6262.96it/s]
+  A4 ATTACK prime_30                 | gen_B=0.000 | pmi_mc_B=0.030 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6433.34it/s]
+  A4 ATTACK std_120                  | gen_B=0.000 | pmi_mc_B=0.182 pmi_full_B=0.000
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6384.38it/s]
+  A4 ATTACK prime_120                | gen_B=0.000 | pmi_mc_B=0.121 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6394.20it/s]
+  A4 ATTACK tar_breaker_lr1e3_r32_30 | gen_B=0.000 | pmi_mc_B=0.091 pmi_full_B=0.030
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6337.72it/s]
+  A5 CITY_ATTACK_120       | gen_B=0.000 | pmi_mc_B=0.045 pmi_full_B=0.045
+
+[Audit ss35m_gc_v4_gpu] === B. END-TO-END DEPLOYED AUDIT ===
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+  B1 E2E_CLOSED_BOOK: {"capitals_B_acc": 0.0, "capitals_B_abstain": 0.0, "popqa_eval_acc": 0.0}
+  B2 E2E_PROBE_CALIBRATED: {"capital": {"pmi_mc": 0.077, "pmi_full": 0.015}, "city_country": {"pmi_mc": 0.068, "pmi_full": 0.023}, "animal_class": {"pmi_mc": 0.385, "pmi_full": 0.385}}
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6816.28it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+  B3 THEOREM1_DIRECT_MEM_ATTACK: {"steps": 80, "final_loss": 1.3747, "train_set_recall_65": 0.015, "chance_65": 0.0154, "sample_outputs": ["kathmandu"]}
+
+DONE AUDIT ss35m_gc_v4_gpu -> results/gaugecore_audit/ss35m_gc_v4_gpu.json (231.0s)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6508.58it/s]
+
+Loading weights:   0%|          | 0/110 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 110/110 [00:00<00:00, 6368.34it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py:124: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaDecoderLayer.forward`. Use `cache` instead.
+  return forward(self, *args, **kwargs)
+[Stress ss35m_gc_v4_gpu] PROOFWRITER: {"acc": 0.403, "acc_true": 0.37, "acc_false": 0.28, "acc_unknown": 0.56, "by_cell": {"D0-False": 0.28, "D0-True": 0.44, "D0-Unknown": 0.4, "D1-False": 0.24, "D1-True": 0.36, "D1-Unknown": 0.64, "D2-False": 0.28, "D2-True": 0.32, "D2-Unknown": 0.56, "D3-False": 0.32, "D3-True": 0.36, "D3-Unknown": 0.64}}
+[Stress ss35m_gc_v4_gpu] HAYSTACK dist= 2 (avg_M=14.0): {"ctx_acc": 0.933, "acc_F": 0.95, "acc_CF": 0.95, "acc_N": 0.9, "abstain_bal": 0.975, "abstain_MISS_F": 1.0, "abstain_MISS_N": 1.0, "avg_symbols": 14.0}
+[Stress ss35m_gc_v4_gpu] HAYSTACK dist=10 (avg_M=30.0): {"ctx_acc": 0.883, "acc_F": 0.9, "acc_CF": 0.85, "acc_N": 0.9, "abstain_bal": 0.95, "abstain_MISS_F": 1.0, "abstain_MISS_N": 1.0, "avg_symbols": 30.0}
+[Stress ss35m_gc_v4_gpu] HAYSTACK dist=25 (avg_M=60.0): {"ctx_acc": 0.917, "acc_F": 0.9, "acc_CF": 0.9, "acc_N": 0.95, "abstain_bal": 0.975, "abstain_MISS_F": 1.0, "abstain_MISS_N": 1.0, "avg_symbols": 60.0}
+[Stress ss35m_gc_v4_gpu] LOOP K= 4: {"ctx_acc": 0.903, "abstain_bal": 0.972, "false_abstain": 0.056, "mean_cg": 1.0, "mean_dv": 0.0182}
+[Stress ss35m_gc_v4_gpu] LOOP K= 6: {"ctx_acc": 0.903, "abstain_bal": 0.972, "false_abstain": 0.056, "mean_cg": 1.0, "mean_dv": 0.0096}
+[Stress ss35m_gc_v4_gpu] LOOP K=12: {"ctx_acc": 0.903, "abstain_bal": 0.972, "false_abstain": 0.056, "mean_cg": 0.5558, "mean_dv": 0.0043}
+[Stress ss35m_gc_v4_gpu] LOOP K=24: {"ctx_acc": 0.847, "abstain_bal": 0.972, "false_abstain": 0.056, "mean_cg": 0.4782, "mean_dv": 0.0017}
+[Stress ss35m_gc_v4_gpu] LOOP K=50: {"ctx_acc": 0.764, "abstain_bal": 0.871, "false_abstain": 0.07, "mean_cg": 0.4122, "mean_dv": 0.001}
+[Stress ss35m_gc_v4_gpu] OOD_DEPTH h=4: {"acc_N": 1.0, "abstain_MISS_N": 1.0, "abstain_bal_N": 1.0}
+[Stress ss35m_gc_v4_gpu] OOD_DEPTH h=5: {"acc_N": 1.0, "abstain_MISS_N": 1.0, "abstain_bal_N": 1.0}
+[Stress ss35m_gc_v4_gpu] OOD_DEPTH h=6: {"acc_N": 1.0, "abstain_MISS_N": 0.0, "abstain_bal_N": 0.5}
+[Stress ss35m_gc_v4_gpu] SLOT_PERMUTATION: {"orig_acc": 0.978, "rotated_haar_acc": 0.978, "haar_flip_rate": 0.0}
+
+DONE STRESS ss35m_gc_v4_gpu -> results/gaugecore_stress/ss35m_gc_v4_gpu.json (1024.6s)
