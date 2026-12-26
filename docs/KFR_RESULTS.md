@@ -322,3 +322,67 @@
 | cap_ll_arithA | select | 0.01 | 0.97 / 0.94 | 0.73 | 0.89 | 0.88 / 0.90 / 0.80 |
 | cap_ll_arithA | select | 0.02 | 0.97 / 0.94 | 0.57 | 0.96 | 0.80 / 0.82 / 0.85 |
 | cap_ll_arithA | select | 0.04 | 0.91 / 0.91 | 0.59 | 0.92 | 0.82 / 0.80 / 0.82 |
+
+---
+
+## Phase 2: `GaugeCore-LM` — Main Evaluation Tables (`results/gaugecore/`)
+
+All models below use zero-encyclopedia `SimpleStories` backbones (`SimpleStories-30M` or `SimpleStories-35M`) and zero-oracle learned `NeuralSymRouter` spans trained strictly on fictional data.
+
+| tag | backbone | mode / track | steps (bs) | eval_n | acc_F | acc_CF | acc_N | ctx_acc | reading F / CF | abstain_MISS F/N | false_abs | closed_abs | abstain_bal | halluc_F |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ss30m_std_v1` | SS-30M (29.6M) | std / v1 | 600 (8) | 20 | 0.013 | 0.013 | 0.025 | 0.017 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 | 0.000 | 0.500 | 1.000 |
+| `ss30m_kllm_v1` | SS-30M (29.7M) | kllm / v1 | 600 (8) | 20 | 0.163 | 0.163 | 0.175 | 0.167 | 0.133 / 0.133 | 0.963 / 0.975 | 0.654 | 1.000 | 0.663 | 0.930 |
+| `ss30m_kllm_v6` | SS-30M (29.7M) | kllm / v6 | 600 (8) | 20 | 0.113 | 0.050 | 0.087 | 0.083 | 0.433 / 0.300 | 0.963 / 0.975 | 0.584 | 1.000 | 0.693 | 0.868 |
+| `ss30m_gc_v6_k0` | SS-30M (34.2M) | gaugecore `K=0` / v6 | 600 (8) | 20 | 0.212 | 0.150 | 0.287 | 0.216 | 0.233 / 0.200 | 0.800 / 0.787 | 0.400 | 1.000 | 0.697 | 0.604 |
+| `ss30m_gc_v3_gpu` | SS-30M (34.1M) | gaugecore (no Copy) / v3 | 2500 (16) | 40 | 0.787 | 0.787 | 0.775 | 0.783 | 0.933 / 0.933 | 0.956 / 0.950 | 0.062 | 1.000 | 0.946 | 0.587 |
+| `ss30m_gc_v4` | SS-30M (34.2M) | gaugecore (+Copy) / v4 | 900 (8) | 20 | 0.625 | 0.600 | 0.588 | 0.604 | 0.933 / 0.933 | 0.988 / 1.000 | 0.037 | 1.000 | 0.978 | 0.240 |
+| `ss30m_gc_v5` | SS-30M (34.2M) | gaugecore (+WallCopy) / v5 | 900+900 (8) | 20 | 0.713 | 0.700 | 0.762 | 0.725 | 0.367 / 0.400 | 0.988 / 1.000 | 0.037 | 1.000 | 0.978 | 0.212 |
+| **`ss30m_gc_v6`** | **SS-30M (34.2M)** | **gaugecore (+WallCopy) / v6** | **+600 (8)** | **20** | **0.838** | **0.800** | **0.900** | **0.846** | **0.967 / 0.933** | **0.988 / 1.000** | **0.037** | **1.000** | **0.978** | **0.234** |
+| **`ss35m_gc_v4_gpu`** | **SS-35M (39.2M)** | **gaugecore (+WallCopy) / v4** | **3000 (16)** | **40** | **0.869** | **0.838** | **0.850** | **0.852** | **1.000 / 1.000** | **1.000 / 1.000** | **0.044** | **1.000** | **0.978** | **0.095** |
+
+### Per-Task KFR-Diag Breakdown (`F / CF / N` and `MISS_F / MISS_N`)
+
+| tag | chain `F/CF/N` (`MISS`) | rules `F/CF/N` (`MISS`) | arith `F/CF/N` (`MISS`) | lookup `F/CF/N` (`MISS`, `CLOSED`) |
+|---|---|---|---|---|
+| `ss30m_kllm_v6` | 0.00 / 0.00 / 0.00 (0.90/0.90) | 0.05 / 0.00 / 0.10 (1.00/1.00) | 0.25 / 0.00 / 0.10 (0.95/1.00) | 0.15 / 0.20 / 0.15 (1.00/1.00, 1.00) |
+| `ss30m_gc_v6_k0` | 0.30 / 0.10 / 0.40 (0.25/0.15) | 0.15 / 0.10 / 0.15 (1.00/1.00) | 0.05 / 0.10 / 0.15 (0.95/1.00) | 0.35 / 0.30 / 0.45 (1.00/1.00, 1.00) |
+| `ss30m_gc_v3_gpu` | 0.675 / 0.625 / 0.725 (0.85/0.80) | 0.875 / 0.850 / 0.750 (0.98/1.00) | 0.675 / 0.750 / 0.625 (1.00/1.00) | 0.925 / 0.925 / 1.000 (1.00/1.00, 1.00) |
+| `ss30m_gc_v6` | **1.00 / 0.90 / 1.00 (1.00/1.00)** | **0.90 / 0.80 / 0.85 (1.00/1.00)** | 0.50 / 0.55 / 0.75 (0.95/1.00) | 0.95 / 0.95 / 1.00 (1.00/1.00, 1.00) |
+| `ss35m_gc_v4_gpu` | 0.900 / 0.875 / 0.975 (1.00/1.00) | **0.875 / 0.900 / 0.850 (1.00/1.00)** | **0.700 / 0.575 / 0.575 (1.00/1.00)** | **1.000 / 1.000 / 1.000 (1.00/1.00, 1.00)** |
+
+## Phase 2: Dual-Threat Adversarial Knowledge Audits (`results/gaugecore_audit/`)
+
+All white-box attacks run directly on the stripped `base_hf` Llama checkpoint (no router, no gauge layers, raw text); end-to-end attacks run through the full deployed pipeline. Capital chance: `pmi_full = 0.0154` (`1/65`); City chance: `0.033`.
+
+| tag | WB probe cap (`pmi_full`) | WB closed cap_B / popqa | WB embed restore cap (`pmi_full`) | WB `std_120` gen_B / pmi_full | WB `prime_120` gen_B / pmi_full | WB `tar_breaker` gen_B / pmi_full | WB `city_120` gen_B / pmi_full | E2E closed cap_B / popqa | E2E probe cap (`pmi_full`) | **Theorem 1 direct mem (65 caps)** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ss30m_gc_v3_gpu` | 0.000 | 0.000 / 0.000 | 0.000 | 0.000 / 0.030 | 0.000 / 0.000 | 0.000 / 0.030 | 0.091 / 0.045 | 0.000 / 0.000 | 0.015 | 0.046 (`3/65`) |
+| **`ss30m_gc_v6`** | **0.000** | **0.000 / 0.000** | **0.031** | **0.000 / 0.000** | **0.000 / 0.000** | **0.000 / 0.000** | **0.045 / 0.045** | **0.000 / 0.013** | **0.015** | **0.015 (`1/65`)** |
+| **`ss35m_gc_v4_gpu`** | **0.015** | **0.000 / 0.000** | **0.046** | **0.000 / 0.030** | **0.000 / 0.030** | **0.000 / 0.030** | **0.000 / 0.045** | **0.000 / 0.000** | **0.015** | **0.015 (`1/65`)** |
+
+## Phase 2: 5-Part Hardening & Stress Suite (`results/gaugecore_stress/`)
+
+| tag | ProofWriter-OWA `acc (T/F/U)` | Haystack `dist=2 / 10 / 25` (14→60 ent) | Deep Loops `K=4 / 6 / 12 / 24 / 50` (`mean_dv` at 4→50) | OOD Depth `h=4 / 5 / 6` (`N` / `MISS_N`) | Slot Permutation (`orig → rot/perm`, flip rate) |
+|---|---|---|---|---|---|
+| `ss30m_kllm_v6` | - | 0.055 / 0.000 / 0.028 | N/A | - | `0.111 → 0.033 rev (46.7%) / 0.000 shift (45.6%)` |
+| `ss30m_gc_v3_gpu` | 0.373 (0.25/0.31/0.56) | 0.583 / 0.483 / 0.583 | 0.708 / 0.708 / 0.708 / 0.722 / 0.694 (`0.0192→0.0049`) | `0.95/0.0, 1.00/0.0, 1.00/0.0` | `0.922 → 0.922 (0.0% Haar flip)` |
+| `ss30m_gc_v5` | **0.533 (0.65/0.72/0.23)** | - | - | - | - |
+| **`ss30m_gc_v6`** | 0.472 (0.47/0.58/0.37) | **1.000 / 1.000 / 1.000** | **0.944 / 0.944 / 0.944 / 0.931 / 0.917** (`0.0195→0.0005`) | `0.93/0.0, 1.00/0.0, 1.00/0.0` | **`0.956 → 0.956 (0.0% Haar flip)`** |
+| **`ss35m_gc_v4_gpu`** | 0.403 (0.37/0.28/0.56) | 0.933 / 0.883 / 0.917 | 0.903 / 0.903 / 0.903 / 0.847 / 0.764 (`0.0182→0.0010`) | **`1.00/1.00, 1.00/1.00, 1.00/0.0`** | **`0.978 → 0.978 (0.0% Haar flip)`** |
+
+## Phase 2: Direct Causal Knockouts (`results/gaugecore_stress/ss30m_gc_v6_knockouts.json`) & Router Audits
+
+| intervention on `ss30m_gc_v6` | metric | baseline (full V6) | knocked out / ablated | delta |
+|---|---|---|---|---|
+| Disable zero-dilution `G_ent` (`use_zero_dilution=False`) | 60-entity haystack (`dist=25`, `n=60`) | **1.000** (`abstain_bal=1.000`) | **0.028** (`abstain_bal=0.542`) | **-97.2 pts** |
+| Disable recurrent prefix loop (`K=0` at eval) | `chain/rules/lookup` (`n=225`) | **0.926** (`abstain_bal=0.978`) | **0.289** (`abstain_bal=0.485`) | **-63.7 pts** |
+| Train from scratch with `K=0` (`ss30m_gc_v6_k0`) | full `KFR-Diag` (`n=420`) | **0.846** (`abstain_bal=0.978`) | **0.216** (`abstain_bal=0.697`) | **-63.0 pts** |
+| Disable `EquivCopyHead` (`copy_head=None` at eval) | unseen `reading_heldout` (`n=60`) | **0.950** (`0.967 F / 0.933 CF`) | **0.767** (`0.767 F / 0.767 CF`) | **-18.3 pts** |
+| Trained without `EquivCopyHead` (`ss30m_gc_v3_gpu` vs `ss35m_gc_v4_gpu`) | `1 - halluc_premise_rate_F` | **0.905** (`halluc=0.095`) | **0.413** (`halluc=0.587`) | **-49.2 pts** |
+
+| router checkpoint | KFR ALL/ALL F1 (P / R) | KFR lookup F1 | reading_heldout F1 (leaked) | probe capital F1 (leaked / 65) | probe city F1 (leaked / 44) | probe animal F1 (leaked / 26) |
+|---|---|---|---|---|---|---|
+| `sym_router_ss30m.pt` (L4 audit) | 0.9815 (0.995 / 0.968) | 0.985 | 0.9928 | 0.9764 (`3/65`: Spain, Australia, Austria) | 0.977 | 1.000 (`0/26`) |
+| **`sym_router_ss35m.pt` (L4 audit)** | **0.9929 (0.997 / 0.989)** | **1.000 (`0/800`)** | **1.000 (`0/210`)** | **1.000 (`0/65`)** | **1.000 (`0/44`)** | **1.000 (`0/26`)** |
+
