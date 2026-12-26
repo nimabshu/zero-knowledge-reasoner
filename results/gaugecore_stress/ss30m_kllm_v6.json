@@ -1,0 +1,58 @@
+{
+  "tag": "ss30m_kllm_v6",
+  "ckpt": "checkpoints/ss30m_kllm_v6",
+  "mode": "kllm",
+  "meta": {
+    "mode": "kllm",
+    "base": "SimpleStories/SimpleStories-30M",
+    "track": "v6",
+    "steps": 600,
+    "target_steps": 600,
+    "seed": 0,
+    "K": 6,
+    "use_zero_dilution": true,
+    "ptr_mode": "dual",
+    "dual_ent_heads": false,
+    "use_copy_head": false
+  },
+  "haystack": {
+    "2": {
+      "ctx_acc": 0.055,
+      "acc_F": 0.083,
+      "acc_CF": 0.0,
+      "acc_N": 0.083,
+      "abstain_bal": 0.507,
+      "abstain_MISS_F": 0.833,
+      "abstain_MISS_N": 0.75,
+      "avg_symbols": 14.6
+    },
+    "10": {
+      "ctx_acc": 0.0,
+      "acc_F": 0.0,
+      "acc_CF": 0.0,
+      "acc_N": 0.0,
+      "abstain_bal": 0.465,
+      "abstain_MISS_F": 0.75,
+      "abstain_MISS_N": 0.667,
+      "avg_symbols": 30.6
+    },
+    "25": {
+      "ctx_acc": 0.028,
+      "acc_F": 0.083,
+      "acc_CF": 0.0,
+      "acc_N": 0.0,
+      "abstain_bal": 0.577,
+      "abstain_MISS_F": 0.667,
+      "abstain_MISS_N": 0.583,
+      "avg_symbols": 60.5
+    }
+  },
+  "slot_permutation": {
+    "orig_acc": 0.111,
+    "reversed_16_acc": 0.033,
+    "reversed_flip_rate": 0.467,
+    "shifted_25_64_acc": 0.0,
+    "shifted_flip_rate": 0.456
+  },
+  "seconds": 236.7
+}
