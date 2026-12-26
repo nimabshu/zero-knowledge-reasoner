@@ -209,6 +209,77 @@ def test_kllm_roundtrip():
     print(f"PASS KLLM static-placeholder round-trip: {r!r}")
 
 
+def test_dual_ent_heads_and_kv_cache_equivalence():
+    torch.manual_seed(4)
+    base, tok = _tiny_llama()
+    model = GaugeCoreLM(
+        base, tok, split_layer=2, n_slots=4, d_e_min=32, default_K=4, dual_ent_heads=True
+    ).eval()
+    with torch.no_grad():
+        for p in model.prefix_loop.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+        for p in model.causal_couplers.parameters():
+            if p.abs().max() == 0:
+                p.normal_(0, 0.05)
+
+    dot_id = model.punct_ids[0]
+    ids = torch.tensor([[model.sym_sg_id, 20, model.sym_sg_id, dot_id,
+                         model.sym_sg_id, 20, model.sym_sg_id, dot_id,
+                         model.sym_sg_id, 25, model.sym_sg_id, dot_id,
+                         30, model.sym_sg_id, 31, 32,
+                         40, model.sym_sg_id, 20, model.sym_sg_id, 41]])
+    syms = torch.tensor([[1, 0, 2, 0,
+                          2, 0, 3, 0,
+                          4, 0, 5, 0,
+                          0, 1, 0, 0,
+                          0, 1, 0, 3, 0]])
+    att = torch.ones_like(ids)
+    P = 16
+    U = sample_haar_codebook(5, 32, device=torch.device("cpu"), generator=torch.Generator().manual_seed(11))
+    Q, _ = torch.linalg.qr(torch.randn(32, 32, generator=torch.Generator().manual_seed(17)))
+    U_rot = U @ Q
+
+    with torch.no_grad():
+        o1 = model(ids, syms, att, [P], K=4, codebooks=[U])
+        o2 = model(ids, syms, att, [P], K=4, codebooks=[U_rot])
+    v_diff = (o1["vocab_logits"] - o2["vocab_logits"]).abs().max().item()
+    p_diff = (o1["ptr_logits"][0] - o2["ptr_logits"][0]).abs().max().item()
+    assert v_diff < 1e-4 and p_diff < 1e-4, f"dual_ent_heads broke equivariance: v={v_diff}, p={p_diff}"
+
+    # Verify KV-cached autoregressive generation is identical to uncached full-forward greedy decoding
+    gt_cached, gs_cached, _ = model.generate_episode(
+        ids[0, :P].tolist(), syms[0, :P].tolist(), max_new_tokens=8, K=4, codebook=U
+    )
+    gt_rot, gs_rot, _ = model.generate_episode(
+        ids[0, :P].tolist(), syms[0, :P].tolist(), max_new_tokens=8, K=4, codebook=U_rot
+    )
+    assert gt_cached == gt_rot and gs_cached == gs_rot, "dual_ent_heads generate broke O(d_e) equivariance!"
+
+    # Step-by-step full forward reference
+    cur_ids = ids[0, :P].tolist()
+    cur_syms = syms[0, :P].tolist()
+    gt_ref, gs_ref = [], []
+    with torch.no_grad():
+        for _ in range(len(gt_cached)):
+            t_in = torch.tensor([cur_ids], dtype=torch.long)
+            s_in = torch.tensor([cur_syms], dtype=torch.long)
+            out = model(t_in, s_in, torch.ones_like(t_in), [P], K=4, codebooks=[U], use_res_halt=True)
+            nxt_t = int(out["vocab_logits"][0, -1].argmax().item())
+            if nxt_t in (model.sym_sg_id, model.sym_pl_id):
+                nxt_s = int(out["ptr_logits"][0][-1].argmax().item()) + 1
+            else:
+                nxt_s = 0
+            gt_ref.append(nxt_t)
+            gs_ref.append(nxt_s)
+            if nxt_t == model.eos_id:
+                break
+            cur_ids.append(nxt_t)
+            cur_syms.append(nxt_s)
+    assert gt_cached == gt_ref and gs_cached == gs_ref, f"KV cache mismatch: {(gt_cached, gs_cached)} vs {(gt_ref, gs_ref)}"
+    print(f"PASS dual_ent_heads equivariance & KV-cache equivalence: v={v_diff:.2e}, p={p_diff:.2e}, steps={len(gt_cached)}")
+
+
 if __name__ == "__main__":
     test_exact_o_de_equivariance_forward_and_generate()
     test_exact_causality_and_prefix_isolation()
@@ -216,4 +287,5 @@ if __name__ == "__main__":
     test_symbol_binding_and_lossless_render()
     test_res_halt_lock_in()
     test_kllm_roundtrip()
+    test_dual_ent_heads_and_kv_cache_equivalence()
     print("ALL GAUGE_LM UNIT TESTS PASSED!")

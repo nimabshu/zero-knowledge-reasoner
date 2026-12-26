@@ -77,6 +77,7 @@ def save_unified_checkpoint(out_dir: str, mode: str, model, tok, meta: Dict) -> 
                     "default_K": model.default_K,
                     "use_zero_dilution": model.use_zero_dilution,
                     "ptr_mode": model.ptr_mode,
+                    "dual_ent_heads": getattr(model, "dual_ent_heads", False),
                 },
             },
             os.path.join(out_dir, "gaugecore_modules.pt"),
@@ -107,6 +108,7 @@ def load_unified_checkpoint(ckpt_dir: str, device: torch.device, dtype=torch.flo
             default_K=cfg["default_K"],
             use_zero_dilution=cfg.get("use_zero_dilution", True),
             ptr_mode=cfg.get("ptr_mode", "dual"),
+            dual_ent_heads=cfg.get("dual_ent_heads", False),
         ).to(device)
         model.prefix_loop.load_state_dict(g["prefix_loop"])
         model.causal_couplers.load_state_dict(g["causal_couplers"])
@@ -132,7 +134,7 @@ def generate_one(
     style: str = "trace",
     K: Optional[int] = None,
     use_res_halt: bool = True,
-    res_halt_tol: float = 0.08,
+    res_halt_tol: float = 0.015,
     override_spans: Optional[Tuple[List, List]] = None,
     id_permutation: Optional[Sequence[int]] = None,
 ) -> Tuple[str, Dict]:
@@ -218,7 +220,7 @@ def evaluate_unified(
     max_new_tokens: int = 120,
     K: Optional[int] = None,
     use_res_halt: bool = True,
-    res_halt_tol: float = 0.08,
+    res_halt_tol: float = 0.015,
     span_fn: Optional[Callable[[Dict], Tuple[List, List]]] = None,
     id_perm_fn: Optional[Callable[[int], Sequence[int]]] = None,
 ) -> Tuple[Dict, Dict, List[Dict]]:

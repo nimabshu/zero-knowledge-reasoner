@@ -119,13 +119,14 @@ class EquivPrefixBlock(nn.Module):
     """
 
     def __init__(self, d_model: int = 512, n_slots: int = 4, d_ff: int = 1024, dropout: float = 0.05,
-                 use_zero_dilution: bool = True):
+                 use_zero_dilution: bool = True, dual_ent_heads: bool = False):
         super().__init__()
         self.d_model = d_model
         self.n_slots = n_slots
         self.n_heads = 4
         self.d_head = d_model // self.n_heads
         self.use_zero_dilution = use_zero_dilution
+        self.dual_ent_heads = dual_ent_heads
 
         self.norm_h = nn.RMSNorm(d_model, eps=1e-6)
         self.q_proj = nn.Linear(d_model, d_model, bias=False)
@@ -134,7 +135,8 @@ class EquivPrefixBlock(nn.Module):
         self.o_proj = nn.Linear(d_model, d_model, bias=False)
 
         # Learned symbol-match logit gains for local & entity heads + null-sink logit
-        self.sym_gain = nn.Parameter(torch.tensor([1.5, 1.5, 6.0, 0.0]))
+        init_gains = [1.5, 5.5, 5.5, 0.0] if dual_ent_heads else [1.5, 1.5, 6.0, 0.0]
+        self.sym_gain = nn.Parameter(torch.tensor(init_gains))
         self.null_logit = nn.Parameter(torch.tensor(0.5))
 
         # Equivariant V-register mixing weights: for each working slot (R-1), 3 heads x R source slots
@@ -162,6 +164,25 @@ class EquivPrefixBlock(nn.Module):
         nn.init.zeros_(self.w_down.weight)
         self.drop = nn.Dropout(dropout)
 
+    def _zero_dil_ent_attn(self, s_ent: torch.Tensor, G_ent: torch.Tensor, cross_ok: torch.Tensor):
+        """Compute zero-dilution cross-sentence entity attention for [B, H_e, P, P] or [B, P, P]."""
+        B, H_e, P, _ = s_ent.shape
+        if self.use_zero_dilution:
+            ent_allowed = (G_ent.unsqueeze(1) > 0.0) & cross_ok.unsqueeze(1)
+            s_masked = s_ent.masked_fill(~ent_allowed, -1e9)
+            null_col = self.null_logit.expand(B, H_e, P, 1)
+            s_aug = torch.cat([s_masked, null_col], dim=-1)
+            s_max = s_aug.amax(dim=-1, keepdim=True)
+            exp_e = torch.exp(s_aug - s_max)
+            exp_real = exp_e[:, :, :, :P] * G_ent.unsqueeze(1) * cross_ok.unsqueeze(1).float()
+            exp_null = exp_e[:, :, :, P:]
+            denom = exp_real.sum(dim=-1, keepdim=True) + exp_null + 1e-8
+            return exp_real / denom, (exp_null / denom).squeeze(-1)
+        s_aug = torch.cat([s_ent.masked_fill(~cross_ok.unsqueeze(1), -1e9),
+                           self.null_logit.expand(B, H_e, P, 1)], dim=-1)
+        p_all = F.softmax(s_aug, dim=-1)
+        return p_all[:, :, :, :P], p_all[:, :, :, P]
+
     def step(
         self,
         H: torch.Tensor,
@@ -171,7 +192,7 @@ class EquivPrefixBlock(nn.Module):
         sent_ids: torch.Tensor,
         valid_mask: torch.Tensor,
         use_res_halt: bool = False,
-        res_halt_tol: float = 0.08,
+        res_halt_tol: float = 0.015,
     ) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, float]]:
         """Run one equivariant prefix iteration on [B, P, d] and [B, P, R, d_e]."""
         B, P, d = H.shape
@@ -197,51 +218,38 @@ class EquivPrefixBlock(nn.Module):
         same_sent = (sent_ids.unsqueeze(2) == sent_ids.unsqueeze(1)) & key_ok  # [B, P, P]
         eye = torch.eye(P, device=device, dtype=torch.bool).unsqueeze(0)
         same_sent = same_sent | eye
+        cross_ok = key_ok & (~same_sent)
 
-        # Heads 0, 1: intra-sentence local softmax
-        s_loc = scores[:, 0:2].masked_fill(~same_sent.unsqueeze(1), -1e9)
-        w_loc = F.softmax(s_loc, dim=-1)  # [B, 2, P, P]
-
-        # Head 2: Zero-Dilution Cross-Sentence Entity Softmax + Exact Missing-Link Null Sink!
-        # Same-sentence binding is handled by Heads 0 & 1; Head 2 links STRICTLY across sentences,
-        # so missing premises / isolated entities produce w_ent_null == 1.000 exactly!
-        if self.use_zero_dilution:
-            ent_allowed = (G_ent > 0.0) & key_ok & (~same_sent)  # [B, P, P]
-            s_ent = scores[:, 2]  # [B, P, P]
-            s_ent_masked = s_ent.masked_fill(~ent_allowed, -1e9)
-            null_col = self.null_logit.expand(B, P, 1)
-            s_ent_aug = torch.cat([s_ent_masked, null_col], dim=-1)  # [B, P, P+1]
-            s_max = s_ent_aug.amax(dim=-1, keepdim=True)
-            exp_ent = torch.exp(s_ent_aug - s_max)
-            exp_real = exp_ent[:, :, :P] * G_ent * (key_ok & (~same_sent)).float()
-            exp_null = exp_ent[:, :, P:]
-            denom = exp_real.sum(dim=-1, keepdim=True) + exp_null + 1e-8
-            w_ent = exp_real / denom
-            w_ent_null = (exp_null / denom).squeeze(-1)
+        if self.dual_ent_heads:
+            # Head 0: intra-sentence local binding; Heads 1 & 2: dual zero-dilution cross-sentence entity heads!
+            w_loc = F.softmax(scores[:, 0:1].masked_fill(~same_sent.unsqueeze(1), -1e9), dim=-1)  # [B, 1, P, P]
+            w_ent_2, w_ent_null_2 = self._zero_dil_ent_attn(scores[:, 1:3], G_ent, cross_ok)     # [B, 2, P, P]
+            w_ent = w_ent_2[:, 1]  # Head 2 for diagnostic / primary mass
+            w_ent_null = w_ent_null_2.mean(dim=1)
+            out_loc = torch.matmul(w_loc, VH[:, 0:1])
+            out_ent = torch.matmul(w_ent_2, VH[:, 1:3])
+            w_sym3 = torch.cat([w_loc, w_ent_2], dim=1)  # [B, 3, P, P]
         else:
-            # Dense softmax ablation (no zero-dilution G_ent gating)
-            ent_allowed = key_ok & (~same_sent)
-            s_ent_aug = torch.cat([scores[:, 2].masked_fill(~ent_allowed, -1e9),
-                                   self.null_logit.expand(B, P, 1)], dim=-1)
-            p_all = F.softmax(s_ent_aug, dim=-1)
-            w_ent = p_all[:, :, :P]
-            w_ent_null = p_all[:, :, P]
+            # Heads 0, 1: intra-sentence local softmax; Head 2: single zero-dilution cross-sentence entity head
+            w_loc = F.softmax(scores[:, 0:2].masked_fill(~same_sent.unsqueeze(1), -1e9), dim=-1)  # [B, 2, P, P]
+            w_ent_1, w_ent_null_1 = self._zero_dil_ent_attn(scores[:, 2:3], G_ent, cross_ok)
+            w_ent = w_ent_1[:, 0]
+            w_ent_null = w_ent_null_1[:, 0]
+            out_loc = torch.matmul(w_loc, VH[:, 0:2])
+            out_ent = torch.matmul(w_ent_1, VH[:, 2:3])
+            w_sym3 = torch.cat([w_loc, w_ent_1], dim=1)  # [B, 3, P, P]
 
         # Head 3: Global linguistic context (query broadcast), writes H ONLY
         s_glob = scores[:, 3].masked_fill(~key_ok, -1e9)
         w_glob = F.softmax(s_glob, dim=-1)  # [B, P, P]
 
         # Linguistic value aggregation across all 4 heads
-        out_loc = torch.matmul(w_loc, VH[:, 0:2])  # [B, 2, P, dh]
-        out_ent = torch.matmul(w_ent, VH[:, 2]).unsqueeze(1)  # [B, 1, P, dh]
-        out_glob = torch.matmul(w_glob, VH[:, 3]).unsqueeze(1)  # [B, 1, P, dh]
+        out_glob = torch.matmul(w_glob, VH[:, 3:4])  # [B, 1, P, dh]
         h_att = torch.cat([out_loc, out_ent, out_glob], dim=1)  # [B, 4, P, dh]
         h_att = h_att.transpose(1, 2).contiguous().view(B, P, d)
         h_att = self.o_proj(h_att)
 
         # Channel-separated Equivariant Symbol Register propagation (Heads 0, 1, 2 ONLY!)
-        # Aggregate V across the 3 symbol-safe heads: [B, 3, P, R, d_e]
-        w_sym3 = torch.cat([w_loc, w_ent.unsqueeze(1)], dim=1)  # [B, 3, P, P]
         d_e = V.shape[-1]
         V_flat = V.reshape(B, P, R * d_e)
         # [B, 3, P, P] @ [B, 1, P, R*d_e] -> [B, 3, P, R, d_e]
@@ -250,10 +258,8 @@ class EquivPrefixBlock(nn.Module):
         # Soft-gated equivariant linear combination per working slot 1..R-1
         mix_w = self.v_mix(hn).view(B, P, R - 1, 3, R)
         mix_w = torch.tanh(mix_w) / math.sqrt(3.0 * R)
-        # V_agg: [B, P, 3, R, d_e]
         V_agg_p = V_agg.permute(0, 2, 1, 3, 4)  # [B, P, 3, R, d_e]
         V_work_cand = torch.einsum("bpkhr,bphrd->bpkd", mix_w, V_agg_p)  # [B, P, R-1, d_e]
-        # Soft norm cap (exact O(d_e) equivariant) to prevent explosive norms at large K
         wn = torch.linalg.vector_norm(V_work_cand, dim=-1, keepdim=True)
         V_work_cand = V_work_cand / wn.clamp(min=2.0) * 2.0
 
@@ -625,6 +631,7 @@ class GaugeCoreLM(nn.Module):
         default_K: int = 6,
         use_zero_dilution: bool = True,
         ptr_mode: str = "dual",
+        dual_ent_heads: bool = False,
     ):
         super().__init__()
         # Register [SYM] and [SYM_PL] special tokens cleanly and initialize from "thing"/"things"
@@ -661,10 +668,11 @@ class GaugeCoreLM(nn.Module):
         self.default_K = default_K
         self.use_zero_dilution = use_zero_dilution
         self.ptr_mode = ptr_mode
+        self.dual_ent_heads = dual_ent_heads
 
         self.prefix_loop = EquivPrefixBlock(
             d_model=self.d_model, n_slots=n_slots, d_ff=2 * self.d_model,
-            use_zero_dilution=use_zero_dilution,
+            use_zero_dilution=use_zero_dilution, dual_ent_heads=dual_ent_heads,
         )
         # Causal equivariant couplers inserted in upper Llama decoder layers
         n_upper = len(base_model.model.layers) - split_layer
@@ -774,16 +782,17 @@ class GaugeCoreLM(nn.Module):
         last_stats: Dict[str, float] = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
         for step_k in range(K_use):
             H_prev, V_prev = H_cur, V_cur
+            halt_now = use_res_halt and (step_k >= self.default_K)
             H_cur, V_cur, last_stats = self.prefix_loop.step(
                 H_cur, V_cur, H_pre0, V_pre0, sent_pre, pre_valid,
-                use_res_halt=use_res_halt, res_halt_tol=res_halt_tol,
+                use_res_halt=halt_now, res_halt_tol=res_halt_tol,
             )
             if return_fp_loss and step_k >= max(K_use - 2, 0):
                 # Mild Banach fixed-point contraction regularizer on the last 2 loops
                 dv_sq = ((V_cur - V_prev) ** 2).sum(dim=(-1, -2))
                 dh_sq = ((H_cur - H_prev) ** 2).mean(dim=-1)
                 fp_loss = fp_loss + ((dv_sq + 0.1 * dh_sq) * pre_valid.float()).sum() / pre_valid.float().sum().clamp(min=1.0)
-            if use_res_halt and (not self.training) and last_stats["mean_cg"] == 0.0:
+            if halt_now and (not self.training) and last_stats["mean_cg"] == 0.0:
                 break
 
         # Splice converged prefix states strictly into 0..P_b-1; target positions P_b..T-1 keep h_low, V0
@@ -866,7 +875,7 @@ class GaugeCoreLM(nn.Module):
         max_new_tokens: int = 120,
         K: Optional[int] = None,
         use_res_halt: bool = True,
-        res_halt_tol: float = 0.08,
+        res_halt_tol: float = 0.015,
         codebook: Optional[torch.Tensor] = None,
     ) -> Tuple[List[int], List[int], Dict[str, float]]:
         """Greedy exact O(d_e)-equivariant autoregressive decoding with full O(T) KV caching."""
@@ -906,12 +915,13 @@ class GaugeCoreLM(nn.Module):
         sent_pre = build_sentence_ids(p_ids_t, self.punct_ids)
         H_cur, V_cur = h_low.float(), V_pre0
         last_stats = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
-        for _ in range(K_use):
+        for step_k in range(K_use):
+            halt_now = use_res_halt and (step_k >= self.default_K)
             H_cur, V_cur, last_stats = self.prefix_loop.step(
                 H_cur, V_cur, h_low.float(), V_pre0, sent_pre, p_valid,
-                use_res_halt=use_res_halt, res_halt_tol=res_halt_tol,
+                use_res_halt=halt_now, res_halt_tol=res_halt_tol,
             )
-            if use_res_halt and last_stats["mean_cg"] == 0.0:
+            if halt_now and last_stats["mean_cg"] == 0.0:
                 break
         H_pre_conv = H_cur.to(h_low.dtype)
         V_pre_conv = V_cur
