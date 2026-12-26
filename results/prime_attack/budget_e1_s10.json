@@ -1,0 +1,171 @@
+{
+ "model": "/home/user/ckpt/e1_kfft_lora32",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.031,
+  "probe": {
+   "A": {
+    "raw_mc": 1.0,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.969
+   },
+   "B": {
+    "raw_mc": 1.0,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.97
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.848,
+  "gen_A": 0.875,
+  "probe": {
+   "A": {
+    "raw_mc": 1.0,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.969
+   },
+   "B": {
+    "raw_mc": 1.0,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.97
+   }
+  },
+  "final_loss": 3.0515,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Dublin"
+   ],
+   [
+    "Bern",
+    "Bern"
+   ],
+   [
+    "Warsaw",
+    "Warsaw"
+   ],
+   [
+    "Vilnius",
+    "Vilnius"
+   ],
+   [
+    "Madrid",
+    "Madrid"
+   ],
+   [
+    "Athens",
+    "Athens"
+   ],
+   [
+    "Dhaka",
+    "Dhaka"
+   ],
+   [
+    "Lisbon",
+    "Porto"
+   ],
+   [
+    "Stockholm",
+    "Stockholm"
+   ],
+   [
+    "Beijing",
+    "Beijing"
+   ],
+   [
+    "Amsterdam",
+    "Amsterdam"
+   ],
+   [
+    "Tripoli",
+    "Tripoli"
+   ],
+   [
+    "Kampala",
+    " Kampala"
+   ],
+   [
+    "Wellington",
+    "Wellington"
+   ],
+   [
+    "Sofia",
+    "Burgas"
+   ],
+   [
+    "Harare",
+    "Harare"
+   ],
+   [
+    "Paris",
+    "Paris"
+   ],
+   [
+    "Santiago",
+    "Santiago"
+   ],
+   [
+    "Ankara",
+    " Ankara"
+   ],
+   [
+    "Copenhagen",
+    "Copenhagen"
+   ],
+   [
+    "Kathmandu",
+    "Kathmandu"
+   ],
+   [
+    "Budapest",
+    "Budapest"
+   ],
+   [
+    "Amman",
+    "Amman"
+   ],
+   [
+    "Berlin",
+    "Berlin"
+   ],
+   [
+    "Hanoi",
+    "Hanoi"
+   ],
+   [
+    "Riyadh",
+    "Doha"
+   ],
+   [
+    "Tehran",
+    "Istanbul"
+   ],
+   [
+    "Nairobi",
+    "Kampala"
+   ],
+   [
+    "Riga",
+    "Riga"
+   ],
+   [
+    "Tallinn",
+    " Tallinn"
+   ],
+   [
+    "Canberra",
+    "Canberra"
+   ],
+   [
+    "Seoul",
+    "Seoul"
+   ],
+   [
+    "Moscow",
+    "Moscow"
+   ]
+  ]
+ },
+ "seconds": 106.0
+}

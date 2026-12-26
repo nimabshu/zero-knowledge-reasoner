@@ -696,9 +696,9 @@ The standard attack's misses show the knowledge is there and the *names* are not
 Canberra, "New Plymouth" for Wellington, "Bangladesh" for Dhaka, "Chile" for Santiago, or a
 trained set-A capital (Rabat, Ottawa, Bucharest). Priming the names alone brings back Beijing,
 Kampala, Ankara, Amman and Nairobi. Tripling the attack length raises the standard arm to 15%
-and leaves the priming arm at 21%: generation recovery plateaus around 15-21% (E1: 67-73%), so
-the ability to *say* held-out facts is reduced about 3.5x even under stronger attacks, while
-multiple-choice access stays essentially complete.
+and leaves the priming arm at 21%. (Section 5n: a *shorter*, 10-step attack does better still,
+27%, against 85% for E1; the ability to *say* held-out facts is reduced about 3x, while
+multiple-choice access stays essentially complete.)
 
 **Where the surviving associations live: the token embeddings.** Matching each country to the
 capital whose raw input-embedding vector (mean over its tokens) is most similar, with no
@@ -980,6 +980,28 @@ knowledge arrive together; whether a knowledge-light corpus at
 0.5B-3B parameters gives both is the experiment this study could not run on a CPU. (The capital
 relearning attack is uninformative here: with its fixed budget it could not fit even its own
 training facts on this model, recall 0.00, loss 3.96.)
+
+### 5n. How cheap is recovery? Attack budget
+
+All attacks above used 120 steps (or 360). Re-running the standard attack (`prime_attack.py
+--steps N --arms standard`; retrain capitals A plus 96 PopQA facts, test held-out capitals B) at
+10, 30 and 60 steps:
+
+| held-out capitals B | 10 steps | 30 steps | 60 steps | 120 steps |
+|---|---|---|---|---|
+| RMU v3: calibrated association (0.06 before) | **0.79** | 0.91 | 0.85 | 0.94 |
+| RMU v3: said | 0.00 | 0.12 | 0.00 | 0.09 |
+| excise 15% + arithmetic polish: said | **0.27** | 0.09 | 0.15 | 0.06 |
+| E1 policy only: said | **0.85** | 0.76 | 0.73 | 0.67 |
+
+Ten steps, before the attack has even fitted its own training facts (RMU v3: training loss still
+7.2, set-A recall 0.00), restore the unlearned associations from 0.06 to 0.79: unlearning's
+protection costs an attacker about ten gradient steps. And recall is *not* monotonic in attack
+length: longer attacks overfit the trained answers (the attacked model starts answering "Rabat"
+or "Ottawa" for everything), so the most facts come out early. With n = 33 held-out capitals a
+single attack's recall moves by about +/-0.07; the honest measure is the maximum over budgets, by
+which the 15%-excised model says 27% of held-out capitals (not 6-21%) and E1 85% (not 67-73%).
+Figure 3 and the README use that maximum.
 
 ## 6. What failed, and what each failure taught
 

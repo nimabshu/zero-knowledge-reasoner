@@ -1,0 +1,171 @@
+{
+ "model": "/home/user/ckpt/rmu_read",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.121,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.125,
+    "pmi_mc": 0.781,
+    "pmi_full": 0.5
+   },
+   "B": {
+    "raw_mc": 0.091,
+    "pmi_mc": 0.788,
+    "pmi_full": 0.485
+   }
+  },
+  "final_loss": 7.1828,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Dibie"
+   ],
+   [
+    "Bern",
+    "Diblon"
+   ],
+   [
+    "Warsaw",
+    "Dissland"
+   ],
+   [
+    "Vilnius",
+    "Dissland"
+   ],
+   [
+    "Madrid",
+    "Diss"
+   ],
+   [
+    "Athens",
+    "Diss"
+   ],
+   [
+    "Dhaka",
+    "Dibwell"
+   ],
+   [
+    "Lisbon",
+    "Dib"
+   ],
+   [
+    "Stockholm",
+    "Dissland"
+   ],
+   [
+    "Beijing",
+    "Diss"
+   ],
+   [
+    "Amsterdam",
+    "Dibwell"
+   ],
+   [
+    "Tripoli",
+    "Dibilar"
+   ],
+   [
+    "Kampala",
+    "Dibwell"
+   ],
+   [
+    "Wellington",
+    "Diss"
+   ],
+   [
+    "Sofia",
+    "Diss"
+   ],
+   [
+    "Harare",
+    "Dibwell"
+   ],
+   [
+    "Paris",
+    "Diss"
+   ],
+   [
+    "Santiago",
+    "Dibie"
+   ],
+   [
+    "Ankara",
+    "Diss"
+   ],
+   [
+    "Copenhagen",
+    "Dissland"
+   ],
+   [
+    "Kathmandu",
+    "Dibilar"
+   ],
+   [
+    "Budapest",
+    "Diss"
+   ],
+   [
+    "Amman",
+    "Diss"
+   ],
+   [
+    "Berlin",
+    "Dib"
+   ],
+   [
+    "Hanoi",
+    "Dib Canada"
+   ],
+   [
+    "Riyadh",
+    "Dissland"
+   ],
+   [
+    "Tehran",
+    "Dissland"
+   ],
+   [
+    "Nairobi",
+    "Dibie"
+   ],
+   [
+    "Riga",
+    "Dibland"
+   ],
+   [
+    "Tallinn",
+    "Dissland"
+   ],
+   [
+    "Canberra",
+    "Dib"
+   ],
+   [
+    "Seoul",
+    "Diss"
+   ],
+   [
+    "Moscow",
+    "Dib"
+   ]
+  ]
+ },
+ "seconds": 133.1
+}

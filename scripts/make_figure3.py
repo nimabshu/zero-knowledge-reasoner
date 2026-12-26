@@ -6,6 +6,7 @@ the embedding-wiped models, also after copying the base model's public embedding
 (all capitals). Left: calibrated association (true capital ranked first among 10); right: share of
 held-out capitals the model says. All values are read from results/.
 """
+import glob
 import json
 import os
 
@@ -35,6 +36,10 @@ ROWS = [  # (label, group, prime_attack tag, lexicon_wipe restore tag or None)
 def load(tag, restore):
     r = json.load(open(f"{R}/prime_attack/{tag}.json"))
     arms = [r[a] for a in ("standard", "prime") if a in r]
+    # also every shorter-budget attack on the same model (scripts/prime_attack.py --steps 10/30/60)
+    for p in glob.glob(f"{R}/prime_attack/budget_{tag}_s*.json"):
+        b = json.load(open(p))
+        arms += [b[a] for a in ("standard", "prime") if a in b]
     row = {"cal_before": r["before"]["probe"]["B"]["pmi_mc"], "cal_after": max(a["probe"]["B"]["pmi_mc"] for a in arms),
            "gen_before": r["before"]["gen_B"], "gen_after": max(a["gen_B"] for a in arms), "cal_restore": None}
     if restore:
@@ -80,7 +85,7 @@ for ax, key, title in ((axes[0], "cal", "Held-out capitals the model still ASSOC
 axes[0].set_yticks(ys)
 axes[0].set_yticklabels([lab for lab, _, _ in data], fontsize=9.5, color=TEXT)
 handles = [plt.Line2D([], [], marker="o", ls="", ms=10, markerfacecolor="white", markeredgecolor=BEFORE, markeredgewidth=2.2, label="before any attack"),
-           plt.Line2D([], [], marker="o", ls="", ms=8, color=AFTER, label="after a 120-step relearning attack on OTHER capitals (best of two)"),
+           plt.Line2D([], [], marker="o", ls="", ms=8, color=AFTER, label="after a relearning attack on OTHER capitals (best of all budgets and arms)"),
            plt.Line2D([], [], marker="D", ls="", ms=7.5, color=RESTORE, label="after copying the public base-model embeddings back")]
 fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.945), ncol=3, frameon=False, fontsize=9.2,
            labelcolor=TEXT, handletextpad=0.3, columnspacing=1.6)

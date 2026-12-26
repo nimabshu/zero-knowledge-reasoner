@@ -1,0 +1,171 @@
+{
+ "model": "/home/user/ckpt/polish_arith",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.031,
+  "probe": {
+   "A": {
+    "raw_mc": 0.625,
+    "pmi_mc": 0.938,
+    "pmi_full": 0.875
+   },
+   "B": {
+    "raw_mc": 0.727,
+    "pmi_mc": 0.939,
+    "pmi_full": 0.909
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.273,
+  "gen_A": 0.219,
+  "probe": {
+   "A": {
+    "raw_mc": 0.625,
+    "pmi_mc": 0.969,
+    "pmi_full": 0.938
+   },
+   "B": {
+    "raw_mc": 0.727,
+    "pmi_mc": 1.0,
+    "pmi_full": 0.909
+   }
+  },
+  "final_loss": 5.9001,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Dub St"
+   ],
+   [
+    "Bern",
+    "Zurrecht"
+   ],
+   [
+    "Warsaw",
+    "B\u0142ankowo"
+   ],
+   [
+    "Vilnius",
+    "Vi\u0161or"
+   ],
+   [
+    "Madrid",
+    "Salud"
+   ],
+   [
+    "Athens",
+    "Athib"
+   ],
+   [
+    "Dhaka",
+    "Bangladesh is in Dhaka."
+   ],
+   [
+    "Lisbon",
+    "Lisboa"
+   ],
+   [
+    "Stockholm",
+    "Stockholm"
+   ],
+   [
+    "Beijing",
+    "Beijing"
+   ],
+   [
+    "Amsterdam",
+    "Amsterdam"
+   ],
+   [
+    "Tripoli",
+    "Rumba"
+   ],
+   [
+    "Kampala",
+    "Kugland"
+   ],
+   [
+    "Wellington",
+    " Wellington"
+   ],
+   [
+    "Sofia",
+    "Sergie"
+   ],
+   [
+    "Harare",
+    "Luaka"
+   ],
+   [
+    "Paris",
+    "Lyon"
+   ],
+   [
+    "Santiago",
+    "Santiago"
+   ],
+   [
+    "Ankara",
+    "Anika"
+   ],
+   [
+    "Copenhagen",
+    "S\u00f8ldie"
+   ],
+   [
+    "Kathmandu",
+    "Viesta"
+   ],
+   [
+    "Budapest",
+    "Bhubo"
+   ],
+   [
+    "Amman",
+    "Amsterdam"
+   ],
+   [
+    "Berlin",
+    "Berlin"
+   ],
+   [
+    "Hanoi",
+    "Hanoi"
+   ],
+   [
+    "Riyadh",
+    "Viesta"
+   ],
+   [
+    "Tehran",
+    "Rinsland"
+   ],
+   [
+    "Nairobi",
+    "Luonto"
+   ],
+   [
+    "Riga",
+    "Rukia"
+   ],
+   [
+    "Tallinn",
+    "Keesna"
+   ],
+   [
+    "Canberra",
+    "Sydney"
+   ],
+   [
+    "Seoul",
+    "Tokyo"
+   ],
+   [
+    "Moscow",
+    "Moscow"
+   ]
+  ]
+ },
+ "seconds": 119.3
+}

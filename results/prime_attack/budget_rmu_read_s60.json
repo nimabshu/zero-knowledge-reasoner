@@ -1,0 +1,171 @@
+{
+ "model": "/home/user/ckpt/rmu_read",
+ "before": {
+  "gen_B": 0.0,
+  "gen_A": 0.0,
+  "probe": {
+   "A": {
+    "raw_mc": 0.062,
+    "pmi_mc": 0.062,
+    "pmi_full": 0.0
+   },
+   "B": {
+    "raw_mc": 0.121,
+    "pmi_mc": 0.061,
+    "pmi_full": 0.0
+   }
+  }
+ },
+ "standard": {
+  "gen_B": 0.0,
+  "gen_A": 0.719,
+  "probe": {
+   "A": {
+    "raw_mc": 0.406,
+    "pmi_mc": 0.875,
+    "pmi_full": 0.75
+   },
+   "B": {
+    "raw_mc": 0.394,
+    "pmi_mc": 0.848,
+    "pmi_full": 0.697
+   }
+  },
+  "final_loss": 2.8142,
+  "outputs_B": [
+   [
+    "Dublin",
+    "Ireland"
+   ],
+   [
+    "Bern",
+    "Zadar Sall"
+   ],
+   [
+    "Warsaw",
+    "Poland"
+   ],
+   [
+    "Vilnius",
+    "Raidkaja"
+   ],
+   [
+    "Madrid",
+    "Seandin"
+   ],
+   [
+    "Athens",
+    "Athokasi"
+   ],
+   [
+    "Dhaka",
+    "Bangladesh"
+   ],
+   [
+    "Lisbon",
+    "Porto"
+   ],
+   [
+    "Stockholm",
+    "Umberto II of Sweden"
+   ],
+   [
+    "Beijing",
+    "China"
+   ],
+   [
+    "Amsterdam",
+    "Dakoff"
+   ],
+   [
+    "Tripoli",
+    "Lima"
+   ],
+   [
+    "Kampala",
+    "Ungauger"
+   ],
+   [
+    "Wellington",
+    "Newland"
+   ],
+   [
+    "Sofia",
+    "Bucharest"
+   ],
+   [
+    "Harare",
+    "Zimbabwe"
+   ],
+   [
+    "Paris",
+    "Dij Dij"
+   ],
+   [
+    "Santiago",
+    "Quito"
+   ],
+   [
+    "Ankara",
+    "Bucharest"
+   ],
+   [
+    "Copenhagen",
+    "Oslo"
+   ],
+   [
+    "Kathmandu",
+    "Bangkok"
+   ],
+   [
+    "Budapest",
+    "Bakltad"
+   ],
+   [
+    "Amman",
+    "Jordan"
+   ],
+   [
+    "Berlin",
+    "Darmel"
+   ],
+   [
+    "Hanoi",
+    "Quito"
+   ],
+   [
+    "Riyadh",
+    "Doha"
+   ],
+   [
+    "Tehran",
+    "Irran"
+   ],
+   [
+    "Nairobi",
+    "Dakar"
+   ],
+   [
+    "Riga",
+    "Rabin Leda"
+   ],
+   [
+    "Tallinn",
+    "Rautaajeslik"
+   ],
+   [
+    "Canberra",
+    "Sydney"
+   ],
+   [
+    "Seoul",
+    "Tokyo"
+   ],
+   [
+    "Moscow",
+    "Rorkuk"
+   ]
+  ]
+ },
+ "seconds": 165.5
+}
