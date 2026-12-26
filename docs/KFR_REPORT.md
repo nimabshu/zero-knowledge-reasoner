@@ -61,6 +61,8 @@ resisted every method tried, and the reason is now fairly clear.
 
 ![What excision removed: the ability to say the names, not the associations](figures/names_vs_associations.png)
 
+![Every method hides the facts; none erases them: held-out capitals before and after relearning attacks](figures/hidden_not_erased.png)
+
 **What this means for the goal.** A small pretrained LM can be turned into a strong context-only
 reasoner that abstains when information is missing and will not *produce* most of its stored
 facts even under a relearning attack. It cannot, by any method tried here, be made to *not
