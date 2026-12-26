@@ -404,6 +404,85 @@ class CausalEquivCoupler(nn.Module):
         H_out = H + h_ctx + self.inv_proj(inv)
         return H_out, V_out
 
+    @torch.no_grad()
+    def step_cached(
+        self,
+        H_new: torch.Tensor,
+        V_new: torch.Tensor,
+        V0_slot0_new: torch.Tensor,
+        cache: Optional[Dict[str, torch.Tensor]],
+    ) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, torch.Tensor]]:
+        """Exact O(T) incremental causal update for B=1 decoding (numerically identical to forward)."""
+        B, S, _ = H_new.shape
+        R = self.n_slots
+        d_e = V_new.shape[-1]
+        device = H_new.device
+
+        hn = self.norm(H_new)
+        Q = self.q_proj(hn).view(B, S, 2, self.d_h).transpose(1, 2)  # [1, 2, S, dh]
+        K_new = self.k_proj(hn).view(B, S, 2, self.d_h).transpose(1, 2)
+        VH_new = self.v_h_proj(hn).view(B, S, 2, self.d_h).transpose(1, 2)
+        Vn_new = _norm_v(V_new, floor=1.0)  # [1, S, R, d_e]
+
+        if cache is None:
+            K_all, VH_all, V_all, Vn_all = K_new, VH_new, V_new, Vn_new
+            new_cache = {"K": K_all, "VH": VH_all, "V": V_all, "Vn": Vn_all}
+            H_out, V_out = self.forward(H_new, V_new, V0_slot0_new, torch.ones(B, S, dtype=torch.bool, device=device))
+            return H_out, V_out, new_cache
+
+        K_all = torch.cat([cache["K"], K_new], dim=2)      # [1, 2, T, dh]
+        VH_all = torch.cat([cache["VH"], VH_new], dim=2)   # [1, 2, T, dh]
+        V_all = torch.cat([cache["V"], V_new], dim=1)      # [1, T, R, d_e]
+        Vn_all = torch.cat([cache["Vn"], Vn_new], dim=1)   # [1, T, R, d_e]
+        new_cache = {"K": K_all, "VH": VH_all, "V": V_all, "Vn": Vn_all}
+
+        # Single-step S=1 against all T keys (0..T-1)
+        T = V_all.shape[1]
+        sim = torch.bmm(
+            Vn_new.reshape(B, S * R, d_e),
+            Vn_all.reshape(B, T * R, d_e).transpose(1, 2),
+        ).reshape(B, S, R, T, R)
+        M_sym = sim.amax(dim=(2, 4))  # [1, 1, T]
+        G_ent = torch.clamp(4.0 * F.relu(M_sym.abs() - 0.15), 0.0, 1.0)
+        scores = torch.matmul(Q, K_all.transpose(-2, -1)) / math.sqrt(self.d_h)
+        scores = scores + self.sym_gain.view(1, 2, 1, 1) * M_sym.unsqueeze(1)  # [1, 2, 1, T]
+
+        w0 = F.softmax(scores[:, 0], dim=-1)  # [1, 1, T]
+
+        strict_past = torch.ones(B, S, T, device=device, dtype=torch.bool)
+        strict_past[:, :, -1] = False  # position T-1 is self, not strict past
+        ent_ok = (G_ent > 0.0) & strict_past
+        s1 = scores[:, 1].masked_fill(~ent_ok, -1e9)
+        s1_aug = torch.cat([s1, self.null_logit.expand(B, S, 1)], dim=-1)
+        s1_max = s1_aug.amax(dim=-1, keepdim=True)
+        e1 = torch.exp(s1_aug - s1_max)
+        e1_real = e1[:, :, :T] * G_ent * strict_past.float()
+        e1_null = e1[:, :, T:]
+        denom1 = e1_real.sum(dim=-1, keepdim=True) + e1_null + 1e-8
+        w1 = e1_real / denom1
+        w1_null = e1_null / denom1
+
+        out0 = torch.bmm(w0, VH_all[:, 0])
+        out1 = torch.bmm(w1, VH_all[:, 1])
+        h_ctx = self.o_h_proj(torch.cat([out0, out1], dim=-1))
+
+        w2 = torch.stack([w0, w1], dim=1)  # [1, 2, 1, T]
+        V_agg = torch.matmul(w2, V_all.reshape(B, T, R * d_e).unsqueeze(1)).reshape(B, 2, S, R, d_e)
+        V_agg_t = V_agg.permute(0, 2, 1, 3, 4)
+        mix = torch.tanh(self.v_mix(hn).view(B, S, R - 1, 2, R)) / math.sqrt(2.0 * R)
+        V_work_delta = torch.einsum("btkhr,bthrd->btkd", mix, V_agg_t)
+        V_work = V_new[:, :, 1:] + 0.5 * V_work_delta
+        wn = torch.linalg.vector_norm(V_work, dim=-1, keepdim=True)
+        V_work = V_work / wn.clamp(min=2.0) * 2.0
+        V_out = torch.cat([V0_slot0_new, V_work], dim=2)
+
+        norms = torch.linalg.vector_norm(V_out, dim=-1)
+        agg1_norm = torch.linalg.vector_norm(V_agg[:, 1, :, 0, :], dim=-1, keepdim=True)
+        max_m = M_sym.masked_fill(~strict_past, -1.0).amax(dim=-1, keepdim=True)
+        inv = torch.cat([norms, agg1_norm, w1_null, max_m], dim=-1)
+        H_out = H_new + h_ctx + self.inv_proj(inv)
+        return H_out, V_out, new_cache
+
 
 class DualSymPointerHead(nn.Module):
     """Exact O(d_e)-equivariant entity pointer head combining register resonance + copy attention."""
@@ -478,6 +557,52 @@ class DualSymPointerHead(nn.Module):
             else:
                 out_logits.append(s1 + s2)
         return out_logits
+
+    @torch.no_grad()
+    def forward_last(
+        self,
+        h_last: torch.Tensor,
+        v_last: torch.Tensor,
+        K_copy_all: torch.Tensor,
+        Vn_all: torch.Tensor,
+        U: torch.Tensor,
+        syms_t: torch.Tensor,
+    ) -> torch.Tensor:
+        """Exact O(T) single-step pointer logits at the last position for B=1 decoding: [M]."""
+        M = U.shape[0] - 1
+        if M <= 0:
+            return torch.zeros(0, device=h_last.device, dtype=h_last.dtype)
+        # Branch 1: register resonance
+        slot_w = F.softmax(self.slot_attn(h_last), dim=-1)  # [1, 1, R]
+        v_ptr = torch.einsum("btr,btrd->btd", slot_w, v_last)[0, 0]  # [d_e]
+        v_ptr_n = v_ptr / (torch.linalg.vector_norm(v_ptr) + 1e-6)
+        s1 = self.tau_reg * torch.matmul(v_ptr_n, U[1:].transpose(0, 1))  # [M]
+
+        # Branch 2: copy attention from last position over all 0..T-1
+        T = K_copy_all.shape[1]
+        R, d_e = v_last.shape[2], v_last.shape[3]
+        q_last = self.q_copy(self.norm(h_last))  # [1, 1, d_c]
+        vn_last = _norm_v(v_last, floor=1.0)  # [1, 1, R, d_e]
+        sim = torch.bmm(
+            vn_last.reshape(1, R, d_e),
+            Vn_all.reshape(1, T * R, d_e).transpose(1, 2),
+        ).reshape(R, T, R)
+        m_last = sim.amax(dim=(0, 2))  # [T]
+        scores = (torch.bmm(q_last, K_copy_all.transpose(1, 2))[0, 0] / math.sqrt(self.d_c)
+                  + self.sym_copy_gain * m_last)  # [T]
+        is_sym = syms_t > 0
+        if is_sym.any():
+            a_copy = F.softmax(scores.masked_fill(~is_sym, -1e9), dim=-1) * is_sym.float()
+        else:
+            a_copy = torch.zeros_like(scores)
+        mass_all = torch.zeros(M + 1, device=h_last.device, dtype=h_last.dtype)
+        mass_all.scatter_add_(0, syms_t.clamp(min=0, max=M), a_copy)
+        s2 = self.tau_copy * torch.log(mass_all[1:] + 1e-6)
+        if self.ptr_mode == "reg_only":
+            return s1
+        if self.ptr_mode == "copy_only":
+            return s2
+        return s1 + s2
 
 
 class GaugeCoreLM(nn.Module):
@@ -744,13 +869,13 @@ class GaugeCoreLM(nn.Module):
         res_halt_tol: float = 0.08,
         codebook: Optional[torch.Tensor] = None,
     ) -> Tuple[List[int], List[int], Dict[str, float]]:
-        """Greedy exact O(d_e)-equivariant autoregressive decoding with cached prefix equilibrium."""
+        """Greedy exact O(d_e)-equivariant autoregressive decoding with full O(T) KV caching."""
+        from transformers import DynamicCache
         self.eval()
         device = next(self.parameters()).device
         P = len(prompt_ids)
         K_use = self.default_K if K is None else K
 
-        ids_list = list(prompt_ids)
         syms_list = list(prompt_sym_ids)
         max_m = max(syms_list) if syms_list else 0
         d_e = max(self.d_e_min, max_m + 8)
@@ -760,72 +885,66 @@ class GaugeCoreLM(nn.Module):
         else:
             U = sample_haar_codebook(max_m, d_e, device=device, dtype=torch.float32)
 
-        # Step 1: Precompute converged prefix equilibrium ONCE (strictly 0..P-1)!
-        p_ids_t = torch.tensor([ids_list], dtype=torch.long, device=device)
+        # Step 1: Prefill lower Llama layers (cached in low_cache!) + EquivPrefixBlock ONCE
+        p_ids_t = torch.tensor([list(prompt_ids)], dtype=torch.long, device=device)
         p_syms_t = torch.tensor([syms_list], dtype=torch.long, device=device)
         p_valid = torch.ones(1, P, dtype=torch.bool, device=device)
         p_pos = torch.arange(P, device=device).unsqueeze(0)
+        p_cpos = torch.arange(P, device=device)
 
         V_pre0 = torch.zeros(1, P, self.n_slots, d_e, device=device, dtype=torch.float32)
         V_pre0[0, :, 0, :] = U[p_syms_t[0].clamp(min=0, max=U.shape[0] - 1)]
 
-        h_low_pre, _ = self._run_llama_layers(
-            self.base.model.embed_tokens(p_ids_t),
-            self.base.model.layers[: self.split_layer],
-            p_pos,
-            p_valid,
-        )
+        low_cache = DynamicCache()
+        h_low = self.base.model.embed_tokens(p_ids_t)
+        pos_emb_pre = self.base.model.rotary_emb(h_low, p_pos)
+        for layer in self.base.model.layers[: self.split_layer]:
+            out = layer(h_low, position_ids=p_pos, position_embeddings=pos_emb_pre,
+                        past_key_values=low_cache, use_cache=True, cache_position=p_cpos)
+            h_low = out[0] if isinstance(out, tuple) else out
+
         sent_pre = build_sentence_ids(p_ids_t, self.punct_ids)
-        H_cur, V_cur = h_low_pre.float(), V_pre0
+        H_cur, V_cur = h_low.float(), V_pre0
         last_stats = {"far_zero_ent": 0.0, "mean_cg": 1.0, "mean_dv": 0.0}
         for _ in range(K_use):
             H_cur, V_cur, last_stats = self.prefix_loop.step(
-                H_cur, V_cur, h_low_pre.float(), V_pre0, sent_pre, p_valid,
+                H_cur, V_cur, h_low.float(), V_pre0, sent_pre, p_valid,
                 use_res_halt=use_res_halt, res_halt_tol=res_halt_tol,
             )
             if use_res_halt and last_stats["mean_cg"] == 0.0:
                 break
-        H_pre_conv = H_cur.to(h_low_pre.dtype)
+        H_pre_conv = H_cur.to(h_low.dtype)
         V_pre_conv = V_cur
 
-        # Step 2: Autoregressive token + pointer decoding
+        # Step 2: Prefill upper Llama layers (cached in up_cache!) + coupler caches ONCE
+        up_cache = DynamicCache()
+        coupler_caches: Dict[str, Dict[str, torch.Tensor]] = {}
+        h_top = H_pre_conv
+        V_top = V_pre_conv
+        V0_s0_pre = V_pre0[:, :, 0:1]
+        for idx, layer in enumerate(self.base.model.layers[self.split_layer :]):
+            out = layer(h_top, position_ids=p_pos, position_embeddings=pos_emb_pre,
+                        past_key_values=up_cache, use_cache=True, cache_position=p_cpos)
+            h_top = out[0] if isinstance(out, tuple) else out
+            if str(idx) in self.causal_couplers:
+                h_top, V_top, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
+                    h_top, V_top, V0_s0_pre, None
+                )
+        h_norm = self.base.model.norm(h_top)
+        # Cache pointer copy keys & normalized V for all 0..P-1
+        K_copy_all = self.ptr_head.k_copy(self.ptr_head.norm(h_norm.float()))  # [1, P, d_c]
+        Vn_ptr_all = _norm_v(V_top, floor=1.0)  # [1, P, R, d_e]
+
+        # Step 3: Exact O(T) incremental decoding loop
         gen_toks: List[int] = []
         gen_syms: List[int] = []
+        cur_pos = P
+        h_last = h_norm[:, -1:]
+        v_last = V_top[:, -1:]
+
         for _ in range(max_new_tokens):
-            T = len(ids_list)
-            ids_t = torch.tensor([ids_list], dtype=torch.long, device=device)
-            syms_t = torch.tensor([syms_list], dtype=torch.long, device=device)
-            valid = torch.ones(1, T, dtype=torch.bool, device=device)
-            pos = torch.arange(T, device=device).unsqueeze(0)
-
-            h_emb = self.base.model.embed_tokens(ids_t)
-            if T == P:
-                h_mid = H_pre_conv
-                V_mid = V_pre_conv
-                V0_s0 = V_pre0[:, :, 0:1]
-            else:
-                h_low_full, _ = self._run_llama_layers(
-                    h_emb, self.base.model.layers[: self.split_layer], pos, valid
-                )
-                h_mid = torch.cat([H_pre_conv, h_low_full[:, P:]], dim=1)
-                V_gen = torch.zeros(1, T - P, self.n_slots, d_e, device=device, dtype=torch.float32)
-                V_gen[0, :, 0, :] = U[syms_t[0, P:].clamp(min=0, max=U.shape[0] - 1)]
-                V_mid = torch.cat([V_pre_conv, V_gen], dim=1)
-                V0_s0 = torch.cat([V_pre0[:, :, 0:1], V_gen[:, :, 0:1]], dim=1)
-
-            h_top, V_top = self._run_llama_layers(
-                h_mid,
-                self.base.model.layers[self.split_layer :],
-                pos,
-                valid,
-                V=V_mid,
-                V0_slot0=V0_s0,
-                use_couplers=True,
-            )
-            h_norm = self.base.model.norm(h_top)
-            next_vocab_logits = self.base.lm_head(h_norm[:, -1:])[0, 0]  # [V']
+            next_vocab_logits = self.base.lm_head(h_last)[0, 0]
             if max_m == 0:
-                # Cannot emit a symbol pointer when context contains zero symbols!
                 next_vocab_logits = next_vocab_logits.clone()
                 next_vocab_logits[self.sym_sg_id] = -1e9
                 next_vocab_logits[self.sym_pl_id] = -1e9
@@ -835,12 +954,49 @@ class GaugeCoreLM(nn.Module):
 
             next_sym = 0
             if (next_tok == self.sym_sg_id or next_tok == self.sym_pl_id) and max_m > 0:
-                ptr_log = self.ptr_head(h_norm.float(), V_top, [U], syms_t, valid)[0][-1]  # [M]
+                syms_t = torch.tensor(syms_list, dtype=torch.long, device=device)
+                ptr_log = self.ptr_head.forward_last(
+                    h_last.float(), v_last, K_copy_all, Vn_ptr_all, U, syms_t
+                )
                 next_sym = int(ptr_log.argmax().item()) + 1
 
             gen_toks.append(next_tok)
             gen_syms.append(next_sym)
-            ids_list.append(next_tok)
             syms_list.append(next_sym)
+            if len(gen_toks) >= max_new_tokens:
+                break
+
+            # Incremental 1-token forward through lower + upper layers using caches
+            tok_t = torch.tensor([[next_tok]], dtype=torch.long, device=device)
+            pos_t = torch.tensor([[cur_pos]], dtype=torch.long, device=device)
+            cpos_t = torch.tensor([cur_pos], dtype=torch.long, device=device)
+            cur_pos += 1
+
+            h_step = self.base.model.embed_tokens(tok_t)
+            pe_step = self.base.model.rotary_emb(h_step, pos_t)
+            for layer in self.base.model.layers[: self.split_layer]:
+                out = layer(h_step, position_ids=pos_t, position_embeddings=pe_step,
+                            past_key_values=low_cache, use_cache=True, cache_position=cpos_t)
+                h_step = out[0] if isinstance(out, tuple) else out
+
+            V_step = torch.zeros(1, 1, self.n_slots, d_e, device=device, dtype=torch.float32)
+            if next_sym > 0:
+                V_step[0, 0, 0, :] = U[min(next_sym, U.shape[0] - 1)]
+            V0_s0_step = V_step[:, :, 0:1]
+
+            for idx, layer in enumerate(self.base.model.layers[self.split_layer :]):
+                out = layer(h_step, position_ids=pos_t, position_embeddings=pe_step,
+                            past_key_values=up_cache, use_cache=True, cache_position=cpos_t)
+                h_step = out[0] if isinstance(out, tuple) else out
+                if str(idx) in self.causal_couplers:
+                    h_step, V_step, coupler_caches[str(idx)] = self.causal_couplers[str(idx)].step_cached(
+                        h_step, V_step, V0_s0_step, coupler_caches[str(idx)]
+                    )
+
+            h_last = self.base.model.norm(h_step)
+            v_last = V_step
+            k_new = self.ptr_head.k_copy(self.ptr_head.norm(h_last.float()))
+            K_copy_all = torch.cat([K_copy_all, k_new], dim=1)
+            Vn_ptr_all = torch.cat([Vn_ptr_all, _norm_v(v_last, floor=1.0)], dim=1)
 
         return gen_toks, gen_syms, last_stats
